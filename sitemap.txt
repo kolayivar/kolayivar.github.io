@@ -98,3 +98,8 @@ https://kolayivar.github.io/hesap-bolustur/
 https://kolayivar.github.io/birikim-meydan-okumasi/
 https://kolayivar.github.io/tabu-gecesi/
 https://kolayivar.github.io/piksel-atolyesi/
+https://kolayivar.github.io/pomodoro-odak-saati/
+https://kolayivar.github.io/saat-dilimi-karsilastirici/
+https://kolayivar.github.io/renk-paleti-olusturucu/
+https://kolayivar.github.io/refleks-testi/
+https://kolayivar.github.io/kontrol-listesi/
