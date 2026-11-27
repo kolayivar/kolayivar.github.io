@@ -1,6 +1,6 @@
 # Kolayı Var
 
-Kolayı Var is a Turkish-language static site with browser-based calculators, document tools, daily games (the Word puzzle, daily trivia, and Zihin Arenası), a local daily planner with focus timer, a five-day city weather forecast, a daily hub, and an exam practice tracker.
+Kolayı Var is a Turkish-language static site with browser-based calculators, document tools, daily games (the Word puzzle, daily trivia, and Zihin Arenası), a local daily planner with focus timer, a five-day city weather forecast, a daily hub, and an exam practice tracker. The homepage and daily hub can be installed as a lightweight web app and provide a basic offline fallback.
 
 ## Daily sections
 
@@ -21,7 +21,8 @@ Serve this folder over HTTP (for example, `python -m http.server 8000`) and open
 
 - Calculator inputs, exam-tracker entries, and game scores/progress are processed or stored in the visitor's browser; they are not sent to this site's server.
 - Exam-tracker data can be exported by the visitor as CSV. Clearing browser storage removes local records.
-- The site includes Google Analytics and Google AdSense tags. Review the privacy policy and applicable consent requirements before monetizing or serving visitors in regions that require consent.
+- Google Analytics loads only after a visitor opts in through the privacy choices panel. AdSense advertising code is not enabled while the site is awaiting approval; `ads.txt` alone does not serve ads.
+- The service worker caches a small same-origin app shell and recently visited pages for offline use. Visitors can remove this cache by clearing browser site data.
 - Verify calculation rules, tax rates, and exam scoring assumptions against current official sources before relying on results.
 
 
