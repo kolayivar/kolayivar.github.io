@@ -88,3 +88,13 @@ https://kolayivar.github.io/en/weather/
 https://kolayivar.github.io/licenses/
 https://kolayivar.github.io/en/licenses/
 https://kolayivar.github.io/gunluk-yasam/
+https://kolayivar.github.io/gunluk-sudoku/
+https://kolayivar.github.io/hafiza-kartlari/
+https://kolayivar.github.io/kelime-karistirmaca/
+https://kolayivar.github.io/kelime-avi/
+https://kolayivar.github.io/film-secici/
+https://kolayivar.github.io/bugun-ne-yesem/
+https://kolayivar.github.io/hesap-bolustur/
+https://kolayivar.github.io/birikim-meydan-okumasi/
+https://kolayivar.github.io/tabu-gecesi/
+https://kolayivar.github.io/piksel-atolyesi/
