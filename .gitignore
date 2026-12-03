@@ -1,0 +1,29 @@
+# Dependencies / local tooling
+node_modules/
+.DS_Store
+Thumbs.db
+
+# Environment / secrets - never commit real credentials
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*secret*
+
+# Editor/OS
+.vscode/
+.idea/
+*.swp
+
+# Local working/debug artifacts (not part of the published site)
+PROGRESS.md
+_browsertest/
+*.local
+*.bak
+*.orig
+
+# Backup/checkpoint folders if ever created inside this repo
+kolayivar-DEV-CHECKPOINT-*/
