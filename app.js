@@ -136,7 +136,7 @@
         if (d < 0 || y < 0) return 'Negatif değer girilemez.';
         if (d + y > +r.max) return `${r.label}: doğru + yanlış toplamı soru sayısını (${r.max}) geçemez.`;
         const x = d - y / p; g[r.group] = (g[r.group] || 0) + x; all += x;
-        if (d || y) { any = true; used[r.group] = 1; det.push([`${r.label} neti`, n(x, 2)]); }
+        if (r.d !== '' || r.y !== '') { any = true; used[r.group] = 1; det.push([`${r.label} neti`, n(x, 2)]); }
       }
       if (!any) return null;
       const tot = Object.entries(g).filter(([k]) => used[k]).map(([k, x]) => [`${k} toplam net`, n(x, 2)]);

@@ -21,7 +21,7 @@
   const id = document.body.dataset.tool || 'memory';
   const d = definitions[id] || definitions.memory;
   const $ = (q, root=document) => root.querySelector(q);
-  const today = new Intl.DateTimeFormat('tr-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const today = new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
   const dayNumber = Math.floor(new Date(`${today}T12:00:00+03:00`).getTime()/86400000);
   const seed = (n) => { let x=(dayNumber+n*7919)>>>0; return () => { x=(x*1664525+1013904223)>>>0; return x/4294967296; }; };
   const pickDaily = (arr, n=0) => arr[Math.abs(dayNumber+n*17)%arr.length];
@@ -80,7 +80,7 @@
     const [word,hint]=pickDaily(list,4),rand=seed(1);let scramble=word.split('').sort(()=>rand()-.5).join('');if(scramble===word)scramble=word.slice(1)+word[0];
     const key='kv-anagram-progress',old=safeGet(key,{lastDate:'',streak:0});
     panel.innerHTML=`<h2>Karışmış harfler</h2><p class="fresh-muted">Her gün tek yeni kelime. Harfler karışık; cevabını yazıp kontrol et.</p><div style="font-size:clamp(2rem,8vw,3.6rem);letter-spacing:.16em;font-weight:900;text-align:center;margin:24px 0;color:#4f46e5" aria-label="Karışık harfler">${scramble.split('').join(' ')}</div><div class="fresh-row">${input('anagram-answer','Kelime tahminin')}${btn('anagram-check','Kontrol et')}</div><div class="fresh-row">${btn('anagram-hint','İpucunu göster',true)}${btn('anagram-reveal','Cevabı göster',true)}</div><p class="fresh-result" aria-live="polite"></p><p id="hint" class="fresh-muted"></p><p class="fresh-muted">Bugünün serisi: <b id="streak">${old.solved?1:0}</b> çözülen bulmaca · ${today}</p>`;
-    $('#anagram-check').onclick=()=>{const a=$('#anagram-answer').value.trim().toLocaleUpperCase('tr-TR').replace(/\s/g,'');if(a===word){const p=safeGet(key,{lastDate:'',streak:0});if(p.lastDate!==today){const yesterday=new Date(`${today}T12:00:00+03:00`);yesterday.setDate(yesterday.getDate()-1);const yd=new Intl.DateTimeFormat('tr-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(yesterday);p.streak=p.lastDate===yd?p.streak+1:1;p.lastDate=today;safeSet(key,p);}$('#streak').textContent=p.streak;msg('Doğru! Bugünün kelimesini buldun. 🎉',true);}else msg(a?'Olmadı, bir daha dene.':'Önce tahminini yaz.');};
+    $('#anagram-check').onclick=()=>{const a=$('#anagram-answer').value.trim().toLocaleUpperCase('tr-TR').replace(/\s/g,'');if(a===word){const p=safeGet(key,{lastDate:'',streak:0});if(p.lastDate!==today){const yesterday=new Date(`${today}T12:00:00+03:00`);yesterday.setDate(yesterday.getDate()-1);const yd=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul',year:'numeric',month:'2-digit',day:'2-digit'}).format(yesterday);p.streak=p.lastDate===yd?p.streak+1:1;p.lastDate=today;safeSet(key,p);}$('#streak').textContent=p.streak;msg('Doğru! Bugünün kelimesini buldun. 🎉',true);}else msg(a?'Olmadı, bir daha dene.':'Önce tahminini yaz.');};
     $('#anagram-hint').onclick=()=>$('#hint').textContent=`İpucu: ${hint}`;$('#anagram-reveal').onclick=()=>msg(`Bugünün cevabı: ${word}. Yarın yeni kelime!`,true);
   }
   function renderWordsearch(){

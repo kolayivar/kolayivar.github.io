@@ -31,7 +31,19 @@
   const status = (m, warn) => { out.innerHTML = `<p class="hint${warn ? ' warn' : ''}">${m}</p>`; };
   const need = n => { if (!window[n]) throw new Error(t('Gerekli bileşen yüklenemedi. İnternet bağlantınızı kontrol edip sayfayı yenileyin.', 'A required component failed to load. Check your connection and reload the page.')); };
   const pdfjs = () => { need('pdfjsLib'); pdfjsLib.GlobalWorkerOptions.workerSrc = '/lib/pdf.worker.js'; return pdfjsLib; };
-  const loadPdfLib = async f => { need('PDFLib'); return PDFLib.PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true }); };
+  const loadPdfLib = async f => {
+    need('PDFLib');
+    let doc;
+    try { doc = await PDFLib.PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true }); }
+    catch (e) { throw new Error(t('Dosya geçerli bir PDF değil veya bozuk.', 'The file is not a valid PDF or is damaged.')); }
+    // pdf-lib can return a "loaded" document for a malformed/truncated file whose
+    // internal structure is missing (no catalog/pages tree); catch that here with a
+    // friendly message instead of letting a deep internal error (e.g. "reading 'Pages'")
+    // surface to the user elsewhere.
+    try { doc.getPageCount(); doc.getPageIndices(); }
+    catch (e) { throw new Error(t('Dosya geçerli bir PDF değil veya bozuk.', 'The file is not a valid PDF or is damaged.')); }
+    return doc;
+  };
 
   function parseRange(s, max) {
     const r = [];
