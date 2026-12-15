@@ -1,0 +1,39 @@
+name: Döviz kuru güncelle (Frankfurter)
+
+on:
+  schedule:
+    # 06:00 ve 16:00 Türkiye saati (UTC+3) = 03:00 ve 13:00 UTC.
+    # Frankfurter kurları iş günlerinde ~16:00 CET'te güncellenir; iki günlük
+    # tetikleme bu güncellemeyi makul bir gecikmeyle yakalar, gereksiz sık
+    # istek göndermeden.
+    - cron: "0 3 * * *"
+    - cron: "0 13 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-fx
+  cancel-in-progress: false
+
+jobs:
+  update-fx:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch Frankfurter rates
+        run: python3 scripts/fetch_fx.py
+
+      - name: Commit if changed
+        run: |
+          if git diff --quiet -- data/fx.json; then
+            echo "No change, skipping commit."
+            exit 0
+          fi
+          git config user.name "kolayivar-fx-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/fx.json
+          git commit -m "chore: döviz kuru verisi güncellendi (Frankfurter API)"
+          git push

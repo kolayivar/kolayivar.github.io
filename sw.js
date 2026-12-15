@@ -1,5 +1,5 @@
-const CACHE = 'kolayivar-shell-2026-11-28';
-const SHELL = ['/', '/bugun/', '/offline.html', '/style.css?v=2026-11-28', '/consent.js?v=2026-11-16', '/app.js?v=2026-11-16', '/manifest.webmanifest', '/app-icon-192.png', '/app-icon-512.png', '/app-icon.svg', '/favicon.svg'];
+const CACHE = 'kolayivar-shell-2026-12-16';
+const SHELL = ['/', '/bugun/', '/offline.html', '/style.css?v=2026-12-16', '/consent.js?v=2026-11-16', '/app.js?v=2026-11-16', '/manifest.webmanifest', '/app-icon-192.png', '/app-icon-512.png', '/app-icon.svg', '/favicon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

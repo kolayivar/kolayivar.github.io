@@ -27,3 +27,4 @@ _browsertest/
 
 # Backup/checkpoint folders if ever created inside this repo
 kolayivar-DEV-CHECKPOINT-*/
+__pycache__/

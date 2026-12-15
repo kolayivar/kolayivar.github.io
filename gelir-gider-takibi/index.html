@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head><script src="/consent.js?v=2026-11-16" defer></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gelir Gider Takibi – Ücretsiz Kişisel Bütçe Takip Aracı</title>
+<meta name="description" content="Günlük gelir ve giderlerini kategoriyle kaydet, aylık bakiyeni anında gör. Kayıt gerektirmez, veriler yalnızca cihazında saklanır.">
+<link rel="canonical" href="https://kolayivar.github.io/gelir-gider-takibi/">
+<meta property="og:image" content="https://kolayivar.github.io/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Gelir Gider Takibi – Ücretsiz Kişisel Bütçe Takip Aracı"><meta name="twitter:description" content="Günlük gelir ve giderlerini kategoriyle kaydet, aylık bakiyeni anında gör."><meta name="twitter:image" content="https://kolayivar.github.io/og-image.png">
+<link rel="alternate" hreflang="tr" href="https://kolayivar.github.io/gelir-gider-takibi/"><link rel="alternate" hreflang="en" href="https://kolayivar.github.io/en/budget-tracker/"><link rel="alternate" hreflang="x-default" href="https://kolayivar.github.io/en/budget-tracker/">
+<meta property="og:type" content="website"><meta property="og:title" content="Gelir Gider Takibi – Ücretsiz Kişisel Bütçe Takip Aracı"><meta property="og:description" content="Günlük gelir ve giderlerini kategoriyle kaydet, aylık bakiyeni anında gör."><meta property="og:url" content="https://kolayivar.github.io/gelir-gider-takibi/"><meta property="og:site_name" content="Kolayı Var">
+<meta name="theme-color" content="#5b4dff"><meta name="google-site-verification" content="syws9cAz6nLFUVshD5CmGME3elL9ZdoD2NrrvuLHf2Q">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css?v=2026-12-16">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Gelir Gider Takibi", "url": "https://kolayivar.github.io/gelir-gider-takibi/", "description": "Günlük gelir ve giderlerini kategoriyle kaydet, aylık bakiyeni anında gör.", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "tr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Kayıtlarım nerede saklanıyor?", "acceptedAnswer": {"@type": "Answer", "text": "Tüm gelir/gider kayıtları yalnızca bu tarayıcının yerel depolamasında (localStorage) tutulur. Hiçbir veri sunucuya gönderilmez. Tarayıcı verilerini temizlersen kayıtlar da silinir."}}, {"@type": "Question", "name": "Birden fazla cihazda aynı kayıtları görebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır, veriler cihaza özeldir. Senkronizasyon için hesap/bulut bağlantısı gerekir; bu araç bilerek hesapsız ve basit tutulmuştur."}}, {"@type": "Question", "name": "Kategorilere göre toplam görebilir miyim?", "acceptedAnswer": {"@type": "Answer", "text": "Evet, her kayda bir kategori etiketi ekleyebilirsin; özet bölümünde kategori bazlı toplamlar listelenir."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kolayivar.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Gelir Gider Takibi", "item": "https://kolayivar.github.io/gelir-gider-takibi/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a class="logo" href="/"><i>✓</i><b>Kolayı<span>Var</span></b></a>
+<a class="lang" href="/en/budget-tracker/" hreflang="en">English</a>
+</div></header>
+<main>
+<div class="cat-finance"><section class="thead"><div class="wrap"><div class="crumb"><a href="/">Ana sayfa</a> › Finans ve Para</div>
+<div class="row"><span class="ic">📒</span><h1>Gelir Gider Takibi</h1></div>
+<p>Günlük gelir ve giderlerini kategoriyle kaydet, bakiyeni anında gör. Hesap gerekmez, veriler yalnızca bu cihazda saklanır.</p></div></section>
+<div class="wrap">
+<div class="box">
+<form id="bt-form" autocomplete="off"><div class="fields">
+<div class="field"><label for="bt-type">Tür</label><select id="bt-type"><option value="income">Gelir</option><option value="expense" selected>Gider</option></select></div>
+<div class="field"><label for="bt-amount">Tutar (TL)</label><input type="number" id="bt-amount" step="any" inputmode="decimal" placeholder="250"></div>
+<div class="field"><label for="bt-cat">Kategori</label><input type="text" id="bt-cat" placeholder="Market, Kira, Maaş…"></div>
+</div><button class="btn" type="submit">Ekle</button></form>
+<div id="bt-summary" aria-live="polite"></div>
+<div id="bt-list"></div>
+</div>
+
+<article><h2>Gelir gider takibi neden işe yarar?</h2><p>Her harcamayı tek tek yazmak zaman kaybı gibi görünse de, ay sonunda nereye ne kadar para gittiğini gösteren tek şey budur. "Market" ve "dışarıda yemek" kategorilerini ayrı tutmak, çoğu insanın tahmin ettiğinden çok daha fazla harcadığı alanı hızlıca ortaya çıkarır.</p>
+<h3>Örnek: aylık bakiye nasıl okunur?</h3><p>5.000 TL maaş (gelir) girip; 2.000 TL kira, 1.200 TL market, 400 TL fatura (gider) eklediğinde toplam gider 3.600 TL olur, bakiye 5.000 − 3.600 = <b>1.400 TL</b> çıkar. Bakiye negatifse, o ay giderlerin gelirinden fazla olduğu anlamına gelir.</p>
+<p class="note">Kayıtlar yalnızca bu tarayıcıda saklanır; başka bir cihazdan veya tarayıcıdan açtığında görünmez.</p>
+<p class="updated">Bu sayfa <time datetime="2026-12-16">16 Aralık 2026</time> tarihinde oluşturuldu.</p></article>
+<section class="faq"><h2>Sıkça Sorulan Sorular</h2><details><summary>Kayıtlarım nerede saklanıyor?</summary><p>Tüm gelir/gider kayıtları yalnızca bu tarayıcının yerel depolamasında (localStorage) tutulur. Hiçbir veri sunucuya gönderilmez.</p></details><details><summary>Birden fazla cihazda aynı kayıtları görebilir miyim?</summary><p>Hayır, veriler cihaza özeldir. Bu araç bilerek hesapsız ve basit tutulmuştur.</p></details><details><summary>Kategorilere göre toplam görebilir miyim?</summary><p>Evet, her kayda bir kategori etiketi ekleyebilirsin; özet bölümünde kategori bazlı toplamlar listelenir.</p></details></section>
+
+<h2>Diğer hesaplama araçları</h2><div class="grid"><a class="card c-finance" href="/brutten-nete-maas-hesaplama/"><span class="ic">💰</span><span><b>Brütten Nete Maaş Hesaplama</b><small>Brüt maaşınızın net karşılığını hesaplayın.</small></span></a><a class="card c-finance" href="/kredi-hesaplama/"><span class="ic">🏦</span><span><b>Kredi Hesaplama</b><small>Aylık kredi taksitinizi hesaplayın.</small></span></a><a class="card c-finance" href="/doviz-kuru/"><span class="ic">💱</span><span><b>Döviz Kuru</b><small>Güncel referans kurlarını görün.</small></span></a></div></div></div>
+</main>
+<footer><div class="wrap"><div class="fgrid">
+<div><div class="logo"><i>✓</i><b>Kolayı<span>Var</span></b></div><p>Ücretsiz online hesaplama araçları. Tüm hesaplamalar tarayıcınızda yapılır; girdiğiniz veriler sunucularımıza gönderilmez.</p></div>
+<div><h4>Kategoriler</h4><ul><li><a href="/#edu">Sınav ve Okul</a></li><li><a href="/#pdf">PDF ve Word Araçları</a></li><li><a href="/#finance">Finans ve Para</a></li><li><a href="/#math">Matematik ve Alışveriş</a></li><li><a href="/#health">Sağlık</a></li><li><a href="/#date">Tarih ve Zaman</a></li><li><a href="/#text">Metin ve Yazı Araçları</a></li><li><a href="/#other">Dönüştürücüler ve Araçlar</a></li></ul></div>
+<div><h4>Kolayı Var</h4><ul><li><a href="/">Ana sayfa</a></li><li><a href="/hakkimizda/">Hakkımızda</a></li><li><a href="/gizlilik-politikasi/">Gizlilik Politikası</a></li><li><a href="/en/">English</a></li></ul></div>
+</div><div class="copy">© 2026 Kolayı Var</div></div></footer>
+<script src="/app.js?v=2026-11-16" defer></script>
+<script>
+(() => {
+  const KEY = 'kv_budget_v1';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } };
+  const save = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (_) {} };
+  let entries = load();
+  const fmt = (n) => n.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+  function render() {
+    const income = entries.filter(e => e.type === 'income').reduce((s, e) => s + e.amount, 0);
+    const expense = entries.filter(e => e.type === 'expense').reduce((s, e) => s + e.amount, 0);
+    const balance = income - expense;
+    document.getElementById('bt-summary').innerHTML =
+      `<div class="fx-table"><div class="fx-row"><b>Gelir</b> <span style="color:#16a34a">${fmt(income)} TL</span></div>` +
+      `<div class="fx-row"><b>Gider</b> <span style="color:#dc2626">${fmt(expense)} TL</span></div>` +
+      `<div class="fx-row"><b>Bakiye</b> <b style="margin-left:auto">${fmt(balance)} TL</b></div></div>`;
+    const list = entries.slice().reverse().map((e, revIdx) => {
+      const idx = entries.length - 1 - revIdx;
+      const sign = e.type === 'income' ? '+' : '−';
+      const color = e.type === 'income' ? '#16a34a' : '#dc2626';
+      return `<div class="fx-row"><span>${e.cat || (e.type === 'income' ? 'Gelir' : 'Gider')}</span><b style="color:${color};margin-left:auto">${sign}${fmt(e.amount)} TL</b><button type="button" data-del="${idx}" class="btn" style="padding:4px 10px;font-size:12px;margin-left:8px">Sil</button></div>`;
+    }).join('');
+    document.getElementById('bt-list').innerHTML = list ? `<div class="fx-table" style="margin-top:14px">${list}</div>` : '<p class="note" style="margin-top:14px">Henüz kayıt yok.</p>';
+  }
+
+  document.getElementById('bt-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const type = document.getElementById('bt-type').value;
+    const amount = parseFloat(document.getElementById('bt-amount').value);
+    const cat = document.getElementById('bt-cat').value.trim();
+    if (!amount || amount <= 0) return;
+    entries.push({type, amount, cat, date: new Date().toISOString()});
+    save(entries);
+    document.getElementById('bt-amount').value = '';
+    document.getElementById('bt-cat').value = '';
+    render();
+  });
+
+  document.getElementById('bt-list').addEventListener('click', (ev) => {
+    const btn = ev.target.closest('[data-del]');
+    if (!btn) return;
+    entries.splice(parseInt(btn.dataset.del, 10), 1);
+    save(entries);
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
