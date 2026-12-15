@@ -32,7 +32,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if [ ! -f data/gold.json ] || git diff --quiet -- data/gold.json; then
+          if [ ! -f data/gold.json ] || [ -z "$(git status --porcelain -- data/gold.json)" ]; then
             echo "No gold.json change (or module not active yet), skipping commit."
             exit 0
           fi

@@ -66,7 +66,7 @@
       return `<div class="fx-row"><b>1 ${code}</b> = <b>${tl} TRY</b> <span class="fx-name">${names[code]}</span>${changeHtml}</div>`;
     }).join('');
     const updated = d.rate_date || '';
-    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Last updated: ${updated} · Source: ${d.source_name || 'Frankfurter API'}</p>`;
+    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Last updated: ${updated} · Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}</p>`;
   }).catch(() => {
     el.innerHTML = '<p class="note">Rates could not be loaded right now. Please refresh or try again later.</p>';
   });

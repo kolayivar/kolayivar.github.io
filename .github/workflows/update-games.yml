@@ -26,7 +26,7 @@ jobs:
 
       - name: Commit if changed
         run: |
-          if git diff --quiet -- data/games.json data/_stores_cache.json 2>/dev/null; then
+          if [ -z "$(git status --porcelain -- data/games.json data/_stores_cache.json 2>/dev/null)" ]; then
             echo "No change, skipping commit."
             exit 0
           fi

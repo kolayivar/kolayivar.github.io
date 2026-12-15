@@ -39,6 +39,7 @@ def main():
         "updated_utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
         "rate_date": today,
         "source_name": "Frankfurter API (ECB referans kurları)",
+        "source_name_en": "Frankfurter API (ECB reference rates)",
         "source_url": "https://www.frankfurter.app/",
         "note_tr": "Bu kurlar Avrupa Merkez Bankası referans kurlarına dayanır; bankaların alış/satış fiyatı değildir.",
         "note_en": "These rates are European Central Bank reference rates; they are not bank buy/sell prices.",
