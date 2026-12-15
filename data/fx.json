@@ -3,6 +3,7 @@
   "updated_utc": "2026-12-15T16:00:00Z",
   "rate_date": "2026-12-15",
   "source_name": "Frankfurter API (ECB referans kurları)",
+  "source_name_en": "Frankfurter API (ECB reference rates)",
   "source_url": "https://www.frankfurter.app/",
   "note_tr": "Bu kurlar Avrupa Merkez Bankası referans kurlarına dayanır; bankaların alış/satış fiyatı değildir.",
   "note_en": "These rates are European Central Bank reference rates; they are not bank buy/sell prices.",
