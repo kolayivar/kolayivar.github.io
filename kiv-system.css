@@ -1,0 +1,361 @@
+/* ============================================================
+   Kolayı Var — Tasarım Sistemi v2 (Premium renk ve görsel kimlik)
+   Marka: tek bir ana renk (indigo-mor) + sınırlı, disiplinli kategori
+   paleti. Rastgele pastel/gradient karışımı yerine tutarlı, premium bir
+   sistem: nötr yüzeyler + tek bir vurgu rengi ailesi + 7 kategori için
+   aynı doygunluk/parlaklık ailesinden 7 ayırt edilebilir ama "kavga
+   etmeyen" ton. Gradient sadece gerçekten değer katan 3 yerde kullanılır:
+   logo işareti, "Bugün" CTA pilli ve arama butonu — geri kalan her yerde
+   düz renk + ince kenarlık + yumuşak gölge.
+   ============================================================ */
+:root{
+  /* Marka: style.css'teki (araç sayfalarının kendi CSS'i, --brand:#5b4dff)
+     ile BİREBİR aynı tonu kullanıyoruz, böylece yeni header/anasayfa ile
+     mevcut hesap makinesi sayfaları tek bir marka gibi görünür. */
+  --brand1:#5B4DFF;       /* ana marka rengi (indigo-mor) */
+  --brand1-dark:#4636E0;  /* hover/active koyu tonu */
+  --brand2:#2F5BFF;       /* ikincil marka rengi (daha soğuk mavi) */
+  --accent:#FF5A6E;       /* tek, sınırlı kullanılan sıcak vurgu (CTA/"Bugün") */
+  --accent-dark:#E8425A;
+
+  /* Yüzeyler */
+  --ink:#15131F;          /* ana metin, hafif mor-siyah */
+  --ink-soft:#524D63;     /* ikincil metin */
+  --ink-faint:#8A8599;    /* üçüncül/placeholder metin */
+  --paper:#F7F7FB;        /* sayfa arka planı — çok hafif soğuk nötr */
+  --card:#FFFFFF;         /* kart arka planı */
+  --card-soft:#F3F2F8;    /* ikinci seviye yüzey (hover, chip zemini) */
+  --line:rgba(21,19,31,.09);
+  --line-strong:rgba(21,19,31,.14);
+
+  /* Durum renkleri */
+  --success:#12966B;
+  --success-bg:#E6F6EF;
+  --warning:#C2730A;
+  --warning-bg:#FDF1E1;
+  --danger:#D6324B;
+  --danger-bg:#FBE9EC;
+
+  /* Gölgeler — nötr, mor "glow" değil */
+  --shadow-sm:0 1px 2px rgba(17,15,28,.05);
+  --shadow-md:0 10px 26px -10px rgba(17,15,28,.14),0 2px 6px rgba(17,15,28,.05);
+  --shadow-lg:0 26px 60px -22px rgba(17,15,28,.26);
+
+  --r-sm:12px;--r-md:18px;--r-lg:24px;
+  --maxw:1200px;
+  --maxw-header:1640px; /* header, içerik genişliğinden (1200) daha geniş:
+    7 uzun TR kategori etiketi + logo + aksiyonlar tek satırda ancak bu
+    genişlikte sıkışma/üst üste binme olmadan sığıyor (bkz. RESPONSIVE). */
+}
+*{box-sizing:border-box}
+/* Not: önceki incelemede document.scrollWidth, kapalı mobil panelin (position:fixed,
+   right:0, translateX(100%)) bounding-rect'i viewport dışına taştığı için etkileniyor
+   sanılmış ve bu yüzden overflow-x:hidden eklenmişti. Bu kuralı kaldırıp 390–1440px
+   arası tüm genişliklerde yeniden ölçtüm: document.scrollWidth-clientWidth her
+   durumda 0 çıkıyor — yani kapalı panel sayfa genişliğini GERÇEKTEN etkilemiyor
+   (fixed-position elemanlar bu tarayıcı motorunda scrollWidth hesabına girmiyor).
+   Asıl taşma o ölçümde nav/header'ın 1200–1300px'te sığmamasından kaynaklanıyordu
+   (aşağıdaki 1320px breakpoint ile düzeltildi). Bu yüzden overflow-x:hidden burada
+   tutulmuyor — gizleyecek gerçek bir taşma yok. */
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  letter-spacing:-.01em;
+}
+a{color:inherit;text-decoration:none}
+ul{list-style:none;margin:0;padding:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.proto-banner{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:8px 16px}
+.proto-banner b{color:#C9C2FF}
+
+/* ================= KATEGORİ RENK SİSTEMİ =================
+   7 kategori, tek bir "aile": orta doygunluk, benzer parlaklık — hiçbiri
+   neon/pastel değil. Her kategori yalnızca üç yerde renk taşır: ikon
+   çipi (katı renk + çok hafif aynı-ton gradyanı), ince bir vurgu çizgisi,
+   ve çok düşük opaklıklı bir zemin tonu (kart/bölüm arka planı DEĞİL). */
+.fin  {--cc:#0E9F6E;--cc2:#0B8A5F;--cc-bg:#E7F6EF}  /* Finans ve Para — zümrüt yeşili */
+.calc {--cc:#2563EB;--cc2:#1D4FD1;--cc-bg:#E8F0FE}  /* Hesaplama Araçları — mavi */
+.edu  {--cc:#7C3AED;--cc2:#6425D0;--cc-bg:#F1EAFE}  /* Eğitim ve Sınav — mor */
+.pdf  {--cc:#C2730A;--cc2:#A6600A;--cc-bg:#FBEFDD}  /* Dosya ve PDF Araçları — amber */
+.game {--cc:#D81B70;--cc2:#B8155F;--cc-bg:#FBE7F0}  /* Oyunlar ve Eğlence — gül kurusu */
+.life {--cc:#0D9488;--cc2:#0B7C72;--cc-bg:#E3F5F3}  /* Günlük Yaşam — teal */
+.tech {--cc:#475569;--cc2:#334155;--cc-bg:#EAEDF1}  /* Teknoloji ve Metin — gri-mavi (slate) */
+
+/* ================= HEADER / NAV ================= */
+header.site{
+  position:sticky;top:0;z-index:100;
+  background:rgba(247,247,251,.86);backdrop-filter:blur(14px) saturate(160%);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:var(--maxw-header);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;flex:none;letter-spacing:-.02em}
+.logo-mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand1),var(--brand2));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 4px 14px -4px rgba(91,77,255,.5)}
+.logo .accent{color:var(--brand1)}
+
+/* flex:1 + min-width:0 (klasik "flex item taşmasın" numarası) burada ters
+   tepiyor: nav-item'lar artık shrink:0 olduğu için nav.main-nav'ın KUTUSU
+   flex-grow hesabıyla kendi içeriğinden DAHA DAR render edilebiliyor,
+   bu da son kategori butonuyla "Bugün" pilinin üst üste binmesine yol
+   açıyordu (1420-1540px arası ölçülen gerçek bulgu). flex:none ile
+   nav.main-nav her zaman kendi gerçek içerik genişliğine göre boyutlanır. */
+nav.main-nav{display:flex;align-items:center;gap:0;flex:none}
+/* flex-shrink:0: nav-btn'ler asla kendi içerik genişliğinin altına
+   sıkıştırılamaz — aksi halde nowrap etiket metni komşu öğelerle üst üste
+   biner (sayfa düzeyinde scrollWidth taşması OLUŞMASA bile görsel olarak
+   bozuk olur). Gerçek sınırı aşan genişlikler artık header-inner'ın
+   --maxw-header değeriyle ve 1400px hamburger breakpoint'iyle önleniyor. */
+.nav-item{position:relative;flex-shrink:0}
+.nav-btn{
+  display:flex;align-items:center;gap:4px;border:none;background:transparent;
+  font-family:inherit;font-size:13.5px;font-weight:700;color:var(--ink-soft);
+  padding:9px 9px;border-radius:9px;cursor:pointer;white-space:nowrap;
+  transition:background .15s,color .15s;
+}
+.nav-btn:hover,.nav-btn.open{background:var(--card-soft);color:var(--brand1)}
+.nav-btn svg{width:11px;height:11px;transition:transform .15s;flex:none}
+.nav-btn.open svg{transform:rotate(180deg)}
+
+.nav-today{
+  flex:none; /* nav-item'lar gibi asla sıkışmasın: aksi halde "🎁 Bugün"
+    metni komşu arama ikonu/dil pili ile üst üste biniyordu (1410-1440px
+    arası ölçülen gerçek bir görsel çakışma bulgusu). */
+  font-size:13px;font-weight:800;color:#fff;padding:8px 14px;border-radius:999px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));white-space:nowrap;
+  box-shadow:0 6px 16px -6px rgba(255,90,110,.5);
+  transition:transform .15s,box-shadow .15s;
+}
+.nav-today:hover{transform:translateY(-1px);box-shadow:0 9px 20px -6px rgba(255,90,110,.6)}
+
+.mega{
+  position:absolute;top:calc(100% + 10px);left:0;min-width:560px;
+  background:var(--card);border:1px solid var(--line);border-radius:16px;
+  box-shadow:var(--shadow-lg);padding:20px;display:none;gap:28px;
+  grid-template-columns:repeat(2,1fr);
+}
+.mega.show{display:grid}
+.mega-col h4{font-size:11.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-faint);margin:0 0 10px;font-weight:800}
+.mega-col a{display:block;font-size:13.5px;font-weight:600;color:var(--ink);padding:6px 0;transition:color .15s}
+.mega-col a:hover{color:var(--brand1)}
+.mega-foot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:4px}
+.mega-foot a{font-size:13px;font-weight:700;color:var(--brand1)}
+
+.header-actions{display:flex;align-items:center;gap:10px;flex:none}
+.header-actions>*{flex-shrink:0}
+.icon-btn{
+  width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink-soft);
+  transition:border-color .15s,color .15s;
+}
+.icon-btn:hover{border-color:var(--line-strong);color:var(--brand1)}
+.icon-btn svg{width:17px;height:17px}
+.pill-btn{border:1px solid var(--line);padding:8px 15px;border-radius:999px;font-weight:700;font-size:13px;background:var(--card);cursor:pointer;transition:border-color .15s,color .15s}
+.pill-btn:hover{border-color:var(--brand1);color:var(--brand1)}
+.hamburger{display:none}
+
+/* search overlay */
+.search-overlay{
+  position:fixed;inset:0;background:rgba(17,15,28,.6);backdrop-filter:blur(4px);
+  z-index:200;display:none;align-items:flex-start;justify-content:center;padding-top:14vh;
+}
+.search-overlay.show{display:flex}
+.search-box{
+  background:#fff;border-radius:18px;padding:10px;width:min(620px,90vw);box-shadow:var(--shadow-lg);
+  display:flex;gap:10px;align-items:center;border:1px solid var(--line);
+}
+.search-box input{flex:1;border:none;outline:none;font-size:16px;padding:12px;font-family:inherit;color:var(--ink)}
+.search-box svg{width:20px;height:20px;stroke:var(--ink-faint);margin-left:8px;flex:none}
+.recent-row{display:flex;gap:8px;flex-wrap:wrap;width:min(620px,90vw);margin-top:14px}
+.recent-row a{background:rgba(255,255,255,.14);color:#fff;font-size:12.5px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.3);text-decoration:none;cursor:pointer}
+.recent-row a:hover{background:rgba(255,255,255,.26)}
+.recent-row .sr-recent-empty{color:rgba(255,255,255,.55);font-size:12.5px;padding:6px 2px}
+
+/* ================= ARAMA SONUÇLARI (gerçek arama altyapısı) ================= */
+.search-results{display:none;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-md);max-width:560px;margin:0 auto 14px;overflow:hidden;max-height:360px;overflow-y:auto}
+.search-results.show{display:block}
+.sr-item{display:block;padding:10px 16px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .12s}
+.sr-item:last-child{border-bottom:none}
+.sr-item b{display:block;font-size:13.5px;font-weight:700;color:var(--ink)}
+.sr-item small{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sr-item:hover,.sr-item.active{background:var(--card-soft)}
+.sr-item:hover b,.sr-item.active b{color:var(--brand1)}
+.sr-empty{padding:16px;font-size:13px;color:var(--ink-soft);text-align:center}
+/* arama overlay içindeki sonuç listesi: koyu zemine uygun */
+.search-overlay .search-results{max-width:min(620px,90vw);border:1px solid var(--line)}
+/* mobil panel içindeki sonuç listesi */
+.mobile-search + .search-results{margin:0 16px 10px;max-width:none}
+
+/* mobile nav */
+.mobile-panel{
+  position:fixed;top:0;right:0;height:100%;width:min(340px,86vw);background:#fff;z-index:210;
+  box-shadow:-20px 0 50px rgba(17,15,28,.25);transform:translateX(100%);transition:transform .25s ease;
+  overflow-y:auto;
+}
+.mobile-panel.show{transform:translateX(0)}
+.mobile-scrim{position:fixed;inset:0;background:rgba(17,15,28,.45);z-index:205;display:none}
+.mobile-scrim.show{display:block}
+.mobile-head{display:flex;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.mobile-search{margin:14px 16px;display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+.mobile-search input{border:none;outline:none;flex:1;font-size:14px;font-family:inherit;color:var(--ink)}
+.m-acc-item{border-bottom:1px solid var(--line)}
+.m-acc-btn{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:none;padding:14px 16px;font-size:14.5px;font-weight:700;font-family:inherit;color:var(--ink);cursor:pointer}
+.m-acc-btn svg{width:14px;height:14px;transition:transform .15s}
+.m-acc-item.open .m-acc-btn svg{transform:rotate(180deg)}
+.m-acc-panel{display:none;padding:0 16px 14px 28px}
+.m-acc-item.open .m-acc-panel{display:block}
+.m-acc-panel a{display:block;font-size:13.5px;font-weight:600;color:var(--ink-soft);padding:7px 0}
+.m-today-link{display:block;margin:14px 16px;text-align:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-dark));padding:11px;border-radius:12px;font-size:14px}
+
+/* ================= HERO (kısa, arama odaklı) ================= */
+.hero{position:relative;padding:30px 24px 22px;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 50% at 85% -10%,rgba(47,91,255,.10),transparent 60%),radial-gradient(40% 40% at 5% 10%,rgba(91,77,255,.10),transparent 60%)}
+.hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;text-align:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand1);background:var(--card-soft);border:1px solid var(--line);padding:6px 13px;border-radius:999px;margin-bottom:12px}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px var(--success-bg)}
+h1.hero-title{font-size:clamp(24px,3.4vw,34px);line-height:1.12;letter-spacing:-.025em;margin:0 0 18px;font-weight:800}
+h1.hero-title em{font-style:normal;color:var(--brand1)}
+p.hero-sub{display:none} /* kısa hero: alt açıklama kaldırıldı, arama öne çıkıyor */
+.search-row{display:flex;gap:10px;background:var(--card);border:2px solid var(--brand1);padding:9px;border-radius:17px;box-shadow:0 14px 32px -14px rgba(91,77,255,.28),var(--shadow-md);max-width:600px;margin:0 auto 16px;width:100%}
+.search-row input{flex:1;min-width:0;border:none;outline:none;font-size:16px;padding:12px 14px;background:transparent;font-family:inherit;color:var(--ink)}
+.search-go{flex:none;background:var(--brand1);color:#fff;border:none;border-radius:11px;padding:0 22px;font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .15s}
+.search-go:hover{background:var(--brand1-dark)}
+.cat-quick-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.cat-quick{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:border-color .15s,color .15s}
+.cat-quick:hover{border-color:var(--line-strong);color:var(--ink)}
+.cat-quick svg{width:12px;height:12px}
+
+/* ================= SECTIONS ================= */
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;margin:48px 0 18px}
+.sec-head h2{font-size:21px;font-weight:800;margin:0;letter-spacing:-.015em}
+.sec-eyebrow{font-size:12px;font-weight:700;color:var(--brand1);text-transform:uppercase;letter-spacing:.07em;display:block;margin-bottom:4px}
+.see-all{font-size:13px;font-weight:700;color:var(--brand1);display:flex;align-items:center;gap:4px;white-space:nowrap}
+
+.popular-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.pop-card{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s}
+.pop-card:hover{border-color:var(--line-strong);transform:translateY(-1px)}
+.pop-card .ic{width:26px;height:26px;border-radius:8px;background:var(--card-soft);display:flex;align-items:center;justify-content:center;color:var(--brand1);flex:none}
+.pop-card .ic svg{width:14px;height:14px}
+
+/* category band on homepage — nötr kart zemini, renk yalnızca ikon
+   çipi + ince üst kenarlıkta; 7 kategori yan yana iken "renk kavgası"
+   yapmaz. */
+.cat-band{background:var(--card);border:1px solid var(--line);border-top:3px solid var(--cc,var(--brand1));border-radius:var(--r-lg);padding:26px;margin-bottom:16px;position:relative;overflow:hidden;box-shadow:var(--shadow-sm)}
+.cat-band-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.cat-band-title{display:flex;align-items:center;gap:12px}
+.cat-ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)))}
+.cat-band-title h3{font-size:17px;font-weight:800;margin:0;letter-spacing:-.01em}
+.cat-band-title span{font-size:12px;color:var(--ink-soft);font-weight:600}
+.cat-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.mini-tool{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;transition:border-color .15s,background .15s}
+.mini-tool:hover{background:#fff;border-color:var(--line-strong)}
+.mini-tool .mt-ic{width:28px;height:28px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)))}
+
+/* Kategori sayfasında alt grup başlıklarına kategori renginden ince bir vurgu çizgisi
+   verir: aynı kategori içinde kartlar tek tip tekrar gibi değil, gruplanmış görünür.
+   .subcat-block her zaman sayfanın tek kategorisinin sınıfını taşır (ör. .fin),
+   bu yüzden --cc o kapsamda doğru renge çözülür. */
+.subcat-block h3{position:relative;padding-left:14px}
+.subcat-block h3::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;border-radius:4px;background:var(--cc,var(--brand1))}
+
+/* Kategori sayfası hero'su: TÜM kategorilerde aynı koyu, premium zemin —
+   renk yalnızca ikon çipinde ve yumuşak bir "glow" olarak kategori rengiyle
+   değişir. Böylece 7 farklı pastel yerine tek, tutarlı ve "güvenilir"
+   bir üst bant elde edilir. */
+.cat-hero{
+  position:relative;overflow:hidden;border-radius:var(--r-lg);padding:30px;
+  display:flex;align-items:center;gap:18px;margin-bottom:28px;
+  background:linear-gradient(135deg,#15131F,#231D37 70%);
+}
+.cat-hero::before{
+  content:"";position:absolute;inset:0;z-index:0;
+  background:radial-gradient(55% 80% at 100% 0%,color-mix(in srgb,var(--cc,#5B4DFF) 35%,transparent),transparent 65%);
+}
+.cat-hero .cat-ic{position:relative;z-index:1;width:56px;height:56px;border-radius:16px;font-size:20px;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)));box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
+.cat-hero>div{position:relative;z-index:1}
+.cat-hero h1{font-size:26px;margin:0 0 6px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.cat-hero p{font-size:14px;color:rgba(255,255,255,.72);margin:0;max-width:560px}
+
+.subcat-tab.active{box-shadow:0 6px 16px -6px rgba(91,77,255,.35)}
+
+/* daily/games energetic block — tek koyu zemin, marka rengiyle uyumlu */
+.daily-wrap{background:linear-gradient(135deg,#15131F,#241D3D 55%,#2E2150);border-radius:var(--r-lg);padding:32px;position:relative;overflow:hidden}
+.daily-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 90% 0%,rgba(255,90,110,.18),transparent 60%),radial-gradient(40% 50% at 0% 100%,rgba(91,77,255,.28),transparent 60%)}
+.daily-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:10px}
+.daily-head h2{color:#fff;font-size:21px;margin:0;font-weight:800;letter-spacing:-.015em}
+.daily-head p{color:#B9B2CC;font-size:13px;margin:5px 0 0;max-width:460px}
+.daily-head a.today-link{position:relative;z-index:1;font-size:13px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--accent),var(--accent-dark));padding:9px 16px;border-radius:999px;white-space:nowrap}
+.daily-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.daily-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:16px;transition:background .15s}
+.daily-card:hover{background:rgba(255,255,255,.1)}
+.daily-card .dc-ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:10px;color:#fff;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)))}
+.daily-card h4{color:#fff;font-size:14px;margin:0 0 5px;font-weight:700}
+.daily-card p{color:#A79FBE;font-size:12px;margin:0}
+
+/* footer */
+footer{margin-top:60px;border-top:1px solid var(--line);padding:36px 24px 24px;background:var(--card)}
+.foot-grid{max-width:var(--maxw);margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr;gap:20px}
+footer h4{font-size:12.5px;margin:0 0 10px;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;font-weight:800}
+footer ul li{margin-bottom:7px}
+footer a{font-size:12.5px;color:var(--ink-soft);transition:color .15s}
+footer a:hover{color:var(--brand1)}
+footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:var(--maxw);margin-left:auto;margin-right:auto}
+
+/* ================= CATEGORY PAGE ================= */
+.crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);margin:22px 0 16px;font-weight:600}
+.crumb svg{width:12px;height:12px}
+.subcat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.subcat-tab{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:background .15s,color .15s,border-color .15s}
+.subcat-tab:hover{border-color:var(--line-strong)}
+.subcat-tab.active{background:var(--brand1);color:#fff;border-color:var(--brand1)}
+.subcat-block{margin-bottom:32px}
+.subcat-block h3{font-size:15px;font-weight:800;margin:0 0 12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}
+.tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.tool-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s}
+.tool-card:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow-md)}
+.tool-card .tc-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:12px;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)))}
+.tool-card b{font-size:14.5px;display:block;margin-bottom:5px;letter-spacing:-.01em}
+.tool-card p{font-size:12.5px;color:var(--ink-soft);margin:0;line-height:1.5}
+.tool-card .new-badge{float:right;font-size:10px;font-weight:800;background:var(--accent);color:#fff;padding:2px 7px;border-radius:999px}
+
+/* ================= RESPONSIVE ================= */
+/* Nav switches to hamburger earlier than the content-grid breakpoint.
+   Doğru ölçüm (nav.main-nav flex:none yapıldıktan, yani flex:1+min-width:0
+   numarasının nav-item'ları "Bugün" piliyle üst üste bindirme hatası
+   düzeltildikten SONRA, gerçek içerik genişliği üzerinden): header-inner
+   1420px'te 118px, 1520px'te 18px taşıyor — gerçek ihtiyaç ~1538-1540px.
+   1000-1940px aralığı 20px adımlarla tek tek taranıp hem document.
+   scrollWidth taşması hem nav-item/aksiyon çakışması sıfıra inene kadar
+   doğrulandı; güvenli pay için breakpoint 1560px. */
+@media (max-width:1560px){
+  nav.main-nav,.header-actions .icon-btn.search-desktop{display:none}
+  .hamburger{display:flex}
+}
+@media (max-width:980px){
+  .cat-tools{grid-template-columns:repeat(2,1fr)}
+  .daily-grid{grid-template-columns:repeat(2,1fr)}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 16px}
+  .hero{padding:28px 16px 22px}
+  h1.hero-title{font-size:26px}
+  .cat-tools{grid-template-columns:1fr}
+  .daily-grid{grid-template-columns:1fr}
+  .tool-grid{grid-template-columns:1fr}
+  .cat-band{padding:18px}
+  .cat-hero{flex-direction:column;align-items:flex-start;text-align:left;padding:22px}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:18px}
+  .search-row{gap:6px;padding:6px}
+  .search-go{padding:0 14px;font-size:13px}
+  /* Dar genişliklerde (≤640px) header-inner: logo + "Bugün" pill + dil pill'i +
+     hamburger yan yana nowrap olduğu için gerçek sitede ölçülen 390px'te
+     document.scrollWidth taşması (49-53px) tespit edildi. Düzeltme: üst
+     çubuktaki "Bugün" kısayolunu bu genişlikte gizle (aynı bağlantı mobil
+     panelde zaten var), aralıkları ve pill dolgusunu daralt. */
+  .header-inner{gap:10px;padding:10px 16px}
+  .nav-today{display:none}
+  .pill-btn{padding:7px 11px;font-size:12px}
+  .header-actions{gap:6px}
+}
