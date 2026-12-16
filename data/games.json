@@ -1,8 +1,18 @@
 {
-  "updated_utc": "2026-12-15T22:50:27Z",
+  "updated_utc": "2026-12-16T15:19:38Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
+    {
+      "title": "Courier of the Dead",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "6.99",
+      "savings": 100.0,
+      "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
+      "dealRating": "10.0"
+    },
     {
       "title": "Bunnyhop",
       "store": "Epic Games Store",
@@ -11,7 +21,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
-      "dealRating": "8.7"
+      "dealRating": "10.0"
     },
     {
       "title": "Skull and Bones Deluxe Edition",
