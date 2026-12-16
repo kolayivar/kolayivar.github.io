@@ -3,15 +3,27 @@
 Free, no API key, explicitly permitted for commercial use per frankfurter.dev FAQ.
 Source: https://api.frankfurter.app  (mirrors https://api.frankfurter.dev)
 Writes only if values actually changed (avoid no-op commits)."""
-import json, sys, urllib.request, datetime, os
+import json, sys, time, urllib.request, urllib.error, datetime, os
 
 PAIRS = ["USD", "EUR", "GBP"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "fx.json")
+MAX_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 3
 
 def fetch(url):
     req = urllib.request.Request(url, headers={"User-Agent": "kolayivar.github.io-fx-bot/1.0"})
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return json.loads(r.read().decode("utf-8"))
+    last_err = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except (TimeoutError, urllib.error.URLError) as e:
+            last_err = e
+            print(f"fetch_fx: attempt {attempt}/{MAX_ATTEMPTS} failed for {url}: {e}", file=sys.stderr)
+            if attempt < MAX_ATTEMPTS:
+                time.sleep(RETRY_DELAY_SECONDS)
+    print(f"fetch_fx: all {MAX_ATTEMPTS} attempts failed for {url}: {last_err}", file=sys.stderr)
+    sys.exit(1)
 
 def main():
     latest = fetch("https://api.frankfurter.dev/v1/latest?from=TRY&to=" + ",".join(PAIRS))
