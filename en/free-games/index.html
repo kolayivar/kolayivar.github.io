@@ -68,6 +68,7 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
+<script src="/kiv-freshness.js"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
@@ -86,7 +87,8 @@
     let html = '';
     if (free) html += `<h3>Currently free</h3><div class="game-grid">${free}</div>`;
     if (hot) html += `<h3>Biggest discounts</h3><div class="game-grid">${hot}</div>`;
-    html += `<p class="note">Last updated: ${d.updated_utc || ''} · Source: ${d.source_name || 'CheapShark'}</p>`;
+    const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+    html += `<p class="note">Last updated: ${d.updated_utc || ''} · Source: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
     el.innerHTML = html;
   }).catch(() => {
     el.innerHTML = '<p class="note">Deals could not be loaded right now. Please refresh or try again later.</p>';

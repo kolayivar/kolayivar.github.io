@@ -70,6 +70,7 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
+<script src="/kiv-freshness.js"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
@@ -94,7 +95,8 @@
       return `<div class="fx-row"><b>1 ${code}</b> = <b>${tl} TRY</b> <span class="fx-name">${names[code]}</span>${changeHtml}</div>`;
     }).join('');
     const updated = d.rate_date || '';
-    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Last updated: ${updated} · Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}</p>`;
+    const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Last updated: ${updated} · Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}</p>${staleHtml}`;
   }).catch(() => {
     el.innerHTML = '<p class="note">Rates could not be loaded right now. Please refresh or try again later.</p>';
   });

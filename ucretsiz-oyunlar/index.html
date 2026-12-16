@@ -68,6 +68,7 @@
 <script src="/kiv-tools-data.tr.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
+<script src="/kiv-freshness.js"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
@@ -86,7 +87,8 @@
     let html = '';
     if (free) html += `<h3>Şu an ücretsiz</h3><div class="game-grid">${free}</div>`;
     if (hot) html += `<h3>En yüksek indirimler</h3><div class="game-grid">${hot}</div>`;
-    html += `<p class="note">Son güncelleme: ${d.updated_utc || ''} · Kaynak: ${d.source_name || 'CheapShark'}</p>`;
+    const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
+    html += `<p class="note">Son güncelleme: ${d.updated_utc || ''} · Kaynak: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
     el.innerHTML = html;
   }).catch(() => {
     el.innerHTML = '<p class="note">Fırsatlar şu anda yüklenemedi. Lütfen sayfayı yenileyin veya daha sonra tekrar deneyin.</p>';

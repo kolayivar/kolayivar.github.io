@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 concurrency:
   group: update-games
@@ -35,3 +36,19 @@ jobs:
           git add data/games.json data/_stores_cache.json 2>/dev/null || true
           git commit -m "chore: oyun fırsatları verisi güncellendi (CheapShark API)"
           git push
+
+      # update-fx.yml ile aynı desen: başarısızlıkta tekil, açık bir GitHub
+      # Issue açar/günceller. Ücretsiz, ek secret gerekmez.
+      - name: Hata durumunda bildirim oluştur
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Oyun fırsatları güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          BODY=$(printf 'Oyun fırsatları güncelleme iş akışı başarısız oldu (%s).\n\nÇalışma kaydı: %s\n\nOlası nedenler: CheapShark API geçici erişilemezliği, ağ zaman aşımı veya script hatası.\n\nBu issue otomatik olarak kapanmaz; sorunu kontrol edip kapatabilirsiniz.' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$RUN_URL")
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Oyun fırsatları güncelleme başarısız oldu" --label "bug" --body "$BODY"
+          fi
