@@ -80,6 +80,28 @@
       const o = d * 5, k = v.prev ? .06 : .12;
       return [['OBP', n(o, 2)], ['YKS yerleştirme puanına katkı', '+' + n(o * k, 2)], ['Kullanılan katsayı', String(k).replace('.', ',')]];
     },
+    overtime(v) {
+      // 4857 sayılı İş Kanunu m.41: haftalık 45 saati aşan çalışma %50 zamlı
+      // "fazla çalışma"dır. Sözleşmeyle haftalık süre 45 saatin altında
+      // belirlenmişse, sözleşme süresi ile 45 saat arasındaki kısım %25
+      // zamlı "fazla sürelerle çalışma" sayılır (yalnızca 45 saati aşan
+      // kısım %50 olur). Saatlik ücret = aylık brüt / 225.
+      const g = v.gross, h = v.hours; if (!ok(g, h) || g <= 0 || h < 0) return null;
+      let weekly = ok(v.weekly) && v.weekly > 0 ? v.weekly : 45;
+      if (weekly > 45) return t('Sözleşmeli haftalık çalışma süresi 45 saati geçemez.', 'Contracted weekly hours cannot exceed 45.');
+      const hourly = g / 225;
+      const midBand = Math.max(0, Math.min(h, 45 - weekly));
+      const topBand = Math.max(0, h - midBand);
+      const midPay = midBand * hourly * 1.25, topPay = topBand * hourly * 1.5, total = midPay + topPay;
+      const rows = [
+        [t('Toplam fazla mesai ücreti (brüt)', 'Total overtime pay (gross)'), money(total) + (L === 'tr' ? ' ₺' : ' TRY')],
+        [t('Saatlik brüt ücret', 'Gross hourly wage'), money(hourly) + (L === 'tr' ? ' ₺' : ' TRY')]
+      ];
+      if (midBand > 0) rows.push([t(`%25 zamlı (fazla sürelerle çalışma) – ${n(midBand)} sa.`, `25% premium (extra hours) – ${n(midBand)} h`), money(midPay) + (L === 'tr' ? ' ₺' : ' TRY')]);
+      if (topBand > 0) rows.push([t(`%50 zamlı (fazla çalışma) – ${n(topBand)} sa.`, `50% premium (overtime) – ${n(topBand)} h`), money(topPay) + (L === 'tr' ? ' ₺' : ' TRY')]);
+      if (h > 270) rows.push([t('Uyarı', 'Note'), t('Yıllık fazla mesai sınırı (270 saat) bu girdiyle aşılmış görünüyor; birden fazla dönemin toplamıysa kontrol edin.', 'The annual overtime cap (270 hours) appears exceeded by this input; check if this sums multiple periods.')]);
+      return rows;
+    },
     raise(v) {
       const { old: o, val, inf, mode } = v; if (!ok(o, val) || o <= 0) return null;
       const nw = mode === 'new' ? val : o * (1 + val / 100), pr = (nw - o) / o * 100;

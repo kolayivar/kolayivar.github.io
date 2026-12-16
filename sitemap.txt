@@ -124,3 +124,5 @@ https://kolayivar.github.io/en/pdf-and-file-tools/
 https://kolayivar.github.io/en/games-and-entertainment/
 https://kolayivar.github.io/en/daily-life/
 https://kolayivar.github.io/en/tech-and-text-tools/
+https://kolayivar.github.io/fazla-mesai-hesaplama/
+https://kolayivar.github.io/en/overtime-pay-calculator/
