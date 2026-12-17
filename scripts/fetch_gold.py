@@ -101,19 +101,45 @@ def http_get_json(path_and_query, api_key, label):
             "key": api_key,
         },
     )
+    def safe_snippet(raw_text):
+        """First 200 chars of a response body for diagnosis. The body comes
+        from TCMB's server, not from us, so it cannot contain our secret —
+        but as a belt-and-braces check, redact the key's own value if it
+        somehow appears verbatim (e.g. echoed back by a misconfigured proxy)."""
+        snippet = raw_text[:200].replace("\n", " ").replace("\r", " ")
+        if api_key and api_key in snippet:
+            snippet = snippet.replace(api_key, "[REDACTED]")
+        return snippet
+
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
-                return json.loads(r.read().decode("utf-8"))
+                status = r.status
+                content_type = r.headers.get("Content-Type", "?")
+                body = r.read().decode("utf-8", errors="replace")
+                try:
+                    return json.loads(body)
+                except json.JSONDecodeError:
+                    last_err = f"HTTP {status} but non-JSON body (content-type: {content_type})"
+                    print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {last_err}. "
+                          f"First 200 chars of body: {safe_snippet(body)!r}", file=sys.stderr)
         except urllib.error.HTTPError as e:
             # 403 with a header-based key almost always means the key itself
             # is invalid/revoked, not a wrong endpoint — say so without
-            # printing the key or URL.
+            # printing the key or URL. Include a short safe snippet of the
+            # error body when present, since TCMB sometimes explains the
+            # rejection reason there.
+            body_snippet = ""
+            try:
+                body_snippet = safe_snippet(e.read().decode("utf-8", errors="replace"))
+            except Exception:
+                pass
             last_err = f"HTTP {e.code}"
             print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: HTTP {e.code}"
-                  + (" (likely an invalid/revoked API key)" if e.code == 403 else ""), file=sys.stderr)
-        except (TimeoutError, urllib.error.URLError, json.JSONDecodeError) as e:
+                  + (" (likely an invalid/revoked API key)" if e.code == 403 else "")
+                  + (f". Body: {body_snippet!r}" if body_snippet else ""), file=sys.stderr)
+        except (TimeoutError, urllib.error.URLError) as e:
             last_err = type(e).__name__
             print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {type(e).__name__}", file=sys.stderr)
         if attempt < MAX_ATTEMPTS:

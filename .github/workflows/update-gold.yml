@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch TCMB gold data (no-op until TCMB_API_KEY secret exists)
+      - name: Fetch TCMB gold data
         env:
           TCMB_API_KEY: ${{ secrets.TCMB_API_KEY }}
         run: python3 scripts/fetch_gold.py
