@@ -166,8 +166,12 @@ def http_get_json(path_and_query, api_key, label):
                   + (" (likely an invalid/revoked API key)" if e.code == 403 else "")
                   + (f". Body: {body_snippet!r}" if body_snippet else ""), file=sys.stderr)
         except (TimeoutError, urllib.error.URLError) as e:
-            last_err = type(e).__name__
-            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {type(e).__name__}", file=sys.stderr)
+            # The exception message/reason here is connection-level info
+            # (DNS failure, connection refused, TLS error, our own redirect
+            # refusal) — it never contains the API key or request URL.
+            reason = getattr(e, "reason", None) or str(e) or "no further detail"
+            last_err = f"{type(e).__name__}: {reason}"
+            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {type(e).__name__}: {reason}", file=sys.stderr)
         if attempt < MAX_ATTEMPTS:
             time.sleep(RETRY_DELAY_SECONDS)
     print(f"fetch_gold: all attempts failed for {label}: {last_err}", file=sys.stderr)
