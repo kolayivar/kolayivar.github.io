@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-16T15:19:38Z",
+  "updated_utc": "2026-12-17T10:54:52Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
@@ -57,6 +57,36 @@
   "hot_deals": [
     {
       "title": "Suicide Squad: Kill the Justice League",
+      "store": "Gamesplanet",
+      "salePrice": "3.43",
+      "normalPrice": "69.99",
+      "savings": 95.1,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=cefZQLjvGKTOXshTaqdtyKvglsechNWY4drsxnQSGDc%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "store": "WinGameStore",
+      "salePrice": "3.49",
+      "normalPrice": "69.99",
+      "savings": 95.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=3dl9bBL%2FTCGTKmcgIZK%2BoGiQwxhJnYZLOPbVtWzFy0U%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "store": "GamersGate",
+      "salePrice": "3.50",
+      "normalPrice": "69.99",
+      "savings": 95.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
       "store": "GreenManGaming",
       "salePrice": "2.91",
       "normalPrice": "69.99",
@@ -86,73 +116,43 @@
       "dealRating": "10.0"
     },
     {
-      "title": "Rims Racing : Ultimate Edition",
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
       "store": "Gamesplanet",
-      "salePrice": "2.92",
-      "normalPrice": "69.50",
-      "savings": 95.8,
-      "thumb": "https://images.greenmangaming.com/e1cdac10807b4dd78337834ab4ca1837/a21ed18dfb334b8481276f4d5a4a538b.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=cUuRgbtknzdQp6cSNUtG84AaVRBHbF%2BlBoEyfZphjvs%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Rims Racing : Ultimate Edition",
-      "store": "IndieGala",
-      "salePrice": "3.47",
-      "normalPrice": "69.50",
-      "savings": 95.0,
-      "thumb": "https://images.greenmangaming.com/e1cdac10807b4dd78337834ab4ca1837/a21ed18dfb334b8481276f4d5a4a538b.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=Tp8gemBsqhKHEqPDDOz5JOjPlwucgGPN%2FcrwDnWT%2FGE%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Rims Racing : Ultimate Edition",
-      "store": "GreenManGaming",
-      "salePrice": "2.54",
-      "normalPrice": "69.51",
-      "savings": 96.3,
-      "thumb": "https://images.greenmangaming.com/e1cdac10807b4dd78337834ab4ca1837/a21ed18dfb334b8481276f4d5a4a538b.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=pL0ycMYPaE%2BwgqKKjSfUcEa3U1w8H9Zg6ao93asq7g0%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Dying Light 2: Stay Human Digital Extras Edition",
-      "store": "Epic Games Store",
-      "salePrice": "6.99",
-      "normalPrice": "69.99",
-      "savings": 90.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/subs/1150220/a0ced8851916c07adebcaff392330545e078fe1d/capsule_231x87.jpg?t=1738590604",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=u9m2H8N2D%2ByxbxIY5C2h45mtdfIsbIoMhRnsSxkUCXo%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League - Deluxe Edition",
-      "store": "GreenManGaming",
-      "salePrice": "4.15",
+      "salePrice": "4.85",
       "normalPrice": "99.99",
-      "savings": 95.8,
-      "thumb": "https://images.greenmangaming.com/98fb0e76d36341cea0f0ca36ce9c08c6/f08e60d2766549d6b1e89e25444a00e8.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=iirL%2BohewxhLZZSW7iig94q3r286K4MCAiVCYnSS%2FZg%3D",
+      "savings": 95.1,
+      "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=qABXj1mN4Hqv9P83I6qar1%2F0SUMV3%2FUrlFOLRRQ3tS0%3D",
       "dealRating": "10.0"
     },
     {
-      "title": "Assassins Creed Valhalla Deluxe Edition",
-      "store": "Uplay",
-      "salePrice": "8.00",
-      "normalPrice": "79.99",
-      "savings": 90.0,
-      "thumb": "https://images.greenmangaming.com/760a3a77cfb44210aef4b4d4aa6b8227/6ce0dda072cf4a78bf166ca85a9c7450.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=EDSB0AGaGdrNTx5Xg2WHx9U2vJ%2FYKZ%2By3aJhmI95HUY%3D",
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
+      "store": "WinGameStore",
+      "salePrice": "4.99",
+      "normalPrice": "99.99",
+      "savings": 95.0,
+      "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=Sq38R25AnlmmDRXdmA%2BFMmLJ4crjxNxmlVFh5xXBMpE%3D",
       "dealRating": "10.0"
     },
     {
-      "title": "Assassins Creed Valhalla Deluxe Edition",
-      "store": "GreenManGaming",
-      "salePrice": "6.96",
-      "normalPrice": "79.99",
-      "savings": 91.3,
-      "thumb": "https://images.greenmangaming.com/760a3a77cfb44210aef4b4d4aa6b8227/6ce0dda072cf4a78bf166ca85a9c7450.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=TsnIChIEn600PkSebzYkhl7TfPkZ7k3OHEuvdfPFKok%3D",
+      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
+      "store": "GamersGate",
+      "salePrice": "5.00",
+      "normalPrice": "99.99",
+      "savings": 95.0,
+      "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=tgoizJLrmwbzR5Zj8j3F%2Fhc9TxYMIv7AtH31aRp6Li4%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Hoodies Squad: Alcoholypse",
+      "store": "Steam",
+      "salePrice": "12.74",
+      "normalPrice": "37.98",
+      "savings": 66.5,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2845310/2228c01cafe66238bcb4b6e2a0a138bec966eb71/capsule_231x87.jpg?t=1797433138",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=yBxLOJwsFYqBjKTd8RTl4Fkk43Hbe4%2FczotUNaRuSn8%3D",
       "dealRating": "10.0"
     }
   ]
