@@ -8,6 +8,13 @@ key on the user's behalf, so this script no-ops (never fails the
 workflow, never writes fake data) until the user supplies TCMB_API_KEY
 as a GitHub Actions secret.
 
+Authentication (per TCMB's own EVDS Web Service Usage Guide,
+evds2.tcmb.gov.tr/help/videos/EVDS_Web_Service_Usage_Guide.pdf, "API Key
+Parameters" section): the "key" parameter must be sent as an HTTP
+request header, not as a URL query parameter. This script sends it as
+the `key` header on every single request (categories, datagroups,
+serieList, and the data-fetch call) and never appends it to a URL.
+
 Why "self-discovering" instead of a hardcoded series code: EVDS's own
 metadata endpoints require the key too, so no series code could be
 verified without one. Earlier research found a `bie_mkbral` datagroup
@@ -22,9 +29,15 @@ or wrong data forever. Instead, every run:
      + ("ALIŞ"/"BUYING"), one containing "GRAM" + ("SATIŞ"/"SELLING").
   5. Only if exactly one confident buy/sell pair is found does it fetch
      real values and write gold.json. Otherwise it prints full
-     diagnostics (every candidate it saw) to the Actions log and exits
-     0 without touching any existing file — so a renamed/replaced
-     series shows up in the log instead of producing wrong numbers.
+     diagnostics (every candidate it saw, no secrets) to the Actions
+     log and exits 0 without touching any existing file — so a
+     renamed/replaced series shows up in the log instead of producing
+     wrong numbers.
+
+Logging safety: no log line in this script ever includes the API key or
+a full request URL (query strings can look like they carry secrets even
+when they don't, and TCMB could change that). Errors are logged by a
+short, fixed endpoint label only (see ENDPOINT_LABELS).
 
 License basis (verified 2026-12-16, evds3.tcmb.gov.tr "EVDS Kullanım
 Şartları", docId=18): commercial use is explicitly permitted provided
@@ -34,16 +47,34 @@ Downstream (gold.json) also derives çeyrek/yarım/tam/ata altın values
 from the gram (has altın, ~995/1000 fine) price using the standard,
 publicly documented weight/fineness figures for each coin. These are
 clearly marked as *calculated estimates* based on gold content, not a
-scraped market quote, since TCMB does not publish official prices for
-these physical coins (only the free jewelry market does, and no
-verified-license source for that was found).
+scraped market quote or a real jeweler price, since TCMB does not
+publish official prices for these physical coins (only the free jewelry
+market does, and no verified-license source for that was found).
+
+Testing note: this script's discovery/fetch logic cannot be exercised
+end-to-end without a real TCMB_API_KEY, which this environment does not
+have and which Claude must never request, generate or store. What *is*
+tested without a key (see the repo's commit history for the actual
+commands run): the script's syntax, and that it no-ops safely (prints a
+message, writes nothing, exits 0) when TCMB_API_KEY is absent. The
+discovery logic, the header-based auth, and the real series lookup are
+exercised for the first time only once TCMB_API_KEY is added as a
+GitHub Actions secret and the "Altın verisi güncelle" workflow runs —
+that first real run's Actions log is the real validation.
 """
-import os, sys, json, time, datetime, urllib.request, urllib.error, re
+import os, sys, json, time, datetime, urllib.request, urllib.error
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "gold.json")
 BASE = "https://evds2.tcmb.gov.tr/service/evds"
 MAX_ATTEMPTS = 3
 RETRY_DELAY_SECONDS = 3
+
+# Short, fixed labels used only in logs — never the real URL or key.
+ENDPOINT_LABELS = {
+    "datagroups": "datagroups (categories listing)",
+    "serieList": "serieList (series listing for a datagroup)",
+    "series": "series (data fetch)",
+}
 
 # Physical gold coin specs (publicly documented, industry-standard figures).
 # weight_g = nominal weight in grams; fineness = gold purity (parts of 1000).
@@ -56,20 +87,40 @@ COINS = {
 GRAM_FINENESS = 995  # "gram altın" (has altın) traded fineness, parts of 1000
 OUNCE_GRAMS = 31.1034768
 
-def http_get_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "kolayivar.github.io-gold-bot/1.0"})
+
+def http_get_json(path_and_query, api_key, label):
+    """GET an EVDS endpoint, sending the API key as the `key` HTTP header
+    (never as a URL parameter — see module docstring). `path_and_query`
+    must NOT contain the key. `label` is a short fixed string used only
+    in log lines, so the real URL is never printed."""
+    url = f"{BASE}/{path_and_query}"
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "kolayivar.github.io-gold-bot/1.0",
+            "key": api_key,
+        },
+    )
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
             with urllib.request.urlopen(req, timeout=25) as r:
                 return json.loads(r.read().decode("utf-8"))
+        except urllib.error.HTTPError as e:
+            # 403 with a header-based key almost always means the key itself
+            # is invalid/revoked, not a wrong endpoint — say so without
+            # printing the key or URL.
+            last_err = f"HTTP {e.code}"
+            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: HTTP {e.code}"
+                  + (" (likely an invalid/revoked API key)" if e.code == 403 else ""), file=sys.stderr)
         except (TimeoutError, urllib.error.URLError, json.JSONDecodeError) as e:
-            last_err = e
-            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {url}: {e}", file=sys.stderr)
-            if attempt < MAX_ATTEMPTS:
-                time.sleep(RETRY_DELAY_SECONDS)
-    print(f"fetch_gold: all attempts failed for {url}: {last_err}", file=sys.stderr)
+            last_err = type(e).__name__
+            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {type(e).__name__}", file=sys.stderr)
+        if attempt < MAX_ATTEMPTS:
+            time.sleep(RETRY_DELAY_SECONDS)
+    print(f"fetch_gold: all attempts failed for {label}: {last_err}", file=sys.stderr)
     return None
+
 
 def norm(s):
     """Turkish-aware uppercase fold for keyword matching."""
@@ -80,12 +131,13 @@ def norm(s):
              .replace("ö", "o").replace("Ö", "O").replace("ü", "u").replace("Ü", "U")
              .upper())
 
-def discover_gram_series(key):
-    """Returns (buy_code, sell_code, debug_info) or (None, None, debug_info)."""
-    groups = http_get_json(f"{BASE}/datagroups/mode=0&type=json&key={key}")
+
+def discover_gram_series(api_key):
+    """Returns (buy_code, sell_code, debug_info) or (None, None, debug_info).
+    debug_info never contains the API key."""
+    groups = http_get_json("datagroups/mode=0&type=json", api_key, ENDPOINT_LABELS["datagroups"])
     if not groups:
         return None, None, {"error": "datagroups fetch failed"}
-    # EVDS sometimes wraps the list under a key; handle both shapes.
     group_list = groups if isinstance(groups, list) else groups.get("items", groups)
     if not isinstance(group_list, list):
         return None, None, {"error": "unexpected datagroups shape", "raw_type": str(type(groups))}
@@ -99,22 +151,23 @@ def discover_gram_series(key):
     if not candidates:
         return None, None, {"error": "no gold-related datagroup found", "total_groups_seen": len(group_list)}
 
-    # Prefer non-archived candidates first.
+    # Prefer non-archived candidates first; never pick an archived one silently.
     def is_archived(g):
         name = norm(g.get("DATAGROUP_NAME") or "") + " " + norm(g.get("DATAGROUP_NAME_ENG") or "")
         return "ARSIV" in name or "ARCHIVE" in name
     candidates.sort(key=is_archived)
 
     debug = {"candidate_datagroups": [
-        {"code": g.get("DATAGROUP_CODE"), "name_tr": g.get("DATAGROUP_NAME"), "name_en": g.get("DATAGROUP_NAME_ENG")}
+        {"code": g.get("DATAGROUP_CODE"), "name_tr": g.get("DATAGROUP_NAME"), "name_en": g.get("DATAGROUP_NAME_ENG"),
+         "archived": is_archived(g)}
         for g in candidates
     ]}
 
     for g in candidates:
         code = g.get("DATAGROUP_CODE")
-        if not code:
-            continue
-        series = http_get_json(f"{BASE}/serieList/type=json&code={code}&key={key}")
+        if not code or is_archived(g):
+            continue  # never use an archived datagroup, even as a fallback
+        series = http_get_json(f"serieList/type=json&code={code}", api_key, ENDPOINT_LABELS["serieList"])
         if not series:
             continue
         series_list = series if isinstance(series, list) else series.get("items", series)
@@ -138,13 +191,14 @@ def discover_gram_series(key):
 
     return None, None, debug
 
-def fetch_latest_values(buy_code, sell_code, key):
+
+def fetch_latest_values(buy_code, sell_code, api_key):
     end = datetime.date.today()
     start = end - datetime.timedelta(days=10)  # small window; we only need the latest non-null day
-    url = (f"{BASE}/series={buy_code}-{sell_code}"
-           f"&startDate={start.strftime('%d-%m-%Y')}&endDate={end.strftime('%d-%m-%Y')}"
-           f"&type=json&key={key}")
-    data = http_get_json(url)
+    path = (f"series={buy_code}-{sell_code}"
+            f"&startDate={start.strftime('%d-%m-%Y')}&endDate={end.strftime('%d-%m-%Y')}"
+            f"&type=json")
+    data = http_get_json(path, api_key, ENDPOINT_LABELS["series"])
     if not data:
         return None
     items = data.get("items") if isinstance(data, dict) else data
@@ -162,6 +216,7 @@ def fetch_latest_values(buy_code, sell_code, key):
             return {"date": row.get("Tarih"), "buy": buy_val, "sell": sell_val}
     return None
 
+
 def compute_coins(gram_buy, gram_sell):
     out = {}
     for key, spec in COINS.items():
@@ -173,21 +228,25 @@ def compute_coins(gram_buy, gram_sell):
             "label_en": spec["label_en"],
             "weight_g": spec["weight_g"],
             "fineness": spec["fineness"],
+            "estimated": True,  # never a real jeweler quote — see notes in gold.json
         }
     return out
+
 
 def main():
     api_key = os.environ.get("TCMB_API_KEY")
     if not api_key:
         print("fetch_gold: TCMB_API_KEY not set — skipping without error. "
-              "Existing data (if any) is left untouched.", file=sys.stderr)
+              "Existing data (if any) is left untouched. No request is made "
+              "and no key is ever logged.", file=sys.stderr)
         return
 
     buy_code, sell_code, debug = discover_gram_series(api_key)
-    print("fetch_gold: discovery result:", json.dumps(debug, ensure_ascii=False, indent=2), file=sys.stderr)
+    print("fetch_gold: discovery result (no secrets included):",
+          json.dumps(debug, ensure_ascii=False, indent=2), file=sys.stderr)
     if not buy_code or not sell_code:
-        print("fetch_gold: could not confidently identify a current gram-gold TL buy/sell series pair. "
-              "See the discovery diagnostics above to find and hardcode the right series codes by hand. "
+        print("fetch_gold: could not confidently identify a current, non-archived gram-gold "
+              "TL buy/sell series pair. See the discovery diagnostics above. "
               "Exiting without writing any data (no fabrication).", file=sys.stderr)
         return
 
@@ -229,6 +288,7 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     print(f"fetch_gold: wrote {OUT} (gram {gram_buy}/{gram_sell} TL, {latest['date']})", file=sys.stderr)
+
 
 if __name__ == "__main__":
     main()
