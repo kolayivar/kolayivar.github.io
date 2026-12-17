@@ -9,37 +9,38 @@
    düz renk + ince kenarlık + yumuşak gölge.
    ============================================================ */
 :root{
-  /* Marka: style.css'teki (araç sayfalarının kendi CSS'i, --brand:#5b4dff)
-     ile BİREBİR aynı tonu kullanıyoruz, böylece yeni header/anasayfa ile
-     mevcut hesap makinesi sayfaları tek bir marka gibi görünür. */
-  --brand1:#5B4DFF;       /* ana marka rengi (indigo-mor) */
-  --brand1-dark:#4636E0;  /* hover/active koyu tonu */
-  --brand2:#2F5BFF;       /* ikincil marka rengi (daha soğuk mavi) */
-  --accent:#FF5A6E;       /* tek, sınırlı kullanılan sıcak vurgu (CTA/"Bugün") */
-  --accent-dark:#E8425A;
+  /* Premium kimlik: derin gece laciverti + antrasit zemin, sıcak altın/amber
+     marka vurgusu, turkuaz ikincil vurgu. style.css'teki --brand ile aynı
+     altın tonunu paylaşıyoruz, böylece header/anasayfa ve araç sayfaları
+     tek bir marka gibi görünür. */
+  --brand1:#E8A93C;       /* ana marka rengi (sıcak altın/amber) */
+  --brand1-dark:#C98A22;  /* hover/active koyu tonu */
+  --brand2:#22D3C5;       /* ikincil marka rengi (turkuaz) */
+  --accent:#FF6A4D;       /* tek, sınırlı kullanılan sıcak vurgu (CTA/"Bugün") */
+  --accent-dark:#E24F33;
 
-  /* Yüzeyler */
-  --ink:#15131F;          /* ana metin, hafif mor-siyah */
-  --ink-soft:#524D63;     /* ikincil metin */
-  --ink-faint:#8A8599;    /* üçüncül/placeholder metin */
-  --paper:#F7F7FB;        /* sayfa arka planı — çok hafif soğuk nötr */
-  --card:#FFFFFF;         /* kart arka planı */
-  --card-soft:#F3F2F8;    /* ikinci seviye yüzey (hover, chip zemini) */
-  --line:rgba(21,19,31,.09);
-  --line-strong:rgba(21,19,31,.14);
+  /* Yüzeyler — derin gece laciverti/antrasit */
+  --ink:#F4F2EA;          /* ana metin, yüksek kontrastlı sıcak açık ton */
+  --ink-soft:#B9BFD6;     /* ikincil metin */
+  --ink-faint:#7E87A6;    /* üçüncül/placeholder metin */
+  --paper:#0A0E1A;        /* sayfa arka planı — derin gece laciverti */
+  --card:#131A2B;         /* kart arka planı — koyu mavi/füme */
+  --card-soft:#1B2338;    /* ikinci seviye yüzey (hover, chip zemini) */
+  --line:rgba(244,242,234,.10);
+  --line-strong:rgba(244,242,234,.18);
 
-  /* Durum renkleri */
-  --success:#12966B;
-  --success-bg:#E6F6EF;
-  --warning:#C2730A;
-  --warning-bg:#FDF1E1;
-  --danger:#D6324B;
-  --danger-bg:#FBE9EC;
+  /* Durum renkleri (koyu zemine uygun) */
+  --success:#34D399;
+  --success-bg:rgba(52,211,153,.14);
+  --warning:#F2B705;
+  --warning-bg:rgba(242,183,5,.14);
+  --danger:#F26D7D;
+  --danger-bg:rgba(242,109,125,.14);
 
-  /* Gölgeler — nötr, mor "glow" değil */
-  --shadow-sm:0 1px 2px rgba(17,15,28,.05);
-  --shadow-md:0 10px 26px -10px rgba(17,15,28,.14),0 2px 6px rgba(17,15,28,.05);
-  --shadow-lg:0 26px 60px -22px rgba(17,15,28,.26);
+  /* Gölgeler — koyu zemin için daha derin, düşük opaklıklı */
+  --shadow-sm:0 1px 2px rgba(0,0,0,.25);
+  --shadow-md:0 10px 26px -10px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.2);
+  --shadow-lg:0 26px 60px -22px rgba(0,0,0,.6);
 
   --r-sm:12px;--r-md:18px;--r-lg:24px;
   --maxw:1200px;
@@ -75,18 +76,18 @@ ul{list-style:none;margin:0;padding:0}
    neon/pastel değil. Her kategori yalnızca üç yerde renk taşır: ikon
    çipi (katı renk + çok hafif aynı-ton gradyanı), ince bir vurgu çizgisi,
    ve çok düşük opaklıklı bir zemin tonu (kart/bölüm arka planı DEĞİL). */
-.fin  {--cc:#0E9F6E;--cc2:#0B8A5F;--cc-bg:#E7F6EF}  /* Finans ve Para — zümrüt yeşili */
-.calc {--cc:#2563EB;--cc2:#1D4FD1;--cc-bg:#E8F0FE}  /* Hesaplama Araçları — mavi */
-.edu  {--cc:#7C3AED;--cc2:#6425D0;--cc-bg:#F1EAFE}  /* Eğitim ve Sınav — mor */
-.pdf  {--cc:#C2730A;--cc2:#A6600A;--cc-bg:#FBEFDD}  /* Dosya ve PDF Araçları — amber */
-.game {--cc:#D81B70;--cc2:#B8155F;--cc-bg:#FBE7F0}  /* Oyunlar ve Eğlence — gül kurusu */
-.life {--cc:#0D9488;--cc2:#0B7C72;--cc-bg:#E3F5F3}  /* Günlük Yaşam — teal */
-.tech {--cc:#475569;--cc2:#334155;--cc-bg:#EAEDF1}  /* Teknoloji ve Metin — gri-mavi (slate) */
+.fin  {--cc:#2BC48F;--cc2:#1FA377;--cc-bg:rgba(43,196,143,.14)}  /* Finans ve Para — zümrüt yeşili */
+.calc {--cc:#4C8DFF;--cc2:#3A6FE0;--cc-bg:rgba(76,141,255,.14)}  /* Hesaplama Araçları — mavi */
+.edu  {--cc:#A78BFA;--cc2:#8B6AE8;--cc-bg:rgba(167,139,250,.14)}  /* Eğitim ve Sınav — mor */
+.pdf  {--cc:#E8A93C;--cc2:#C98A22;--cc-bg:rgba(232,169,60,.14)}  /* Dosya ve PDF Araçları — amber */
+.game {--cc:#F0609B;--cc2:#D8407E;--cc-bg:rgba(240,96,155,.14)}  /* Oyunlar ve Eğlence — gül kurusu */
+.life {--cc:#22D3C5;--cc2:#17B3A6;--cc-bg:rgba(34,211,197,.14)}  /* Günlük Yaşam — teal */
+.tech {--cc:#93A3BF;--cc2:#6E7FA0;--cc-bg:rgba(147,163,191,.14)}  /* Teknoloji ve Metin — gri-mavi (slate) */
 
 /* ================= HEADER / NAV ================= */
 header.site{
   position:sticky;top:0;z-index:100;
-  background:rgba(247,247,251,.86);backdrop-filter:blur(14px) saturate(160%);
+  background:rgba(10,14,26,.82);backdrop-filter:blur(14px) saturate(160%);
   border-bottom:1px solid var(--line);
 }
 .header-inner{max-width:var(--maxw-header);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:14px}
@@ -161,7 +162,7 @@ nav.main-nav{display:flex;align-items:center;gap:0;flex:none}
 }
 .search-overlay.show{display:flex}
 .search-box{
-  background:#fff;border-radius:18px;padding:10px;width:min(620px,90vw);box-shadow:var(--shadow-lg);
+  background:var(--card);border-radius:18px;padding:10px;width:min(620px,90vw);box-shadow:var(--shadow-lg);
   display:flex;gap:10px;align-items:center;border:1px solid var(--line);
 }
 .search-box input{flex:1;border:none;outline:none;font-size:16px;padding:12px;font-family:inherit;color:var(--ink)}
@@ -188,7 +189,7 @@ nav.main-nav{display:flex;align-items:center;gap:0;flex:none}
 
 /* mobile nav */
 .mobile-panel{
-  position:fixed;top:0;right:0;height:100%;width:min(340px,86vw);background:#fff;z-index:210;
+  position:fixed;top:0;right:0;height:100%;width:min(340px,86vw);background:var(--card);z-index:210;
   box-shadow:-20px 0 50px rgba(17,15,28,.25);transform:translateX(100%);transition:transform .25s ease;
   overflow-y:auto;
 }
@@ -209,19 +210,19 @@ nav.main-nav{display:flex;align-items:center;gap:0;flex:none}
 
 /* ================= HERO (kısa, arama odaklı) ================= */
 .hero{position:relative;padding:30px 24px 22px;overflow:hidden}
-.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 50% at 85% -10%,rgba(47,91,255,.10),transparent 60%),radial-gradient(40% 40% at 5% 10%,rgba(91,77,255,.10),transparent 60%)}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(60% 50% at 85% -10%,rgba(232,169,60,.16),transparent 60%),radial-gradient(40% 40% at 5% 10%,rgba(34,211,197,.12),transparent 60%)}
 .hero-inner{position:relative;z-index:1;max-width:720px;margin:0 auto;text-align:center}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--brand1);background:var(--card-soft);border:1px solid var(--line);padding:6px 13px;border-radius:999px;margin-bottom:12px}
 .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--success);box-shadow:0 0 0 3px var(--success-bg)}
 h1.hero-title{font-size:clamp(24px,3.4vw,34px);line-height:1.12;letter-spacing:-.025em;margin:0 0 18px;font-weight:800}
 h1.hero-title em{font-style:normal;color:var(--brand1)}
 p.hero-sub{display:none} /* kısa hero: alt açıklama kaldırıldı, arama öne çıkıyor */
-.search-row{display:flex;gap:10px;background:var(--card);border:2px solid var(--brand1);padding:9px;border-radius:17px;box-shadow:0 14px 32px -14px rgba(91,77,255,.28),var(--shadow-md);max-width:600px;margin:0 auto 16px;width:100%}
+.search-row{display:flex;gap:10px;background:var(--card);border:2px solid var(--brand1);padding:9px;border-radius:17px;box-shadow:0 14px 32px -14px rgba(232,169,60,.3),var(--shadow-md);max-width:600px;margin:0 auto 16px;width:100%}
 .search-row input{flex:1;min-width:0;border:none;outline:none;font-size:16px;padding:12px 14px;background:transparent;font-family:inherit;color:var(--ink)}
 .search-go{flex:none;background:var(--brand1);color:#fff;border:none;border-radius:11px;padding:0 22px;font-weight:700;font-size:14.5px;cursor:pointer;white-space:nowrap;transition:background .15s}
 .search-go:hover{background:var(--brand1-dark)}
 .cat-quick-row{display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
-.cat-quick{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:border-color .15s,color .15s}
+.cat-quick{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);transition:border-color .15s,color .15s}
 .cat-quick:hover{border-color:var(--line-strong);color:var(--ink)}
 .cat-quick svg{width:12px;height:12px}
 
@@ -232,7 +233,7 @@ p.hero-sub{display:none} /* kısa hero: alt açıklama kaldırıldı, arama öne
 .see-all{font-size:13px;font-weight:700;color:var(--brand1);display:flex;align-items:center;gap:4px;white-space:nowrap}
 
 .popular-row{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.pop-card{flex:none;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s}
+.pop-card{flex:none;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:700;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s}
 .pop-card:hover{border-color:var(--line-strong);transform:translateY(-1px)}
 .pop-card .ic{width:26px;height:26px;border-radius:8px;background:var(--card-soft);display:flex;align-items:center;justify-content:center;color:var(--brand1);flex:none}
 .pop-card .ic svg{width:14px;height:14px}
@@ -248,7 +249,7 @@ p.hero-sub{display:none} /* kısa hero: alt açıklama kaldırıldı, arama öne
 .cat-band-title span{font-size:12px;color:var(--ink-soft);font-weight:600}
 .cat-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .mini-tool{background:var(--card-soft);border:1px solid var(--line);border-radius:12px;padding:13px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:9px;transition:border-color .15s,background .15s}
-.mini-tool:hover{background:#fff;border-color:var(--line-strong)}
+.mini-tool:hover{background:var(--card);border-color:var(--line-strong)}
 .mini-tool .mt-ic{width:28px;height:28px;border-radius:8px;flex:none;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)))}
 
 /* Kategori sayfasında alt grup başlıklarına kategori renginden ince bir vurgu çizgisi
@@ -265,11 +266,11 @@ p.hero-sub{display:none} /* kısa hero: alt açıklama kaldırıldı, arama öne
 .cat-hero{
   position:relative;overflow:hidden;border-radius:var(--r-lg);padding:30px;
   display:flex;align-items:center;gap:18px;margin-bottom:28px;
-  background:linear-gradient(135deg,#15131F,#231D37 70%);
+  background:linear-gradient(135deg,#0D1220,#1B2642 70%);
 }
 .cat-hero::before{
   content:"";position:absolute;inset:0;z-index:0;
-  background:radial-gradient(55% 80% at 100% 0%,color-mix(in srgb,var(--cc,#5B4DFF) 35%,transparent),transparent 65%);
+  background:radial-gradient(55% 80% at 100% 0%,color-mix(in srgb,var(--cc,#E8A93C) 35%,transparent),transparent 65%);
 }
 .cat-hero .cat-ic{position:relative;z-index:1;width:56px;height:56px;border-radius:16px;font-size:20px;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)));box-shadow:0 10px 24px -8px rgba(0,0,0,.35)}
 .cat-hero>div{position:relative;z-index:1}
@@ -279,7 +280,7 @@ p.hero-sub{display:none} /* kısa hero: alt açıklama kaldırıldı, arama öne
 .subcat-tab.active{box-shadow:0 6px 16px -6px rgba(91,77,255,.35)}
 
 /* daily/games energetic block — tek koyu zemin, marka rengiyle uyumlu */
-.daily-wrap{background:linear-gradient(135deg,#15131F,#241D3D 55%,#2E2150);border-radius:var(--r-lg);padding:32px;position:relative;overflow:hidden}
+.daily-wrap{background:linear-gradient(135deg,#0D1220,#1C2440 55%,#232C52);border-radius:var(--r-lg);padding:32px;position:relative;overflow:hidden}
 .daily-wrap::before{content:"";position:absolute;inset:0;background:radial-gradient(50% 60% at 90% 0%,rgba(255,90,110,.18),transparent 60%),radial-gradient(40% 50% at 0% 100%,rgba(91,77,255,.28),transparent 60%)}
 .daily-head{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px;flex-wrap:wrap;gap:10px}
 .daily-head h2{color:#fff;font-size:21px;margin:0;font-weight:800;letter-spacing:-.015em}
@@ -305,13 +306,13 @@ footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:
 .crumb{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink-soft);margin:22px 0 16px;font-weight:600}
 .crumb svg{width:12px;height:12px}
 .subcat-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
-.subcat-tab{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink-soft);transition:background .15s,color .15s,border-color .15s}
+.subcat-tab{font-size:13px;font-weight:700;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);transition:background .15s,color .15s,border-color .15s}
 .subcat-tab:hover{border-color:var(--line-strong)}
 .subcat-tab.active{background:var(--brand1);color:#fff;border-color:var(--brand1)}
 .subcat-block{margin-bottom:32px}
 .subcat-block h3{font-size:15px;font-weight:800;margin:0 0 12px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}
 .tool-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.tool-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s}
 .tool-card:hover{border-color:var(--line-strong);transform:translateY(-2px);box-shadow:var(--shadow-md)}
 .tool-card .tc-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;color:#fff;margin-bottom:12px;background:linear-gradient(155deg,var(--cc,var(--brand1)),var(--cc2,var(--brand1-dark)))}
 .tool-card b{font-size:14.5px;display:block;margin-bottom:5px;letter-spacing:-.01em}
