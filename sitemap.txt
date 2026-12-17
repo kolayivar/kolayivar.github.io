@@ -126,3 +126,7 @@ https://kolayivar.github.io/en/daily-life/
 https://kolayivar.github.io/en/tech-and-text-tools/
 https://kolayivar.github.io/fazla-mesai-hesaplama/
 https://kolayivar.github.io/en/overtime-pay-calculator/
+https://kolayivar.github.io/iletisim/
+https://kolayivar.github.io/en/contact/
+https://kolayivar.github.io/kullanim-kosullari/
+https://kolayivar.github.io/en/terms-of-use/
