@@ -2,9 +2,13 @@ name: Altın verisi güncelle (TCMB EVDS) [ANAHTAR BEKLİYOR]
 
 # Bu workflow kasıtlı olarak güvenli bir no-op'tur: TCMB_API_KEY secret'ı
 # tanımlanana kadar scripts/fetch_gold.py hiçbir şey yazmadan, hata
-# vermeden çıkar. Anahtar eklenip scripts/fetch_gold.py içindeki SERIES
-# kodu doğrulanınca bu workflow otomatik olarak gerçek veri çekmeye
-# başlayacak — ayrıca bir değişiklik gerekmeyecek.
+# vermeden çıkar. Anahtar eklenince scripts/fetch_gold.py EVDS'nin kendi
+# kategori/seri listeleme uçlarını kullanarak güncel "gram altın alış/
+# satış (TL)" seri kodunu OTOMATİK bulur (sabit kodlanmış bir seri kodu
+# yoktur, bu yüzden seri adı değişse/kaldırılsa bile sessizce yanlış
+# veri yazmaz) — bu workflow'da ayrıca bir değişiklik gerekmeyecek.
+# Seri bulunamazsa çalışma kaydının (Actions log) loglarında tam
+# teşhis bilgisi (taranan veri grupları/seriler) görünür.
 
 on:
   schedule:

@@ -130,3 +130,5 @@ https://kolayivar.github.io/iletisim/
 https://kolayivar.github.io/en/contact/
 https://kolayivar.github.io/kullanim-kosullari/
 https://kolayivar.github.io/en/terms-of-use/
+https://kolayivar.github.io/altin-fiyatlari/
+https://kolayivar.github.io/en/gold-prices/

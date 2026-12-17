@@ -372,3 +372,17 @@ footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:
   border-radius:var(--r-md,10px);
   font-weight:600;
 }
+
+/* --- Bugün Kolayı Var'da: homepage data strip (altın/döviz/hava/oyunlar) --- */
+.today-data-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 32px}
+.today-data-card{display:flex;flex-direction:column;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg,14px);padding:18px;text-decoration:none;color:inherit;transition:border-color .15s,transform .15s}
+.today-data-card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+.today-data-card.gold{border-color:rgba(212,175,55,.35)}
+.tdc-head{display:flex;align-items:center;gap:8px;font-size:15px}
+.tdc-head b{color:var(--text)}
+.tdc-ic{font-size:20px}
+.tdc-body{min-height:40px}
+.tdc-body .note{font-size:12.5px;color:var(--ink-soft);margin:0}
+.tdc-link{font-size:12.5px;font-weight:700;color:var(--brand1)}
+@media (max-width:860px){.today-data-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.today-data-grid{grid-template-columns:1fr}}

@@ -1,46 +1,234 @@
 #!/usr/bin/env python3
-"""TCMB EVDS -> data/gold.json  (GOLD MODULE — AWAITING API KEY)
+"""TCMB EVDS -> data/gold.json
 
-Status: NOT YET ACTIVE. TCMB EVDS requires a personal, free API key
+Status: self-discovering. TCMB EVDS requires a personal, free API key
 (registration at evds2.tcmb.gov.tr -> Profile -> API Key). Per the
 project's own rule, Claude must not register an account or generate a
-key on the user's behalf, so this script intentionally no-ops until the
-user supplies TCMB_API_KEY as a GitHub Actions secret.
+key on the user's behalf, so this script no-ops (never fails the
+workflow, never writes fake data) until the user supplies TCMB_API_KEY
+as a GitHub Actions secret.
+
+Why "self-discovering" instead of a hardcoded series code: EVDS's own
+metadata endpoints require the key too, so no series code could be
+verified without one. Earlier research found a `bie_mkbral` datagroup
+("Istanbul Gold Exchange (TRY-USD)(Archive)") but its own name marks it
+archived/discontinued, so hardcoding it risked silently shipping stale
+or wrong data forever. Instead, every run:
+  1. Lists all EVDS datagroups (/service/evds/datagroups/mode=0).
+  2. Finds non-archived datagroups whose name mentions gold ("ALTIN"/
+     "GOLD"), preferring ones that don't say "ARŞİV"/"ARCHIVE".
+  3. Lists the series inside each candidate datagroup (/serieList).
+  4. Looks for a gram-gold TL pair: one series name containing "GRAM"
+     + ("ALIŞ"/"BUYING"), one containing "GRAM" + ("SATIŞ"/"SELLING").
+  5. Only if exactly one confident buy/sell pair is found does it fetch
+     real values and write gold.json. Otherwise it prints full
+     diagnostics (every candidate it saw) to the Actions log and exits
+     0 without touching any existing file — so a renamed/replaced
+     series shows up in the log instead of producing wrong numbers.
 
 License basis (verified 2026-12-16, evds3.tcmb.gov.tr "EVDS Kullanım
 Şartları", docId=18): commercial use is explicitly permitted provided
-the source is credited; the data must not be resold to end users as a
-separate paid add-on (not applicable here — this site is free). No
-advertising restriction exists in these terms (unlike Open-Meteo).
+the source is credited; this site is free so no resale concern applies.
 
-Once a key is available:
-  1. Set it as the GitHub Actions secret TCMB_API_KEY (never commit it).
-  2. Use the key to browse EVDS categories/series (requires auth) and
-     confirm the exact current series code for gram altın (TRY) —
-     the old archived series seen during research (bie_mkbral,
-     "Arşiv") looked discontinued and should NOT be used without
-     checking for its current replacement.
-  3. Replace the SERIES placeholder below and remove the early-exit.
-  4. Re-run scripts/test_fetchers.py-style tests before wiring the page.
+Downstream (gold.json) also derives çeyrek/yarım/tam/ata altın values
+from the gram (has altın, ~995/1000 fine) price using the standard,
+publicly documented weight/fineness figures for each coin. These are
+clearly marked as *calculated estimates* based on gold content, not a
+scraped market quote, since TCMB does not publish official prices for
+these physical coins (only the free jewelry market does, and no
+verified-license source for that was found).
 """
-import os, sys, json, datetime
+import os, sys, json, time, datetime, urllib.request, urllib.error, re
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "gold.json")
-SERIES = None  # TODO: confirm real EVDS series code once API key is available
+BASE = "https://evds2.tcmb.gov.tr/service/evds"
+MAX_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 3
+
+# Physical gold coin specs (publicly documented, industry-standard figures).
+# weight_g = nominal weight in grams; fineness = gold purity (parts of 1000).
+COINS = {
+    "ceyrek":  {"weight_g": 1.75, "fineness": 916, "label_tr": "Çeyrek Altın", "label_en": "Quarter Gold Coin"},
+    "yarim":   {"weight_g": 3.50, "fineness": 916, "label_tr": "Yarım Altın",  "label_en": "Half Gold Coin"},
+    "tam":     {"weight_g": 7.00, "fineness": 916, "label_tr": "Tam Altın",    "label_en": "Full Gold Coin"},
+    "ata":     {"weight_g": 7.20, "fineness": 916, "label_tr": "Ata Altın (Cumhuriyet)", "label_en": "Ata/Republic Gold Coin"},
+}
+GRAM_FINENESS = 995  # "gram altın" (has altın) traded fineness, parts of 1000
+OUNCE_GRAMS = 31.1034768
+
+def http_get_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "kolayivar.github.io-gold-bot/1.0"})
+    last_err = None
+    for attempt in range(1, MAX_ATTEMPTS + 1):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                return json.loads(r.read().decode("utf-8"))
+        except (TimeoutError, urllib.error.URLError, json.JSONDecodeError) as e:
+            last_err = e
+            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {url}: {e}", file=sys.stderr)
+            if attempt < MAX_ATTEMPTS:
+                time.sleep(RETRY_DELAY_SECONDS)
+    print(f"fetch_gold: all attempts failed for {url}: {last_err}", file=sys.stderr)
+    return None
+
+def norm(s):
+    """Turkish-aware uppercase fold for keyword matching."""
+    if not s:
+        return ""
+    return (s.replace("İ", "I").replace("ı", "i").replace("ş", "s").replace("Ş", "S")
+             .replace("ğ", "g").replace("Ğ", "G").replace("ç", "c").replace("Ç", "C")
+             .replace("ö", "o").replace("Ö", "O").replace("ü", "u").replace("Ü", "U")
+             .upper())
+
+def discover_gram_series(key):
+    """Returns (buy_code, sell_code, debug_info) or (None, None, debug_info)."""
+    groups = http_get_json(f"{BASE}/datagroups/mode=0&type=json&key={key}")
+    if not groups:
+        return None, None, {"error": "datagroups fetch failed"}
+    # EVDS sometimes wraps the list under a key; handle both shapes.
+    group_list = groups if isinstance(groups, list) else groups.get("items", groups)
+    if not isinstance(group_list, list):
+        return None, None, {"error": "unexpected datagroups shape", "raw_type": str(type(groups))}
+
+    candidates = []
+    for g in group_list:
+        name = norm(g.get("DATAGROUP_NAME") or g.get("DATAGROUP_NAME_ENG") or "")
+        if "ALTIN" in name or "GOLD" in name:
+            candidates.append(g)
+
+    if not candidates:
+        return None, None, {"error": "no gold-related datagroup found", "total_groups_seen": len(group_list)}
+
+    # Prefer non-archived candidates first.
+    def is_archived(g):
+        name = norm(g.get("DATAGROUP_NAME") or "") + " " + norm(g.get("DATAGROUP_NAME_ENG") or "")
+        return "ARSIV" in name or "ARCHIVE" in name
+    candidates.sort(key=is_archived)
+
+    debug = {"candidate_datagroups": [
+        {"code": g.get("DATAGROUP_CODE"), "name_tr": g.get("DATAGROUP_NAME"), "name_en": g.get("DATAGROUP_NAME_ENG")}
+        for g in candidates
+    ]}
+
+    for g in candidates:
+        code = g.get("DATAGROUP_CODE")
+        if not code:
+            continue
+        series = http_get_json(f"{BASE}/serieList/type=json&code={code}&key={key}")
+        if not series:
+            continue
+        series_list = series if isinstance(series, list) else series.get("items", series)
+        if not isinstance(series_list, list):
+            continue
+        buy_candidates, sell_candidates = [], []
+        for s in series_list:
+            sname = norm(s.get("SERIE_NAME") or "") + " " + norm(s.get("SERIE_NAME_ENG") or "")
+            scode = s.get("SERIE_CODE")
+            if not scode or "GRAM" not in sname:
+                continue
+            if "ALIS" in sname or "BUYING" in sname or "BUY" in sname:
+                buy_candidates.append((scode, s.get("SERIE_NAME")))
+            elif "SATIS" in sname or "SELLING" in sname or "SELL" in sname:
+                sell_candidates.append((scode, s.get("SERIE_NAME")))
+        debug.setdefault("datagroups_checked", []).append({
+            "code": code, "buy_found": buy_candidates, "sell_found": sell_candidates
+        })
+        if len(buy_candidates) == 1 and len(sell_candidates) == 1:
+            return buy_candidates[0][0], sell_candidates[0][0], debug
+
+    return None, None, debug
+
+def fetch_latest_values(buy_code, sell_code, key):
+    end = datetime.date.today()
+    start = end - datetime.timedelta(days=10)  # small window; we only need the latest non-null day
+    url = (f"{BASE}/series={buy_code}-{sell_code}"
+           f"&startDate={start.strftime('%d-%m-%Y')}&endDate={end.strftime('%d-%m-%Y')}"
+           f"&type=json&key={key}")
+    data = http_get_json(url)
+    if not data:
+        return None
+    items = data.get("items") if isinstance(data, dict) else data
+    if not items:
+        return None
+    buy_key = buy_code.replace(".", "_")
+    sell_key = sell_code.replace(".", "_")
+    for row in reversed(items):  # most recent first
+        try:
+            buy_val = float(row.get(buy_key))
+            sell_val = float(row.get(sell_key))
+        except (TypeError, ValueError):
+            continue
+        if buy_val > 0 and sell_val > 0:
+            return {"date": row.get("Tarih"), "buy": buy_val, "sell": sell_val}
+    return None
+
+def compute_coins(gram_buy, gram_sell):
+    out = {}
+    for key, spec in COINS.items():
+        factor = spec["weight_g"] * (spec["fineness"] / GRAM_FINENESS)
+        out[key] = {
+            "buy": round(gram_buy * factor, 2),
+            "sell": round(gram_sell * factor, 2),
+            "label_tr": spec["label_tr"],
+            "label_en": spec["label_en"],
+            "weight_g": spec["weight_g"],
+            "fineness": spec["fineness"],
+        }
+    return out
 
 def main():
     api_key = os.environ.get("TCMB_API_KEY")
-    if not api_key or not SERIES:
-        print("fetch_gold: no TCMB_API_KEY / series code configured yet — "
-              "skipping without error. Existing data (if any) is left untouched.",
-              file=sys.stderr)
-        return  # exit 0 on purpose: this must never fail the workflow run
+    if not api_key:
+        print("fetch_gold: TCMB_API_KEY not set — skipping without error. "
+              "Existing data (if any) is left untouched.", file=sys.stderr)
+        return
 
-    # --- intentionally not implemented further until the key exists ---
-    # The real fetch will follow the exact same pattern as fetch_fx.py:
-    # fetch -> validate non-empty -> compare to existing file -> write
-    # only on change -> never raise on a bad/empty API response.
-    raise NotImplementedError("Gold fetch logic pending TCMB_API_KEY + series confirmation")
+    buy_code, sell_code, debug = discover_gram_series(api_key)
+    print("fetch_gold: discovery result:", json.dumps(debug, ensure_ascii=False, indent=2), file=sys.stderr)
+    if not buy_code or not sell_code:
+        print("fetch_gold: could not confidently identify a current gram-gold TL buy/sell series pair. "
+              "See the discovery diagnostics above to find and hardcode the right series codes by hand. "
+              "Exiting without writing any data (no fabrication).", file=sys.stderr)
+        return
+
+    latest = fetch_latest_values(buy_code, sell_code, api_key)
+    if not latest:
+        print(f"fetch_gold: found series {buy_code}/{sell_code} but could not fetch a valid recent value. "
+              "Exiting without writing any data.", file=sys.stderr)
+        return
+
+    gram_buy, gram_sell = latest["buy"], latest["sell"]
+    ons_buy = round(gram_buy * OUNCE_GRAMS * (GRAM_FINENESS / 1000), 2)
+    ons_sell = round(gram_sell * OUNCE_GRAMS * (GRAM_FINENESS / 1000), 2)
+
+    payload = {
+        "updated_utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "rate_date": latest["date"],
+        "source_name": "TCMB EVDS",
+        "source_name_en": "CBRT EVDS",
+        "source_url": "https://evds2.tcmb.gov.tr/",
+        "series_used": {"buy": buy_code, "sell": sell_code},
+        "note_tr": "Gram altın TCMB EVDS resmi verisidir ve anlık değildir (günlük güncellenir). Çeyrek/yarım/tam/ata altın değerleri TCMB tarafından yayımlanmaz; bu değerler gram altın fiyatından, madeni paraların standart ağırlık ve ayar bilgisi kullanılarak hesaplanmış tahmini değerlerdir — gerçek kuyumcu satış fiyatı işçilik farkı nedeniyle biraz daha yüksek olabilir.",
+        "note_en": "Gram gold is TCMB EVDS official data and is not real-time (updated daily). TCMB does not publish quarter/half/full/ata coin prices; those figures here are calculated estimates derived from the gram gold price using each coin's standard weight and fineness — real jeweler prices may run a little higher due to a workmanship premium.",
+        "gram_tl": {"buy": gram_buy, "sell": gram_sell},
+        "ons_tl": {"buy": ons_buy, "sell": ons_sell},
+        "coins_tl_estimated": compute_coins(gram_buy, gram_sell),
+    }
+
+    old = None
+    if os.path.exists(OUT):
+        try:
+            old = json.load(open(OUT, encoding="utf-8"))
+        except Exception:
+            old = None
+    if old and old.get("gram_tl") == payload["gram_tl"] and old.get("rate_date") == payload["rate_date"]:
+        print("fetch_gold: no change since last run, skipping write.", file=sys.stderr)
+        return
+
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump(payload, f, ensure_ascii=False, indent=2)
+    print(f"fetch_gold: wrote {OUT} (gram {gram_buy}/{gram_sell} TL, {latest['date']})", file=sys.stderr)
 
 if __name__ == "__main__":
     main()
