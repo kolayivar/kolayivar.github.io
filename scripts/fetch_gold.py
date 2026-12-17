@@ -1,19 +1,28 @@
 #!/usr/bin/env python3
-"""TCMB EVDS -> data/gold.json
+"""TCMB EVDS 3 -> data/gold.json
 
 Status: self-discovering. TCMB EVDS requires a personal, free API key
-(registration at evds2.tcmb.gov.tr -> Profile -> API Key). Per the
+(registration at evds3.tcmb.gov.tr -> Profile -> API Key). Per the
 project's own rule, Claude must not register an account or generate a
 key on the user's behalf, so this script no-ops (never fails the
 workflow, never writes fake data) until the user supplies TCMB_API_KEY
 as a GitHub Actions secret.
 
-Authentication (per TCMB's own EVDS Web Service Usage Guide,
-evds2.tcmb.gov.tr/help/videos/EVDS_Web_Service_Usage_Guide.pdf, "API Key
-Parameters" section): the "key" parameter must be sent as an HTTP
-request header, not as a URL query parameter. This script sends it as
-the `key` header on every single request (categories, datagroups,
-serieList, and the data-fetch call) and never appends it to a URL.
+API base (verified 2026-12-18 against TCMB's own current EVDS 3 guide,
+evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=8):
+  https://evds3.tcmb.gov.tr/igmevdsms-dis/
+The older evds2.tcmb.gov.tr/service/evds/... address now 302-redirects
+to the EVDS3 website's own front end (not the API) and is no longer
+used anywhere in this script.
+
+Authentication (per the same EVDS 3 guide): the "key" parameter must be
+sent as an HTTP request header, not as a URL query parameter — a
+missing or wrong key returns 403 Forbidden. This script sends it as the
+`key` header on every single request (categories, datagroups,
+serieList, and the data-fetch call) and never appends it to a URL. A
+custom redirect handler also refuses to follow any redirect to a host
+other than evds3.tcmb.gov.tr, so the key can never be sent to a
+different domain even if a redirect occurs.
 
 Why "self-discovering" instead of a hardcoded series code: EVDS's own
 metadata endpoints require the key too, so no series code could be
@@ -21,7 +30,7 @@ verified without one. Earlier research found a `bie_mkbral` datagroup
 ("Istanbul Gold Exchange (TRY-USD)(Archive)") but its own name marks it
 archived/discontinued, so hardcoding it risked silently shipping stale
 or wrong data forever. Instead, every run:
-  1. Lists all EVDS datagroups (/service/evds/datagroups/mode=0).
+  1. Lists all EVDS datagroups (datagroups/mode=0).
   2. Finds non-archived datagroups whose name mentions gold ("ALTIN"/
      "GOLD"), preferring ones that don't say "ARŞİV"/"ARCHIVE".
   3. Lists the series inside each candidate datagroup (/serieList).
@@ -63,10 +72,27 @@ GitHub Actions secret and the "Altın verisi güncelle" workflow runs —
 that first real run's Actions log is the real validation.
 """
 import os, sys, json, time, datetime, urllib.request, urllib.error
+from urllib.parse import urlsplit
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "gold.json")
-BASE = "https://evds2.tcmb.gov.tr/service/evds"
+BASE = "https://evds3.tcmb.gov.tr/igmevdsms-dis"
+ALLOWED_HOST = urlsplit(BASE).hostname  # evds3.tcmb.gov.tr — redirects elsewhere are refused
 MAX_ATTEMPTS = 3
+
+
+class _SameHostRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only if it stays on ALLOWED_HOST. This stops the
+    API key's header from ever reaching a different domain, even if EVDS
+    (or a network layer in front of it) ever issues a redirect."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlsplit(newurl).hostname != ALLOWED_HOST:
+            raise urllib.error.URLError(
+                f"refused to follow redirect to a different host (HTTP {code})"
+            )
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_SameHostRedirectHandler)
 RETRY_DELAY_SECONDS = 3
 
 # Short, fixed labels used only in logs — never the real URL or key.
@@ -114,7 +140,7 @@ def http_get_json(path_and_query, api_key, label):
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            with urllib.request.urlopen(req, timeout=25) as r:
+            with _OPENER.open(req, timeout=25) as r:
                 status = r.status
                 content_type = r.headers.get("Content-Type", "?")
                 body = r.read().decode("utf-8", errors="replace")
@@ -291,7 +317,7 @@ def main():
         "rate_date": latest["date"],
         "source_name": "TCMB EVDS",
         "source_name_en": "CBRT EVDS",
-        "source_url": "https://evds2.tcmb.gov.tr/",
+        "source_url": "https://evds3.tcmb.gov.tr/",
         "series_used": {"buy": buy_code, "sell": sell_code},
         "note_tr": "Gram altın TCMB EVDS resmi verisidir ve anlık değildir (günlük güncellenir). Çeyrek/yarım/tam/ata altın değerleri TCMB tarafından yayımlanmaz; bu değerler gram altın fiyatından, madeni paraların standart ağırlık ve ayar bilgisi kullanılarak hesaplanmış tahmini değerlerdir — gerçek kuyumcu satış fiyatı işçilik farkı nedeniyle biraz daha yüksek olabilir.",
         "note_en": "Gram gold is TCMB EVDS official data and is not real-time (updated daily). TCMB does not publish quarter/half/full/ata coin prices; those figures here are calculated estimates derived from the gram gold price using each coin's standard weight and fineness — real jeweler prices may run a little higher due to a workmanship premium.",
