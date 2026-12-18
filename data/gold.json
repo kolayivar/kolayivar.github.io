@@ -1,0 +1,49 @@
+{
+ "updated_utc": "2026-12-18T21:58:11Z",
+ "rate_date": "2026-12-18 17:54:17",
+ "items": {
+  "gram": {
+   "label_tr": "Gram Altın",
+   "buy": 6044.01,
+   "sell": 6045.04
+  },
+  "kulce": {
+   "label_tr": "Gram Has Altın (Külçe referansı)",
+   "buy": 6013.79,
+   "sell": 6014.81
+  },
+  "bilezik22": {
+   "label_tr": "22 Ayar Bilezik",
+   "buy": 5547.88,
+   "sell": 5744.76
+  },
+  "ceyrek": {
+   "label_tr": "Çeyrek Altın",
+   "buy": 9911.0,
+   "sell": 10026.0
+  },
+  "yarim": {
+   "label_tr": "Yarım Altın",
+   "buy": 19669.0,
+   "sell": 20052.0
+  },
+  "tam": {
+   "label_tr": "Tam Altın",
+   "buy": 39459.0,
+   "sell": 39956.0
+  },
+  "ata": {
+   "label_tr": "Ata Altın",
+   "buy": 40709.0,
+   "sell": 41017.0
+  },
+  "gremse": {
+   "label_tr": "Gremse Altın",
+   "buy": 98190.0,
+   "sell": 100014.0
+  }
+ },
+ "attribution_html": "<a href=\"https://github.com/kessinc/darphane\" target=\"_blank\" rel=\"noopener\">Kaynak: Darphane (MIT lisanslı açık veri projesi)</a>",
+ "note_tr": "Bu veri Darphane adlı açık kaynak, MIT lisanslı bir projeden alınmaktadır; resmî bir kurumun piyasa fiyatı değildir ve yatırım tavsiyesi niteliği taşımaz.",
+ "note_en": "This data comes from Darphane, an open-source, MIT-licensed project; it is not an official institution's market price and does not constitute investment advice."
+}
