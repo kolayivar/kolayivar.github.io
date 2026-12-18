@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-18T21:09:11Z",
+  "updated_utc": "2026-12-18T22:33:19Z",
   "source_tr": {
     "name": "AFAD Deprem Dairesi Başkanlığı",
     "url": "https://deprem.afad.gov.tr/"
@@ -9,7 +9,7 @@
     "url": "https://earthquake.usgs.gov/"
   },
   "summary_tr_24h": {
-    "count": 87,
+    "count": 89,
     "max_mag": 3.9
   },
   "summary_tr_7d": {
@@ -17,10 +17,70 @@
     "max_mag": 4.7
   },
   "summary_world_24h": {
-    "count": 18,
+    "count": 21,
     "max_mag": 7.1
   },
   "turkiye": [
+    {
+      "id": "737672",
+      "time_utc": "2026-12-18T21:33:33",
+      "lat": "39.19483",
+      "lon": "27.82133",
+      "depth_km": "7",
+      "mag": 0.8,
+      "mag_type": "ML",
+      "place": "Bademli, Kırkağaç, Manisa",
+      "province": "Manisa",
+      "district": "Kırkağaç"
+    },
+    {
+      "id": "737670",
+      "time_utc": "2026-12-18T21:29:19",
+      "lat": "36.6015",
+      "lon": "36.41017",
+      "depth_km": "7",
+      "mag": 1.9,
+      "mag_type": "ML",
+      "place": "Saylak, Kırıkhan, Hatay",
+      "province": "Hatay",
+      "district": "Kırıkhan"
+    },
+    {
+      "id": "737671",
+      "time_utc": "2026-12-18T21:20:38",
+      "lat": "39.41383",
+      "lon": "39.11017",
+      "depth_km": "7",
+      "mag": 1.2,
+      "mag_type": "ML",
+      "place": "Koyungölü, Ovacık, Tunceli",
+      "province": "Tunceli",
+      "district": "Ovacık"
+    },
+    {
+      "id": "737668",
+      "time_utc": "2026-12-18T21:11:42",
+      "lat": "39.2045",
+      "lon": "27.79467",
+      "depth_km": "9.83",
+      "mag": 2.5,
+      "mag_type": "ML",
+      "place": "Karacakaş, Soma, Manisa",
+      "province": "Manisa",
+      "district": "Soma"
+    },
+    {
+      "id": "737669",
+      "time_utc": "2026-12-18T21:00:15",
+      "lat": "38.74333",
+      "lon": "36.56417",
+      "depth_km": "7.12",
+      "mag": 1.0,
+      "mag_type": "ML",
+      "place": "Yukarıborandere, Pınarbaşı, Kayseri",
+      "province": "Kayseri",
+      "district": "Pınarbaşı"
+    },
     {
       "id": "737667",
       "time_utc": "2026-12-18T20:29:45",
@@ -3560,69 +3620,20 @@
       "place": "Aktarla, Pütürge, Malatya",
       "province": "Malatya",
       "district": "Pütürge"
-    },
-    {
-      "id": "737371",
-      "time_utc": "2026-12-16T11:50:17",
-      "lat": "37.52917",
-      "lon": "36.41833",
-      "depth_km": "4.63",
-      "mag": 1.2,
-      "mag_type": "ML",
-      "place": "Darıovası, Andırın, Kahramanmaraş",
-      "province": "Kahramanmaraş",
-      "district": "Andırın"
-    },
-    {
-      "id": "737370",
-      "time_utc": "2026-12-16T11:35:55",
-      "lat": "39.84067",
-      "lon": "24.49783",
-      "depth_km": "7",
-      "mag": 2.2,
-      "mag_type": "ML",
-      "place": "Gökçeada, Çanakkale",
-      "province": "Çanakkale",
-      "district": "Gökçeada"
-    },
-    {
-      "id": "737369",
-      "time_utc": "2026-12-16T11:31:13",
-      "lat": "39.7345",
-      "lon": "24.7",
-      "depth_km": "7.66",
-      "mag": 2.2,
-      "mag_type": "ML",
-      "place": "Gökçeada, Çanakkale",
-      "province": "Çanakkale",
-      "district": "Gökçeada"
-    },
-    {
-      "id": "737365",
-      "time_utc": "2026-12-16T11:24:52",
-      "lat": "38.28667",
-      "lon": "38.76783",
-      "depth_km": "9.91",
-      "mag": 2.4,
-      "mag_type": "ML",
-      "place": "Aktarla, Pütürge, Malatya",
-      "province": "Malatya",
-      "district": "Pütürge"
-    },
-    {
-      "id": "737364",
-      "time_utc": "2026-12-16T11:24:05",
-      "lat": "38.19317",
-      "lon": "38.01083",
-      "depth_km": "7",
-      "mag": 1.1,
-      "mag_type": "ML",
-      "place": "Gözene, Yeşilyurt, Malatya",
-      "province": "Malatya",
-      "district": "Yeşilyurt"
     }
   ],
   "dunya": [
+    {
+      "id": "us7000u76d",
+      "time_utc": "2026-12-18T22:11:23Z",
+      "lat": 14.553,
+      "lon": -92.9272,
+      "depth_km": 86.06,
+      "mag": 5,
+      "mag_type": "mww",
+      "place": "57 km WSW of Puerto Madero, Mexico",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u76d"
+    },
     {
       "id": "us7000u75e",
       "time_utc": "2026-12-18T19:42:55Z",
@@ -3633,6 +3644,17 @@
       "mag_type": "mww",
       "place": "central Mid-Atlantic Ridge",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75e"
+    },
+    {
+      "id": "us7000u75s",
+      "time_utc": "2026-12-18T19:03:28Z",
+      "lat": 51.4748,
+      "lon": 176.8662,
+      "depth_km": 15.449,
+      "mag": 4.4,
+      "mag_type": "mb",
+      "place": "294 km ESE of Attu Station, Alaska",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u75s"
     },
     {
       "id": "us7000u751",
@@ -3655,6 +3677,17 @@
       "mag_type": "mb",
       "place": "123 km WSW of Gorontalo, Indonesia",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u74t"
+    },
+    {
+      "id": "us7000u72v",
+      "time_utc": "2026-12-18T15:12:21Z",
+      "lat": 40.9897,
+      "lon": 141.6211,
+      "depth_km": 79.156,
+      "mag": 4.3,
+      "mag_type": "mb",
+      "place": "32 km ESE of Yokohama, Japan",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u72v"
     },
     {
       "id": "us7000u72r",
@@ -4009,15 +4042,15 @@
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6m1"
     },
     {
-      "id": "aka2026ywcphc",
-      "time_utc": "2026-12-16T19:28:12Z",
-      "lat": 50.967,
-      "lon": -176.409,
-      "depth_km": 10.3,
+      "id": "us7000u6mr",
+      "time_utc": "2026-12-16T19:28:13Z",
+      "lat": 51.013,
+      "lon": -176.3423,
+      "depth_km": 16.93,
       "mag": 4.1,
-      "mag_type": "ml",
-      "place": "102 km S of Adak, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ywcphc"
+      "mag_type": "mb",
+      "place": "97 km SSE of Adak, Alaska",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u6mr"
     },
     {
       "id": "us7000u6k3",
@@ -5239,39 +5272,6 @@
       "mag_type": "mb",
       "place": "108 km E of Miyako, Japan",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5rv"
-    },
-    {
-      "id": "us7000u5wl",
-      "time_utc": "2026-12-12T00:38:23Z",
-      "lat": -20.1383,
-      "lon": 66.5211,
-      "depth_km": 10,
-      "mag": 4.8,
-      "mag_type": "mb",
-      "place": "Mauritius - Reunion region",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5wl"
-    },
-    {
-      "id": "us7000u5rr",
-      "time_utc": "2026-12-12T00:14:17Z",
-      "lat": 51.871,
-      "lon": -177.1658,
-      "depth_km": 5,
-      "mag": 4.1,
-      "mag_type": "mb",
-      "place": "36 km W of Adak, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5rr"
-    },
-    {
-      "id": "aka2026ynckye",
-      "time_utc": "2026-12-11T22:26:26Z",
-      "lat": 51.509,
-      "lon": -179.989,
-      "depth_km": 5,
-      "mag": 4.7,
-      "mag_type": "ml",
-      "place": "235 km W of Adak, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/aka2026ynckye"
     }
   ],
   "note_tr": "Yalnızca ölçülmüş depremler gösterilir. Bu sayfa bir deprem tahmini veya bilimsel risk değerlendirmesi değildir.",
