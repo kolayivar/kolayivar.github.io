@@ -61,12 +61,12 @@ def gdelt_query(query, maxrecords=40):
 
 
 CATS = [
-    ("turkiye", "Türkiye", "sourcecountry:Turkey"),
-    ("dunya", "Dünya", "sourcelang:english"),
+    ("turkiye", "Türkiye", "sourcecountry:TU"),
+    ("dunya", "Dünya", "sourcelang:eng"),
     ("teknoloji", "Teknoloji", "technology"),
-    ("ekonomi", "Ekonomi", "economy OR business"),
+    ("ekonomi", "Ekonomi", "(economy OR business)"),
     ("bilim", "Bilim", "science"),
-    ("cevre", "Çevre", "climate OR environment"),
+    ("cevre", "Çevre", "(climate OR environment)"),
     ("saglik", "Sağlık", "health"),
     ("spor", "Spor", "sports"),
 ]
