@@ -1,0 +1,51 @@
+name: Deprem verisi güncelle (AFAD + USGS)
+
+on:
+  schedule:
+    # Her saat başı; AFAD ve USGS'e 10 saniyeden sık istek göndermez
+    # (çalıştırma başına birkaç istek, saatte bir).
+    - cron: "5 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-earthquakes
+  cancel-in-progress: false
+
+jobs:
+  update-earthquakes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Fetch AFAD + USGS earthquake data
+        run: python3 scripts/fetch_earthquakes.py
+
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain -- data/earthquakes.json 2>/dev/null)" ]; then
+            echo "No change, skipping commit."
+            exit 0
+          fi
+          git config user.name "kolayivar-earthquake-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/earthquakes.json
+          git commit -m "chore: deprem verisi güncellendi (AFAD + USGS)"
+          git push
+
+      - name: Hata durumunda bildirim oluştur
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Deprem verisi güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          BODY=$(printf 'Deprem verisi güncelleme iş akışı başarısız oldu (%s).\n\nÇalışma kaydı: %s' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$RUN_URL")
+          if [ -n "$EXISTING" ]; then
+            gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Deprem verisi güncelleme başarısız oldu" --label "bug" --body "$BODY"
+          fi

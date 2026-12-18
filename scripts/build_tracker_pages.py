@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Build the 4 new tracker content pages (TR+EN) using the site's own
+header/footer generator, so nav/footer stay perfectly in sync with the
+rest of the site. Run from the repo root."""
+import os
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+os.chdir(REPO)
+
+lines = open("/tmp/kiv-prototype-v2/build_pages.py", encoding="utf-8").read().splitlines(keepends=True)
+src = "".join(lines[0:214]) + "".join(lines[316:365])
+ns = {}
+exec(compile(src, "assembled.py", "exec"), ns)
+header_html, footer_html, head_html = ns["header_html"], ns["footer_html"], ns["head_html"]
+
+
+def write_page(path, head, header, body_inner, footer, scripts_extra):
+    # head_html() ends with "...</head>\n<body>" already; make sure /style.css
+    # (which holds .wrap/.box/.sec-head/.faq/.fx-row etc — the layout classes
+    # this page relies on) loads before kiv-system.css, same as every other
+    # content page on the site.
+    head = head.replace(
+        '<link rel="stylesheet" href="/kiv-system.css?v=2026-12-16">',
+        '<link rel="stylesheet" href="/style.css?v=2026-12-16">\n<link rel="stylesheet" href="/kiv-system.css?v=2026-12-16">',
+    )
+    full = f'''{head}
+{header}
+{body_inner}
+{footer}
+<script src="/kiv-nav.js"></script>
+<script src="/kiv-search.js"></script>
+<script src="/kiv-freshness.js"></script>
+{scripts_extra}
+</body>
+</html>'''
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(full)
+    print("wrote", path)
+
+
+# ---------- 1. Deprem Takip Merkezi ----------
+head_tr = head_html(
+    "Deprem Takip Merkezi – Türkiye ve Dünya Son Depremler",
+    "AFAD ve USGS'in resmi verisiyle Türkiye ve dünya genelindeki son depremleri büyüklük, derinlik, il/ilçe ve zamanla görün.",
+    "https://kolayivar.github.io/deprem-takip/",
+    [("tr", "https://kolayivar.github.io/deprem-takip/"), ("en", "https://kolayivar.github.io/en/earthquake-tracker/"), ("x-default", "https://kolayivar.github.io/deprem-takip/")],
+    "tr", breadcrumb="Deprem Takip Merkezi")
+head_tr = head_tr.replace("</head>", '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Deprem Takip Merkezi","url":"https://kolayivar.github.io/deprem-takip/","description":"AFAD ve USGS verisiyle son depremleri takip edin.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Bu sayfadaki depremler ne kadar günceldir?","acceptedAnswer":{"@type":"Answer","text":"Türkiye verisi AFAD'ın resmi servisinden, dünya verisi USGS'ten saatte bir güncellenir. Son güncelleme zamanı sayfada gösterilir."}},{"@type":"Question","name":"Bu sayfa deprem tahmini yapıyor mu?","acceptedAnswer":{"@type":"Answer","text":"Hayır. Bu sayfa yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir; deprem tahmini veya bilimsel risk değerlendirmesi yapmaz."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Ana sayfa","item":"https://kolayivar.github.io/"},{"@type":"ListItem","position":2,"name":"Deprem Takip Merkezi","item":"https://kolayivar.github.io/deprem-takip/"}]}</script>\n</head>''')
+
+body_tr = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">🌍 Afet ve Deprem</span><h1>Deprem Takip Merkezi</h1><p>Türkiye ve dünya genelindeki <b>ölçülmüş</b> son depremleri AFAD ve USGS'in resmi verisiyle görün. Bu sayfa bir deprem tahmini değildir.</p></div></section>
+<div class="box" id="eq-summary"><p class="note">Yükleniyor…</p></div>
+<div class="box">
+<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<label>Minimum büyüklük <select id="eq-minmag"><option value="0">Tümü</option><option value="2">2.0+</option><option value="3" selected>3.0+</option><option value="4">4.0+</option><option value="5">5.0+</option></select></label>
+<input id="eq-search" type="text" placeholder="İl veya ilçe ara (örn. İstanbul)" style="flex:1;min-width:180px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card-soft);color:var(--text)">
+</div>
+<div id="eq-map" style="height:360px;border-radius:14px;overflow:hidden;margin-bottom:14px"></div>
+<div id="eq-list"><p class="note">Depremler yükleniyor…</p></div>
+</div>
+<article><h2>Bu veriler nereden geliyor?</h2><p>Türkiye depremleri <b>AFAD Deprem Dairesi Başkanlığı</b>'nın resmi servisinden, dünya genelindeki depremler ise <b>USGS Earthquake Hazards Program</b>'dan (ABD Jeoloji Araştırmaları Kurumu, kamu malı veri) alınır. Veriler saatte bir güncellenir.</p>
+<p class="note">Bu sayfa yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir. Deprem tahmini, kesin tehlike öngörüsü veya bilimsel dayanağı olmayan risk uyarısı içermez.</p></article>
+<section class="faq"><h2>Sıkça Sorulan Sorular</h2><details><summary>Bu sayfadaki depremler ne kadar günceldir?</summary><p>Türkiye verisi AFAD'ın resmi servisinden, dünya verisi USGS'ten saatte bir güncellenir.</p></details><details><summary>Bu sayfa deprem tahmini yapıyor mu?</summary><p>Hayır. Yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir.</p></details></section>
+</div>'''
+
+scripts_tr = '''<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="/deprem-takip/app.js"></script>'''
+
+write_page("deprem-takip/index.html", head_tr, header_html("tr", "/en/earthquake-tracker/"), body_tr, footer_html("tr", "/en/earthquake-tracker/"), scripts_tr)
+
+# ---------- 1b. Earthquake Tracker (EN) ----------
+head_en = head_html(
+    "Earthquake Tracker – Recent Earthquakes in Türkiye and Worldwide",
+    "See recent, measured earthquakes in Türkiye and worldwide from official AFAD and USGS data — magnitude, depth, location and time.",
+    "https://kolayivar.github.io/en/earthquake-tracker/",
+    [("en", "https://kolayivar.github.io/en/earthquake-tracker/"), ("tr", "https://kolayivar.github.io/deprem-takip/"), ("x-default", "https://kolayivar.github.io/en/earthquake-tracker/")],
+    "en", breadcrumb="Earthquake Tracker")
+head_en = head_en.replace("</head>", '''<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Earthquake Tracker","url":"https://kolayivar.github.io/en/earthquake-tracker/","description":"Track recent earthquakes with AFAD and USGS data.","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How current is this earthquake data?","acceptedAnswer":{"@type":"Answer","text":"Türkiye data comes from AFAD's official service, world data from USGS, both updated hourly. The last update time is shown on the page."}},{"@type":"Question","name":"Does this page predict earthquakes?","acceptedAnswer":{"@type":"Answer","text":"No. This page only shows measured, already-occurred earthquakes; it does not predict earthquakes or provide scientific hazard assessments."}}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kolayivar.github.io/en/"},{"@type":"ListItem","position":2,"name":"Earthquake Tracker","item":"https://kolayivar.github.io/en/earthquake-tracker/"}]}</script>\n</head>''')
+
+body_en = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">🌍 Disaster &amp; Earthquake</span><h1>Earthquake Tracker</h1><p>See recent, <b>measured</b> earthquakes in Türkiye and worldwide from official AFAD and USGS data. This page is not an earthquake prediction.</p></div></section>
+<div class="box" id="eq-summary"><p class="note">Loading…</p></div>
+<div class="box">
+<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:12px">
+<label>Minimum magnitude <select id="eq-minmag"><option value="0">All</option><option value="2">2.0+</option><option value="3" selected>3.0+</option><option value="4">4.0+</option><option value="5">5.0+</option></select></label>
+<input id="eq-search" type="text" placeholder="Search province/place (e.g. Istanbul)" style="flex:1;min-width:180px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card-soft);color:var(--text)">
+</div>
+<div id="eq-map" style="height:360px;border-radius:14px;overflow:hidden;margin-bottom:14px"></div>
+<div id="eq-list"><p class="note">Loading earthquakes…</p></div>
+</div>
+<article><h2>Where does this data come from?</h2><p>Earthquakes in Türkiye come from <b>AFAD</b> (Turkish Disaster and Emergency Management Presidency)'s official service; worldwide earthquakes come from the <b>USGS Earthquake Hazards Program</b> (U.S. Geological Survey, public-domain data). Data refreshes hourly.</p>
+<p class="note">This page only shows measured, already-occurred earthquakes. It does not predict earthquakes or provide scientific hazard assessments.</p></article>
+<section class="faq"><h2>Frequently Asked Questions</h2><details><summary>How current is this earthquake data?</summary><p>Türkiye data comes from AFAD, world data from USGS, both updated hourly.</p></details><details><summary>Does this page predict earthquakes?</summary><p>No. It only shows measured, already-occurred earthquakes.</p></details></section>
+</div>'''
+
+scripts_en = '''<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="/deprem-takip/app.en.js"></script>'''
+
+write_page("en/earthquake-tracker/index.html", head_en, header_html("en", "/deprem-takip/"), body_en, footer_html("en", "/deprem-takip/"), scripts_en)
+
+print("Deprem sayfaları (TR+EN) yazıldı.")

@@ -1,0 +1,83 @@
+(function(){
+  var LANG = 'tr';
+  var el = {
+    summary: document.getElementById('eq-summary'),
+    list: document.getElementById('eq-list'),
+    map: document.getElementById('eq-map'),
+    minmag: document.getElementById('eq-minmag'),
+    search: document.getElementById('eq-search')
+  };
+  var DATA = null, leafletMap = null, markers = [];
+
+  function fmtTime(t) {
+    try {
+      var d = new Date(t.replace(' ', 'T') + (t.indexOf('Z') === -1 && t.indexOf('+') === -1 ? 'Z' : ''));
+      return d.toLocaleString(LANG === 'tr' ? 'tr-TR' : 'en-US', {dateStyle:'medium', timeStyle:'short'});
+    } catch(e) { return t; }
+  }
+
+  function renderSummary(d) {
+    if (!d) { el.summary.innerHTML = '<p class="note">Veri şu anda güncellenemiyor. Lütfen daha sonra tekrar deneyin.</p>'; return; }
+    var up = fmtTime(d.updated_utc);
+    el.summary.innerHTML =
+      '<div class="row" style="gap:18px;flex-wrap:wrap">' +
+      '<div><b>Son 24 saat (TR)</b><br>' + (d.summary_tr_24h.count) + ' deprem, en büyük ' + (d.summary_tr_24h.max_mag ?? '—') + '</div>' +
+      '<div><b>Son 7 gün (TR)</b><br>' + (d.summary_tr_7d.count) + ' deprem, en büyük ' + (d.summary_tr_7d.max_mag ?? '—') + '</div>' +
+      '<div><b>Son 24 saat (Dünya, 4.0+)</b><br>' + (d.summary_world_24h.count) + ' deprem, en büyük ' + (d.summary_world_24h.max_mag ?? '—') + '</div>' +
+      '</div><p class="note">Güncelleme: ' + up + ' · Kaynak: <a href="' + d.source_tr.url + '" target="_blank" rel="noopener">' + d.source_tr.name + '</a> ve <a href="' + d.source_world.url + '" target="_blank" rel="noopener">' + d.source_world.name + '</a></p>';
+  }
+
+  function matches(ev, minmag, q) {
+    if ((ev.mag || 0) < minmag) return false;
+    if (!q) return true;
+    var hay = ((ev.place || '') + ' ' + (ev.province || '') + ' ' + (ev.district || '')).toLowerCase();
+    return hay.indexOf(q.toLowerCase()) !== -1;
+  }
+
+  function renderList() {
+    if (!DATA) return;
+    var minmag = parseFloat(el.minmag.value || '0');
+    var q = el.search.value.trim();
+    var all = (DATA.turkiye || []).concat(DATA.dunya || []);
+    var filtered = all.filter(function(ev){ return matches(ev, minmag, q); }).slice(0, 150);
+    if (!filtered.length) { el.list.innerHTML = '<p class="note">Bu filtreye uyan deprem bulunamadı.</p>'; return; }
+    var html = '<table class="data-table"><thead><tr><th>Zaman</th><th>Yer</th><th>Büyüklük</th><th>Derinlik</th></tr></thead><tbody>';
+    filtered.forEach(function(ev){
+      html += '<tr><td>' + fmtTime(ev.time_utc) + '</td><td>' + (ev.place || '—') + '</td><td><b>' + (ev.mag != null ? ev.mag.toFixed(1) : '—') + '</b></td><td>' + (ev.depth_km != null ? ev.depth_km + ' km' : '—') + '</td></tr>';
+    });
+    html += '</tbody></table>';
+    el.list.innerHTML = html;
+    renderMap(filtered);
+  }
+
+  function renderMap(events) {
+    if (typeof L === 'undefined') return;
+    if (!leafletMap) {
+      leafletMap = L.map(el.map).setView([39.0, 35.0], 5);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap katkıda bulunanlar', maxZoom: 12
+      }).addTo(leafletMap);
+    }
+    markers.forEach(function(m){ leafletMap.removeLayer(m); });
+    markers = [];
+    events.forEach(function(ev){
+      if (ev.lat == null || ev.lon == null) return;
+      var r = Math.max(4, (ev.mag || 1) * 3);
+      var c = (ev.mag || 0) >= 5 ? '#ff4d4f' : (ev.mag || 0) >= 4 ? '#ff9f43' : '#ffd43b';
+      var m = L.circleMarker([ev.lat, ev.lon], {radius: r, color: c, fillColor: c, fillOpacity: 0.6}).addTo(leafletMap);
+      m.bindPopup('<b>' + (ev.place || '—') + '</b><br>M' + (ev.mag != null ? ev.mag.toFixed(1) : '—') + ' · ' + fmtTime(ev.time_utc));
+      markers.push(m);
+    });
+  }
+
+  function load() {
+    fetch('/data/earthquakes.json', {cache: 'no-store'})
+      .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+      .then(function(d){ DATA = d; renderSummary(d); renderList(); })
+      .catch(function(){ renderSummary(null); el.list.innerHTML = '<p class="note">Veri şu anda yüklenemiyor.</p>'; });
+  }
+
+  el.minmag.addEventListener('change', renderList);
+  el.search.addEventListener('input', function(){ clearTimeout(window.__eqT); window.__eqT = setTimeout(renderList, 250); });
+  load();
+})();
