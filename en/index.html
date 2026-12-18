@@ -72,7 +72,37 @@
 <a class="today-data-card fx" href="/en/exchange-rate/"><div class="tdc-head"><span class="tdc-ic">💱</span><b>Exchange Rate</b></div><div id="home-fx-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all rates →</span></a>
 <a class="today-data-card weather" href="/en/weather/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Weather</b></div><div class="tdc-body"><p class="note">Search your city, see hourly and 5-day forecast.</p></div><span class="tdc-link">Go to weather →</span></a>
 <a class="today-data-card games" href="/en/free-games/"><div class="tdc-head"><span class="tdc-ic">🎮</span><b>Free Games</b></div><div class="tdc-body"><p class="note">Free games and the biggest discounts on Steam, GOG and Epic Games.</p></div><span class="tdc-link">See deals →</span></a>
+<a class="today-data-card eq" href="/en/earthquake-tracker/"><div class="tdc-head"><span class="tdc-ic">🌍</span><b>Earthquake Tracker</b></div><div id="home-eq-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all earthquakes →</span></a>
+<a class="today-data-card news" href="/en/world-news/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>World News</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See the agenda →</span></a>
+<a class="today-data-card space" href="/en/space-weather/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Space Weather</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See details →</span></a>
 </div>
+<script>
+(function(){
+  function safeLoad(url, el, render){
+    fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ el.innerHTML = render(d); })
+      .catch(function(){ el.innerHTML = '<p class="note">Data is temporarily unavailable.</p>'; });
+  }
+  var eqEl = document.getElementById('home-eq-mini');
+  if (eqEl) safeLoad('/data/earthquakes.json', eqEl, function(d){
+    var last = (d.dunya||[])[0];
+    if (!last) return '<p class="note">No data found.</p>';
+    return '<p><b>M' + last.mag.toFixed(1) + '</b> — ' + (last.place||'—') + '</p><p class="note">Last 24h: ' + d.summary_world_24h.count + ' earthquakes</p>';
+  });
+  var newsEl = document.getElementById('home-news-mini');
+  if (newsEl) safeLoad('/data/news.json', newsEl, function(d){
+    var w = (d.categories && d.categories.dunya && d.categories.dunya.articles) || [];
+    if (!w.length) return '<p class="note">No data found.</p>';
+    return '<p>' + w[0].title.slice(0,70) + '…</p>';
+  });
+  var swEl = document.getElementById('home-sw-mini');
+  if (swEl) safeLoad('/data/space_weather.json', swEl, function(d){
+    var kp = d.kp_latest ? d.kp_latest.kp : null;
+    if (kp == null) return '<p class="note">No data found.</p>';
+    return '<p><b>Kp ' + kp.toFixed(1) + '</b></p><p class="note">' + (d.alerts && d.alerts.length ? d.alerts.length + ' active alert(s)' : 'Quiet') + '</p>';
+  });
+})();
+</script>
 <section class="sec-head"><div><span class="sec-eyebrow">Categories</span><h2>Tools by need</h2></div></section>
 <div class="cat-band fin"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">💰</div><div><h3>Finance &amp; Money</h3><span>8 tool(s)</span></div></div><a class="see-all" href="/en/finance-and-money/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/vat-calculator/"><span class="mt-ic fin">🧾</span>VAT Calculator</a><a class="mini-tool" href="/en/loan-calculator/"><span class="mt-ic fin">🏦</span>Loan Calculator</a><a class="mini-tool" href="/en/compound-interest-calculator/"><span class="mt-ic fin">💹</span>Compound Interest Calculator</a><a class="mini-tool" href="/en/raise-calculator/"><span class="mt-ic fin">📈</span>Raise Calculator</a></div></div><div class="cat-band calc"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🧮</div><div><h3>Calculators</h3><span>12 tool(s)</span></div></div><a class="see-all" href="/en/calculators/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/bmi-calculator/"><span class="mt-ic calc">⚖️</span>BMI Calculator</a><a class="mini-tool" href="/en/pregnancy-due-date-calculator/"><span class="mt-ic calc">🤰</span>Pregnancy Due Date Calculator</a><a class="mini-tool" href="/en/calorie-calculator/"><span class="mt-ic calc">🔥</span>Calorie Calculator</a><a class="mini-tool" href="/en/ideal-weight-calculator/"><span class="mt-ic calc">🎯</span>Ideal Weight Calculator</a></div></div><div class="cat-band edu"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎓</div><div><h3>Education &amp; Exams</h3><span>2 tool(s)</span></div></div><a class="see-all" href="/en/education-and-exams/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/gpa-calculator/"><span class="mt-ic edu">🏅</span>GPA Calculator</a><a class="mini-tool" href="/en/final-grade-calculator/"><span class="mt-ic edu">✍️</span>Final Grade Calculator</a></div></div><div class="cat-band pdf"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">📄</div><div><h3>PDF &amp; File Tools</h3><span>7 tool(s)</span></div></div><a class="see-all" href="/en/pdf-and-file-tools/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/merge-pdf/"><span class="mt-ic pdf">📎</span>Merge PDF</a><a class="mini-tool" href="/en/split-pdf/"><span class="mt-ic pdf">✂️</span>Split PDF</a><a class="mini-tool" href="/en/rotate-pdf/"><span class="mt-ic pdf">🔄</span>Rotate PDF</a><a class="mini-tool" href="/en/jpg-to-pdf/"><span class="mt-ic pdf">🖼️</span>JPG to PDF</a></div></div><div class="cat-band game"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎮</div><div><h3>Games &amp; Entertainment</h3><span>2 tool(s)</span></div></div><a class="see-all" href="/en/games-and-entertainment/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/zodiac-sign-calculator/"><span class="mt-ic game">♈</span>Zodiac Sign Calculator</a><a class="mini-tool" href="/en/free-games/"><span class="mt-ic game">🎮</span>Free Games</a></div></div><div class="cat-band life"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">☀️</div><div><h3>Daily Life</h3><span>1 tool(s)</span></div></div><a class="see-all" href="/en/daily-life/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/weather/"><span class="mt-ic life">⛅</span>Weather</a></div></div><div class="cat-band tech"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🔐</div><div><h3>Tech &amp; Text Tools</h3><span>3 tool(s)</span></div></div><a class="see-all" href="/en/tech-and-text-tools/">See all →</a></div><div class="cat-tools"><a class="mini-tool" href="/en/word-counter/"><span class="mt-ic tech">🔤</span>Word Counter</a><a class="mini-tool" href="/en/case-converter/"><span class="mt-ic tech">🔠</span>Case Converter</a><a class="mini-tool" href="/en/password-generator/"><span class="mt-ic tech">🔐</span>Password Generator</a></div></div>
 </div>

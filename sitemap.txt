@@ -132,3 +132,17 @@ https://kolayivar.github.io/kullanim-kosullari/
 https://kolayivar.github.io/en/terms-of-use/
 https://kolayivar.github.io/altin-fiyatlari/
 https://kolayivar.github.io/en/gold-prices/
+https://kolayivar.github.io/deprem-takip/
+https://kolayivar.github.io/en/earthquake-tracker/
+https://kolayivar.github.io/dunya-gundemi/
+https://kolayivar.github.io/en/world-news/
+https://kolayivar.github.io/uzay-havasi/
+https://kolayivar.github.io/en/space-weather/
+https://kolayivar.github.io/afet-ve-deprem/
+https://kolayivar.github.io/en/disaster-and-earthquake/
+https://kolayivar.github.io/dunya-gundemi-kategori/
+https://kolayivar.github.io/en/world-news-category/
+https://kolayivar.github.io/uzay-ve-bilim/
+https://kolayivar.github.io/en/space-and-science/
+https://kolayivar.github.io/cevre-ve-hava-kalitesi/
+https://kolayivar.github.io/en/environment-and-air-quality/

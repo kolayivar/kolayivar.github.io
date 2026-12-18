@@ -75,7 +75,37 @@
 <a class="today-data-card fx" href="/doviz-kuru/"><div class="tdc-head"><span class="tdc-ic">💱</span><b>Döviz Kuru</b></div><div id="home-fx-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm kurları gör →</span></a>
 <a class="today-data-card weather" href="/hava-durumu/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Hava Durumu</b></div><div class="tdc-body"><p class="note">Şehrini ara, saatlik ve 5 günlük tahmini gör.</p></div><span class="tdc-link">Hava durumuna git →</span></a>
 <a class="today-data-card games" href="/ucretsiz-oyunlar/"><div class="tdc-head"><span class="tdc-ic">🎮</span><b>Ücretsiz Oyunlar</b></div><div class="tdc-body"><p class="note">Steam, GOG ve Epic Games'teki ücretsiz oyun ve indirimler.</p></div><span class="tdc-link">Fırsatları gör →</span></a>
+<a class="today-data-card eq" href="/deprem-takip/"><div class="tdc-head"><span class="tdc-ic">🌍</span><b>Deprem Takip Merkezi</b></div><div id="home-eq-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm depremleri gör →</span></a>
+<a class="today-data-card news" href="/dunya-gundemi/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>Dünya Gündemi</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Gündemi gör →</span></a>
+<a class="today-data-card space" href="/uzay-havasi/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Uzay Havası</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Detayları gör →</span></a>
 </div>
+<script>
+(function(){
+  function safeLoad(url, el, render){
+    fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){ el.innerHTML = render(d); })
+      .catch(function(){ el.innerHTML = '<p class="note">Veri şu anda güncellenemiyor.</p>'; });
+  }
+  var eqEl = document.getElementById('home-eq-mini');
+  if (eqEl) safeLoad('/data/earthquakes.json', eqEl, function(d){
+    var last = (d.turkiye||[])[0];
+    if (!last) return '<p class="note">Veri bulunamadı.</p>';
+    return '<p><b>M' + last.mag.toFixed(1) + '</b> — ' + (last.place||'—') + '</p><p class="note">Son 24s: ' + d.summary_tr_24h.count + ' deprem</p>';
+  });
+  var newsEl = document.getElementById('home-news-mini');
+  if (newsEl) safeLoad('/data/news.json', newsEl, function(d){
+    var tr = (d.categories && d.categories.turkiye && d.categories.turkiye.articles) || [];
+    if (!tr.length) return '<p class="note">Veri bulunamadı.</p>';
+    return '<p>' + tr[0].title.slice(0,70) + '…</p>';
+  });
+  var swEl = document.getElementById('home-sw-mini');
+  if (swEl) safeLoad('/data/space_weather.json', swEl, function(d){
+    var kp = d.kp_latest ? d.kp_latest.kp : null;
+    if (kp == null) return '<p class="note">Veri bulunamadı.</p>';
+    return '<p><b>Kp ' + kp.toFixed(1) + '</b></p><p class="note">' + (d.alerts && d.alerts.length ? d.alerts.length + ' aktif uyarı' : 'Sakin') + '</p>';
+  });
+})();
+</script>
 <section class="sec-head"><div><span class="sec-eyebrow">Hızlı erişim</span><h2>En çok kullanılan araçlar</h2></div></section>
 <div class="popular-row"><a class="pop-card" href="/brutten-nete-maas-hesaplama/"><span class="ic">💰</span>Brütten Nete Maaş Hesaplama 2026</a><a class="pop-card" href="/kdv-hesaplama/"><span class="ic">🧾</span>KDV Hesaplama</a><a class="pop-card" href="/kredi-hesaplama/"><span class="ic">🏦</span>Kredi Hesaplama</a><a class="pop-card" href="/yks-puan-hesaplama/"><span class="ic">🚀</span>YKS Puan Hesaplama (TYT – AYT Tahmini)</a><a class="pop-card" href="/pdf-birlestirme/"><span class="ic">📎</span>PDF Birleştirme</a><a class="pop-card" href="/vucut-kitle-indeksi-hesaplama/"><span class="ic">⚖️</span>Vücut Kitle İndeksi Hesaplama</a><a class="pop-card" href="/yas-hesaplama/"><span class="ic">🎂</span>Yaş Hesaplama</a><a class="pop-card" href="/kidem-tazminati-hesaplama/"><span class="ic">💼</span>Kıdem Tazminatı Hesaplama</a></div>
 <section class="sec-head"><div><span class="sec-eyebrow">Kategoriler</span><h2>İhtiyacına göre araçlar</h2></div></section>
