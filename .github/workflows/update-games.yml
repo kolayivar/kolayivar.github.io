@@ -35,6 +35,7 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/games.json data/_stores_cache.json 2>/dev/null || true
           git commit -m "chore: oyun fırsatları verisi güncellendi (CheapShark API)"
+          git pull --rebase origin main
           git push
 
       # update-fx.yml ile aynı desen: başarısızlıkta tekil, açık bir GitHub

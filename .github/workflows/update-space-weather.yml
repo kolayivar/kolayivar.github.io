@@ -30,6 +30,7 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add data/space_weather.json
             git commit -m "chore: uzay havası verisi güncellendi (NOAA)"
+            git pull --rebase origin main
             git push
           else
             echo "Değişiklik yok."
