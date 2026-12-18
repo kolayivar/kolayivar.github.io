@@ -124,6 +124,7 @@ def main():
         "rate_date": str(rate_date_raw),
         "items": items,
         "attribution_html": '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">Kaynak: Darphane (MIT lisanslı açık veri projesi)</a>',
+        "attribution_html_en": '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">Source: Darphane (MIT-licensed open data project)</a>',
         "note_tr": "Bu veri Darphane adlı açık kaynak, MIT lisanslı bir projeden alınmaktadır; resmî bir kurumun piyasa fiyatı değildir ve yatırım tavsiyesi niteliği taşımaz.",
         "note_en": "This data comes from Darphane, an open-source, MIT-licensed project; it is not an official institution's market price and does not constitute investment advice.",
     }

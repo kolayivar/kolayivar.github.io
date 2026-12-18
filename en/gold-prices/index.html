@@ -142,7 +142,7 @@
     }).join('');
     const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
     const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
-    const attribution = d.attribution_html || '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">Source: Darphane (MIT)</a>';
+    const attribution = d.attribution_html_en || d.attribution_html || '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">Source: Darphane (MIT)</a>';
     el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Data date: ${d.rate_date || '—'}${checkedHtml} · ${attribution}</p><p class="note">${d.note_en || ''}</p>${staleHtml}`;
   }
   function showError() {
