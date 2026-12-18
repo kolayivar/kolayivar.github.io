@@ -403,3 +403,52 @@ footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:
 .tdc-link{position:relative;z-index:1;font-size:12.5px;font-weight:700;color:var(--cc,var(--brand1))}
 @media (max-width:860px){.today-data-grid{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:520px){.today-data-grid{grid-template-columns:1fr}}
+
+/* =========================================================================
+   ARAÇ TİPİNE ÖZGÜ GÖRSEL DİL (2. Aşama tasarım projesi)
+   75 araç ortak .thead/.ic/.fields bileşenlerini paylaşır; bu kurallar her
+   .cat-X sarmalayıcısına göre (zaten her araç sayfasında mevcut) banner
+   dokusunu ve ikon biçimini farklılaştırır. Hesaplama/form/sonuç mantığına
+   dokunulmaz — yalnızca .thead ve .ic'nin görünümü değişir.
+   ========================================================================= */
+
+/* Finans: ince yatay "defter çizgisi" dokusu — güven veren, düzenli his */
+.cat-finance .thead:after{background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 28px);mask-image:linear-gradient(#000,transparent)}
+.cat-finance .thead .ic{border-radius:13px}
+
+/* Sağlık: ikon dairesel, yumuşak iç parıltı — sıcak ve kişisel his */
+.cat-health .thead:after{background-image:radial-gradient(rgba(255,255,255,.09) 1.5px,transparent 1.5px);background-size:26px 26px;mask-image:radial-gradient(60% 60% at 25% 35%,#000,transparent)}
+.cat-health .thead .ic{border-radius:50%}
+
+/* Tarih & Zaman / Ölçü-Dönüştürme (math,date): sade milimetrik ızgara — pratik/işlevsel his */
+.cat-math .thead:after,.cat-date .thead:after{background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:16px 16px}
+.cat-math .thead,.cat-date .thead{padding:26px 0 70px}
+
+/* Metin ve Yazı Araçları: minimal, geniş aralıklı noktalar — sakin/odak his */
+.cat-text .thead:after{background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1px);background-size:34px 34px}
+.cat-text .thead .ic{border-radius:10px;font-family:"SFMono-Regular",Consolas,monospace}
+
+/* PDF ve Dosya Araçları: diyagonal kağıt/dosya dokusu — belge hissi */
+.cat-pdf .thead:after{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.055) 0 2px,transparent 2px 18px)}
+.cat-pdf .thead .ic{border-radius:9px 9px 9px 2px}
+
+/* Eğitim ve Sınav: geniş noktalı akademik doku + biraz daha ferah banner */
+.cat-edu .thead:after{background-image:radial-gradient(rgba(255,255,255,.085) 1.5px,transparent 1.5px);background-size:30px 30px}
+.cat-edu .thead{padding:28px 0 76px}
+
+@media (max-width:700px){.cat-math .thead,.cat-date .thead,.cat-edu .thead{padding:24px 0 60px}}
+
+/* =========================================================================
+   TEK ARAÇLI VERİ MERKEZİ KATEGORİLERİ (Afet ve Deprem / Çevre ve Hava
+   Kalitesi / Dünya Gündemi / Uzay ve Bilim): bu 4 kategoride tek bir "araç"
+   (canlı takip sayfası) olduğundan, çoklu-araç kategorileriyle aynı
+   sekme+kart-ızgarası düzenini tekrarlamak anlamsız ve boş görünüyordu.
+   Tek sekmeyi gizle, tek kartı tam genişlikte öne çıkan bir CTA'ya çevir. */
+.cat-hero.eq+.subcat-tabs,.cat-hero.air+.subcat-tabs,.cat-hero.news+.subcat-tabs,.cat-hero.space+.subcat-tabs{display:none}
+.subcat-block.eq .tool-grid,.subcat-block.air .tool-grid,.subcat-block.news .tool-grid,.subcat-block.space .tool-grid{grid-template-columns:1fr}
+.subcat-block.eq .tool-card,.subcat-block.air .tool-card,.subcat-block.news .tool-card,.subcat-block.space .tool-card{display:grid;grid-template-columns:56px 1fr auto;grid-template-rows:auto auto;align-items:center;column-gap:18px;padding:26px 28px;background:linear-gradient(120deg,color-mix(in srgb,var(--cc,var(--brand1)) 14%,var(--card)),var(--card) 70%)}
+.subcat-block.eq .tool-card .tc-ic,.subcat-block.air .tool-card .tc-ic,.subcat-block.news .tool-card .tc-ic,.subcat-block.space .tool-card .tc-ic{grid-row:1/3;grid-column:1;width:56px;height:56px;font-size:24px;margin-bottom:0}
+.subcat-block.eq .tool-card b,.subcat-block.air .tool-card b,.subcat-block.news .tool-card b,.subcat-block.space .tool-card b{grid-row:1;grid-column:2;font-size:17px;margin-bottom:0;align-self:end}
+.subcat-block.eq .tool-card p,.subcat-block.air .tool-card p,.subcat-block.news .tool-card p,.subcat-block.space .tool-card p{grid-row:2;grid-column:2;align-self:start}
+.subcat-block.eq .tool-card::before,.subcat-block.air .tool-card::before,.subcat-block.news .tool-card::before,.subcat-block.space .tool-card::before{content:"Canlı veriyi aç →";grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;color:var(--cc,var(--brand1));white-space:nowrap;background:none;width:auto;height:auto;border-radius:0}
+@media (max-width:600px){.subcat-block.eq .tool-card,.subcat-block.air .tool-card,.subcat-block.news .tool-card,.subcat-block.space .tool-card{grid-template-columns:56px 1fr;grid-template-rows:auto auto auto}.subcat-block.eq .tool-card .tc-ic,.subcat-block.air .tool-card .tc-ic,.subcat-block.news .tool-card .tc-ic,.subcat-block.space .tool-card .tc-ic{grid-row:1/3}.subcat-block.eq .tool-card::before,.subcat-block.air .tool-card::before,.subcat-block.news .tool-card::before,.subcat-block.space .tool-card::before{grid-row:3;grid-column:1/-1;margin-top:10px}}
