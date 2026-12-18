@@ -64,7 +64,7 @@ CATS = [
     ("turkiye", "Türkiye", ["sourcecountry:TU"]),
     ("dunya", "Dünya", ["sourcelang:eng"]),
     ("teknoloji", "Teknoloji", ["technology"]),
-    ("ekonomi", "Ekonomi", ["(economic OR financial)", "economy", "business news"]),
+    ("ekonomi", "Ekonomi", ["(economic OR financial)", "economy", "business news", "stock market", "inflation"]),
     ("bilim", "Bilim", ["(scientific OR research)", "science", "space research"]),
     ("cevre", "Çevre", ["(climate OR environment)"]),
     ("saglik", "Sağlık", ["health"]),
