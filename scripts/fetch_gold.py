@@ -1,360 +1,287 @@
 #!/usr/bin/env python3
-"""TCMB EVDS 3 -> data/gold.json
+"""Mehis Kuyumculuk fiyat API -> data/gold.json
 
-Status: self-discovering. TCMB EVDS requires a personal, free API key
-(registration at evds3.tcmb.gov.tr -> Profile -> API Key). Per the
-project's own rule, Claude must not register an account or generate a
-key on the user's behalf, so this script no-ops (never fails the
-workflow, never writes fake data) until the user supplies TCMB_API_KEY
-as a GitHub Actions secret.
+Kolayı Var'ın altın fiyatları sayfaları (TR: /altin-fiyatlari/, EN:
+/en/gold-prices/) ve ana sayfadaki "Bugün" veri şeridi bu dosyayı okur.
 
-API base (verified 2026-12-18 against TCMB's own current EVDS 3 guide,
-evds3.tcmb.gov.tr/igmevdsms-dis/documents/showDocument?docId=8):
-  https://evds3.tcmb.gov.tr/igmevdsms-dis/
-The older evds2.tcmb.gov.tr/service/evds/... address now 302-redirects
-to the EVDS3 website's own front end (not the API) and is no longer
-used anywhere in this script.
+TCMB EVDS'in gram altın için AYRI bir alış/satış serisi yayınlamadığı
+(yalnızca tek taraflı bir "satış fiyatı" referansı olduğu, bkz. bie_mkaltytl)
+2026-12-18'de doğrulanmış bir gerçekti. Bu yüzden altın verisi artık
+TCMB EVDS yerine Mehis Kuyumculuk'un kendi fiyat tahtası API'sinden
+(https://mehis.com.tr/fiyat-api) alınır — kullanım şartları ücretsiz ve
+ticari kullanıma izin veriyor (bkz. https://mehis.com.tr/fiyat-api/sartlar).
 
-Authentication (per the same EVDS 3 guide): the "key" parameter must be
-sent as an HTTP request header, not as a URL query parameter — a
-missing or wrong key returns 403 Forbidden. This script sends it as the
-`key` header on every single request (categories, datagroups,
-serieList, and the data-fetch call) and never appends it to a URL. A
-custom redirect handler also refuses to follow any redirect to a host
-other than evds3.tcmb.gov.tr, so the key can never be sent to a
-different domain even if a redirect occurs.
+Önemli: bu, TÜRKİYE GENELİNİN veya resmî bir piyasa ortalamasının fiyatı
+DEĞİLDİR — tek bir kuyumcunun (Mehis Kuyumculuk) kendi fiyat tahtasıdır.
+Sayfalarda bu açıkça belirtilir ve kaynağa tıklanabilir bir atıf linki
+(şartların zorunlu kıldığı gibi) eklenir.
 
-Why "self-discovering" instead of a hardcoded series code: EVDS's own
-metadata endpoints require the key too, so no series code could be
-verified without one. Earlier research found a `bie_mkbral` datagroup
-("Istanbul Gold Exchange (TRY-USD)(Archive)") but its own name marks it
-archived/discontinued, so hardcoding it risked silently shipping stale
-or wrong data forever. Instead, every run:
-  1. Lists all EVDS datagroups (datagroups/mode=0).
-  2. Finds non-archived datagroups whose name mentions gold ("ALTIN"/
-     "GOLD"), preferring ones that don't say "ARŞİV"/"ARCHIVE".
-  3. Lists the series inside each candidate datagroup (/serieList).
-  4. Looks for a gram-gold TL pair: one series name containing "GRAM"
-     + ("ALIŞ"/"BUYING"), one containing "GRAM" + ("SATIŞ"/"SELLING").
-  5. Only if exactly one confident buy/sell pair is found does it fetch
-     real values and write gold.json. Otherwise it prints full
-     diagnostics (every candidate it saw, no secrets) to the Actions
-     log and exits 0 without touching any existing file — so a
-     renamed/replaced series shows up in the log instead of producing
-     wrong numbers.
+Güvenlik:
+  - API anahtarı yalnızca `X-Mehis-Anahtar` HTTP header'ı ile gönderilir,
+    asla URL'ye eklenmez.
+  - Hiçbir log satırı anahtarı, tam URL'yi veya API yanıtının tamamını
+    içermez (yalnızca HTTP durum kodu + içerik türü + güvenli kısa özet).
+  - Yönlendirmeler yalnızca api.mehis.com.tr üzerinde kalırsa izlenir;
+    başka bir domaine giden bir yönlendirme reddedilir (anahtar sızmaz).
 
-Logging safety: no log line in this script ever includes the API key or
-a full request URL (query strings can look like they carry secrets even
-when they don't, and TCMB could change that). Errors are logged by a
-short, fixed endpoint label only (see ENDPOINT_LABELS).
+Kalemler: API'nin gerçekten listelediği ürün kodları kullanılır
+(/v1/kalemler ile doğrulanır); olmayan bir ürün asla uydurulmaz. Bir kod
+API'nin kalem listesinde yoksa o kalem sessizce atlanır ve teşhis
+bilgisine (loglara) yazılır.
 
-License basis (verified 2026-12-16, evds3.tcmb.gov.tr "EVDS Kullanım
-Şartları", docId=18): commercial use is explicitly permitted provided
-the source is credited; this site is free so no resale concern applies.
+Önbellekleme/limit: Mehis CDN'i fiyatları 20 saniye önbelleğe alıyor ve
+bizden de en az 20 saniye önbellekleme bekliyor; bu script günde 2 kez
+(cron) çalıştığı için limitin (dakikada 10 istek) çok altındadır.
 
-Downstream (gold.json) also derives çeyrek/yarım/tam/ata altın values
-from the gram (has altın, ~995/1000 fine) price using the standard,
-publicly documented weight/fineness figures for each coin. These are
-clearly marked as *calculated estimates* based on gold content, not a
-scraped market quote or a real jeweler price, since TCMB does not
-publish official prices for these physical coins (only the free jewelry
-market does, and no verified-license source for that was found).
-
-Testing note: this script's discovery/fetch logic cannot be exercised
-end-to-end without a real TCMB_API_KEY, which this environment does not
-have and which Claude must never request, generate or store. What *is*
-tested without a key (see the repo's commit history for the actual
-commands run): the script's syntax, and that it no-ops safely (prints a
-message, writes nothing, exits 0) when TCMB_API_KEY is absent. The
-discovery logic, the header-based auth, and the real series lookup are
-exercised for the first time only once TCMB_API_KEY is added as a
-GitHub Actions secret and the "Altın verisi güncelle" workflow runs —
-that first real run's Actions log is the real validation.
+API başarısız olursa veya 503 "fiyatlar_durduruldu" dönerse hiçbir veri
+yazılmaz / eski veri olduğu gibi bırakılır — asla sahte veya bayat veri
+"güncel" gibi sunulmaz.
 """
-import os, sys, json, time, datetime, urllib.request, urllib.error
+import os
+import sys
+import json
+import time
+import datetime
+import urllib.request
+import urllib.error
 from urllib.parse import urlsplit
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "gold.json")
-BASE = "https://evds3.tcmb.gov.tr/igmevdsms-dis"
-ALLOWED_HOST = urlsplit(BASE).hostname  # evds3.tcmb.gov.tr — redirects elsewhere are refused
+BASE = "https://api.mehis.com.tr"
+ALLOWED_HOST = urlsplit(BASE).hostname  # api.mehis.com.tr — başka domaine giden yönlendirme reddedilir
 MAX_ATTEMPTS = 3
+RETRY_DELAY_SECONDS = 5
+
+# Kolayı Var'ın kart adları -> Mehis'in gerçek kalem kodları (doküman ve
+# /v1/kalemler ile doğrulanmıştır, bkz. docId yok ama https://mehis.com.tr/fiyat-api.md).
+# "gram" burada 22 ayar işlenmiş gram altını, "kulce" ise 24 ayar (has) külçe
+# altını temsil eder — ikisi farklı ürünlerdir, birbirine karıştırılmaz.
+WANTED_ITEMS = {
+    "gram": "islenmis-gram22",
+    "kulce": "kulce-kulce-1",
+    "bilezik22": "islenmis-bilezik22",
+    "ceyrek": "zyeni-ceyrek",
+    "yarim": "zyeni-yarim",
+    "tam": "zyeni-tam",
+    "ata": "zyeni-ata",
+    "gremse": "zyeni-gremse",
+}
+
+LABELS_TR = {
+    "gram": "Gram Altın (22 Ayar)", "kulce": "Külçe Altın (24 Ayar)",
+    "bilezik22": "22 Ayar Bilezik", "ceyrek": "Çeyrek Altın",
+    "yarim": "Yarım Altın", "tam": "Tam Altın", "ata": "Ata Altın",
+    "gremse": "Gremse Altın",
+}
+LABELS_EN = {
+    "gram": "Gram Gold (22K)", "kulce": "Bullion Gold (24K)",
+    "bilezik22": "22K Bracelet Gold", "ceyrek": "Quarter Gold Coin",
+    "yarim": "Half Gold Coin", "tam": "Full Gold Coin", "ata": "Ata Gold Coin",
+    "gremse": "Gremse Gold Coin",
+}
+
+ENDPOINT_LABELS = {
+    "kalemler": "kalemler (ürün listesi)",
+    "fiyatlar": "fiyatlar (anlık fiyatlar)",
+}
 
 
 class _SameHostRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Follows a redirect only if it stays on ALLOWED_HOST. This stops the
-    API key's header from ever reaching a different domain, even if EVDS
-    (or a network layer in front of it) ever issues a redirect."""
+    """Yalnızca ALLOWED_HOST'a giden bir yönlendirmeyi izler. Böylece
+    anahtarın HTTP header'ı, bir yönlendirme olsa bile başka bir domaine
+    asla gönderilmez."""
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         if urlsplit(newurl).hostname != ALLOWED_HOST:
             raise urllib.error.URLError(
-                f"refused to follow redirect to a different host (HTTP {code})"
+                f"farklı bir host'a yönlendirme reddedildi (HTTP {code})"
             )
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
 _OPENER = urllib.request.build_opener(_SameHostRedirectHandler)
-RETRY_DELAY_SECONDS = 3
-
-# Short, fixed labels used only in logs — never the real URL or key.
-ENDPOINT_LABELS = {
-    "datagroups": "datagroups (categories listing)",
-    "serieList": "serieList (series listing for a datagroup)",
-    "series": "series (data fetch)",
-}
-
-# Physical gold coin specs (publicly documented, industry-standard figures).
-# weight_g = nominal weight in grams; fineness = gold purity (parts of 1000).
-COINS = {
-    "ceyrek":  {"weight_g": 1.75, "fineness": 916, "label_tr": "Çeyrek Altın", "label_en": "Quarter Gold Coin"},
-    "yarim":   {"weight_g": 3.50, "fineness": 916, "label_tr": "Yarım Altın",  "label_en": "Half Gold Coin"},
-    "tam":     {"weight_g": 7.00, "fineness": 916, "label_tr": "Tam Altın",    "label_en": "Full Gold Coin"},
-    "ata":     {"weight_g": 7.20, "fineness": 916, "label_tr": "Ata Altın (Cumhuriyet)", "label_en": "Ata/Republic Gold Coin"},
-}
-GRAM_FINENESS = 995  # "gram altın" (has altın) traded fineness, parts of 1000
-OUNCE_GRAMS = 31.1034768
 
 
-def http_get_json(path_and_query, api_key, label):
-    """GET an EVDS endpoint, sending the API key as the `key` HTTP header
-    (never as a URL parameter — see module docstring). `path_and_query`
-    must NOT contain the key. `label` is a short fixed string used only
-    in log lines, so the real URL is never printed."""
-    url = f"{BASE}/{path_and_query}"
-    req = urllib.request.Request(
-        url,
-        headers={
-            "User-Agent": "kolayivar.github.io-gold-bot/1.0",
-            "key": api_key,
-        },
-    )
-    def safe_snippet(raw_text):
-        """First 200 chars of a response body for diagnosis. The body comes
-        from TCMB's server, not from us, so it cannot contain our secret —
-        but as a belt-and-braces check, redact the key's own value if it
-        somehow appears verbatim (e.g. echoed back by a misconfigured proxy)."""
-        snippet = raw_text[:200].replace("\n", " ").replace("\r", " ")
-        if api_key and api_key in snippet:
-            snippet = snippet.replace(api_key, "[REDACTED]")
-        return snippet
+def safe_snippet(raw_text, api_key=None):
+    """Teşhis için yanıtın ilk 200 karakteri. Yanıt Mehis'in sunucusundan
+    geldiği için normalde anahtarımızı içermez; yine de bir önlem olarak
+    anahtar değeri varsa redakte edilir."""
+    snippet = raw_text[:200].replace("\n", " ").replace("\r", " ")
+    if api_key and api_key in snippet:
+        snippet = snippet.replace(api_key, "[REDACTED]")
+    return snippet
+
+
+def http_get_json(path, api_key, label, retry_on_429=True):
+    """GET https://api.mehis.com.tr{path}. Anahtar varsa header ile gönderilir.
+    Hiçbir log satırı anahtarı, tam URL'yi veya yanıtın tamamını içermez."""
+    url = BASE + path
+    headers = {"Accept": "application/json"}
+    if api_key:
+        headers["X-Mehis-Anahtar"] = api_key
+    req = urllib.request.Request(url, headers=headers, method="GET")
 
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
         try:
-            with _OPENER.open(req, timeout=25) as r:
+            with _OPENER.open(req, timeout=20) as r:
                 status = r.status
-                content_type = r.headers.get("Content-Type", "?")
+                content_type = r.headers.get("Content-Type", "")
                 body = r.read().decode("utf-8", errors="replace")
-                try:
-                    return json.loads(body)
-                except json.JSONDecodeError:
-                    last_err = f"HTTP {status} but non-JSON body (content-type: {content_type})"
-                    print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {last_err}. "
-                          f"First 200 chars of body: {safe_snippet(body)!r}", file=sys.stderr)
-        except urllib.error.HTTPError as e:
-            # 403 with a header-based key almost always means the key itself
-            # is invalid/revoked, not a wrong endpoint — say so without
-            # printing the key or URL. Include a short safe snippet of the
-            # error body when present, since TCMB sometimes explains the
-            # rejection reason there.
-            body_snippet = ""
             try:
-                body_snippet = safe_snippet(e.read().decode("utf-8", errors="replace"))
+                return json.loads(body)
+            except json.JSONDecodeError:
+                print(f"fetch_gold: HTTP {status} but non-JSON body for {label} "
+                      f"(content-type: {content_type}). Snippet: {safe_snippet(body, api_key)!r}",
+                      file=sys.stderr)
+                return None
+        except urllib.error.HTTPError as e:
+            body = ""
+            try:
+                body = e.read().decode("utf-8", errors="replace")
             except Exception:
                 pass
+            err_code = None
+            try:
+                err_code = json.loads(body).get("hata", {}).get("kod")
+            except Exception:
+                pass
+            retry_after = e.headers.get("Retry-After") if e.headers else None
+            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: "
+                  f"HTTP {e.code} ({err_code or 'kod yok'})"
+                  + (f", Retry-After: {retry_after}s" if retry_after else ""), file=sys.stderr)
+            if e.code == 503 and err_code == "fiyatlar_durduruldu":
+                # Mehis fiyatları kasıtlı olarak durdurmuş: eski veriyi asla
+                # "güncel" gibi göstermemeliyiz. Hemen vazgeç.
+                return {"_paused": True, "retry_after": retry_after}
+            if e.code == 429 and retry_on_429 and attempt < MAX_ATTEMPTS:
+                wait = int(retry_after) if retry_after and retry_after.isdigit() else RETRY_DELAY_SECONDS
+                time.sleep(min(wait, 60))
+                continue
+            if e.code in (401, 403):
+                # Anahtar sorunu: tekrar denemenin anlamı yok.
+                return None
             last_err = f"HTTP {e.code}"
-            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: HTTP {e.code}"
-                  + (" (likely an invalid/revoked API key)" if e.code == 403 else "")
-                  + (f". Body: {body_snippet!r}" if body_snippet else ""), file=sys.stderr)
         except (TimeoutError, urllib.error.URLError) as e:
-            # The exception message/reason here is connection-level info
-            # (DNS failure, connection refused, TLS error, our own redirect
-            # refusal) — it never contains the API key or request URL.
-            reason = getattr(e, "reason", None) or str(e) or "no further detail"
+            reason = getattr(e, "reason", None) or str(e) or "detay yok"
             last_err = f"{type(e).__name__}: {reason}"
-            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {type(e).__name__}: {reason}", file=sys.stderr)
+            print(f"fetch_gold: attempt {attempt}/{MAX_ATTEMPTS} failed for {label}: {last_err}", file=sys.stderr)
         if attempt < MAX_ATTEMPTS:
             time.sleep(RETRY_DELAY_SECONDS)
     print(f"fetch_gold: all attempts failed for {label}: {last_err}", file=sys.stderr)
     return None
 
 
-def norm(s):
-    """Turkish-aware uppercase fold for keyword matching."""
-    if not s:
-        return ""
-    return (s.replace("İ", "I").replace("ı", "i").replace("ş", "s").replace("Ş", "S")
-             .replace("ğ", "g").replace("Ğ", "G").replace("ç", "c").replace("Ç", "C")
-             .replace("ö", "o").replace("Ö", "O").replace("ü", "u").replace("Ü", "U")
-             .upper())
+def main():
+    api_key = os.environ.get("MEHIS_API_KEY")
+    if not api_key:
+        print("fetch_gold: MEHIS_API_KEY tanımlı değil — hatasız çıkılıyor. "
+              "Mevcut veri (varsa) olduğu gibi bırakılır. Hiçbir istek yapılmaz, "
+              "anahtar hiçbir yerde loglanmaz.")
+        return 0
 
+    # 1) Gerçek ürün listesini doğrula (anahtar gerektirmez). Olmayan bir
+    # kodu asla kullanmamak için her WANTED_ITEMS kodunun gerçekten var
+    # olduğunu burada teyit ediyoruz.
+    kalemler = http_get_json("/v1/kalemler", None, ENDPOINT_LABELS["kalemler"])
+    if not kalemler:
+        print("fetch_gold: /v1/kalemler alınamadı — veri yazılmadan çıkılıyor.", file=sys.stderr)
+        return 0
+    kalem_list = kalemler.get("kalemler") if isinstance(kalemler, dict) else kalemler
+    if not isinstance(kalem_list, list):
+        print("fetch_gold: /v1/kalemler beklenmeyen biçimde — veri yazılmadan çıkılıyor.", file=sys.stderr)
+        return 0
+    real_codes = {k.get("kod") for k in kalem_list if isinstance(k, dict)}
 
-def discover_gram_series(api_key):
-    """Returns (buy_code, sell_code, debug_info) or (None, None, debug_info).
-    debug_info never contains the API key."""
-    groups = http_get_json("datagroups/mode=0&type=json", api_key, ENDPOINT_LABELS["datagroups"])
-    if not groups:
-        return None, None, {"error": "datagroups fetch failed"}
-    group_list = groups if isinstance(groups, list) else groups.get("items", groups)
-    if not isinstance(group_list, list):
-        return None, None, {"error": "unexpected datagroups shape", "raw_type": str(type(groups))}
+    active_items = {}
+    for key, code in WANTED_ITEMS.items():
+        if code in real_codes:
+            active_items[key] = code
+        else:
+            print(f"fetch_gold: uyarı — beklenen kalem kodu '{code}' ({key}) "
+                  f"Mehis'in güncel /v1/kalemler listesinde bulunamadı; bu kalem atlanıyor.",
+                  file=sys.stderr)
+    if not active_items:
+        print("fetch_gold: hiçbir beklenen kalem bulunamadı — veri yazılmadan çıkılıyor.", file=sys.stderr)
+        return 0
 
-    candidates = []
-    for g in group_list:
-        name = norm(g.get("DATAGROUP_NAME") or g.get("DATAGROUP_NAME_ENG") or "")
-        if "ALTIN" in name or "GOLD" in name:
-            candidates.append(g)
-
-    if not candidates:
-        return None, None, {"error": "no gold-related datagroup found", "total_groups_seen": len(group_list)}
-
-    # Prefer non-archived candidates first; never pick an archived one silently.
-    def is_archived(g):
-        name = norm(g.get("DATAGROUP_NAME") or "") + " " + norm(g.get("DATAGROUP_NAME_ENG") or "")
-        return "ARSIV" in name or "ARCHIVE" in name
-    candidates.sort(key=is_archived)
-
-    debug = {"candidate_datagroups": [
-        {"code": g.get("DATAGROUP_CODE"), "name_tr": g.get("DATAGROUP_NAME"), "name_en": g.get("DATAGROUP_NAME_ENG"),
-         "archived": is_archived(g)}
-        for g in candidates
-    ]}
-
-    for g in candidates:
-        code = g.get("DATAGROUP_CODE")
-        if not code or is_archived(g):
-            continue  # never use an archived datagroup, even as a fallback
-        series = http_get_json(f"serieList/type=json&code={code}", api_key, ENDPOINT_LABELS["serieList"])
-        if not series:
-            continue
-        series_list = series if isinstance(series, list) else series.get("items", series)
-        if not isinstance(series_list, list):
-            continue
-        if series_list and "sample_series_keys" not in debug:
-            # One-off diagnostic: EVDS 3's serieList field names may differ
-            # from the older EVDS 2 ones this script was written against.
-            # Field *names* only (no values) — safe to log, no secrets.
-            debug["sample_series_keys"] = sorted(series_list[0].keys())
-            debug["sample_series_item"] = series_list[0]
-        buy_candidates, sell_candidates = [], []
-        for s in series_list:
-            sname = norm(s.get("SERIE_NAME") or "") + " " + norm(s.get("SERIE_NAME_ENG") or "")
-            scode = s.get("SERIE_CODE")
-            if not scode or "GRAM" not in sname:
-                continue
-            if "ALIS" in sname or "BUYING" in sname or "BUY" in sname:
-                buy_candidates.append((scode, s.get("SERIE_NAME")))
-            elif "SATIS" in sname or "SELLING" in sname or "SELL" in sname:
-                sell_candidates.append((scode, s.get("SERIE_NAME")))
-        entry = {"code": code, "buy_found": buy_candidates, "sell_found": sell_candidates}
-        if not buy_candidates and not sell_candidates:
-            # One-off diagnostic: show the actual series names (public TCMB
-            # metadata, no secrets) so a keyword-matching mismatch can be
-            # seen directly instead of guessed at.
-            entry["all_series_names_tr"] = [s.get("SERIE_NAME") for s in series_list][:40]
-        debug.setdefault("datagroups_checked", []).append(entry)
-        if len(buy_candidates) == 1 and len(sell_candidates) == 1:
-            return buy_candidates[0][0], sell_candidates[0][0], debug
-
-    return None, None, debug
-
-
-def fetch_latest_values(buy_code, sell_code, api_key):
-    end = datetime.date.today()
-    start = end - datetime.timedelta(days=10)  # small window; we only need the latest non-null day
-    path = (f"series={buy_code}-{sell_code}"
-            f"&startDate={start.strftime('%d-%m-%Y')}&endDate={end.strftime('%d-%m-%Y')}"
-            f"&type=json")
-    data = http_get_json(path, api_key, ENDPOINT_LABELS["series"])
+    # 2) Gerçek fiyatları çek.
+    codes_param = ",".join(active_items.values())
+    data = http_get_json(f"/v1/fiyatlar?kalemler={codes_param}", api_key, ENDPOINT_LABELS["fiyatlar"])
     if not data:
-        return None
-    items = data.get("items") if isinstance(data, dict) else data
-    if not items:
-        return None
-    buy_key = buy_code.replace(".", "_")
-    sell_key = sell_code.replace(".", "_")
-    for row in reversed(items):  # most recent first
+        print("fetch_gold: /v1/fiyatlar alınamadı (anahtar sorunu veya ağ hatası olabilir) "
+              "— veri yazılmadan çıkılıyor. Bu bir no-op'tur, başarı değildir.", file=sys.stderr)
+        return 0
+    if data.get("_paused"):
+        print("fetch_gold: Mehis fiyatları şu anda durdurulmuş (fiyatlar_durduruldu) "
+              "— eski veri yazılmadan/değiştirilmeden çıkılıyor.", file=sys.stderr)
+        return 0
+
+    kalem_rows = data.get("kalemler")
+    if not isinstance(kalem_rows, list) or not kalem_rows:
+        print("fetch_gold: /v1/fiyatlar yanıtında 'kalemler' listesi bulunamadı — "
+              "veri yazılmadan çıkılıyor.", file=sys.stderr)
+        return 0
+
+    by_code = {row.get("kod"): row for row in kalem_rows if isinstance(row, dict)}
+
+    items_out = {}
+    for key, code in active_items.items():
+        row = by_code.get(code)
+        if not row:
+            continue
         try:
-            buy_val = float(row.get(buy_key))
-            sell_val = float(row.get(sell_key))
+            buy = float(row.get("alis"))
+            sell = float(row.get("satis"))
         except (TypeError, ValueError):
             continue
-        if buy_val > 0 and sell_val > 0:
-            return {"date": row.get("Tarih"), "buy": buy_val, "sell": sell_val}
-    return None
-
-
-def compute_coins(gram_buy, gram_sell):
-    out = {}
-    for key, spec in COINS.items():
-        factor = spec["weight_g"] * (spec["fineness"] / GRAM_FINENESS)
-        out[key] = {
-            "buy": round(gram_buy * factor, 2),
-            "sell": round(gram_sell * factor, 2),
-            "label_tr": spec["label_tr"],
-            "label_en": spec["label_en"],
-            "weight_g": spec["weight_g"],
-            "fineness": spec["fineness"],
-            "estimated": True,  # never a real jeweler quote — see notes in gold.json
+        if buy <= 0 or sell <= 0:
+            continue
+        items_out[key] = {
+            "buy": buy, "sell": sell,
+            "unit": row.get("birim"),
+            "mehis_code": code,
+            "mehis_name": row.get("ad"),
+            "change_pct_24h": row.get("degisimYuzde"),
+            "label_tr": LABELS_TR.get(key, key),
+            "label_en": LABELS_EN.get(key, key),
         }
-    return out
 
+    if not items_out:
+        print("fetch_gold: /v1/fiyatlar hiçbir geçerli (pozitif) alış/satış fiyatı "
+              "döndürmedi — veri yazılmadan çıkılıyor.", file=sys.stderr)
+        return 0
 
-def main():
-    api_key = os.environ.get("TCMB_API_KEY")
-    if not api_key:
-        print("fetch_gold: TCMB_API_KEY not set — skipping without error. "
-              "Existing data (if any) is left untouched. No request is made "
-              "and no key is ever logged.", file=sys.stderr)
-        return
-
-    buy_code, sell_code, debug = discover_gram_series(api_key)
-    print("fetch_gold: discovery result (no secrets included):",
-          json.dumps(debug, ensure_ascii=False, indent=2), file=sys.stderr)
-    if not buy_code or not sell_code:
-        print("fetch_gold: could not confidently identify a current, non-archived gram-gold "
-              "TL buy/sell series pair. See the discovery diagnostics above. "
-              "Exiting without writing any data (no fabrication).", file=sys.stderr)
-        return
-
-    latest = fetch_latest_values(buy_code, sell_code, api_key)
-    if not latest:
-        print(f"fetch_gold: found series {buy_code}/{sell_code} but could not fetch a valid recent value. "
-              "Exiting without writing any data.", file=sys.stderr)
-        return
-
-    gram_buy, gram_sell = latest["buy"], latest["sell"]
-    ons_buy = round(gram_buy * OUNCE_GRAMS * (GRAM_FINENESS / 1000), 2)
-    ons_sell = round(gram_sell * OUNCE_GRAMS * (GRAM_FINENESS / 1000), 2)
+    kaynak = data.get("kaynak") or {}
+    guncelleme = data.get("guncelleme") or datetime.datetime.now(datetime.timezone.utc).isoformat()
 
     payload = {
-        "updated_utc": datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "rate_date": latest["date"],
-        "source_name": "TCMB EVDS",
-        "source_name_en": "CBRT EVDS",
-        "source_url": "https://evds3.tcmb.gov.tr/",
-        "series_used": {"buy": buy_code, "sell": sell_code},
-        "note_tr": "Gram altın TCMB EVDS resmi verisidir ve anlık değildir (günlük güncellenir). Çeyrek/yarım/tam/ata altın değerleri TCMB tarafından yayımlanmaz; bu değerler gram altın fiyatından, madeni paraların standart ağırlık ve ayar bilgisi kullanılarak hesaplanmış tahmini değerlerdir — gerçek kuyumcu satış fiyatı işçilik farkı nedeniyle biraz daha yüksek olabilir.",
-        "note_en": "Gram gold is TCMB EVDS official data and is not real-time (updated daily). TCMB does not publish quarter/half/full/ata coin prices; those figures here are calculated estimates derived from the gram gold price using each coin's standard weight and fineness — real jeweler prices may run a little higher due to a workmanship premium.",
-        "gram_tl": {"buy": gram_buy, "sell": gram_sell},
-        "ons_tl": {"buy": ons_buy, "sell": ons_sell},
-        "coins_tl_estimated": compute_coins(gram_buy, gram_sell),
+        "updated_utc": guncelleme,
+        "rate_date": guncelleme,
+        "source_name": kaynak.get("ad") or "Mehis Kuyumculuk",
+        "source_name_en": "Mehis Kuyumculuk",
+        "source_url": kaynak.get("url") or "https://mehis.com.tr/fiyatlar",
+        "attribution_html": kaynak.get("atifHtml")
+            or '<a href="https://mehis.com.tr/fiyatlar" rel="nofollow">Kaynak: Mehis Kuyumculuk</a>',
+        "is_single_jeweler_board": True,
+        "note_tr": "Bu fiyatlar Türkiye genelinin veya resmî bir piyasa ortalamasının değil, "
+                   "tek bir kuyumcunun (Mehis Kuyumculuk) kendi fiyat tahtasıdır. "
+                   "Yatırım tavsiyesi değildir.",
+        "note_en": "These prices are a single jeweler's (Mehis Kuyumculuk) own price board, "
+                   "not a nationwide or official market average for Türkiye. Not investment advice.",
+        # Geriye dönük uyumluluk: eski sayfalar/kartlar gram_tl.buy/sell okur.
+        "gram_tl": {"buy": items_out["gram"]["buy"], "sell": items_out["gram"]["sell"]}
+            if "gram" in items_out else None,
+        "items": items_out,
     }
-
-    old = None
-    if os.path.exists(OUT):
-        try:
-            old = json.load(open(OUT, encoding="utf-8"))
-        except Exception:
-            old = None
-    if old and old.get("gram_tl") == payload["gram_tl"] and old.get("rate_date") == payload["rate_date"]:
-        print("fetch_gold: no change since last run, skipping write.", file=sys.stderr)
-        return
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    print(f"fetch_gold: wrote {OUT} (gram {gram_buy}/{gram_sell} TL, {latest['date']})", file=sys.stderr)
+        f.write("\n")
+    print(f"fetch_gold: {len(items_out)} kalem için gerçek fiyat yazıldı -> {OUT} "
+          f"(kalemler: {', '.join(items_out.keys())})")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

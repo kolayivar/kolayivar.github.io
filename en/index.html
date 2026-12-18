@@ -80,7 +80,7 @@
   if (goldEl) {
     fetch('/data/gold.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
       if (!d || !d.gram_tl) throw 0;
-      goldEl.innerHTML = `<div class="fx-row"><b>Gram Gold</b> <span class="fx-name">Buy: <b>${fmt(d.gram_tl.buy)} TRY</b> · Sell: <b>${fmt(d.gram_tl.sell)} TRY</b></span></div><p class="note">Source: ${d.source_name_en || d.source_name || 'TCMB EVDS'} · not real-time</p>`;
+      goldEl.innerHTML = `<div class="fx-row"><b>Gram Gold</b> <span class="fx-name">Buy: <b>${fmt(d.gram_tl.buy)} TRY</b> · Sell: <b>${fmt(d.gram_tl.sell)} TRY</b></span></div><p class="note">Source: ${d.source_name_en || d.source_name || 'Mehis Kuyumculuk'} (single jeweler's price board)</p>`;
     }).catch(() => {
       goldEl.innerHTML = '<p class="note">Data not found. Gold prices will be added soon.</p>';
     });

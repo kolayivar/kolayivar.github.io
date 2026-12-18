@@ -89,7 +89,7 @@
   if (goldEl) {
     fetch('/data/gold.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
       if (!d || !d.gram_tl) throw 0;
-      goldEl.innerHTML = `<div class="fx-row"><b>Gram Altın</b> <span class="fx-name">Alış: <b>${fmt(d.gram_tl.buy)} TL</b> · Satış: <b>${fmt(d.gram_tl.sell)} TL</b></span></div><p class="note">Kaynak: ${d.source_name || 'TCMB EVDS'} · anlık değil</p>`;
+      goldEl.innerHTML = `<div class="fx-row"><b>Gram Altın</b> <span class="fx-name">Alış: <b>${fmt(d.gram_tl.buy)} TL</b> · Satış: <b>${fmt(d.gram_tl.sell)} TL</b></span></div><p class="note">Kaynak: ${d.source_name || 'Mehis Kuyumculuk'} (tek kuyumcu fiyat tahtası)</p>`;
     }).catch(() => {
       goldEl.innerHTML = '<p class="note">Veri bulunamadı. Altın fiyatları yakında eklenecek.</p>';
     });

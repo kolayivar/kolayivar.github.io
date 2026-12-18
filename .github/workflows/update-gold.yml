@@ -1,14 +1,13 @@
-name: Altın verisi güncelle (TCMB EVDS) [ANAHTAR BEKLİYOR]
+name: Altın verisi güncelle (Mehis Kuyumculuk)
 
-# Bu workflow kasıtlı olarak güvenli bir no-op'tur: TCMB_API_KEY secret'ı
-# tanımlanana kadar scripts/fetch_gold.py hiçbir şey yazmadan, hata
-# vermeden çıkar. Anahtar eklenince scripts/fetch_gold.py EVDS'nin kendi
-# kategori/seri listeleme uçlarını kullanarak güncel "gram altın alış/
-# satış (TL)" seri kodunu OTOMATİK bulur (sabit kodlanmış bir seri kodu
-# yoktur, bu yüzden seri adı değişse/kaldırılsa bile sessizce yanlış
-# veri yazmaz) — bu workflow'da ayrıca bir değişiklik gerekmeyecek.
-# Seri bulunamazsa çalışma kaydının (Actions log) loglarında tam
-# teşhis bilgisi (taranan veri grupları/seriler) görünür.
+# TCMB EVDS, gram altın için ayrı bir alış/satış serisi yayınlamıyor
+# (yalnızca tek taraflı bir "satış fiyatı" referansı var — bkz.
+# scripts/fetch_gold.py'nin başındaki not). Bu yüzden altın verisi
+# artık Mehis Kuyumculuk'un ücretsiz, ticari kullanıma açık fiyat
+# API'sinden (https://mehis.com.tr/fiyat-api) alınıyor.
+#
+# MEHIS_API_KEY secret'ı tanımlanana kadar bu güvenli bir no-op'tur:
+# scripts/fetch_gold.py hiçbir şey yazmadan, hata vermeden çıkar.
 
 on:
   schedule:
@@ -30,9 +29,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Fetch TCMB gold data
+      - name: Fetch Mehis gold data
         env:
-          TCMB_API_KEY: ${{ secrets.TCMB_API_KEY }}
+          MEHIS_API_KEY: ${{ secrets.MEHIS_API_KEY }}
         run: python3 scripts/fetch_gold.py
 
       - name: Commit if changed
@@ -44,12 +43,9 @@ jobs:
           git config user.name "kolayivar-gold-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/gold.json
-          git commit -m "chore: altın verisi güncellendi (TCMB EVDS)"
+          git commit -m "chore: altın verisi güncellendi (Mehis Kuyumculuk)"
           git push
 
-      # Modül aktif hale geldiğinde (TCMB_API_KEY eklendiğinde) olası
-      # başarısızlıklar için aynı bildirim deseni — şimdiden hazır,
-      # anahtar eklendiğinde ekstra iş gerekmez.
       - name: Hata durumunda bildirim oluştur
         if: failure()
         env:
@@ -57,7 +53,7 @@ jobs:
         run: |
           EXISTING=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Altın verisi güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
           RUN_URL="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          BODY=$(printf 'Altın verisi güncelleme iş akışı başarısız oldu (%s).\n\nÇalışma kaydı: %s\n\nOlası nedenler: TCMB EVDS API erişilemezliği, ağ zaman aşımı, geçersiz SERIES kodu veya script hatası.\n\nBu issue otomatik olarak kapanmaz; sorunu kontrol edip kapatabilirsiniz.' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$RUN_URL")
+          BODY=$(printf 'Altın verisi güncelleme iş akışı başarısız oldu (%s).\n\nÇalışma kaydı: %s\n\nOlası nedenler: Mehis API erişilemezliği, ağ zaman aşımı, geçersiz/askıya alınmış anahtar veya script hatası.\n\nBu issue otomatik olarak kapanmaz; sorunu kontrol edip kapatabilirsiniz.' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$RUN_URL")
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
           else
