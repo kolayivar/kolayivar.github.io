@@ -245,9 +245,13 @@ def discover_gram_series(api_key):
                 buy_candidates.append((scode, s.get("SERIE_NAME")))
             elif "SATIS" in sname or "SELLING" in sname or "SELL" in sname:
                 sell_candidates.append((scode, s.get("SERIE_NAME")))
-        debug.setdefault("datagroups_checked", []).append({
-            "code": code, "buy_found": buy_candidates, "sell_found": sell_candidates
-        })
+        entry = {"code": code, "buy_found": buy_candidates, "sell_found": sell_candidates}
+        if not buy_candidates and not sell_candidates:
+            # One-off diagnostic: show the actual series names (public TCMB
+            # metadata, no secrets) so a keyword-matching mismatch can be
+            # seen directly instead of guessed at.
+            entry["all_series_names_tr"] = [s.get("SERIE_NAME") for s in series_list][:40]
+        debug.setdefault("datagroups_checked", []).append(entry)
         if len(buy_candidates) == 1 and len(sell_candidates) == 1:
             return buy_candidates[0][0], sell_candidates[0][0], debug
 
