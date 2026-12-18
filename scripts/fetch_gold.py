@@ -25,14 +25,14 @@ STALE_HOURS = 36
 
 # Darphane kodu -> (site içi anahtar, Türkçe etiket)
 MAP = {
-    "GRAM_ALTIN": ("gram", "Gram Altın"),
-    "GRAM_HAS_ALTIN": ("kulce", "Gram Has Altın (Külçe referansı)"),
-    "22_AYAR_BILEZIK": ("bilezik22", "22 Ayar Bilezik"),
-    "CEYREK_ALTIN": ("ceyrek", "Çeyrek Altın"),
-    "YARIM_ALTIN": ("yarim", "Yarım Altın"),
-    "TAM_ALTIN": ("tam", "Tam Altın"),
-    "ATA_ALTIN": ("ata", "Ata Altın"),
-    "GREMSE_ALTIN": ("gremse", "Gremse Altın"),
+    "GRAM_ALTIN": ("gram", "Gram Altın", "Gram Gold"),
+    "GRAM_HAS_ALTIN": ("kulce", "Gram Has Altın (Külçe referansı)", "Gram Fine Gold (bullion reference)"),
+    "22_AYAR_BILEZIK": ("bilezik22", "22 Ayar Bilezik", "22 Carat Bracelet Gold"),
+    "CEYREK_ALTIN": ("ceyrek", "Çeyrek Altın", "Quarter Gold Coin"),
+    "YARIM_ALTIN": ("yarim", "Yarım Altın", "Half Gold Coin"),
+    "TAM_ALTIN": ("tam", "Tam Altın", "Full Gold Coin"),
+    "ATA_ALTIN": ("ata", "Ata Altın", "Ata Gold Coin"),
+    "GREMSE_ALTIN": ("gremse", "Gremse Altın", "Gremse Gold Coin"),
 }
 
 
@@ -105,7 +105,7 @@ def main():
         return 0
 
     items = {}
-    for code, (key, label_tr) in MAP.items():
+    for code, (key, label_tr, label_en) in MAP.items():
         it = data.get(code)
         if not it:
             continue
@@ -113,7 +113,7 @@ def main():
             buy, sell = float(it["alis"]), float(it["satis"])
         except (KeyError, TypeError, ValueError):
             continue
-        items[key] = {"label_tr": label_tr, "buy": buy, "sell": sell}
+        items[key] = {"label_tr": label_tr, "label_en": label_en, "buy": buy, "sell": sell}
 
     if not items:
         summary("⚠️ Darphane yanıtında beklenen kalemlerden hiçbiri bulunamadı; eski veri korunuyor.")

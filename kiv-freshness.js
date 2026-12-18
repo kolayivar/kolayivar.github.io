@@ -47,5 +47,86 @@
     );
   }
 
-  global.kivFreshness = { staleWarningHtml: staleWarningHtml, hoursSince: hoursSince };
+  /*
+   * Ziyaretçi odaklı yenileme: statik GitHub Pages mimarisinde sunucu
+   * olmadığı için, dış API'leri (GDELT/AFAD/NOAA/Darphane) doğrudan
+   * tarayıcıdan sorgulamak yerine kendi /data/*.json dosyalarımızı
+   * (GitHub Pages CDN üzerinden, ücretsiz ve sınırsız, CORS sorunsuz)
+   * belirli aralıklarla cache atlayarak (cache:'no-store') yeniden
+   * kontrol ederiz. Böylece ziyaretçi sekmeyi açık tutarsa veri
+   * otomatik tazelenir; onlarca ziyaretçi aynı anda olsa bile yalnızca
+   * kendi statik dosyamıza istek gider, dış kaynağa yük binmez.
+   *
+   * url: '/data/X.json' gibi bir yol
+   * onData(data|null, meta): her kontrolde çağrılır. meta = {changed, checkedAt, error}
+   * opts.intervalMs: varsayılan 5 dakika
+   * opts.getVersion(data): karşılaştırma anahtarı (varsayılan updated_utc/rate_date)
+   */
+  function watch(url, onData, opts) {
+    opts = opts || {};
+    var intervalMs = opts.intervalMs || 5 * 60 * 1000;
+    var getVersion =
+      opts.getVersion ||
+      function (d) {
+        return d && (d.updated_utc || d.rate_date || null);
+      };
+    var lastVersion = null;
+    var timer = null;
+
+    function tick() {
+      fetch(url, { cache: "no-store" })
+        .then(function (r) {
+          if (!r.ok) throw new Error("http " + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          var v = getVersion(data);
+          var changed = v !== lastVersion;
+          lastVersion = v;
+          onData(data, { changed: changed, checkedAt: new Date() });
+        })
+        .catch(function () {
+          onData(null, { changed: false, checkedAt: new Date(), error: true });
+        });
+    }
+
+    tick();
+    timer = setInterval(tick, intervalMs);
+
+    // Sekme arka plana alınınca gereksiz isteği durdur, öne dönünce devam et.
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      } else if (!timer) {
+        tick();
+        timer = setInterval(tick, intervalMs);
+      }
+    });
+
+    return {
+      stop: function () {
+        if (timer) clearInterval(timer);
+      },
+    };
+  }
+
+  function checkedLabel(date, lang) {
+    var t;
+    try {
+      t = date.toLocaleTimeString(lang === "en" ? "en-US" : "tr-TR", { hour: "2-digit", minute: "2-digit" });
+    } catch (e) {
+      t = "";
+    }
+    return lang === "en" ? "Last checked: " + t : "Son kontrol: " + t;
+  }
+
+  global.kivFreshness = {
+    staleWarningHtml: staleWarningHtml,
+    hoursSince: hoursSince,
+    watch: watch,
+    checkedLabel: checkedLabel,
+  };
 })(window);

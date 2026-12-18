@@ -126,29 +126,39 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js"></script>
+<script src="/kiv-freshness.js?v=2026-12-19c"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
   const el = document.getElementById('gold-panel');
   const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—');
-  fetch('/data/gold.json', {cache: 'no-store'}).then(r => {
-    if (!r.ok) throw new Error('gold data not found');
-    return r.json();
-  }).then(d => {
+  function render(d, checkedAt) {
     const items = d && d.items;
     if (!d || !items || !Object.keys(items).length) throw new Error('gold data incomplete');
     const order = ['gram', 'kulce', 'bilezik22', 'ceyrek', 'yarim', 'tam', 'ata', 'gremse'];
     const rows = order.filter(k => items[k]).map(k => {
       const it = items[k];
-      return `<div class="fx-row"><b>${it.label_en}</b> <span class="fx-name">Buy: <b>${fmt(it.buy)} TRY</b> · Sell: <b>${fmt(it.sell)} TRY</b></span></div>`;
+      return `<div class="fx-row"><b>${it.label_en || it.label_tr}</b> <span class="fx-name">Buy: <b>${fmt(it.buy)} TRY</b> · Sell: <b>${fmt(it.sell)} TRY</b></span></div>`;
     }).join('');
     const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+    const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
     const attribution = d.attribution_html || '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">Source: Darphane (MIT)</a>';
-    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Data date: ${d.rate_date || '—'} · ${attribution} · one jeweler's price board, not a nationwide average.</p><p class="note">${d.note_en || ''}</p>${staleHtml}`;
-  }).catch(() => {
+    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Data date: ${d.rate_date || '—'}${checkedHtml} · ${attribution}</p><p class="note">${d.note_en || ''}</p>${staleHtml}`;
+  }
+  function showError() {
     el.innerHTML = '<p class="note"><b>Data not found.</b> Gold price data is not currently available (the source connection has not been set up yet, or the data is temporarily unreachable). We do not show a fake or estimated price here. Please check back later.</p>';
-  });
+  }
+  if (window.kivFreshness) {
+    window.kivFreshness.watch('/data/gold.json', (d, m) => {
+      if (m.error) { if (!el.innerHTML) showError(); return; }
+      try { render(d, m.checkedAt); } catch (e) { showError(); }
+    }, { intervalMs: 30 * 60 * 1000, getVersion: d => d && d.rate_date });
+  } else {
+    fetch('/data/gold.json', {cache: 'no-store'}).then(r => {
+      if (!r.ok) throw new Error('gold data not found');
+      return r.json();
+    }).then(d => render(d)).catch(showError);
+  }
 })();
 </script>
 </body>

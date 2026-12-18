@@ -16,15 +16,17 @@
     } catch(e) { return t; }
   }
 
-  function renderSummary(d) {
+  function renderSummary(d, checkedAt) {
     if (!d) { el.summary.innerHTML = '<p class="note">Veri şu anda güncellenemiyor. Lütfen daha sonra tekrar deneyin.</p>'; return; }
     var up = fmtTime(d.updated_utc);
+    var staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 6, 'tr')) || '';
+    var checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
     el.summary.innerHTML =
       '<div class="row" style="gap:18px;flex-wrap:wrap">' +
       '<div><b>Son 24 saat (TR)</b><br>' + (d.summary_tr_24h.count) + ' deprem, en büyük ' + (d.summary_tr_24h.max_mag ?? '—') + '</div>' +
       '<div><b>Son 7 gün (TR)</b><br>' + (d.summary_tr_7d.count) + ' deprem, en büyük ' + (d.summary_tr_7d.max_mag ?? '—') + '</div>' +
       '<div><b>Son 24 saat (Dünya, 4.0+)</b><br>' + (d.summary_world_24h.count) + ' deprem, en büyük ' + (d.summary_world_24h.max_mag ?? '—') + '</div>' +
-      '</div><p class="note">Güncelleme: ' + up + ' · Kaynak: <a href="' + d.source_tr.url + '" target="_blank" rel="noopener">' + d.source_tr.name + '</a> ve <a href="' + d.source_world.url + '" target="_blank" rel="noopener">' + d.source_world.name + '</a></p>';
+      '</div><p class="note">Güncelleme: ' + up + checkedHtml + ' · Kaynak: <a href="' + d.source_tr.url + '" target="_blank" rel="noopener">' + d.source_tr.name + '</a> ve <a href="' + d.source_world.url + '" target="_blank" rel="noopener">' + d.source_world.name + '</a></p>' + staleHtml;
   }
 
   function matches(ev, minmag, q) {
@@ -70,14 +72,18 @@
     });
   }
 
-  function load() {
+  el.minmag.addEventListener('change', renderList);
+  el.search.addEventListener('input', function(){ clearTimeout(window.__eqT); window.__eqT = setTimeout(renderList, 250); });
+
+  if (window.kivFreshness) {
+    window.kivFreshness.watch('/data/earthquakes.json', function(d, meta){
+      if (meta.error) { if (!DATA) { renderSummary(null); el.list.innerHTML = '<p class="note">Veri şu anda yüklenemiyor.</p>'; } return; }
+      DATA = d; renderSummary(d, meta.checkedAt); renderList();
+    }, { intervalMs: 5 * 60 * 1000 });
+  } else {
     fetch('/data/earthquakes.json', {cache: 'no-store'})
       .then(function(r){ if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
       .then(function(d){ DATA = d; renderSummary(d); renderList(); })
       .catch(function(){ renderSummary(null); el.list.innerHTML = '<p class="note">Veri şu anda yüklenemiyor.</p>'; });
   }
-
-  el.minmag.addEventListener('change', renderList);
-  el.search.addEventListener('input', function(){ clearTimeout(window.__eqT); window.__eqT = setTimeout(renderList, 250); });
-  load();
 })();
