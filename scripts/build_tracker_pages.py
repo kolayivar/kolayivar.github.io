@@ -102,4 +102,67 @@ scripts_en = '''<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></
 
 write_page("en/earthquake-tracker/index.html", head_en, header_html("en", "/deprem-takip/"), body_en, footer_html("en", "/deprem-takip/"), scripts_en)
 
+# ---------- 3. Dünya Gündemi ve Haber Radarı ----------
+head_news_tr = head_html(
+    "Dünya Gündemi ve Haber Radarı – Türkiye ve Dünya Gündemi",
+    "GDELT açık veri projesinden Türkiye ve dünya gündemindeki güncel haber başlıklarını, konu yoğunluğunu ve kategorilere göre gündemi takip edin.",
+    "https://kolayivar.github.io/dunya-gundemi/",
+    [("tr", "https://kolayivar.github.io/dunya-gundemi/"), ("en", "https://kolayivar.github.io/en/world-news/"), ("x-default", "https://kolayivar.github.io/dunya-gundemi/")],
+    "tr", breadcrumb="Dünya Gündemi ve Haber Radarı")
+body_news_tr = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">📰 Dünya Gündemi</span><h1>Dünya Gündemi ve Haber Radarı</h1><p>GDELT açık veri projesinden Türkiye ve dünya gündemindeki güncel haber başlıklarını kategorilere göre takip edin. Haber metinleri kopyalanmaz; her başlık orijinal yayıncıya bağlanır.</p></div></section>
+<div id="news-meta" class="box"><p class="note">Yükleniyor…</p></div>
+<div class="row" id="news-tabs" style="gap:8px;flex-wrap:wrap;margin:14px 0"></div>
+<div id="news-list"></div>
+<section class="faq"><h2>Sıkça Sorulan Sorular</h2><details><summary>Haberlerin tam metnini burada okuyabilir miyim?</summary><p>Hayır. Telif haklarına uymak için yalnızca başlık ve kısa bilgiler gösterilir; tam haberi okumak için yayıncının orijinal sayfasına yönlendirilirsiniz.</p></details><details><summary>Bu veriler ne sıklıkla güncellenir?</summary><p>GDELT'ten saatlik olarak güncellenir.</p></details></section>
+</div>'''
+write_page("dunya-gundemi/index.html", head_news_tr, header_html("tr", "/en/world-news/"), body_news_tr, footer_html("tr", "/en/world-news/"),
+           '<script src="/dunya-gundemi/app.js"></script>')
+
+head_news_en = head_html(
+    "World News & Agenda Radar – Türkiye and World Headlines",
+    "Track current Türkiye and world news headlines and topic volume by category, from the open GDELT Project.",
+    "https://kolayivar.github.io/en/world-news/",
+    [("en", "https://kolayivar.github.io/en/world-news/"), ("tr", "https://kolayivar.github.io/dunya-gundemi/"), ("x-default", "https://kolayivar.github.io/en/world-news/")],
+    "en", breadcrumb="World News & Agenda Radar")
+body_news_en = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">📰 World Agenda</span><h1>World News &amp; Agenda Radar</h1><p>Track current Türkiye and world news headlines by category from the open GDELT Project. Article text is never copied; each headline links to the original publisher.</p></div></section>
+<div id="news-meta" class="box"><p class="note">Loading…</p></div>
+<div class="row" id="news-tabs" style="gap:8px;flex-wrap:wrap;margin:14px 0"></div>
+<div id="news-list"></div>
+<section class="faq"><h2>Frequently Asked Questions</h2><details><summary>Can I read the full article here?</summary><p>No. Only the headline and short metadata are shown, out of copyright respect; you're linked to the original publisher to read the full piece.</p></details><details><summary>How often is this updated?</summary><p>Hourly, from GDELT.</p></details></section>
+</div>'''
+write_page("en/world-news/index.html", head_news_en, header_html("en", "/dunya-gundemi/"), body_news_en, footer_html("en", "/dunya-gundemi/"),
+           '<script src="/dunya-gundemi/app.en.js"></script>')
+
+# ---------- 4. Uzay Havası ve Kuzey Işıkları Merkezi ----------
+head_sw_tr = head_html(
+    "Uzay Havası ve Kuzey Işıkları Merkezi – Güncel Kp İndeksi",
+    "NOAA'nın resmi uzay havası verisiyle güncel Kp indeksi, jeomanyetik uyarılar ve kuzey ışığı tahmin haritasını görün.",
+    "https://kolayivar.github.io/uzay-havasi/",
+    [("tr", "https://kolayivar.github.io/uzay-havasi/"), ("en", "https://kolayivar.github.io/en/space-weather/"), ("x-default", "https://kolayivar.github.io/uzay-havasi/")],
+    "tr", breadcrumb="Uzay Havası ve Kuzey Işıkları Merkezi")
+body_sw_tr = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">🌌 Uzay ve Bilim</span><h1>Uzay Havası ve Kuzey Işıkları Merkezi</h1><p>NOAA Uzay Havası Tahmin Merkezi'nin resmi verisiyle güncel Kp indeksi, jeomanyetik durum ve kuzey ışığı tahmin haritasını görün.</p></div></section>
+<div id="sw-box" class="box"><p class="note">Yükleniyor…</p></div>
+<article><h2>Kuzey ışıkları ne zaman görülür?</h2><p>Bu sayfa yalnızca NOAA'nın resmi tahmin haritasını gösterir. Kuzey ışıklarının kesin olarak nerede ve ne zaman görüleceğine dair garanti verilemez; harita olasılık tahminidir.</p></article>
+</div>'''
+write_page("uzay-havasi/index.html", head_sw_tr, header_html("tr", "/en/space-weather/"), body_sw_tr, footer_html("tr", "/en/space-weather/"),
+           '<script src="/uzay-havasi/app.js"></script>')
+
+head_sw_en = head_html(
+    "Space Weather & Aurora Tracker – Current Kp Index",
+    "See the current Kp index, geomagnetic alerts and aurora forecast map from NOAA's official space weather data.",
+    "https://kolayivar.github.io/en/space-weather/",
+    [("en", "https://kolayivar.github.io/en/space-weather/"), ("tr", "https://kolayivar.github.io/uzay-havasi/"), ("x-default", "https://kolayivar.github.io/en/space-weather/")],
+    "en", breadcrumb="Space Weather & Aurora Tracker")
+body_sw_en = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">🌌 Space &amp; Science</span><h1>Space Weather &amp; Aurora Tracker</h1><p>See the current Kp index, geomagnetic status and aurora forecast map from NOAA's official Space Weather Prediction Center data.</p></div></section>
+<div id="sw-box" class="box"><p class="note">Loading…</p></div>
+<article><h2>When will the aurora be visible?</h2><p>This page only shows NOAA's own official forecast map. Exact aurora visibility by place and time cannot be guaranteed; the map is a probability forecast.</p></article>
+</div>'''
+write_page("en/space-weather/index.html", head_sw_en, header_html("en", "/uzay-havasi/"), body_sw_en, footer_html("en", "/uzay-havasi/"),
+           '<script src="/uzay-havasi/app.en.js"></script>')
+
+print("Dünya Gündemi ve Uzay Havası sayfaları yazıldı.")
 print("Deprem sayfaları (TR+EN) yazıldı.")

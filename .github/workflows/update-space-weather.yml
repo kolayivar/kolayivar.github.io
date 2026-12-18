@@ -1,0 +1,52 @@
+name: Uzay Havası verisi güncelle (NOAA)
+
+on:
+  schedule:
+    - cron: "25 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-space-weather
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: NOAA uzay havası verisini çek
+        run: python3 scripts/fetch_space_weather.py
+      - name: Değişiklik varsa commit et
+        run: |
+          if [ -n "$(git status --porcelain -- data/space_weather.json)" ]; then
+            git config user.name "kolayivar-spaceweather-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/space_weather.json
+            git commit -m "chore: uzay havası verisi güncellendi (NOAA)"
+            git push
+          else
+            echo "Değişiklik yok."
+          fi
+      - name: Başarısızlık durumunda issue aç
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "⚠️ Uzay havası verisi güncelleme başarısız oldu";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "automation"
+            });
+            const existing = issues.find(i => i.title === title);
+            const body = `Workflow çalıştırması başarısız oldu: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            if (existing) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ["automation"] });
+            }
