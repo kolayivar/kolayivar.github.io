@@ -229,6 +229,12 @@ def discover_gram_series(api_key):
         series_list = series if isinstance(series, list) else series.get("items", series)
         if not isinstance(series_list, list):
             continue
+        if series_list and "sample_series_keys" not in debug:
+            # One-off diagnostic: EVDS 3's serieList field names may differ
+            # from the older EVDS 2 ones this script was written against.
+            # Field *names* only (no values) — safe to log, no secrets.
+            debug["sample_series_keys"] = sorted(series_list[0].keys())
+            debug["sample_series_item"] = series_list[0]
         buy_candidates, sell_candidates = [], []
         for s in series_list:
             sname = norm(s.get("SERIE_NAME") or "") + " " + norm(s.get("SERIE_NAME_ENG") or "")
