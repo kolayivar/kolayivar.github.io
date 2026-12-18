@@ -1,0 +1,467 @@
+{
+ "updated_utc": "2026-12-18T21:22:35Z",
+ "source": {
+  "name": "GDELT Project",
+  "url": "https://www.gdeltproject.org/"
+ },
+ "categories": {
+  "turkiye": {
+   "label": "Türkiye",
+   "articles": []
+  },
+  "dunya": {
+   "label": "Dünya",
+   "articles": []
+  },
+  "teknoloji": {
+   "label": "Teknoloji",
+   "articles": []
+  },
+  "ekonomi": {
+   "label": "Ekonomi",
+   "articles": []
+  },
+  "bilim": {
+   "label": "Bilim",
+   "articles": []
+  },
+  "cevre": {
+   "label": "Çevre",
+   "articles": []
+  },
+  "saglik": {
+   "label": "Sağlık",
+   "articles": [
+    {
+     "title": "Ank rashifal 18th december 2026 - सभी मूलांक वालों के लिए कैसा रहेगा",
+     "url": "https://www.punjabkesari.in/dharm/news/ank-rashifal-2410125",
+     "domain": "punjabkesari.in",
+     "date": "20261217T100000Z",
+     "lang": "Hindi"
+    },
+    {
+     "title": "Beyond the Numbers : The Real Cost of Public Safety in Kelowna",
+     "url": "https://www.kelownadailycourier.ca/article_ab8fc027-9475-4f10-ad5e-49a1504a5c66.html",
+     "domain": "kelownadailycourier.ca",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Vesni Medenici pozlilo ! Odloženo suđenje - Povezane vesti",
+     "url": "https://naslovi.net/tema/2626397",
+     "domain": "naslovi.net",
+     "date": "20261217T100000Z",
+     "lang": "Serbian"
+    },
+    {
+     "title": "Comunicat de presă - Ambasada Regatului Unit al Marii Britanii și Irlandei de Nord",
+     "url": "https://agerpres.ro/comunicate/2026/12/17/comunicat-de-presa---ambasada-regatului-unit-al-marii-britanii-si-irlandei-de-nord--1623341",
+     "domain": "agerpres.ro",
+     "date": "20261217T100000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "Boys who became friends as heart patients win Christmas card design competition",
+     "url": "https://www.enfieldindependent.co.uk/news/national/26825553.boys-became-friends-heart-patients-win-christmas-card-design-competition/",
+     "domain": "enfieldindependent.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "रक्षा मंत्रालय में अधिकारियों के वित्तीय अधिकार बढ़े , 1 . 25 लाख करोड़ रुपये से अधिक की खरीद का रास्ता साफ",
+     "url": "https://navabharat.com/?p=651582",
+     "domain": "navabharat.com",
+     "date": "20261217T100000Z",
+     "lang": "Hindi"
+    },
+    {
+     "title": "Im a cardiologist – these seven foods may be quietly raising your blood pressure",
+     "url": "https://www.express.co.uk/life-style/health/2274637/blood-pressure-heart-health-food-cardiologist",
+     "domain": "express.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "David Henry Benson - Marshall Independent",
+     "url": "https://www.marshallindependent.com/obituaries/2026/12/david-henry-benson/",
+     "domain": "marshallindependent.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Αντιβιοτικό από το χωράφι Καναδού αγρότη σκοτώνει τα βακτήρια που προκαλούν φυματίωση",
+     "url": "https://www.newsit.gr/kosmos/antiviotiko-apo-to-xorafi-kanadou-agroti-skotonei-ta-vaktiria-pou-prokaloun-fymatiosi/4849740/",
+     "domain": "newsit.gr",
+     "date": "20261217T100000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "貓下去敦北攜手米凱樂 在台第二間啤酒吧12月19日開幕",
+     "url": "https://n.yam.com/Article/20261217672076",
+     "domain": "n.yam.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "넥슨재단 ,  장애아동 방문치료 사업  위해 기부금 3억원 전달",
+     "url": "https://www.ddaily.co.kr:443/page/view/2026121717383986110",
+     "domain": "ddaily.co.kr",
+     "date": "20261217T100000Z",
+     "lang": "Korean"
+    },
+    {
+     "title": "Stiže policijski sat za tinejdžere na Facebooku i Instagramu",
+     "url": "https://www.tportal.hr/tehno/clanak/stize-policijski-sat-za-tinejdzere-na-facebooku-i-instagramu-20261217",
+     "domain": "tportal.hr",
+     "date": "20261217T100000Z",
+     "lang": "Croatian"
+    },
+    {
+     "title": "Imperial Brands rejects £28 . 8bn takeover by Marlboro - maker and Japan Tobacco",
+     "url": "https://www.swindonadvertiser.co.uk/news/national/26825802.imperial-brands-rejects-gbp28-8bn-takeover-marlboro-maker-japan-tobacco/",
+     "domain": "swindonadvertiser.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ukraine : Attacks on Energy Infrastructure Threaten Essential Services",
+     "url": "http://www.philippinetimes.com/news/279508920/ukraine-attacks-on-energy-infrastructure-threaten-essential-services",
+     "domain": "philippinetimes.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Red Cross urges blood donations ahead of holidays",
+     "url": "https://www.paducahsun.com/news/red-cross-urges-blood-donations-ahead-of-holidays/article_03c055b1-fb2f-50dc-9e32-548e9b08d72b.html",
+     "domain": "paducahsun.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Boys who became friends as heart patients win Christmas card design competition",
+     "url": "https://www.eadt.co.uk/news/national/26825553.boys-became-friends-heart-patients-win-christmas-card-design-competition/",
+     "domain": "eadt.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "РСБСП ја започнува новогодишната кампања : Празничната атмосфера да не биде причина за невнимателност и неодговорно возење",
+     "url": "https://www.skopjeinfo.mk/rsbsp-ja-zapochnuva-novogodishnata-kampanja-praznichnata-atmosfera-da-ne-bide-prichina-za",
+     "domain": "skopjeinfo.mk",
+     "date": "20261217T100000Z",
+     "lang": "Macedonian"
+    },
+    {
+     "title": "Thiếu niên 15 tuổi nổi đường ngoằn ngoèo dưới da do ký sinh trùng",
+     "url": "https://vnexpress.net/thieu-nien-15-tuoi-noi-duong-ngoan-ngoeo-duoi-da-do-ky-sinh-trung-5157224.html",
+     "domain": "vnexpress.net",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "2 addictive dishes at Wabi Sabi I want to eat again : Japanese spinach and sesame salad and tofu dan dan noodles",
+     "url": "https://www.hindustantimes.com/lifestyle/food/2-addictive-dishes-at-wabi-sabi-i-want-to-eat-again-japanese-spinach-and-sesame-salad-and-tofu-dan-dan-noodles-101797489074930.html",
+     "domain": "hindustantimes.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ta parfum se je prodajal tudi pri nas , zdaj zdravstveni inšpektorat odsvetuje njegovo uporabo",
+     "url": "https://cosmopolitan.metropolitan.si/moda-in-lepota/odpoklic-toaletne-vode-deceive-self/",
+     "domain": "cosmopolitan.metropolitan.si",
+     "date": "20261217T100000Z",
+     "lang": "Slovenian"
+    },
+    {
+     "title": "El PSOE reclama 26 millones de euros más al Gobierno canario",
+     "url": "https://www.canarias7.es/canarias/lanzarote/psoe-reclama-millones-euros-gobierno-canario-20261217070700-nt.html",
+     "domain": "canarias7.es",
+     "date": "20261217T100000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Dosimetria : Bolsonaro pede ao STF reduo da pena e pode ir ao semiaberto já em 2029",
+     "url": "https://revistaforum.com.br/politica/dosimetria-bolsonaro-reducao-pena-2029/",
+     "domain": "revistaforum.com.br",
+     "date": "20261217T100000Z",
+     "lang": "Portuguese"
+    },
+    {
+     "title": "Empfehlungen allein reichen nicht mehr : Tobias Riedl von Riedl Webmarketing erklärt , ... ",
+     "url": "https://www.presseportal.de/pm/183548/6412158",
+     "domain": "presseportal.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Bắc Ninh dự kiến tinh giản biên chế 234 trường hợp trong năm 2027",
+     "url": "https://thanhtra.com.vn/an-sinh-AFA9C5670/bac-ninh-du-kien-tinh-gian-bien-che-234-truong-hop-trong-nam-2027-91328df8b.html",
+     "domain": "thanhtra.com.vn",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Cakes and bread hit with law change at supermarkets - started on December 13",
+     "url": "https://www.express.co.uk/life-style/food/2274937/cakes-bread-hit-law-change",
+     "domain": "express.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Imperial Brands rejects £28 . 8bn takeover by Marlboro - maker and Japan Tobacco",
+     "url": "https://www.aol.co.uk/articles/imperial-brands-rejects-28-8bn-091930000.html",
+     "domain": "aol.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Đưa thông tin và sinh kế đến từng người dân ở vùng khó",
+     "url": "https://dantri.com.vn/lao-dong-viec-lam/dua-thong-tin-va-sinh-ke-den-tung-nguoi-dan-o-vung-kho-20261217111230990.htm",
+     "domain": "dantri.com.vn",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Rückruf von Kinder - Winterstiefeln : Gesundheits - Risiko durch Ewigkeitschemikalien",
+     "url": "https://www.nordbayern.de/service/produktrueckrufe/gesundheits-risiko-diese-kinder-winterstiefel-sollte-man-nicht-mehr-verwenden-1.15397351",
+     "domain": "nordbayern.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Турэксперт Вечканова : Целый курорт на Мальдивах можно снять за $240 тыс . в сутки",
+     "url": "https://life.ru/p/shezlong-bez-peschinok-arenda-ostrova-i-tselyy-ermitazh-dlya-odnogo-kakie",
+     "domain": "life.ru",
+     "date": "20261217T100000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "  결국 믿을 건 미장 ? 유명한 글로벌 IB들 , 코스피 내년 전망 보수적 [ 투자360 ] ",
+     "url": "https://biz.heraldcorp.com/article/10972862",
+     "domain": "biz.heraldcorp.com",
+     "date": "20261217T100000Z",
+     "lang": "Korean"
+    }
+   ],
+   "count": 30
+  },
+  "spor": {
+   "label": "Spor",
+   "articles": [
+    {
+     "title": "志らく 「 格闘技イベントに参加して隊員が亡くなったと報告を受けたら … 詳しい報告を求める 。 それが普通 」 - スポニチ Sponichi Annex 芸能",
+     "url": "https://www.sponichi.co.jp/entertainment/news/2026/12/17/kiji/20261217s00041000305000c.html",
+     "domain": "sponichi.co.jp",
+     "date": "20261217T100000Z",
+     "lang": "Japanese"
+    },
+    {
+     "title": "David Henry Benson - Marshall Independent",
+     "url": "https://www.marshallindependent.com/obituaries/2026/12/david-henry-benson/",
+     "domain": "marshallindependent.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Tragedie în fotbal : juniorul Davide Grosu a murit într - un accident rutier în Ungaria . Venea în România pentru Crăciun",
+     "url": "https://www.romaniatv.net/davide-grosu-accident-rutier_9982789.html",
+     "domain": "romaniatv.net",
+     "date": "20261217T100000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "Arcom : Martin Ajdari annonce un Livre blanc sur lavenir de la TNT et 13 000 blocages contre le piratage en 2026",
+     "url": "https://www.telesatellite.com/actu/70465-arcom-martin-ajdari-annonce-un-livre-blanc-sur-avenir-de-la.html",
+     "domain": "telesatellite.com",
+     "date": "20261217T100000Z",
+     "lang": "French"
+    },
+    {
+     "title": "Novi izgled Lare Croft izazvao raspravu :  Ovo nije Lara  ",
+     "url": "https://www.index.hr/chill/clanak/novi-izgled-lare-croft-izazvao-raspravu-ovo-nije-lara/2869762.aspx",
+     "domain": "index.hr",
+     "date": "20261217T100000Z",
+     "lang": "Croatian"
+    },
+    {
+     "title": "Trail Blazers vs . Pacers Injury Report – Dec . 17 | FOX SPORTS 550 The ZONE",
+     "url": "https://550thezone.iheart.com/content/2026-12-17-trail-blazers-vs-pacers-injury-report-dec-17/",
+     "domain": "550thezone.iheart.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Audi doppio obiettivo per la Formula 1 2027 | consolidare il centro gruppo e puntare al vertice nel 2028",
+     "url": "https://www.zazoom.it/2026-12-17/audi-doppio-obiettivo-per-la-formula-1-2027-consolidare-il-centro-gruppo-e-puntare-al-vertice-nel-2028/20068362/",
+     "domain": "zazoom.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "國民黨敗選檢討19天 吳欣岱酸 ： 結論是台灣人不知感謝 ？ | 政治 | 三立新聞網 SETN . COM",
+     "url": "https://www.setn.com/news/1957448",
+     "domain": "setn.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "大分市の小中学校 、 来年度から通知表を年２回に ３学期制は維持 、 教員の成績処理事務の時間削減へ - 大分のニュースなら 大分合同新聞プレミアムオンライン Gate",
+     "url": "https://www.oita-press.co.jp/1010000000/2026/12/17/JDC2026121702229",
+     "domain": "oita-press.co.jp",
+     "date": "20261217T100000Z",
+     "lang": "Japanese"
+    },
+    {
+     "title": "Турэксперт Вечканова : Целый курорт на Мальдивах можно снять за $240 тыс . в сутки",
+     "url": "https://life.ru/p/shezlong-bez-peschinok-arenda-ostrova-i-tselyy-ermitazh-dlya-odnogo-kakie",
+     "domain": "life.ru",
+     "date": "20261217T100000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "Chàng trai khiếm thị Hà Tĩnh đỗ 6 trường đại học",
+     "url": "https://eva.vn/tin-tuc/chang-trai-khiem-thi-ha-tinh-do-6-truong-dai-hoc-c73a692517.html",
+     "domain": "eva.vn",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Proteinshake gesund ? Top - Kardiologe macht klare Ansage zu Inhaltsstoffen",
+     "url": "https://www.otz.de/ratgeber-wissen/article413775095/proteinshake-gesund-inhaltsstoffe-zutaten-cholesterin.html",
+     "domain": "otz.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "平井大 愛娘誕生の喜び歌にするも … まさかの心変わり明かす さんま猛ツッコミ 「 書き直せ ！ 今 、 歌詞 」 - スポニチ Sponichi Annex 芸能",
+     "url": "https://www.sponichi.co.jp/entertainment/news/2026/12/17/kiji/20261217s00041000290000c.html",
+     "domain": "sponichi.co.jp",
+     "date": "20261217T100000Z",
+     "lang": "Japanese"
+    },
+    {
+     "title": "De 100 . 000 euros a 1 , 14 millones : la operación redonda de Aleksa Puric en el Racing Club Ferrol",
+     "url": "https://www.lavozdegalicia.es/noticia/oparacing/2026/12/17/100000-euros-114-millones-operacion-redonda-aleksa-puric-racing-club-ferrol/00031797497697730611303.htm",
+     "domain": "lavozdegalicia.es",
+     "date": "20261217T100000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "DRAGON BEAT • HJHS Students Prepare For Winter Break",
+     "url": "http://www.thejournal-news.net/stories/dragon-beat-hjhs-students-prepare-for-winter-break,257454",
+     "domain": "thejournal-news.net",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "В четверг состоится прощание с всадницей из Воронежа Баталиной",
+     "url": "https://www.vesti.ru/ns/v-chetverg-sostoitsya-proshchanie-s-vsadnicej-iz-voronezha-batalinoj",
+     "domain": "vesti.ru",
+     "date": "20261217T100000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "Gran successo della festa della pallavolo umbra organizzata da Pianeta Volley",
+     "url": "https://www.perugia24.net/news/gran-successo-festa-pallavolo-umbra-organizzata-pianeta-volley-79649",
+     "domain": "perugia24.net",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Starcie posłów z Ostrołęki . Cwalina - Śliwowska odpowiada Grabowskiemu . „ To szczyt hipokryzji  [ WIDEO ] ",
+     "url": "https://www.eostroleka.pl/starcie-poslow-z-ostroleki-cwalina-sliwowska-odpowiada-grabowskiemu-to-szczyt-hipokryzji-wideo,art134265.html",
+     "domain": "eostroleka.pl",
+     "date": "20261217T100000Z",
+     "lang": "Polish"
+    },
+    {
+     "title": "罗马伤情更新 ： 伦施复出难首发 ， 罗德里戈 - 莫拉力压迪巴拉",
+     "url": "https://www.163.com/dy/article/LECA1ONB0549BAP0.html",
+     "domain": "163.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Ancora tanto divertimento con il Natale al Centopercento nel weekend del 19 e 20 dicembre",
+     "url": "https://www.viveresanbenedetto.it/2026/12/17/ancora-tanto-divertimento-con-il-natale-al-centopercento-nel-weekend-del-19-e-20-dicembre/232285/",
+     "domain": "viveresanbenedetto.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Babbo Natale arriva dal mare : San Benedetto del Tronto festeggia la decima edizione",
+     "url": "https://www.viveresanbenedetto.it/2026/12/17/babbo-natale-arriva-dal-mare-san-benedetto-del-tronto-festeggia-la-decima-edizione/233238/",
+     "domain": "viveresanbenedetto.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Qué Fuerteventura queremos ?» La respuesta está en el presupuesto del Cabildo para 2027",
+     "url": "https://www.canarias7.es/canarias/fuerteventura/fuerteventura-queremos-respuesta-presupuesto-cabildo-2027-20261216142109-nt.html",
+     "domain": "canarias7.es",
+     "date": "20261217T100000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "歐力士160公里火球男大幅加薪56 ％ 山崎颯一郎曝留長髮原因 | ETtoday運動雲",
+     "url": "https://sports.ettoday.net/news/3290584",
+     "domain": "sports.ettoday.net",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Legend Hill Country Club được Chủ tịch UBND Thành phố Hà Nội tặng Bằng khen",
+     "url": "https://thanhtra.com.vn/bat-dong-san-D986B7903/legend-hill-country-club-duoc-chu-tich-ubnd-thanh-pho-ha-noi-tang-bang-khen-91328e628.html",
+     "domain": "thanhtra.com.vn",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "热爱皆有主场 陪伴始终在场 ， 中信银行26城  主场来信  收官",
+     "url": "https://baijiahao.baidu.com/s?id=1884810746760970069",
+     "domain": "baijiahao.baidu.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "7 tips inför helgen – Vasabladet",
+     "url": "https://www.vasabladet.fi/livsstil/7-tips-infor-helgen/",
+     "domain": "vasabladet.fi",
+     "date": "20261217T100000Z",
+     "lang": "Swedish"
+    },
+    {
+     "title": "EU potvrdio zaključke o proširenju : BiH mora ubrzati reforme , Crna Gora već priprema ugovor o pristupanju",
+     "url": "https://www.dnevnik.ba/vijesti/eu-potvrdio-zakljucke-o-prosirenju-bih-mora-ubrzati-reforme-crna-gora-vec-priprema-ugovor-o-pristupanju/",
+     "domain": "dnevnik.ba",
+     "date": "20261217T100000Z",
+     "lang": "Croatian"
+    },
+    {
+     "title": "Sök sommarjobb på Expressen redan nu",
+     "url": "https://www.expressen.se/om-expressen/sok-sommarjobb-pa-expressen-redan-nu-mujvq/",
+     "domain": "expressen.se",
+     "date": "20261217T100000Z",
+     "lang": "Swedish"
+    },
+    {
+     "title": "В Україні скасували 100 % бронювання для всіх підприємств усі деталі Укрaїнa",
+     "url": "https://tsn.ua/ukrayina/broni-na-100-bilshe-ne-bude-v-ukrayini-vprovadyly-novi-pravyla-i-onovyly-limity-vsi-detali-3246255.html",
+     "domain": "tsn.ua",
+     "date": "20261217T100000Z",
+     "lang": "Ukrainian"
+    },
+    {
+     "title": "Tiene 3 . 000 habitantes , se divide en 4 colores y enfrenta a sus barrios en competencias deportivas : el pueblo de Santa Fe donde cada domicilio define un equipo",
+     "url": "https://www.canal26.com/turismo/2026/12/17/tiene-3000-habitantes-se-divide-en-4-colores-y-enfrenta-a-sus-barrios-en-competencias-deportivas-el-pueblo-de-santa-fe-donde-cada-domicilio-define-un-equipo/",
+     "domain": "canal26.com",
+     "date": "20261217T100000Z",
+     "lang": "Spanish"
+    }
+   ],
+   "count": 30
+  }
+ },
+ "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
+ "note_en": "Headlines and metadata come from GDELT's open data service; full article text or images are never copied. Each item links to the original publisher."
+}
