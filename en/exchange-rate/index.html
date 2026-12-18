@@ -132,10 +132,7 @@
 (() => {
   const el = document.getElementById('fx-panel');
   const names = {USD: 'US Dollar', EUR: 'Euro', GBP: 'British Pound'};
-  fetch('/data/fx.json', {cache: 'no-store'}).then(r => {
-    if (!r.ok) throw new Error('fx fetch failed');
-    return r.json();
-  }).then(d => {
+  function render(d, checkedAt) {
     const rows = Object.keys(names).map(code => {
       const rate = d.rates && d.rates[code];
       if (!rate) return '';
@@ -152,10 +149,23 @@
     }).join('');
     const updated = d.rate_date || '';
     const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
-    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Last updated: ${updated} · Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}</p>${staleHtml}`;
-  }).catch(() => {
+    const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
+    el.innerHTML = `<div class="fx-table">${rows}</div><p class="note">Last updated: ${updated}${checkedHtml} · Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}</p>${staleHtml}`;
+  }
+  function showError() {
     el.innerHTML = '<p class="note">Rates could not be loaded right now. Please refresh or try again later.</p>';
-  });
+  }
+  if (window.kivFreshness) {
+    window.kivFreshness.watch('/data/fx.json', (d, m) => {
+      if (m.error) { if (!el.innerHTML) showError(); return; }
+      render(d, m.checkedAt);
+    }, { intervalMs: 15 * 60 * 1000, getVersion: d => d && d.rate_date });
+  } else {
+    fetch('/data/fx.json', {cache: 'no-store'}).then(r => {
+      if (!r.ok) throw new Error('fx fetch failed');
+      return r.json();
+    }).then(d => render(d)).catch(showError);
+  }
 })();
 </script>
 </body>
