@@ -1,0 +1,53 @@
+name: Altın fiyatları güncelle (Darphane)
+
+on:
+  schedule:
+    - cron: "35 */6 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-gold
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Darphane altın verisini çek
+        run: python3 scripts/fetch_gold.py
+      - name: Değişiklik varsa commit et
+        run: |
+          git add -A -- data/gold.json
+          if [ -n "$(git status --porcelain -- data/gold.json)" ]; then
+            git config user.name "kolayivar-gold-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "chore: altın fiyatları güncellendi (Darphane)"
+            git pull --rebase origin main
+            git push
+          else
+            echo "Değişiklik yok."
+          fi
+      - name: Başarısızlık durumunda issue aç
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "⚠️ Altın verisi güncelleme başarısız oldu";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "automation"
+            });
+            const existing = issues.find(i => i.title === title);
+            const body = `Workflow çalıştırması başarısız oldu: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            if (existing) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ["automation"] });
+            }
