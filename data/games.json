@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-18T18:56:01Z",
+  "updated_utc": "2026-12-18T22:28:54Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
@@ -55,6 +55,26 @@
     }
   ],
   "hot_deals": [
+    {
+      "title": "Waltz and Jam",
+      "store": "Steam",
+      "salePrice": "24.10",
+      "normalPrice": "42.98",
+      "savings": 43.9,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2686570/7314e7b13896ad8a13478dbb78ba5a7bb499da92/capsule_231x87.jpg?t=1796709170",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=hKHWcOEZrD4DLe0gVt%2Bqh0q6I8HuZXAyZJ9KXVCUOBE%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "The Serena Villa Files",
+      "store": "Steam",
+      "salePrice": "14.48",
+      "normalPrice": "30.98",
+      "savings": 53.3,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4893850/ac448f7b8542b28815d724203ecf498873e07024/capsule_231x87_alt_assets_0.jpg?t=1797554508",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=FSU%2FQCeRl9oHGssyhSon5TD8FnLNOvL86BLM6LpLN00%3D",
+      "dealRating": "10.0"
+    },
     {
       "title": "Gray Zone Warfare",
       "store": "GameBillet",
@@ -133,26 +153,6 @@
       "savings": 35.0,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=nugMKgw%2BrFITk2HauITu32gSKG%2FfqavqESMi7cLKg0k%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League",
-      "store": "GreenManGaming",
-      "salePrice": "2.91",
-      "normalPrice": "69.99",
-      "savings": 95.8,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League",
-      "store": "Epic Games Store",
-      "salePrice": "3.49",
-      "normalPrice": "69.99",
-      "savings": 95.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=oyadBOu1z6MVss1%2BMfCBqCSpNd8cUcuA9cl2j7PtgMc%3D",
       "dealRating": "10.0"
     }
   ]
