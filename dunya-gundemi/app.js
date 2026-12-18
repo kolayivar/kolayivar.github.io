@@ -6,8 +6,16 @@
   var DATA = null, active = 'turkiye';
 
   function fmtTime(t) {
-    try { return new Date(t).toLocaleString(LANG==='tr'?'tr-TR':'en-US',{dateStyle:'medium',timeStyle:'short'}); }
-    catch(e){ return t; }
+    if (!t) return '—';
+    try {
+      // GDELT seendate: "20261219T012000Z" -> ISO 8601: "2026-12-19T01:20:00Z"
+      var s = String(t);
+      var m = s.match(/^(\d{4})(\d{2})(\d{2})T(\d{2})(\d{2})(\d{2})Z?$/);
+      var iso = m ? (m[1]+'-'+m[2]+'-'+m[3]+'T'+m[4]+':'+m[5]+':'+m[6]+'Z') : s;
+      var d = new Date(iso);
+      if (isNaN(d.getTime())) return s;
+      return d.toLocaleString(LANG==='tr'?'tr-TR':'en-US',{dateStyle:'medium',timeStyle:'short'});
+    } catch(e){ return String(t); }
   }
 
   function renderTabs() {
