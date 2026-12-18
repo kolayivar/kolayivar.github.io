@@ -30,8 +30,15 @@ jobs:
             git config user.email "actions@users.noreply.github.com"
             git add data/space_weather.json
             git commit -m "chore: uzay havası verisi güncellendi (NOAA)"
-            git pull --rebase origin main
-            git push
+            n=0
+            until git pull --rebase origin main && git push; do
+              n=$((n+1))
+              if [ "$n" -ge 6 ]; then
+                echo "Push 6 denemeden sonra başarısız oldu, vazgeçiliyor." >&2
+                exit 1
+              fi
+              sleep $((RANDOM % 10 + 2))
+            done
           else
             echo "Değişiklik yok."
           fi
