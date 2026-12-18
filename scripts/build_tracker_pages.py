@@ -164,5 +164,31 @@ body_sw_en = '''<div class="wrap">
 write_page("en/space-weather/index.html", head_sw_en, header_html("en", "/uzay-havasi/"), body_sw_en, footer_html("en", "/uzay-havasi/"),
            '<script src="/uzay-havasi/app.en.js"></script>')
 
+# ---------- 5. Hava Kalitesi Takip Merkezi (araştırma aşamasında) ----------
+head_aq_tr = head_html(
+    "Hava Kalitesi Takip Merkezi – Yakında",
+    "Şehrinizin hava kalitesini (PM2.5, PM10, ozon) gösterecek merkez; güvenilir, anahtarsız ve ticari kullanıma açık bir veri kaynağı araştırması sürüyor.",
+    "https://kolayivar.github.io/hava-kalitesi/",
+    [("tr", "https://kolayivar.github.io/hava-kalitesi/"), ("en", "https://kolayivar.github.io/en/air-quality/"), ("x-default", "https://kolayivar.github.io/hava-kalitesi/")],
+    "tr", breadcrumb="Hava Kalitesi Takip Merkezi")
+body_aq_tr = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">🌬️ Çevre ve Hava Kalitesi</span><h1>Hava Kalitesi Takip Merkezi</h1><p>Bu merkez yakında şehrinizin PM2.5, PM10, ozon ve diğer hava kalitesi ölçümlerini gösterecek.</p></div></section>
+<div class="box"><p class="note"><b>Bu özellik henüz yayında değil.</b> Güvenilir, anahtarsız/kayıtsız ve ticari kullanıma açık, lisansı net bir hava kalitesi veri kaynağı araştırması devam ediyor. Bulana kadar sahte veya tahmini bir ölçüm göstermiyoruz. Bu sayfayı takip edebilirsiniz; kaynak bulunduğunda gerçek verilerle güncellenecektir.</p></div>
+</div>'''
+write_page("hava-kalitesi/index.html", head_aq_tr, header_html("tr", "/en/air-quality/"), body_aq_tr, footer_html("tr", "/en/air-quality/"), "")
+
+head_aq_en = head_html(
+    "Air Quality Tracker – Coming Soon",
+    "A center to show your city's air quality (PM2.5, PM10, ozone); we're researching a reliable, keyless, commercial-use-licensed data source.",
+    "https://kolayivar.github.io/en/air-quality/",
+    [("en", "https://kolayivar.github.io/en/air-quality/"), ("tr", "https://kolayivar.github.io/hava-kalitesi/"), ("x-default", "https://kolayivar.github.io/en/air-quality/")],
+    "en", breadcrumb="Air Quality Tracker")
+body_aq_en = '''<div class="wrap">
+<section class="sec-head"><div><span class="sec-eyebrow">🌬️ Environment &amp; Air Quality</span><h1>Air Quality Tracker</h1><p>This center will soon show your city's PM2.5, PM10, ozone and other air quality measurements.</p></div></section>
+<div class="box"><p class="note"><b>This feature is not live yet.</b> We're researching a reliable, keyless/registration-free, commercial-use-licensed air quality data source. We never show fabricated or estimated measurements. Check back — this page will update with real data once a source is found.</p></div>
+</div>'''
+write_page("en/air-quality/index.html", head_aq_en, header_html("en", "/hava-kalitesi/"), body_aq_en, footer_html("en", "/hava-kalitesi/"), "")
+
+print("Hava Kalitesi (araştırma aşaması) sayfaları yazıldı.")
 print("Dünya Gündemi ve Uzay Havası sayfaları yazıldı.")
 print("Deprem sayfaları (TR+EN) yazıldı.")

@@ -146,3 +146,5 @@ https://kolayivar.github.io/uzay-ve-bilim/
 https://kolayivar.github.io/en/space-and-science/
 https://kolayivar.github.io/cevre-ve-hava-kalitesi/
 https://kolayivar.github.io/en/environment-and-air-quality/
+https://kolayivar.github.io/hava-kalitesi/
+https://kolayivar.github.io/en/air-quality/
