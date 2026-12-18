@@ -61,14 +61,14 @@ def gdelt_query(query, maxrecords=40):
 
 
 CATS = [
-    ("turkiye", "Türkiye", "sourcecountry:TU"),
-    ("dunya", "Dünya", "sourcelang:eng"),
-    ("teknoloji", "Teknoloji", "technology"),
-    ("ekonomi", "Ekonomi", "(economy OR business)"),
-    ("bilim", "Bilim", "science"),
-    ("cevre", "Çevre", "(climate OR environment)"),
-    ("saglik", "Sağlık", "health"),
-    ("spor", "Spor", "sports"),
+    ("turkiye", "Türkiye", ["sourcecountry:TU"]),
+    ("dunya", "Dünya", ["sourcelang:eng"]),
+    ("teknoloji", "Teknoloji", ["technology"]),
+    ("ekonomi", "Ekonomi", ["(economic OR financial)", "economy", "business news"]),
+    ("bilim", "Bilim", ["(scientific OR research)", "science", "space research"]),
+    ("cevre", "Çevre", ["(climate OR environment)"]),
+    ("saglik", "Sağlık", ["health"]),
+    ("spor", "Spor", ["sports"]),
 ]
 
 
@@ -82,21 +82,33 @@ def main():
 
     results = {}
     any_ok = False
-    for slug, label, q in CATS:
-        arts = gdelt_query(q, 30)
-        if arts is None:
+    for slug, label, queries in CATS:
+        arts = None
+        for q in queries:
+            arts = gdelt_query(q, 30)
+            if arts:
+                break
+        if not arts:
             results[slug] = old.get("categories", {}).get(slug, {"label": label, "articles": []})
-            continue
+            if arts is None:
+                continue
         any_ok = True
+        seen_urls = set()
         items = []
-        for a in arts[:30]:
+        for a in (arts or [])[:40]:
+            url = a.get("url", "")
+            if url in seen_urls:
+                continue
+            seen_urls.add(url)
             items.append({
                 "title": a.get("title", "")[:220],
-                "url": a.get("url", ""),
+                "url": url,
                 "domain": a.get("domain", ""),
                 "date": a.get("seendate", ""),
                 "lang": a.get("language", ""),
             })
+            if len(items) >= 30:
+                break
         results[slug] = {"label": label, "articles": items, "count": len(items)}
 
     if not any_ok and not old:
