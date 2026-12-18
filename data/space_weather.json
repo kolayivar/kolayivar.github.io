@@ -1,0 +1,71 @@
+{
+ "updated_utc": "2026-12-18T21:12:11Z",
+ "source": {
+  "name": "NOAA Space Weather Prediction Center",
+  "url": "https://www.swpc.noaa.gov/"
+ },
+ "kp_latest": {
+  "time_tag": "2026-12-18T21:08:00",
+  "kp": 0.0
+ },
+ "alerts": [
+  {
+   "product_id": "K05W",
+   "issue_datetime": "2026-11-28 19:25:01.183",
+   "message": "Space Weather Message Code: WARK05\r\nSerial Number: 2277\r\nIssue Time: 2026 Nov 28 1925 UTC\r\n\r\nWARNING: Geomagnetic K-index of 5 expected \nValid From: 2026 Nov 28 1922 UTC\nValid To: 2026 Nov 29 0600 UTC\nWarning Conditions: Onset\nNoaa Scale: G1 - Minor\nComment: \r\n\r\nNOAA Scale: G1 - Minor\r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential I"
+  },
+  {
+   "product_id": "K04A",
+   "issue_datetime": "2026-11-28 01:17:48.273",
+   "message": "Space Weather Message Code: ALTK04\r\nSerial Number: 2699\r\nIssue Time: 2026 Nov 28 0117 UTC\r\n\r\nALERT: Geomagnetic K-index of 4 \nThreshold Reached: 2026 Nov 28 0105 UTC\nSynoptic Period: 0000-0300\nActive Warning: YES\nComment: \r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area of impact primarily poleward of 65 degrees Geomagn"
+  },
+  {
+   "product_id": "K04W",
+   "issue_datetime": "2026-11-28 00:57:12.993",
+   "message": "Space Weather Message Code: WARK04\r\nSerial Number: 5458\r\nIssue Time: 2026 Nov 28 0057 UTC\r\n\r\nWARNING: Geomagnetic K-index of 4 expected \nValid From: 2026 Nov 28 0056 UTC\nValid To: 2026 Nov 28 2359 UTC\nWarning Conditions: Onset\nComment: \r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area of impact primarily poleward of 65 d"
+  },
+  {
+   "product_id": "A20F",
+   "issue_datetime": "2026-11-25 08:33:12.430",
+   "message": "Space Weather Message Code: WATA20\r\nSerial Number: 1140\r\nIssue Time: 2026 Nov 25 0833 UTC\r\n\r\nWATCH: Geomagnetic Storm Category G1 Predicted \nHighest Storm Level Predicted by Day:\nNov 26:  G1 (Minor)   Nov 27:  G1 (Minor)   Nov 28:  None (Below G1)   \nTHIS SUPERSEDES ANY/ALL PRIOR WATCHES IN EFFECT\nComment: G1 (Minor) geomagnetic storms are likely by late 26 Nov and extending into the early portion"
+  },
+  {
+   "product_id": "A20F",
+   "issue_datetime": "2026-11-24 14:19:26.753",
+   "message": "Space Weather Message Code: WATA20\r\nSerial Number: 1139\r\nIssue Time: 2026 Nov 24 1419 UTC\r\n\r\nWATCH: Geomagnetic Storm Category G1 Predicted \nHighest Storm Level Predicted by Day:\nNov 25:  None (Below G1)   Nov 26:  None (Below G1)   Nov 27:  G1 (Minor)   \nTHIS SUPERSEDES ANY/ALL PRIOR WATCHES IN EFFECT\nComment: Anticipated onset of positive polarity coronal hole high speed stream\n\r\n\r\nNOAA Space We"
+  },
+  {
+   "product_id": "K04W",
+   "issue_datetime": "2026-11-19 01:18:16.670",
+   "message": "Space Weather Message Code: WARK04\r\nSerial Number: 5457\r\nIssue Time: 2026 Nov 19 0118 UTC\r\n\r\nEXTENDED WARNING: Geomagnetic K-index of 4 expected\nExtension to Serial Number: 5456\nValid From: 2026 Nov 19 0040 UTC\nNow Valid Until: 2026 Nov 19 0900 UTC\nWarning Condition: Persistence\n\r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impact"
+  },
+  {
+   "product_id": "K05A",
+   "issue_datetime": "2026-11-19 01:08:54.450",
+   "message": "Space Weather Message Code: ALTK05\r\nSerial Number: 2063\r\nIssue Time: 2026 Nov 19 0108 UTC\r\n\r\nALERT: Geomagnetic K-index of 5 \nThreshold Reached: 2026 Nov 19 0105 UTC\nSynoptic Period: 0000-0300\nActive Warning: YES\nNoaa Scale: G1 - Minor\nComment: \r\n\r\nNOAA Scale: G1 - Minor\r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area o"
+  },
+  {
+   "product_id": "K05W",
+   "issue_datetime": "2026-11-19 01:00:25.897",
+   "message": "Space Weather Message Code: WARK05\r\nSerial Number: 2276\r\nIssue Time: 2026 Nov 19 0100 UTC\r\n\r\nWARNING: Geomagnetic K-index of 5 expected \nValid From: 2026 Nov 19 0055 UTC\nValid To: 2026 Nov 19 0300 UTC\nWarning Conditions: Onset\nNoaa Scale: G1 - Minor\nComment: \r\n\r\nNOAA Scale: G1 - Minor\r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential I"
+  },
+  {
+   "product_id": "K04A",
+   "issue_datetime": "2026-11-19 00:46:31.780",
+   "message": "Space Weather Message Code: ALTK04\r\nSerial Number: 2698\r\nIssue Time: 2026 Nov 19 0046 UTC\r\n\r\nALERT: Geomagnetic K-index of 4 \nThreshold Reached: 2026 Nov 19 0042 UTC\nSynoptic Period: 0000-0300\nActive Warning: YES\nComment: \r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area of impact primarily poleward of 65 degrees Geomagn"
+  },
+  {
+   "product_id": "K04W",
+   "issue_datetime": "2026-11-19 00:41:06.337",
+   "message": "Space Weather Message Code: WARK04\r\nSerial Number: 5456\r\nIssue Time: 2026 Nov 19 0041 UTC\r\n\r\nWARNING: Geomagnetic K-index of 4 expected \nValid From: 2026 Nov 19 0040 UTC\nValid To: 2026 Nov 19 0300 UTC\nWarning Conditions: Onset\nComment: \r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area of impact primarily poleward of 65 d"
+  }
+ ],
+ "xray_latest": {
+  "time_tag": "2026-12-18T21:08:00Z",
+  "flux": 1.2927446846333623e-07,
+  "energy": "0.1-0.8nm"
+ },
+ "aurora_map_url": "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.png",
+ "note_tr": "Değerler NOAA'nın resmi, ölçülmüş ve kısa vadeli tahmin verileridir. Kuzey ışıklarının kesin görüleceği yer/zaman garanti edilemez; yalnızca NOAA'nın tahmin haritası gösterilir.",
+ "note_en": "Values are NOAA's official measured and short-term forecast data. Exact aurora visibility cannot be guaranteed; only NOAA's own forecast map is shown."
+}
