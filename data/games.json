@@ -1,8 +1,18 @@
 {
-  "updated_utc": "2026-12-17T19:01:31Z",
+  "updated_utc": "2026-12-18T18:56:01Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
+    {
+      "title": "PlateUp!",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "19.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1599600/f7b985ba658bd7fde956747a8539393685017bcc/capsule_231x87_alt_assets_21.jpg?t=1796928077",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=fG6eP3SUhnupvF8egXJv0jpQZdvvVhvfmG%2FEOmTL0hw%3D",
+      "dealRating": "10.0"
+    },
     {
       "title": "Courier of the Dead",
       "store": "Epic Games Store",
@@ -46,6 +56,36 @@
   ],
   "hot_deals": [
     {
+      "title": "Gray Zone Warfare",
+      "store": "GameBillet",
+      "salePrice": "22.05",
+      "normalPrice": "39.99",
+      "savings": 44.9,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=QR0CmPEKsDGUYEhN%2B4TN4iXxFtPw05swgEV0NQ1mWM0%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "store": "IndieGala",
+      "salePrice": "3.08",
+      "normalPrice": "69.99",
+      "savings": 95.6,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=nF9%2FdPXYPajMwowT9vhxtb%2BbzqK%2FsuFSBFt5snmLx24%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "store": "GameBillet",
+      "salePrice": "2.87",
+      "normalPrice": "69.99",
+      "savings": 95.9,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=m%2FsKq5YJtafrqXCHu2VvhFiT76qQsq8SFeS4CsVQzjg%3D",
+      "dealRating": "10.0"
+    },
+    {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "Gamesplanet",
       "salePrice": "3.43",
@@ -77,11 +117,21 @@
     },
     {
       "title": "Gray Zone Warfare",
+      "store": "Steam",
+      "salePrice": "25.99",
+      "normalPrice": "39.99",
+      "savings": 35.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=TWtp9Qcp5CDEu0qsteGxrM0WpdAifR%2FsOMtW0yURvjo%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Gray Zone Warfare",
       "store": "GreenManGaming",
       "salePrice": "25.99",
       "normalPrice": "39.99",
       "savings": 35.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3a47f3bdc811ec7f46aac03b975c8331b496d9d6/capsule_231x87.jpg?t=1797507835",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=nugMKgw%2BrFITk2HauITu32gSKG%2FfqavqESMi7cLKg0k%3D",
       "dealRating": "10.0"
     },
@@ -103,46 +153,6 @@
       "savings": 95.0,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=oyadBOu1z6MVss1%2BMfCBqCSpNd8cUcuA9cl2j7PtgMc%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "EA SPORTS PGA TOUR",
-      "store": "Epic Games Store",
-      "salePrice": "6.99",
-      "normalPrice": "69.99",
-      "savings": 90.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1677350/capsule_231x87.jpg?t=1777395708",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=d%2F76kKc8wzdFvnXE2GTj0ruDps28NPqKIfIvQ4AjZ8c%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
-      "store": "Gamesplanet",
-      "salePrice": "4.85",
-      "normalPrice": "99.99",
-      "savings": 95.1,
-      "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=qABXj1mN4Hqv9P83I6qar1%2F0SUMV3%2FUrlFOLRRQ3tS0%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
-      "store": "WinGameStore",
-      "salePrice": "4.99",
-      "normalPrice": "99.99",
-      "savings": 95.0,
-      "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=Sq38R25AnlmmDRXdmA%2BFMmLJ4crjxNxmlVFh5xXBMpE%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League - Digital Deluxe Edition",
-      "store": "GamersGate",
-      "salePrice": "5.00",
-      "normalPrice": "99.99",
-      "savings": 95.0,
-      "thumb": "https://sttc.gamersgate.com/images/product/suicide-squad-kill-the-justice-league-digital-deluxe-edition/cover-180-c29cf2.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=tgoizJLrmwbzR5Zj8j3F%2Fhc9TxYMIv7AtH31aRp6Li4%3D",
       "dealRating": "10.0"
     }
   ]
