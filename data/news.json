@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-18T21:32:17Z",
+ "updated_utc": "2026-12-18T22:11:44Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -659,7 +659,219 @@
   },
   "bilim": {
    "label": "Bilim",
-   "articles": []
+   "articles": [
+    {
+     "title": "台清大等團隊研發超高速攝影機捕捉分子變化",
+     "url": "https://www.epochtimes.com/b5/26/12/17/n14908945.htm",
+     "domain": "epochtimes.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "LEuropa , la sua identità e gli uccellini della Bce",
+     "url": "https://opinione.it/editoriali/2026/12/17/gustavo-micheletti-bce-nuovo-euro-fiumi-uccellini-identita-cultura/",
+     "domain": "opinione.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Elefanten und Heilpflanzen am Mount Elgon in Kenia",
+     "url": "https://www.tierwelt.ch/artikel/wildtiere-zoo/elefanten-und-heilpflanzen-was-beobachter-am-mount-elgon-berichten",
+     "domain": "tierwelt.ch",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "志らく 「 格闘技イベントに参加して隊員が亡くなったと報告を受けたら … 詳しい報告を求める 。 それが普通 」 - スポニチ Sponichi Annex 芸能",
+     "url": "https://www.sponichi.co.jp/entertainment/news/2026/12/17/kiji/20261217s00041000305000c.html",
+     "domain": "sponichi.co.jp",
+     "date": "20261217T100000Z",
+     "lang": "Japanese"
+    },
+    {
+     "title": "Σερβία : Δύο μέρες μετά την έκρηξη το εργοστάσιο θα έστελνε 16 τόνους εκρηκτικών σε προμηθευτή της Ουκρανίας",
+     "url": "https://www.voria.gr/article/serbia-dyo-meres-meta-tin-ekrixi-ergostasio-tha-estelne-16-tonoys-ekriktikon-se-promitheyti",
+     "domain": "voria.gr",
+     "date": "20261217T100000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "discarded bottle caps become reconfigurable public pavilion in atlanta",
+     "url": "https://www.designboom.com/architecture/discarded-bottle-caps-milk-jugs-industrial-pallets-reconfigurable-public-pavilion-atlanta-shade-commons-pre-and-post/",
+     "domain": "designboom.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Αντιβιοτικό από το χωράφι Καναδού αγρότη σκοτώνει τα βακτήρια που προκαλούν φυματίωση",
+     "url": "https://www.newsit.gr/kosmos/antiviotiko-apo-to-xorafi-kanadou-agroti-skotonei-ta-vaktiria-pou-prokaloun-fymatiosi/4849740/",
+     "domain": "newsit.gr",
+     "date": "20261217T100000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "The AI Bill Of Rights – Protection Or Control ? | Armstrong Economics",
+     "url": "https://www.armstrongeconomics.com/armstrongeconomics101/ai-computers/the-ai-bill-of-rights-protection-or-control/",
+     "domain": "armstrongeconomics.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ukraine : Attacks on Energy Infrastructure Threaten Essential Services",
+     "url": "http://www.philippinetimes.com/news/279508920/ukraine-attacks-on-energy-infrastructure-threaten-essential-services",
+     "domain": "philippinetimes.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "一则消息 ， 彻底引爆 ！ 尾盘核能概念股异动拉升",
+     "url": "https://www.stcn.com/article/detail/4385525.html",
+     "domain": "stcn.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Pogrzeb Emilii Koprowskiej . Podano szczegóły uroczystości pożegnalnych",
+     "url": "https://www.se.pl/koszalin/pogrzeb-emilii-koprowskiej-podano-szczegoly-uroczystosci-aa-f1Pm-vBop-AFSk.html",
+     "domain": "se.pl",
+     "date": "20261217T100000Z",
+     "lang": "Polish"
+    },
+    {
+     "title": "Cara Menjaga Pertemanan Tetap Sehat , Bangun Hubungan yang Saling Menguatkan",
+     "url": "https://www.liputan6.com/citizen6/read/8355898/cara-menjaga-pertemanan-tetap-sehat-bangun-hubungan-yang-saling-menguatkan",
+     "domain": "liputan6.com",
+     "date": "20261217T100000Z",
+     "lang": "Indonesian"
+    },
+    {
+     "title": "Cakes and bread hit with law change at supermarkets - started on December 13",
+     "url": "https://www.express.co.uk/life-style/food/2274937/cakes-bread-hit-law-change",
+     "domain": "express.co.uk",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "BUXADÉ INVESTIGAT| La policia entra a la seu de Vox per evitar la destrucció de proves pel frau del qual sacusa Buxadé",
+     "url": "https://www.elperiodico.cat/politica/20261217/fiscalia-europea-entra-seu-vox-137582942",
+     "domain": "elperiodico.cat",
+     "date": "20261217T100000Z",
+     "lang": "Catalan"
+    },
+    {
+     "title": "96 % of enterprises plan to increase AI spending in 2027 : Wipro Survey",
+     "url": "https://news.webindia123.com/news/Articles/Business/20261217/4534041.html",
+     "domain": "news.webindia123.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "华秦科技签1 . 56亿元航空发动机用特种功能材料销售合同",
+     "url": "https://www.stcn.com/article/detail/4385596.html",
+     "domain": "stcn.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Police faced major allegations in 2026 . One expert says it the  tip of the iceberg  – Winnipeg Free Press",
+     "url": "https://www.winnipegfreepress.com/canada/2026/12/17/police-faced-major-allegations-in-2026-one-expert-says-its-the-tip-of-the-iceberg",
+     "domain": "winnipegfreepress.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Em nota , Google aponta riscos para o futuro digital do Brasil",
+     "url": "https://www.brasil247.com/midia/em-nota-google-aponta-riscos-para-o-futuro-digital-do-brasil/",
+     "domain": "brasil247.com",
+     "date": "20261217T100000Z",
+     "lang": "Portuguese"
+    },
+    {
+     "title": "Gold Silver Price : MCX पर 2 हफ्ते के निचले स्तर से सोने - चांदी में उछाल , क्या आगे भी बनी रहेगी तेजी",
+     "url": "https://hindi.moneycontrol.com/news/your-money/gold-and-silver-prices-gold-and-silver-rebound-from-2-week-lows-on-mcx-will-the-upward-trend-continu-2488646.html",
+     "domain": "hindi.moneycontrol.com",
+     "date": "20261217T100000Z",
+     "lang": "Hindi"
+    },
+    {
+     "title": "Συμφωνία ΕΕ - Ινδίας : Πώς θα επωφεληθεί η ελληνική παραγωγή και οι 644 επιχειρήσεις που ήδη εξάγουν στην ινδική αγορά",
+     "url": "https://www.newsit.gr/oikonomia/megales-epixeiriseis/symfonia-ee-indias-pos-tha-epofelithei-i-elliniki-paragogi-kai-oi-644-epixeiriseis-pou-idi-eksagoun-stin-indiki-agora/4849777/",
+     "domain": "newsit.gr",
+     "date": "20261217T100000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Statine : Bei der Frage nach Spätfolgen wird Kardiologe überraschend deutlich",
+     "url": "https://www.otz.de/ratgeber-wissen/article413781586/statine-einnahme-dauerhaft-spaetfolgen.html",
+     "domain": "otz.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Kleinkinder behalten neue Wörter nach einmaligem Hören kaum",
+     "url": "https://www.kreiszeitung.de/wissen/kleinkinder-behalten-neue-woerter-nach-einmaligem-hoeren-kaum-zr-94643249.html",
+     "domain": "kreiszeitung.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Classroom to construction : united kingdom alumni bring equine facility to life",
+     "url": "http://uknow.uky.edu/professional-news/classroom-construction-uk-alumni-bring-equine-facility-life",
+     "domain": "uknow.uky.edu",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Що знайшов зонд IMAP на межі Сонячної системи ? ",
+     "url": "https://uapress.info/2026/12/17/imap-mezha-soniachnoi-systemy/",
+     "domain": "uapress.info",
+     "date": "20261217T100000Z",
+     "lang": "Ukrainian"
+    },
+    {
+     "title": "Từ kỳ tích 10 tỷ USD đến mục tiêu 12 tỷ USD năm 2027 của rau quả Việt",
+     "url": "https://thanhtra.com.vn/tieu-dung-AA9F50895/tu-ky-tich-10-ty-usd-den-muc-tieu-12-ty-usd-nam-2027-cua-rau-qua-viet-91328d967.html",
+     "domain": "thanhtra.com.vn",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Accademia di Santa Sofia il Natale in musica con la Nuova Compagnia di Canto Popolare",
+     "url": "https://www.zazoom.it/2026-12-17/accademia-di-santa-sofia-il-natale-in-musica-con-la-nuova-compagnia-di-canto-popolare/20068275/",
+     "domain": "zazoom.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Şehit gazeteci Meryem Ebu Dekkanın yaşamı roman oldu – Güncel Haberler , Son Dakika Haberleri , Turktime Haber Portalı",
+     "url": "https://www.turktime.com/haber/sehit-gazeteci-meryem-ebu-dekka-nin-yasami-roman-oldu/760640",
+     "domain": "turktime.com",
+     "date": "20261217T100000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Lạng Sơn : Yêu cầu Sở Tài chính báo cáo kết quả thực hiện kiến nghị của Thanh tra tỉnh và Kiểm toán nhà nước",
+     "url": "https://thanhtra.com.vn/xu-ly-sau-thanh-tra-976EADF26/lang-son-yeu-cau-so-tai-chinh-bao-cao-ket-qua-thuc-hien-kien-nghi-cua-thanh-tra-tinh-va-kiem-toan-nha-nuoc-91328d1f8.html",
+     "domain": "thanhtra.com.vn",
+     "date": "20261217T100000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "La policia entra a la seu de Vox a petició de la Fiscalia Europea després de demanar investigar Buxadé",
+     "url": "https://www.3cat.cat/3catinfo/la-policia-entra-a-la-seu-de-vox-a-peticio-de-la-fiscalia-europea-despres-de-demanar-investigar-buxade/noticia/3445793/",
+     "domain": "3cat.cat",
+     "date": "20261217T100000Z",
+     "lang": "Catalan"
+    },
+    {
+     "title": "Chhattisgarh Police File Attempt to Murder , Dacoity Charges Against Tribal Protesters After Assembly Vandalism",
+     "url": "https://dailypioneer.com/india/chhattisgarh-police-book-tribal-protesters-for-attempt-to-murder-dacoity-after-assembly-vandalism",
+     "domain": "dailypioneer.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    }
+   ],
+   "count": 30
   },
   "cevre": {
    "label": "Çevre",
