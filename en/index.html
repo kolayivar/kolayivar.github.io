@@ -127,7 +127,7 @@
     var alertLine = '';
     if (d.alerts && d.alerts.length) {
       var msg = d.alerts[0].message||'';
-      var m = msg.match(/NOAA Scale:[^\n\r]*/) || msg.match(/^[^\n\r]*ALERT[^\n\r]*/i) || msg.split(/\r?\n/).filter(function(l){return l.trim();});
+      var m = msg.match(/NOAA Scale:[^\n\r]*/) || msg.match(/[^\n\r]*ALERT[^\n\r]*/i) || msg.split(/\r?\n/).filter(function(l){return l.trim();});
       var line = Array.isArray(m) ? (m[0]||'') : (m?m[0]:'');
       alertLine = '<p class="note sw-alert">⚠ '+(line||'Active alert').slice(0,90)+'</p>';
     } else {
