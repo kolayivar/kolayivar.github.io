@@ -2,7 +2,10 @@ name: Dünya Gündemi verisi güncelle (GDELT)
 
 on:
   schedule:
-    - cron: "15 * * * *"
+    # GDELT'in kendi veritabanı yaklaşık her 15 dakikada bir yenilenir;
+    # bu nedenle her 15 dakikada bir kontrol, kaynağın gerçek tazeliğini
+    # yakalamak için yeterli ve ötesi gereksiz istek anlamına gelir.
+    - cron: "*/15 * * * *"
   workflow_dispatch: {}
 
 permissions:

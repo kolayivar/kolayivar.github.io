@@ -82,12 +82,31 @@
 <a class="today-data-card news" href="/en/world-news/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>World News</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See the agenda →</span></a>
 <a class="today-data-card space" href="/en/space-weather/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Space Weather</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See details →</span></a>
 </div>
+<script src="/kiv-freshness.js?v=2026-12-20a"></script>
 <script>
 (function(){
-  function safeLoad(url, el, render){
-    fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){ el.innerHTML = render(d); })
-      .catch(function(){ el.innerHTML = '<p class="note">Data is temporarily unavailable.</p>'; });
+  function watchMini(url, el, render, intervalMs, label){
+    var lastHtml = null, lastAt = null;
+    function errHtml(){
+      return (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastAt, 'en', label)) ||
+        '<p class="note kiv-stale-warn">⚠️ Data could not be refreshed right now.</p>';
+    }
+    if (!window.kivFreshness){
+      fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){ el.innerHTML = render(d); })
+        .catch(function(){ el.innerHTML = '<p class="note">Data is temporarily unavailable.</p>'; });
+      return;
+    }
+    window.kivFreshness.watch(url, function(d, m){
+      if (m.error) { el.innerHTML = (lastHtml || '<p class="note">Data is temporarily unavailable.</p>') + (lastHtml ? errHtml() : ''); return; }
+      try {
+        var html = render(d) + '<p class="note">' + window.kivFreshness.checkedLabel(m.checkedAt, 'en') + '</p>';
+        lastHtml = html; lastAt = m.checkedAt;
+        el.innerHTML = html;
+      } catch (e) {
+        el.innerHTML = (lastHtml || '<p class="note">No data found.</p>') + (lastHtml ? errHtml() : '');
+      }
+    }, { intervalMs: intervalMs });
   }
   function timeAgo(iso){
     if(!iso) return '';
@@ -101,7 +120,7 @@
     return Math.round(hrs/24)+' d ago';
   }
   var eqEl = document.getElementById('home-eq-mini');
-  if (eqEl) safeLoad('/data/earthquakes.json', eqEl, function(d){
+  if (eqEl) watchMini('/data/earthquakes.json', eqEl, function(d){
     var list = (d.dunya||[]).slice(0,3);
     if (!list.length) return '<p class="note">No data found.</p>';
     var rows = list.map(function(q){
@@ -109,18 +128,18 @@
       return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+(q.place||'—')+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
     }).join('');
     return rows + '<p class="note">Last 24h: <b>'+d.summary_world_24h.count+'</b> earthquakes · largest M'+d.summary_world_24h.max_mag.toFixed(1)+'</p>';
-  });
+  }, 5*60*1000, 'Earthquake data');
   var newsEl = document.getElementById('home-news-mini');
-  if (newsEl) safeLoad('/data/news.json', newsEl, function(d){
+  if (newsEl) watchMini('/data/news.json', newsEl, function(d){
     var w = (d.categories && d.categories.dunya && d.categories.dunya.articles) || [];
     if (!w.length) return '<p class="note">No data found.</p>';
     var rows = w.slice(0,3).map(function(a){
       return '<a class="news-row" href="'+a.url+'" target="_blank" rel="noopener noreferrer"><span class="news-title">'+a.title.slice(0,78)+(a.title.length>78?'…':'')+'</span><span class="news-src">'+(a.domain||'')+'</span></a>';
     }).join('');
     return rows;
-  });
+  }, 15*60*1000, 'News data');
   var swEl = document.getElementById('home-sw-mini');
-  if (swEl) safeLoad('/data/space_weather.json', swEl, function(d){
+  if (swEl) watchMini('/data/space_weather.json', swEl, function(d){
     var kp = d.kp_latest ? d.kp_latest.kp : null;
     if (kp == null) return '<p class="note">No data found.</p>';
     var status = kp>=5?'Storming':(kp>=4?'Active':'Quiet');
@@ -133,17 +152,17 @@
     } else {
       alertLine = '<p class="note">No active alerts</p>';
     }
-    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+status+'</span></div>' + alertLine + '<p class="note sw-updated">Updated '+timeAgo(d.updated_utc)+'</p>';
-  });
+    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+status+'</span></div>' + alertLine;
+  }, 5*60*1000, 'Space weather data');
   var gamesEl = document.getElementById('home-games-mini');
-  if (gamesEl) safeLoad('/data/games.json', gamesEl, function(d){
+  if (gamesEl) watchMini('/data/games.json', gamesEl, function(d){
     var fg = (d.free_games||[]).slice(0,3);
     if (!fg.length) return '<p class="note">No current deals found.</p>';
     var rows = fg.map(function(g){
       return '<div class="game-row"><b>'+g.title+'</b><span class="game-store">'+(g.store||'')+' · 100% off</span></div>';
     }).join('');
     return rows;
-  });
+  }, 20*60*1000, 'Deal data');
   var weatherEl = document.getElementById('home-weather-mini');
   if (weatherEl) {
     var SYM={clearsky:['Clear','☀️'],fair:['Fair','🌤️'],partlycloudy:['Partly cloudy','⛅'],cloudy:['Cloudy','☁️'],fog:['Fog','🌫️'],
@@ -152,25 +171,40 @@
       lightsnowshowers:['Light snow showers','🌨️'],snowshowers:['Snow showers','❄️'],heavysnowshowers:['Heavy snow showers','❄️'],
       rainandthunder:['Rain and thunder','⛈️'],heavyrainandthunder:['Heavy rain and thunder','⛈️'],sleetandthunder:['Sleet and thunder','⛈️'],snowandthunder:['Snow and thunder','⛈️']};
     function symInfo(code){ if(!code) return ['Variable','🌡️']; var base=code.replace(/_(day|night|polartwilight)$/,''); return SYM[base]||['Variable','🌡️']; }
-    fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.8812&lon=41.1351',{cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){
-        var ts = d.properties && d.properties.timeseries;
-        if (!ts || !ts.length) throw 0;
-        var now = ts[0], inst = now.data.instant.details;
-        var next1 = now.data.next_1_hours;
-        var cond = symInfo(next1 && next1.summary && next1.summary.symbol_code);
-        var hours = ts.slice(1,5).map(function(e){
-          var w = symInfo(e.data.next_1_hours && e.data.next_1_hours.summary && e.data.next_1_hours.summary.symbol_code);
-          var t = new Date(e.time);
-          return '<div class="wx-hour"><span>'+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+w[1]+'</span><b>'+Math.round(e.data.instant.details.air_temperature)+'°</b></div>';
-        }).join('');
-        weatherEl.innerHTML = '<div class="wx-now"><span class="wx-ic">'+cond[1]+'</span><b class="wx-t">'+Math.round(inst.air_temperature)+'°</b><span class="wx-cond">'+cond[0]+'</span></div>'+
-          '<div class="wx-metrics-mini"><span>💧 '+(inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—')+'%</span><span>💨 '+(inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—')+' km/h</span></div>'+
-          '<div class="wx-hours-mini">'+hours+'</div>'+
-          '<p class="note">Batman, Türkiye · MET Norway</p>';
-      })
-      .catch(function(){ weatherEl.innerHTML = '<p class="note">Weather data could not be loaded right now.</p>'; });
+    var wxLastHtml = null, wxTimer = null;
+    function loadWeather(){
+      fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.8812&lon=41.1351',{cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){
+          var ts = d.properties && d.properties.timeseries;
+          if (!ts || !ts.length) throw 0;
+          var now = ts[0], inst = now.data.instant.details;
+          var next1 = now.data.next_1_hours;
+          var cond = symInfo(next1 && next1.summary && next1.summary.symbol_code);
+          var hours = ts.slice(1,5).map(function(e){
+            var w = symInfo(e.data.next_1_hours && e.data.next_1_hours.summary && e.data.next_1_hours.summary.symbol_code);
+            var t = new Date(e.time);
+            return '<div class="wx-hour"><span>'+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+w[1]+'</span><b>'+Math.round(e.data.instant.details.air_temperature)+'°</b></div>';
+          }).join('');
+          var checkedNow = window.kivFreshness ? window.kivFreshness.checkedLabel(new Date(), 'en') : '';
+          var html = '<div class="wx-now"><span class="wx-ic">'+cond[1]+'</span><b class="wx-t">'+Math.round(inst.air_temperature)+'°</b><span class="wx-cond">'+cond[0]+'</span></div>'+
+            '<div class="wx-metrics-mini"><span>💧 '+(inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—')+'%</span><span>💨 '+(inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—')+' km/h</span></div>'+
+            '<div class="wx-hours-mini">'+hours+'</div>'+
+            '<p class="note">Batman, Türkiye · MET Norway'+(checkedNow?' · '+checkedNow:'')+'</p>';
+          wxLastHtml = html;
+          weatherEl.innerHTML = html;
+        })
+        .catch(function(){
+          var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(null, 'en', 'Weather data')) || '<p class="note kiv-stale-warn">⚠️ Weather data could not be loaded right now.</p>';
+          weatherEl.innerHTML = (wxLastHtml || '') + errHtml;
+        });
+    }
+    loadWeather();
+    wxTimer = setInterval(loadWeather, 10*60*1000);
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { if (wxTimer) { clearInterval(wxTimer); wxTimer = null; } }
+      else if (!wxTimer) { loadWeather(); wxTimer = setInterval(loadWeather, 10*60*1000); }
+    });
   }
 })();
 </script>
@@ -189,7 +223,7 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-19c"></script>
+<script src="/kiv-freshness.js?v=2026-12-20a"></script>
 <script>
 (() => {
   const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—');
@@ -230,7 +264,7 @@
       const tl = (1 / usd).toFixed(2);
       const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
       const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
-      const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TRY</b></div><p class="note">Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}${checkedHtml}</p>${staleHtml}`;
+      const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TRY</b></div><p class="note">Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}${checkedHtml}</p><p class="note">${d.note_en || ''}</p>${staleHtml}`;
       fxLastHtml = html; fxLastAt = checkedAt;
       fxEl.innerHTML = html;
     }
@@ -243,7 +277,7 @@
       window.kivFreshness.watch('/data/fx.json', (d, m) => {
         if (m.error) { fxErr(); return; }
         try { renderFx(d, m.checkedAt); } catch (e) { fxErr(); }
-      }, { intervalMs: 15 * 60 * 1000, getVersion: d => d && d.rate_date });
+      }, { intervalMs: 60 * 60 * 1000, getVersion: d => d && d.rate_date });
     } else {
       fetch('/data/fx.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => renderFx(d, new Date())).catch(fxErr);
     }

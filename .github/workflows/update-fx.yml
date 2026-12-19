@@ -2,12 +2,12 @@ name: Döviz kuru güncelle (Frankfurter)
 
 on:
   schedule:
-    # 06:00 ve 16:00 Türkiye saati (UTC+3) = 03:00 ve 13:00 UTC.
-    # Frankfurter kurları iş günlerinde ~16:00 CET'te güncellenir; iki günlük
-    # tetikleme bu güncellemeyi makul bir gecikmeyle yakalar, gereksiz sık
-    # istek göndermeden.
-    - cron: "0 3 * * *"
-    - cron: "0 13 * * *"
+    # ECB referans kuru günde yalnızca bir kez (iş günlerinde ~16:00 CET'te)
+    # yayımlanır; bu kaynağı daha sık sorgulamak yeni veri getirmez. Ancak
+    # "mümkün olan en hızlı güncelleme" hedefi gereği, yayımlandığı anı en
+    # kısa gecikmeyle yakalamak için saatlik kontrol edilir (günde 2 yerine
+    # günde 24 kontrol; script zaten değişiklik yoksa commit atmaz).
+    - cron: "0 * * * *"
   workflow_dispatch: {}
 
 permissions:

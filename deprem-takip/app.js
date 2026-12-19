@@ -16,17 +16,24 @@
     } catch(e) { return t; }
   }
 
+  var lastGoodAt = null;
   function renderSummary(d, checkedAt) {
     if (!d) { el.summary.innerHTML = '<p class="note">Veri şu anda güncellenemiyor. Lütfen daha sonra tekrar deneyin.</p>'; return; }
     var up = fmtTime(d.updated_utc);
     var staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 6, 'tr')) || '';
     var checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
+    lastGoodAt = checkedAt || new Date();
     el.summary.innerHTML =
       '<div class="row" style="gap:18px;flex-wrap:wrap">' +
       '<div><b>Son 24 saat (TR)</b><br>' + (d.summary_tr_24h.count) + ' deprem, en büyük ' + (d.summary_tr_24h.max_mag ?? '—') + '</div>' +
       '<div><b>Son 7 gün (TR)</b><br>' + (d.summary_tr_7d.count) + ' deprem, en büyük ' + (d.summary_tr_7d.max_mag ?? '—') + '</div>' +
       '<div><b>Son 24 saat (Dünya, 4.0+)</b><br>' + (d.summary_world_24h.count) + ' deprem, en büyük ' + (d.summary_world_24h.max_mag ?? '—') + '</div>' +
       '</div><p class="note">Güncelleme: ' + up + checkedHtml + ' · Kaynak: <a href="' + d.source_tr.url + '" target="_blank" rel="noopener">' + d.source_tr.name + '</a> ve <a href="' + d.source_world.url + '" target="_blank" rel="noopener">' + d.source_world.name + '</a></p>' + staleHtml;
+  }
+  function appendConnErr() {
+    var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'tr', 'Deprem verisi')) ||
+      '<p class="note kiv-stale-warn">⚠️ Deprem verisi şu anda güncellenemiyor.</p>';
+    el.summary.innerHTML += errHtml;
   }
 
   function matches(ev, minmag, q) {
@@ -77,7 +84,11 @@
 
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/earthquakes.json', function(d, meta){
-      if (meta.error) { if (!DATA) { renderSummary(null); el.list.innerHTML = '<p class="note">Veri şu anda yüklenemiyor.</p>'; } return; }
+      if (meta.error) {
+        if (!DATA) { renderSummary(null); el.list.innerHTML = '<p class="note">Veri şu anda yüklenemiyor.</p>'; }
+        else { appendConnErr(); }
+        return;
+      }
       DATA = d; renderSummary(d, meta.checkedAt); renderList();
     }, { intervalMs: 5 * 60 * 1000 });
   } else {

@@ -44,20 +44,31 @@
     list.innerHTML = html;
   }
 
+  var lastGoodAt = null;
   function renderMeta(d, checkedAt) {
     var staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 3, 'en')) || '';
     var checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
+    lastGoodAt = checkedAt || new Date();
     meta.innerHTML = '<p class="note">Updated: ' + fmtTime(d.updated_utc) + checkedHtml + ' · Source: <a href="' + d.source.url + '" target="_blank" rel="noopener">' + d.source.name + '</a></p>' + staleHtml;
+  }
+  function appendConnErr() {
+    var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'en', 'News data')) ||
+      '<p class="note kiv-stale-warn">⚠️ News data could not be refreshed right now.</p>';
+    meta.innerHTML += errHtml;
   }
 
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/news.json', function(d, m){
-      if (m.error) { if (!DATA) meta.innerHTML = '<p class="note">News data could not be loaded right now.</p>'; return; }
+      if (m.error) {
+        if (!DATA) meta.innerHTML = '<p class="note">News data could not be loaded right now.</p>';
+        else appendConnErr();
+        return;
+      }
       var firstLoad = !DATA;
       DATA = d;
       renderMeta(d, m.checkedAt);
       if (firstLoad || m.changed) { renderTabs(); renderList(); }
-    }, { intervalMs: 5 * 60 * 1000 });
+    }, { intervalMs: 15 * 60 * 1000 });
   } else {
     fetch('/data/news.json', {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })

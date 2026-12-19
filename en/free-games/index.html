@@ -124,11 +124,12 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-19c"></script>
+<script src="/kiv-freshness.js?v=2026-12-20a"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
   const el = document.getElementById('games-panel');
+  let lastGoodHtml = null, lastGoodAt = null;
   function render(d, checkedAt) {
     const card = (g) => `<a class="game-card" href="${g.dealLink}" target="_blank" rel="noopener noreferrer nofollow sponsored"><b>${g.title}</b><span class="game-store">${g.store}</span><span class="game-price">${Number(g.salePrice) === 0 ? 'Free' : '$' + g.salePrice} <s>$${g.normalPrice}</s></span></a>`;
     const free = (d.free_games || []).map(card).join('');
@@ -143,21 +144,26 @@
     const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
     const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
     html += `<p class="note">Last updated: ${d.updated_utc || ''}${checkedHtml} · Source: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
+    lastGoodHtml = html; lastGoodAt = checkedAt || new Date();
     el.innerHTML = html;
   }
   function showError() {
+    if (lastGoodHtml) {
+      el.innerHTML = lastGoodHtml + ((window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'en', 'Deal data')) || '<p class="note kiv-stale-warn">⚠️ Deal data could not be refreshed right now.</p>');
+      return;
+    }
     el.innerHTML = '<p class="note">Deals could not be loaded right now. Please refresh or try again later.</p>';
   }
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/games.json', (d, m) => {
-      if (m.error) { if (!el.innerHTML) showError(); return; }
+      if (m.error) { showError(); return; }
       render(d, m.checkedAt);
     }, { intervalMs: 20 * 60 * 1000 });
   } else {
     fetch('/data/games.json', {cache: 'no-store'}).then(r => {
       if (!r.ok) throw new Error('games fetch failed');
       return r.json();
-    }).then(d => render(d)).catch(showError);
+    }).then(d => render(d, new Date())).catch(showError);
   }
 })();
 </script>

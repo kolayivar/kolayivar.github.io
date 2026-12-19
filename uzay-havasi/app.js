@@ -12,6 +12,7 @@
     if (kp >= 4) return (LANG==='tr'?'Aktif':'Active');
     return (LANG==='tr'?'Sakin':'Quiet');
   }
+  var lastGoodAt = null;
   function render(d, checkedAt) {
     var kp = d.kp_latest ? d.kp_latest.kp : null;
     var alerts = (d.alerts || []).slice(-3).reverse();
@@ -28,12 +29,22 @@
     }
     html += '<img src="' + d.aurora_map_url + '" alt="' + (LANG==='tr'?'NOAA kuzey ışığı tahmin haritası':'NOAA aurora forecast map') + '" style="max-width:100%;border-radius:14px;margin-top:10px">';
     html += '<p class="note">' + (LANG==='tr'?'Güncelleme':'Updated') + ': ' + fmtTime(d.updated_utc) + checkedHtml + ' · ' + (LANG==='tr'?'Kaynak':'Source') + ': <a href="' + d.source.url + '" target="_blank" rel="noopener">' + d.source.name + '</a></p>' + staleHtml;
+    lastGoodAt = checkedAt || new Date();
     box.innerHTML = html;
+  }
+  function appendConnErr() {
+    var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, LANG, LANG==='tr'?'Uzay havası verisi':'Space weather data')) ||
+      '<p class="note kiv-stale-warn">⚠️ ' + (LANG==='tr'?'Veri şu anda güncellenemiyor.':'Data could not be refreshed right now.') + '</p>';
+    box.innerHTML += errHtml;
   }
 
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/space_weather.json', function(d, m){
-      if (m.error) { if (!box.innerHTML) box.innerHTML = '<p class="note">' + (LANG==='tr'?'Veri şu anda yüklenemiyor.':'Data could not be loaded right now.') + '</p>'; return; }
+      if (m.error) {
+        if (!box.innerHTML) box.innerHTML = '<p class="note">' + (LANG==='tr'?'Veri şu anda yüklenemiyor.':'Data could not be loaded right now.') + '</p>';
+        else appendConnErr();
+        return;
+      }
       render(d, m.checkedAt);
     }, { intervalMs: 5 * 60 * 1000 });
   } else {

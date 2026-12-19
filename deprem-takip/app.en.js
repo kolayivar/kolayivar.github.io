@@ -16,17 +16,24 @@
     } catch(e) { return t; }
   }
 
+  var lastGoodAt = null;
   function renderSummary(d, checkedAt) {
     if (!d) { el.summary.innerHTML = '<p class="note">Data is temporarily unavailable. Please try again later.</p>'; return; }
     var up = fmtTime(d.updated_utc);
     var staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 6, 'en')) || '';
     var checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
+    lastGoodAt = checkedAt || new Date();
     el.summary.innerHTML =
       '<div class="row" style="gap:18px;flex-wrap:wrap">' +
       '<div><b>Last 24h (Türkiye)</b><br>' + (d.summary_tr_24h.count) + ' earthquakes, largest ' + (d.summary_tr_24h.max_mag ?? '—') + '</div>' +
       '<div><b>Last 7 days (Türkiye)</b><br>' + (d.summary_tr_7d.count) + ' earthquakes, largest ' + (d.summary_tr_7d.max_mag ?? '—') + '</div>' +
       '<div><b>Last 24h (World, 4.0+)</b><br>' + (d.summary_world_24h.count) + ' earthquakes, largest ' + (d.summary_world_24h.max_mag ?? '—') + '</div>' +
       '</div><p class="note">Updated: ' + up + checkedHtml + ' · Source: <a href="' + d.source_tr.url + '" target="_blank" rel="noopener">' + d.source_tr.name + '</a> and <a href="' + d.source_world.url + '" target="_blank" rel="noopener">' + d.source_world.name + '</a></p>' + staleHtml;
+  }
+  function appendConnErr() {
+    var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'en', 'Earthquake data')) ||
+      '<p class="note kiv-stale-warn">⚠️ Earthquake data could not be refreshed right now.</p>';
+    el.summary.innerHTML += errHtml;
   }
 
   function matches(ev, minmag, q) {
@@ -77,7 +84,11 @@
 
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/earthquakes.json', function(d, meta){
-      if (meta.error) { if (!DATA) { renderSummary(null); el.list.innerHTML = '<p class="note">Data could not be loaded right now.</p>'; } return; }
+      if (meta.error) {
+        if (!DATA) { renderSummary(null); el.list.innerHTML = '<p class="note">Data could not be loaded right now.</p>'; }
+        else { appendConnErr(); }
+        return;
+      }
       DATA = d; renderSummary(d, meta.checkedAt); renderList();
     }, { intervalMs: 5 * 60 * 1000 });
   } else {

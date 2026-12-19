@@ -85,12 +85,31 @@
 <a class="today-data-card news" href="/dunya-gundemi/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>Dünya Gündemi</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Gündemi gör →</span></a>
 <a class="today-data-card space" href="/uzay-havasi/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Uzay Havası</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Detayları gör →</span></a>
 </div>
+<script src="/kiv-freshness.js?v=2026-12-20a"></script>
 <script>
 (function(){
-  function safeLoad(url, el, render){
-    fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){ el.innerHTML = render(d); })
-      .catch(function(){ el.innerHTML = '<p class="note">Veri şu anda güncellenemiyor.</p>'; });
+  function watchMini(url, el, render, intervalMs, label){
+    var lastHtml = null, lastAt = null;
+    function errHtml(){
+      return (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastAt, 'tr', label)) ||
+        '<p class="note kiv-stale-warn">⚠️ Veri şu anda güncellenemiyor.</p>';
+    }
+    if (!window.kivFreshness){
+      fetch(url,{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){ el.innerHTML = render(d); })
+        .catch(function(){ el.innerHTML = '<p class="note">Veri şu anda güncellenemiyor.</p>'; });
+      return;
+    }
+    window.kivFreshness.watch(url, function(d, m){
+      if (m.error) { el.innerHTML = (lastHtml || '<p class="note">Veri şu anda güncellenemiyor.</p>') + (lastHtml ? errHtml() : ''); return; }
+      try {
+        var html = render(d) + '<p class="note">' + window.kivFreshness.checkedLabel(m.checkedAt, 'tr') + '</p>';
+        lastHtml = html; lastAt = m.checkedAt;
+        el.innerHTML = html;
+      } catch (e) {
+        el.innerHTML = (lastHtml || '<p class="note">Veri bulunamadı.</p>') + (lastHtml ? errHtml() : '');
+      }
+    }, { intervalMs: intervalMs });
   }
   function timeAgo(iso){
     if(!iso) return '';
@@ -104,7 +123,7 @@
     return Math.round(hrs/24)+' gün önce';
   }
   var eqEl = document.getElementById('home-eq-mini');
-  if (eqEl) safeLoad('/data/earthquakes.json', eqEl, function(d){
+  if (eqEl) watchMini('/data/earthquakes.json', eqEl, function(d){
     var list = (d.turkiye||[]).slice(0,3);
     if (!list.length) return '<p class="note">Veri bulunamadı.</p>';
     var rows = list.map(function(q){
@@ -112,18 +131,18 @@
       return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+q.place+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
     }).join('');
     return rows + '<p class="note">Son 24 saat: <b>'+d.summary_tr_24h.count+'</b> deprem · en büyük M'+d.summary_tr_24h.max_mag.toFixed(1)+'</p>';
-  });
+  }, 5*60*1000, 'Deprem verisi');
   var newsEl = document.getElementById('home-news-mini');
-  if (newsEl) safeLoad('/data/news.json', newsEl, function(d){
+  if (newsEl) watchMini('/data/news.json', newsEl, function(d){
     var tr = (d.categories && d.categories.turkiye && d.categories.turkiye.articles) || [];
     if (!tr.length) return '<p class="note">Veri bulunamadı.</p>';
     var rows = tr.slice(0,3).map(function(a){
       return '<a class="news-row" href="'+a.url+'" target="_blank" rel="noopener noreferrer"><span class="news-title">'+a.title.slice(0,78)+(a.title.length>78?'…':'')+'</span><span class="news-src">'+(a.domain||'')+'</span></a>';
     }).join('');
     return rows;
-  });
+  }, 15*60*1000, 'Haber verisi');
   var swEl = document.getElementById('home-sw-mini');
-  if (swEl) safeLoad('/data/space_weather.json', swEl, function(d){
+  if (swEl) watchMini('/data/space_weather.json', swEl, function(d){
     var kp = d.kp_latest ? d.kp_latest.kp : null;
     if (kp == null) return '<p class="note">Veri bulunamadı.</p>';
     var durum = kp>=5?'Fırtınalı':(kp>=4?'Hareketli':'Sakin');
@@ -136,17 +155,17 @@
     } else {
       alertLine = '<p class="note">Aktif uyarı yok</p>';
     }
-    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+durum+'</span></div>' + alertLine + '<p class="note sw-updated">Güncelleme: '+timeAgo(d.updated_utc)+'</p>';
-  });
+    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+durum+'</span></div>' + alertLine;
+  }, 5*60*1000, 'Uzay havası verisi');
   var gamesEl = document.getElementById('home-games-mini');
-  if (gamesEl) safeLoad('/data/games.json', gamesEl, function(d){
+  if (gamesEl) watchMini('/data/games.json', gamesEl, function(d){
     var fg = (d.free_games||[]).slice(0,3);
     if (!fg.length) return '<p class="note">Şu anda uygun bir fırsat bulunamadı.</p>';
     var rows = fg.map(function(g){
       return '<div class="game-row"><b>'+g.title+'</b><span class="game-store">'+(g.store||'')+' · %100 indirim</span></div>';
     }).join('');
     return rows;
-  });
+  }, 20*60*1000, 'Fırsat verisi');
   var weatherEl = document.getElementById('home-weather-mini');
   if (weatherEl) {
     var SYM={clearsky:['Açık','☀️'],fair:['Az bulutlu','🌤️'],partlycloudy:['Parçalı bulutlu','⛅'],cloudy:['Kapalı','☁️'],fog:['Sisli','🌫️'],
@@ -155,25 +174,40 @@
       lightsnowshowers:['Hafif kar sağanağı','🌨️'],snowshowers:['Kar sağanağı','❄️'],heavysnowshowers:['Kuvvetli kar sağanağı','❄️'],
       rainandthunder:['Gök gürültülü yağmur','⛈️'],heavyrainandthunder:['Gök gürültülü kuvvetli yağmur','⛈️'],sleetandthunder:['Gök gürültülü sulu kar','⛈️'],snowandthunder:['Gök gürültülü kar','⛈️']};
     function symInfo(code){ if(!code) return ['Değişken','🌡️']; var base=code.replace(/_(day|night|polartwilight)$/,''); return SYM[base]||['Değişken','🌡️']; }
-    fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.8812&lon=41.1351',{cache:'no-store'})
-      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
-      .then(function(d){
-        var ts = d.properties && d.properties.timeseries;
-        if (!ts || !ts.length) throw 0;
-        var now = ts[0], inst = now.data.instant.details;
-        var next1 = now.data.next_1_hours;
-        var cond = symInfo(next1 && next1.summary && next1.summary.symbol_code);
-        var hours = ts.slice(1,5).map(function(e){
-          var w = symInfo(e.data.next_1_hours && e.data.next_1_hours.summary && e.data.next_1_hours.summary.symbol_code);
-          var t = new Date(e.time);
-          return '<div class="wx-hour"><span>'+t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+w[1]+'</span><b>'+Math.round(e.data.instant.details.air_temperature)+'°</b></div>';
-        }).join('');
-        weatherEl.innerHTML = '<div class="wx-now"><span class="wx-ic">'+cond[1]+'</span><b class="wx-t">'+Math.round(inst.air_temperature)+'°</b><span class="wx-cond">'+cond[0]+'</span></div>'+
-          '<div class="wx-metrics-mini"><span>💧 '+(inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—')+'%</span><span>💨 '+(inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—')+' km/sa</span></div>'+
-          '<div class="wx-hours-mini">'+hours+'</div>'+
-          '<p class="note">Batman · MET Norway</p>';
-      })
-      .catch(function(){ weatherEl.innerHTML = '<p class="note">Hava verisi şu anda yüklenemedi.</p>'; });
+    var wxLastHtml = null, wxTimer = null;
+    function loadWeather(){
+      fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.8812&lon=41.1351',{cache:'no-store'})
+        .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+        .then(function(d){
+          var ts = d.properties && d.properties.timeseries;
+          if (!ts || !ts.length) throw 0;
+          var now = ts[0], inst = now.data.instant.details;
+          var next1 = now.data.next_1_hours;
+          var cond = symInfo(next1 && next1.summary && next1.summary.symbol_code);
+          var hours = ts.slice(1,5).map(function(e){
+            var w = symInfo(e.data.next_1_hours && e.data.next_1_hours.summary && e.data.next_1_hours.summary.symbol_code);
+            var t = new Date(e.time);
+            return '<div class="wx-hour"><span>'+t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+w[1]+'</span><b>'+Math.round(e.data.instant.details.air_temperature)+'°</b></div>';
+          }).join('');
+          var checkedNow = window.kivFreshness ? window.kivFreshness.checkedLabel(new Date(), 'tr') : '';
+          var html = '<div class="wx-now"><span class="wx-ic">'+cond[1]+'</span><b class="wx-t">'+Math.round(inst.air_temperature)+'°</b><span class="wx-cond">'+cond[0]+'</span></div>'+
+            '<div class="wx-metrics-mini"><span>💧 '+(inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—')+'%</span><span>💨 '+(inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—')+' km/sa</span></div>'+
+            '<div class="wx-hours-mini">'+hours+'</div>'+
+            '<p class="note">Batman · MET Norway'+(checkedNow?' · '+checkedNow:'')+'</p>';
+          wxLastHtml = html;
+          weatherEl.innerHTML = html;
+        })
+        .catch(function(){
+          var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(null, 'tr', 'Hava durumu verisi')) || '<p class="note kiv-stale-warn">⚠️ Hava verisi şu anda yüklenemedi.</p>';
+          weatherEl.innerHTML = (wxLastHtml || '') + errHtml;
+        });
+    }
+    loadWeather();
+    wxTimer = setInterval(loadWeather, 10*60*1000);
+    document.addEventListener('visibilitychange', function(){
+      if (document.hidden) { if (wxTimer) { clearInterval(wxTimer); wxTimer = null; } }
+      else if (!wxTimer) { loadWeather(); wxTimer = setInterval(loadWeather, 10*60*1000); }
+    });
   }
 })();
 </script>
@@ -199,7 +233,7 @@
 <script src="/kiv-tools-data.tr.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-19c"></script>
+<script src="/kiv-freshness.js?v=2026-12-20a"></script>
 <script>
 (() => {
   const fmt = n => (typeof n === 'number' ? n.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—');
@@ -240,7 +274,7 @@
       const tl = (1 / usd).toFixed(2).replace('.', ',');
       const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
       const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
-      const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TL</b></div><p class="note">Kaynak: ${d.source_name || 'Frankfurter API'}${checkedHtml}</p>${staleHtml}`;
+      const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TL</b></div><p class="note">Kaynak: ${d.source_name || 'Frankfurter API'}${checkedHtml}</p><p class="note">${d.note_tr || ''}</p>${staleHtml}`;
       fxLastHtml = html; fxLastAt = checkedAt;
       fxEl.innerHTML = html;
     }
@@ -253,7 +287,7 @@
       window.kivFreshness.watch('/data/fx.json', (d, m) => {
         if (m.error) { fxErr(); return; }
         try { renderFx(d, m.checkedAt); } catch (e) { fxErr(); }
-      }, { intervalMs: 15 * 60 * 1000, getVersion: d => d && d.rate_date });
+      }, { intervalMs: 60 * 60 * 1000, getVersion: d => d && d.rate_date });
     } else {
       fetch('/data/fx.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => renderFx(d, new Date())).catch(fxErr);
     }

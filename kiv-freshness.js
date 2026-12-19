@@ -113,6 +113,43 @@
     };
   }
 
+  /**
+   * Bir yenileme denemesi başarısız olduğunda gösterilecek, dikkat çeken
+   * bağlantı hatası notu. Eski veri varsa silinmez, bu not onun ALTINA
+   * eklenir ki kullanıcı eski verinin güncelmiş gibi sunulmadığını görsün.
+   * @param {Date|null} lastGoodAt - en son başarılı kontrolün zamanı (hiç
+   *   başarılı olunmadıysa null)
+   * @param {"tr"|"en"} lang
+   * @param {string} [what] - TR/EN'de hangi verinin alınamadığını belirten
+   *   kısa ifade (örn. "veri", "kurlar"); verilmezse genel ifade kullanılır
+   */
+  function connectionErrorHtml(lastGoodAt, lang, what) {
+    var isTr = lang !== "en";
+    var when = null;
+    if (lastGoodAt) {
+      try {
+        when = checkedLabel(lastGoodAt, lang).replace(/^(Son kontrol|Last checked): /, "");
+      } catch (e) {
+        when = null;
+      }
+    }
+    var subject = what || (isTr ? "Veri" : "Data");
+    if (when) {
+      return (
+        '<p class="note kiv-stale-warn">⚠️ ' +
+        (isTr
+          ? "Bağlantı hatası — " + subject.toLowerCase() + " şu anda alınamıyor. Son başarılı güncelleme: " + when + "."
+          : subject + " could not be fetched right now due to a connection error. Last successful update: " + when + ".") +
+        "</p>"
+      );
+    }
+    return (
+      '<p class="note kiv-stale-warn">⚠️ ' +
+      (isTr ? "Henüz hiç veri alınamadı." : "No data has been fetched yet.") +
+      "</p>"
+    );
+  }
+
   function checkedLabel(date, lang) {
     var t;
     try {
@@ -128,5 +165,6 @@
     hoursSince: hoursSince,
     watch: watch,
     checkedLabel: checkedLabel,
+    connectionErrorHtml: connectionErrorHtml,
   };
 })(window);

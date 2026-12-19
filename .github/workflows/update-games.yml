@@ -2,8 +2,14 @@ name: Oyun fırsatları güncelle (CheapShark)
 
 on:
   schedule:
-    # Günde 2 kez; CheapShark ToS'una uygun olarak düşük sıklık ve küçük,
-    # sınırlı istekler (tüm katalog değil, yalnızca ~20 kayıt).
+    # BİLİNÇLİ OLARAK ARTIRILMADI: Günde 2 kez; CheapShark ToS'una uygun
+    # olarak düşük sıklık ve küçük, sınırlı istekler (tüm katalog değil,
+    # yalnızca ~20 kayıt). Ayrıca CheapShark'ın Cloudflare koruması, GitHub
+    # Actions gibi veri merkezi IP'lerinden gelen SIK istekleri zaman zaman
+    # HTTP 403 ile reddediyor (bkz. scripts/fetch_games.py'deki 2026-12-18
+    # tarihli not) — bu nedenle fırsat/indirim verisi zaten günde en fazla
+    # birkaç kez değiştiğinden, sıklığı artırmak hem ToS ihlali hem de
+    # engellenme riski doğurur; mevcut cadence kasıtlı olarak korunmuştur.
     - cron: "15 4 * * *"
     - cron: "15 14 * * *"
   workflow_dispatch: {}

@@ -2,9 +2,11 @@ name: Deprem verisi güncelle (AFAD + USGS)
 
 on:
   schedule:
-    # Her saat başı; AFAD ve USGS'e 10 saniyeden sık istek göndermez
-    # (çalıştırma başına birkaç istek, saatte bir).
-    - cron: "5 * * * *"
+    # Her 5 dakikada bir; deprem afet açısından zaman-kritik olduğu için
+    # mümkün olan en hızlı tazelik hedeflenir. AFAD ve USGS'e yine
+    # 10 saniyeden sık istek gönderilmez (çalıştırma başına birkaç istek).
+    # Kaynaklar ücretsiz/anahtarsız ve bu sıklıkta sorgulanmaya uygundur.
+    - cron: "*/5 * * * *"
   workflow_dispatch: {}
 
 permissions:

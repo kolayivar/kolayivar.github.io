@@ -45,20 +45,31 @@
     list.innerHTML = html;
   }
 
+  var lastGoodAt = null;
   function renderMeta(d, checkedAt) {
     var staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 3, 'tr')) || '';
     var checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
+    lastGoodAt = checkedAt || new Date();
     meta.innerHTML = '<p class="note">Güncelleme: ' + fmtTime(d.updated_utc) + checkedHtml + ' · Kaynak: <a href="' + d.source.url + '" target="_blank" rel="noopener">' + d.source.name + '</a></p>' + staleHtml;
+  }
+  function appendConnErr() {
+    var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'tr', 'Haber verisi')) ||
+      '<p class="note kiv-stale-warn">⚠️ Haber verisi şu anda güncellenemiyor.</p>';
+    meta.innerHTML += errHtml;
   }
 
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/news.json', function(d, m){
-      if (m.error) { if (!DATA) meta.innerHTML = '<p class="note">Haber verisi şu anda yüklenemiyor.</p>'; return; }
+      if (m.error) {
+        if (!DATA) meta.innerHTML = '<p class="note">Haber verisi şu anda yüklenemiyor.</p>';
+        else appendConnErr();
+        return;
+      }
       var firstLoad = !DATA;
       DATA = d;
       renderMeta(d, m.checkedAt);
       if (firstLoad || m.changed) { renderTabs(); renderList(); }
-    }, { intervalMs: 5 * 60 * 1000 });
+    }, { intervalMs: 15 * 60 * 1000 });
   } else {
     fetch('/data/news.json', {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })
