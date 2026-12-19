@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-19T07:47:37Z",
+  "updated_utc": "2026-12-19T14:02:53Z",
   "source_tr": {
     "name": "AFAD Deprem Dairesi Başkanlığı",
     "url": "https://deprem.afad.gov.tr/"
@@ -9,18 +9,210 @@
     "url": "https://earthquake.usgs.gov/"
   },
   "summary_tr_24h": {
-    "count": 108,
-    "max_mag": 4.0
+    "count": 99,
+    "max_mag": 4.2
   },
   "summary_tr_7d": {
     "count": 500,
     "max_mag": 4.7
   },
   "summary_world_24h": {
-    "count": 26,
-    "max_mag": 7.1
+    "count": 23,
+    "max_mag": 5.7
   },
   "turkiye": [
+    {
+      "id": "737742",
+      "time_utc": "2026-12-19T13:02:55",
+      "lat": "35.59233",
+      "lon": "26.98117",
+      "depth_km": "7.79",
+      "mag": 2.7,
+      "mag_type": "ML",
+      "place": "Datça, Muğla",
+      "province": "Muğla",
+      "district": "Datça"
+    },
+    {
+      "id": "737744",
+      "time_utc": "2026-12-19T12:56:00",
+      "lat": "39.29033",
+      "lon": "28.89067",
+      "depth_km": "7",
+      "mag": 1.4,
+      "mag_type": "ML",
+      "place": "Ortacı, Simav, Kütahya",
+      "province": "Kütahya",
+      "district": "Simav"
+    },
+    {
+      "id": "737741",
+      "time_utc": "2026-12-19T12:54:46",
+      "lat": "39.257",
+      "lon": "28.98",
+      "depth_km": "6.48",
+      "mag": 2.2,
+      "mag_type": "ML",
+      "place": "Yeşildere, Simav, Kütahya",
+      "province": "Kütahya",
+      "district": "Simav"
+    },
+    {
+      "id": "737743",
+      "time_utc": "2026-12-19T12:43:33",
+      "lat": "35.58417",
+      "lon": "26.62433",
+      "depth_km": "12.17",
+      "mag": 2.8,
+      "mag_type": "ML",
+      "place": "Datça, Muğla",
+      "province": "Muğla",
+      "district": "Datça"
+    },
+    {
+      "id": "737740",
+      "time_utc": "2026-12-19T12:13:50",
+      "lat": "36.63167",
+      "lon": "28.44633",
+      "depth_km": "7.01",
+      "mag": 1.8,
+      "mag_type": "ML",
+      "place": "Marmaris, Muğla",
+      "province": "Muğla",
+      "district": "Marmaris"
+    },
+    {
+      "id": "737739",
+      "time_utc": "2026-12-19T12:05:11",
+      "lat": "40.02667",
+      "lon": "28.756",
+      "depth_km": "5.35",
+      "mag": 1.9,
+      "mag_type": "ML",
+      "place": "Eskikızılelma, Mustafakemalpaşa, Bursa",
+      "province": "Bursa",
+      "district": "Mustafakemalpaşa"
+    },
+    {
+      "id": "737738",
+      "time_utc": "2026-12-19T11:24:41",
+      "lat": "36.58733",
+      "lon": "38.50633",
+      "depth_km": "7.65",
+      "mag": 1.9,
+      "mag_type": "ML",
+      "place": "Akçakale, Şanlıurfa",
+      "province": "Şanlıurfa",
+      "district": "Akçakale"
+    },
+    {
+      "id": "737737",
+      "time_utc": "2026-12-19T10:45:16",
+      "lat": "39.8295",
+      "lon": "33.48383",
+      "depth_km": "7",
+      "mag": 1.1,
+      "mag_type": "ML",
+      "place": "Yenimahalle, Merkez, Kırıkkale",
+      "province": "Kırıkkale",
+      "district": "Merkez"
+    },
+    {
+      "id": "737736",
+      "time_utc": "2026-12-19T10:21:34",
+      "lat": "40.4145",
+      "lon": "26.2245",
+      "depth_km": "6.85",
+      "mag": 1.5,
+      "mag_type": "ML",
+      "place": "Eceabat, Çanakkale",
+      "province": "Çanakkale",
+      "district": "Eceabat"
+    },
+    {
+      "id": "737735",
+      "time_utc": "2026-12-19T09:59:18",
+      "lat": "38.61783",
+      "lon": "43.0205",
+      "depth_km": "7",
+      "mag": 2.1,
+      "mag_type": "ML",
+      "place": "Mollakasım, Tuşba, Van",
+      "province": "Van",
+      "district": "Tuşba"
+    },
+    {
+      "id": "737734",
+      "time_utc": "2026-12-19T09:36:40",
+      "lat": "39.212",
+      "lon": "27.86717",
+      "depth_km": "7",
+      "mag": 1.2,
+      "mag_type": "ML",
+      "place": "Güvendik, Kırkağaç, Manisa",
+      "province": "Manisa",
+      "district": "Kırkağaç"
+    },
+    {
+      "id": "737733",
+      "time_utc": "2026-12-19T09:26:01",
+      "lat": "37.33033",
+      "lon": "36.29583",
+      "depth_km": "7",
+      "mag": 1.7,
+      "mag_type": "ML",
+      "place": "Çerçioğlu, Düziçi, Osmaniye",
+      "province": "Osmaniye",
+      "district": "Düziçi"
+    },
+    {
+      "id": "737732",
+      "time_utc": "2026-12-19T08:53:07",
+      "lat": "38.41883",
+      "lon": "39.0695",
+      "depth_km": "7.72",
+      "mag": 2.1,
+      "mag_type": "ML",
+      "place": "Kekeç, Sivrice, Elazığ",
+      "province": "Elazığ",
+      "district": "Sivrice"
+    },
+    {
+      "id": "737731",
+      "time_utc": "2026-12-19T08:45:24",
+      "lat": "39.85983",
+      "lon": "26.64933",
+      "depth_km": "7.96",
+      "mag": 2.7,
+      "mag_type": "ML",
+      "place": "Çiftlik, Bayramiç, Çanakkale",
+      "province": "Çanakkale",
+      "district": "Bayramiç"
+    },
+    {
+      "id": "737729",
+      "time_utc": "2026-12-19T08:30:48",
+      "lat": "36.3565",
+      "lon": "26.883",
+      "depth_km": "51.74",
+      "mag": 4.2,
+      "mag_type": "MW",
+      "place": "Datça, Muğla",
+      "province": "Muğla",
+      "district": "Datça"
+    },
+    {
+      "id": "737730",
+      "time_utc": "2026-12-19T08:25:11",
+      "lat": "40.83317",
+      "lon": "31.82867",
+      "depth_km": "7",
+      "mag": 2.0,
+      "mag_type": "ML",
+      "place": "Küplüce, Merkez, Bolu",
+      "province": "Bolu",
+      "district": "Merkez"
+    },
     {
       "id": "737728",
       "time_utc": "2026-12-19T07:02:41",
@@ -3428,201 +3620,42 @@
       "place": "Güvendik, Kırkağaç, Manisa",
       "province": "Manisa",
       "district": "Kırkağaç"
-    },
-    {
-      "id": "737442",
-      "time_utc": "2026-12-16T23:10:26",
-      "lat": "39.22383",
-      "lon": "27.788",
-      "depth_km": "7",
-      "mag": 3.4,
-      "mag_type": "ML",
-      "place": "Karacakaş, Soma, Manisa",
-      "province": "Manisa",
-      "district": "Soma"
-    },
-    {
-      "id": "737443",
-      "time_utc": "2026-12-16T23:02:31",
-      "lat": "41.103",
-      "lon": "34.23267",
-      "depth_km": "7.02",
-      "mag": 1.3,
-      "mag_type": "ML",
-      "place": "Uğuz, Kargı, Çorum",
-      "province": "Çorum",
-      "district": "Kargı"
-    },
-    {
-      "id": "737444",
-      "time_utc": "2026-12-16T23:02:09",
-      "lat": "40.82783",
-      "lon": "31.69683",
-      "depth_km": "11.95",
-      "mag": 0.9,
-      "mag_type": "ML",
-      "place": "Çobankaya, Merkez, Bolu",
-      "province": "Bolu",
-      "district": "Merkez"
-    },
-    {
-      "id": "737441",
-      "time_utc": "2026-12-16T22:53:06",
-      "lat": "36.929",
-      "lon": "29.21267",
-      "depth_km": "7",
-      "mag": 1.1,
-      "mag_type": "ML",
-      "place": "Elmalı, Çameli, Denizli",
-      "province": "Denizli",
-      "district": "Çameli"
-    },
-    {
-      "id": "737440",
-      "time_utc": "2026-12-16T21:36:07",
-      "lat": "36.52717",
-      "lon": "26.28317",
-      "depth_km": "6.65",
-      "mag": 2.2,
-      "mag_type": "ML",
-      "place": "Bodrum, Muğla",
-      "province": "Muğla",
-      "district": "Bodrum"
-    },
-    {
-      "id": "737439",
-      "time_utc": "2026-12-16T21:31:17",
-      "lat": "35.73167",
-      "lon": "26.67983",
-      "depth_km": "8.5",
-      "mag": 2.3,
-      "mag_type": "ML",
-      "place": "Datça, Muğla",
-      "province": "Muğla",
-      "district": "Datça"
-    },
-    {
-      "id": "737438",
-      "time_utc": "2026-12-16T21:31:14",
-      "lat": "39.20867",
-      "lon": "27.849",
-      "depth_km": "7",
-      "mag": 1.0,
-      "mag_type": "ML",
-      "place": "Alacalar, Kırkağaç, Manisa",
-      "province": "Manisa",
-      "district": "Kırkağaç"
-    },
-    {
-      "id": "737437",
-      "time_utc": "2026-12-16T21:28:30",
-      "lat": "37.3585",
-      "lon": "29.32017",
-      "depth_km": "7",
-      "mag": 1.7,
-      "mag_type": "ML",
-      "place": "Akalan, Acıpayam, Denizli",
-      "province": "Denizli",
-      "district": "Acıpayam"
-    },
-    {
-      "id": "737436",
-      "time_utc": "2026-12-16T21:25:18",
-      "lat": "35.70983",
-      "lon": "27.07417",
-      "depth_km": "7.13",
-      "mag": 2.3,
-      "mag_type": "ML",
-      "place": "Datça, Muğla",
-      "province": "Muğla",
-      "district": "Datça"
-    },
-    {
-      "id": "737432",
-      "time_utc": "2026-12-16T21:18:52",
-      "lat": "39.20267",
-      "lon": "27.82567",
-      "depth_km": "6.99",
-      "mag": 2.8,
-      "mag_type": "ML",
-      "place": "Alacalar, Kırkağaç, Manisa",
-      "province": "Manisa",
-      "district": "Kırkağaç"
-    },
-    {
-      "id": "737434",
-      "time_utc": "2026-12-16T21:16:05",
-      "lat": "35.4095",
-      "lon": "27.62983",
-      "depth_km": "9.13",
-      "mag": 2.3,
-      "mag_type": "ML",
-      "place": "Marmaris, Muğla",
-      "province": "Muğla",
-      "district": "Marmaris"
-    },
-    {
-      "id": "737433",
-      "time_utc": "2026-12-16T21:07:54",
-      "lat": "35.61133",
-      "lon": "26.66467",
-      "depth_km": "6.77",
-      "mag": 2.6,
-      "mag_type": "ML",
-      "place": "Datça, Muğla",
-      "province": "Muğla",
-      "district": "Datça"
-    },
-    {
-      "id": "737435",
-      "time_utc": "2026-12-16T21:00:34",
-      "lat": "40.851",
-      "lon": "34.399",
-      "depth_km": "7.02",
-      "mag": 1.4,
-      "mag_type": "ML",
-      "place": "Kuz, İskilip, Çorum",
-      "province": "Çorum",
-      "district": "İskilip"
-    },
-    {
-      "id": "737429",
-      "time_utc": "2026-12-16T20:59:09",
-      "lat": "38.36183",
-      "lon": "30.98383",
-      "depth_km": "12.82",
-      "mag": 1.4,
-      "mag_type": "ML",
-      "place": "Kırkbaş, Yalvaç, Isparta",
-      "province": "Isparta",
-      "district": "Yalvaç"
-    },
-    {
-      "id": "737430",
-      "time_utc": "2026-12-16T20:33:58",
-      "lat": "35.74883",
-      "lon": "26.8725",
-      "depth_km": "8.03",
-      "mag": 2.3,
-      "mag_type": "ML",
-      "place": "Datça, Muğla",
-      "province": "Muğla",
-      "district": "Datça"
-    },
-    {
-      "id": "737431",
-      "time_utc": "2026-12-16T20:32:46",
-      "lat": "35.68717",
-      "lon": "26.66933",
-      "depth_km": "18.68",
-      "mag": 2.2,
-      "mag_type": "ML",
-      "place": "Datça, Muğla",
-      "province": "Muğla",
-      "district": "Datça"
     }
   ],
   "dunya": [
+    {
+      "id": "us7000u79f",
+      "time_utc": "2026-12-19T08:30:45Z",
+      "lat": 36.2756,
+      "lon": 26.6955,
+      "depth_km": 127.872,
+      "mag": 4.6,
+      "mag_type": "mb",
+      "place": "43 km SE of Astypálaia, Greece",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u79f"
+    },
+    {
+      "id": "us7000u79d",
+      "time_utc": "2026-12-19T08:22:59Z",
+      "lat": -6.181,
+      "lon": 151.5398,
+      "depth_km": 10,
+      "mag": 4.5,
+      "mag_type": "mb",
+      "place": "170 km ESE of Kimbe, Papua New Guinea",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u79d"
+    },
+    {
+      "id": "us7000u78k",
+      "time_utc": "2026-12-19T06:16:59Z",
+      "lat": 35.2683,
+      "lon": 26.5693,
+      "depth_km": 10,
+      "mag": 4.4,
+      "mag_type": "mb",
+      "place": "29 km ENE of Palekastro, Greece",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78k"
+    },
     {
       "id": "us7000u78j",
       "time_utc": "2026-12-19T06:03:01Z",
@@ -3633,6 +3666,17 @@
       "mag_type": "mww",
       "place": "252 km SE of Masohi, Indonesia",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78j"
+    },
+    {
+      "id": "us7000u78h",
+      "time_utc": "2026-12-19T05:42:53Z",
+      "lat": 13.9482,
+      "lon": -91.7017,
+      "depth_km": 35,
+      "mag": 4.5,
+      "mag_type": "mb",
+      "place": "44 km SSE of Champerico, Guatemala",
+      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u78h"
     },
     {
       "id": "us7000u78e",
@@ -5228,50 +5272,6 @@
       "mag_type": "mb",
       "place": "77 km NNW of Bela, Pakistan",
       "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5vh"
-    },
-    {
-      "id": "us7000u5v8",
-      "time_utc": "2026-12-12T14:29:45Z",
-      "lat": 61.1471,
-      "lon": -140.5278,
-      "depth_km": 5,
-      "mag": 4.2,
-      "mag_type": "mb",
-      "place": "132 km ESE of McCarthy, Alaska",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5v8"
-    },
-    {
-      "id": "us7000u5v3",
-      "time_utc": "2026-12-12T14:02:35Z",
-      "lat": 58.9085,
-      "lon": -31.2237,
-      "depth_km": 10,
-      "mag": 4.8,
-      "mag_type": "mww",
-      "place": "Reykjanes Ridge",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5v3"
-    },
-    {
-      "id": "us7000u5uz",
-      "time_utc": "2026-12-12T13:44:20Z",
-      "lat": 58.8612,
-      "lon": -30.8914,
-      "depth_km": 10,
-      "mag": 4.8,
-      "mag_type": "mww",
-      "place": "Reykjanes Ridge",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5uz"
-    },
-    {
-      "id": "us7000u5ur",
-      "time_utc": "2026-12-12T13:09:09Z",
-      "lat": 58.9183,
-      "lon": -30.8203,
-      "depth_km": 10,
-      "mag": 5.2,
-      "mag_type": "mww",
-      "place": "Reykjanes Ridge",
-      "url": "https://earthquake.usgs.gov/earthquakes/eventpage/us7000u5ur"
     }
   ],
   "note_tr": "Yalnızca ölçülmüş depremler gösterilir. Bu sayfa bir deprem tahmini veya bilimsel risk değerlendirmesi değildir.",
