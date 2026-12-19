@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-19T09:58:43Z",
+  "updated_utc": "2026-12-19T18:27:59Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
     {
-      "title": "PlateUp!",
+      "title": "1000xRESIST",
       "store": "Epic Games Store",
       "salePrice": "0.00",
       "normalPrice": "19.99",
       "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1599600/f7b985ba658bd7fde956747a8539393685017bcc/capsule_231x87_alt_assets_21.jpg?t=1796928077",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=fG6eP3SUhnupvF8egXJv0jpQZdvvVhvfmG%2FEOmTL0hw%3D",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1675830/b81cf765f762c10fd2f2e616a9d92b212ebe8d08/capsule_231x87.jpg?t=1795802669",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=%2FQxRH5BHPt6qahAr1o9be5IlmAMePjUmniWTDTAU81U%3D",
       "dealRating": "10.0"
     },
     {
@@ -86,6 +86,16 @@
       "dealRating": "10.0"
     },
     {
+      "title": "1000xRESIST",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "19.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1675830/b81cf765f762c10fd2f2e616a9d92b212ebe8d08/capsule_231x87.jpg?t=1795802669",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=%2FQxRH5BHPt6qahAr1o9be5IlmAMePjUmniWTDTAU81U%3D",
+      "dealRating": "10.0"
+    },
+    {
       "title": "Gray Zone Warfare",
       "store": "GameBillet",
       "salePrice": "22.05",
@@ -143,16 +153,6 @@
       "savings": 95.0,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Gray Zone Warfare",
-      "store": "Steam",
-      "salePrice": "25.99",
-      "normalPrice": "39.99",
-      "savings": 35.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=TWtp9Qcp5CDEu0qsteGxrM0WpdAifR%2FsOMtW0yURvjo%3D",
       "dealRating": "10.0"
     }
   ]
