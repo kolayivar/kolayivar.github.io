@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-19T13:23:13Z",
+ "updated_utc": "2026-12-19T18:35:21Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,213 +9,213 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "SON DAKİKA ... MSB : F - 35 ve S - 400 süreci eş zamanlı yürüyor - CNN Türk Güncel Haberler",
-     "url": "https://www.cnnturk.com/turkiye/son-dakika-msb-f-35-ve-s-400-sureci-es-zamanli-yuruyor-3508315",
+     "title": "Bilecikte okulların ihtiyaçları ve eğitim yatırımları görüşüldü",
+     "url": "https://www.haberport.com/haber/bilecikte-okullarin-ihtiyaclari-ve-egitim-yatirimlari-gorusuldu/90754",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "2027 Ocak Memur Zammında 5 Aylık Tablo Ortaya Çıktı : Maaşlar Ne Zaman Netleşecek ? ",
+     "url": "https://www.haberay.com.tr/foto-galeri/ekonomi/2027-ocak-memur-zamminda-5-aylik-tablo-ortaya-cikti-maaslar-ne-zaman-netlesecek-131",
+     "domain": "haberay.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Alexandria Troas Antik Kentinde 2 bin yıllık Odeion gün yüzüne çıkarılıyor",
+     "url": "https://www.haberturk.com/yasam/alexandria-troas-antik-kenti-nde-2-bin-yillik-odeion-gun-yuzune-cikariliyor-3936200",
+     "domain": "haberturk.com",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ülkede ürküten manzara ! Bir anda gökyüzünü kapladılar :  Büyük felaketin habercisi mi ? ",
+     "url": "https://www.milliyet.com.tr/dunya/son-dakika-ulkede-urkuten-manzara-bir-anda-gokyuzunu-kapladilar-buyuk-felaketin-habercisi-mi-7724876",
+     "domain": "milliyet.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İsrail askerlerinden işgal altındaki Doğu Kudüse baskın ! ",
+     "url": "https://www.radikal.com.tr/dunya/israil-askerlerinden-isgal-altindaki-dogu-kuduse-baskin-41842/",
+     "domain": "radikal.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Zelenskiyden lü müzakere açıklaması ! Yeni görşmeler için tarih verdi",
+     "url": "https://www.cnnturk.com/dunya/zelenskiyden-uclu-muzakere-aciklamasi-yeni-gorusmeler-icin-tarih-verdi-3509186",
      "domain": "cnnturk.com",
-     "date": "20261217T100000Z",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "20 yýldýr aranan savaþ suçlusu yakalandý",
-     "url": "https://www.star.com.tr/dunya/20-yildir-aranan-savas-suclusu-yakalandi-haber-2060553/",
-     "domain": "star.com.tr",
-     "date": "20261217T100000Z",
+     "title": "Burdur Bucakta kafa kafaya çarpışan otomobillerde 1 kişi öldü , 4 kişi yaralandı",
+     "url": "https://www.haberport.com/haber/burdur-bucakta-kafa-kafaya-carpisan-otomobillerde-1-kisi-oldu-4-kisi-yaralandi/90894",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Emine Erdoğan , Hazreti Mevlanayı vuslatının 753 . yıl dönümünde andı",
-     "url": "https://www.gunes.com/gundem/emine-erdogan-hazreti-mevlanayi-vuslatinin-753-yil-donumunde-andi-1231551",
-     "domain": "gunes.com",
-     "date": "20261217T100000Z",
+     "title": "Cezayirli kaleciden insanlık dersi ! Yaralı rakibe müdahalesi gündem oldu",
+     "url": "https://video.haber7.com/video-galeri/387809-cezayirli-kaleciden-insanlik-dersi-yarali-rakibe-mudahalesi-gundem-oldu",
+     "domain": "video.haber7.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bodrumda öğrencilere uygulamalı trafik eğitimi verildi - Muğla Haber",
-     "url": "https://yerel-haberler.haberturk.com/mugla-haberleri/bodrumda-ogrencilere-uygulamali-trafik-egitimi-verildi-119554556",
-     "domain": "yerel-haberler.haberturk.com",
-     "date": "20261217T100000Z",
+     "title": "Haftalık Yatırım Tablosunda BIST 100 Öne Çıktı",
+     "url": "https://www.haberay.com.tr/haftalik-yatirim-tablosunda-bist-100-one-cikti-921h",
+     "domain": "haberay.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Televizyonu olmayandan bile para alacaklar : İngilterede zorunlu BBC ücreti ortalığı karıştırdı ! ",
-     "url": "https://www.milliyet.com.tr/dunya/televizyonu-olmayandan-bile-para-alacaklar-ingilterede-zorunlu-bbc-ucreti-ortaligi-karistirdi-7723529",
+     "title": "Cezaevinde filmleri aratmayan firar ! Çarşafları birbirine bağlayıp yüksek duvarı aştılar",
+     "url": "https://www.milliyet.com.tr/dunya/son-dakika-cezaevinde-filmleri-aratmayan-firar-carsaflari-birbirine-baglayip-yuksek-duvari-astilar-7724932",
      "domain": "milliyet.com.tr",
-     "date": "20261217T100000Z",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bursada trafikte meydan muharebesi ! Sürücüler birbirine girdi",
-     "url": "https://www.bursadabugun.com/haber/bursa-da-trafikte-meydan-muharebesi-suruculer-birbirine-girdi-1972072.html",
-     "domain": "bursadabugun.com",
-     "date": "20261217T100000Z",
+     "title": "AK Partiye katılımlar Altınöz  ün kimyasını bozmuş … YRP için yolun sonu pek aydınlık değil ! ",
+     "url": "https://www.yeniakit.com.tr/haber/ak-partiye-katilimlar-altinozun-kimyasini-bozmus-yrp-icin-yolun-sonu-pek-aydinlik-degil-2039837.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Vali Mut , sağlık yatırımları ile ilgili bilgi aldı",
-     "url": "https://www.corumhakimiyet.net/vali-mut-saglik-yatirimlari-ile-ilgili-bilgi-aldi",
-     "domain": "corumhakimiyet.net",
-     "date": "20261217T100000Z",
+     "title": "Türkiyenin en soğuk bölgesi : Termometreler eksi 32  ye dayandı ! ",
+     "url": "https://www.haber7.com/guncel/haber/3686234-turkiyenin-en-soguk-bolgesi-termometreler-eksi-32ye-dayandi",
+     "domain": "haber7.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "13 yıldır yapılıyordu ! İki ilçe arasını 35 dakikaya indirecek",
-     "url": "https://www.bursadabugun.com/haber/13-yildir-yapiliyordu-iki-ilce-arasini-35-dakikaya-indirecek-1972056.html",
-     "domain": "bursadabugun.com",
-     "date": "20261217T100000Z",
+     "title": "Plastik poşetlerin 2027 fiyatı 1 lira 30 kuruş oldu",
+     "url": "https://www.haberport.com/haber/plastik-posetlerin-2027-fiyati-1-lira-30-kurus-oldu-1/90892",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "UK ready to build long - term energy partnerships with Türkiye , British consul general says",
-     "url": "https://www.hurriyetdailynews.com/uk-ready-to-build-long-term-energy-partnerships-with-turkiye-british-consul-general-says-230673",
-     "domain": "hurriyetdailynews.com",
-     "date": "20261217T100000Z",
-     "lang": "English"
-    },
-    {
-     "title": "ÖSYM duyurdu ! 2026 ALES sonuçları açıklandı | ALES sonuç sorgulama ekranı",
-     "url": "https://www.gunes.com/egitim/osym-duyurdu-2026-ales-sonuclari-aciklandi-ales-sonuc-sorgulama-ekrani-1231549",
-     "domain": "gunes.com",
-     "date": "20261217T100000Z",
+     "title": "Afyonun eşsiz değerleri Harunla Şen Yollarda",
+     "url": "https://www.haber7.com/medya/haber/3686218-afyonun-essiz-degerleri-harunla-sen-yollarda",
+     "domain": "haber7.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Rusya Ukrayna arasında 502  şer esir asker takası yapıldı",
-     "url": "https://www.istanbulhaber.com.tr/rusya-ukrayna-arasinda-502ser-esir-asker-takasi-yapildi-haber-2323606.htm",
-     "domain": "istanbulhaber.com.tr",
-     "date": "20261217T100000Z",
+     "title": "Peltede çamura saplanan pancar yüklü kamyon iş makinesiyle çıkarıldı",
+     "url": "https://www.haberport.com/haber/peltede-camura-saplanan-pancar-yuklu-kamyon-is-makinesiyle-cikarildi/90875",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bursaspor tribünlerinin acı günü !  Komutan  hayatını kaybetti",
-     "url": "https://www.bursadabugun.com/haber/bursaspor-tribunlerinin-aci-gunu-komutan-hayatini-kaybetti-1972039.html",
-     "domain": "bursadabugun.com",
-     "date": "20261217T100000Z",
+     "title": "Berlinde R4 ve R4 - E4 Dışişleri Bakanları Toplantıları düzenlendi",
+     "url": "https://www.radikal.com.tr/gundem/berlinde-r4-ve-r4-e4-disisleri-bakanlari-toplantilari-duzenlendi-41844/",
+     "domain": "radikal.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Otelcilik ve gastronominin geleceği bugünden planlanıyor Turizm Güncel",
-     "url": "https://www.turizmguncel.com/haber/otelcilik-ve-gastronominin-gelecegi-bugunden-planlaniyor",
-     "domain": "turizmguncel.com",
-     "date": "20261217T100000Z",
+     "title": "Hull Cityye soruşturma başlatıldı ! ",
+     "url": "https://www.hurriyet.com.tr/sporarena/hull-cityye-sorusturma-baslatildi-43419541",
+     "domain": "hurriyet.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Şehit gazeteci Meryem Ebu Dekkanın yaşamı roman oldu – Güncel Haberler , Son Dakika Haberleri , Turktime Haber Portalı",
-     "url": "https://www.turktime.com/haber/sehit-gazeteci-meryem-ebu-dekka-nin-yasami-roman-oldu/760640",
-     "domain": "turktime.com",
-     "date": "20261217T100000Z",
+     "title": "Edirnede 8 düzensiz gmen ve aranan 4 kişi yakalandı",
+     "url": "https://www.radikal.com.tr/gundem/edirnede-8-duzensiz-gocmen-ve-aranan-4-kisi-yakalandi-41830/",
+     "domain": "radikal.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Hakan Çalhanoğlu imzayı atıyor : Sözleşme şartları kabul edildi",
-     "url": "https://www.bursadabugun.com/haber/hakan-calhanoglu-imzayi-atiyor-sozlesme-sartlari-kabul-edildi-1972020.html",
-     "domain": "bursadabugun.com",
-     "date": "20261217T100000Z",
+     "title": "Plastik kemiğe dayandı",
+     "url": "https://www.sabah.com.tr/saglik/2026/12/19/plastik-kemige-dayandi",
+     "domain": "sabah.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "İş Bankası kapatma kararını geri çekin çağrısı",
-     "url": "https://www.corumhakimiyet.net/is-bankasi-kapatma-kararini-geri-cekin-cagrisi",
-     "domain": "corumhakimiyet.net",
-     "date": "20261217T100000Z",
+     "title": "Çaldırandaki yurtlar arası voleybol turnuvasında kupa sevinci",
+     "url": "https://www.haberport.com/haber/caldirandaki-yurtlar-arasi-voleybol-turnuvasinda-kupa-sevinci/90841",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Avrupa havacılığındaki dev el değiştirmede kritik tarih netleşti",
-     "url": "https://www.turizmguncel.com/haber/apollonun-57-milyar-sterlinlik-easyjet-hamlesinde-kritik-tarih-25-ocak-2027",
-     "domain": "turizmguncel.com",
-     "date": "20261217T100000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İsrail Başbakanı Eisenkotun ABD çantasında neler var ? Trumptan isteği sızdı : Türkiyeye karşı geri adım",
-     "url": "https://www.milliyet.com.tr/dunya/son-dakika-israil-basbakani-eisenkotun-abd-cantasinda-neler-var-trumptan-istegi-sizdi-turkiyeye-karsi-geri-adim-7723558",
+     "title": "Bakan Kacırdan Suudi Arabistan mesajı ! 250 milyon dolarlık finansman anlaşması",
+     "url": "https://www.milliyet.com.tr/ekonomi/bakan-kacir-suudi-arabistandaki-temaslarini-degerlendirdi-7724866",
      "domain": "milliyet.com.tr",
-     "date": "20261217T100000Z",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Tarihi Sinop Cezaevi sanal gerçeklikle dijital dünyaya taşınıyor - Sinop Haber",
-     "url": "https://yerel-haberler.haberturk.com/sinop-haberleri/tarihi-sinop-cezaevi-sanal-gerceklikle-dijital-dunyaya-tasiniyor-119554559",
-     "domain": "yerel-haberler.haberturk.com",
-     "date": "20261217T100000Z",
+     "title": "En düşük emekli aylığının 30 bin TL olması için gereken artış",
+     "url": "https://www.haberay.com.tr/en-dusuk-emekli-ayliginin-30-bin-tl-olmasi-icin-gereken-artis-919h",
+     "domain": "haberay.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Kapıkulede 2 ton kum midyesi ele geçirildi - Edirne Haberleri - Habertürk Yerel Haberler",
-     "url": "https://yerel-haberler.haberturk.com/edirne-haberleri/kapikulede-2-ton-kum-midyesi-ele-gecirildi-119554563",
-     "domain": "yerel-haberler.haberturk.com",
-     "date": "20261217T100000Z",
+     "title": "Kütahya OSBde atıksu arıtma kapasitesi  katına çıkacak",
+     "url": "https://www.haberport.com/haber/kutahya-osbde-atiksu-aritma-kapasitesi-uc-katina-cikacak/90766",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Yozgat Sorgundaki kanatlı pazarında arabaşı sezonu kaz satışlarıyla hareketlendi",
-     "url": "https://www.haberler.com/ekonomi/yozgat-sorgun-daki-kanatli-pazarinda-arabasi-20534527-haberi/",
-     "domain": "haberler.com",
-     "date": "20261217T100000Z",
+     "title": "Denizlide evinden silah sesi gelen 47 yaşındaki çiftçi hayatını kaybetti",
+     "url": "https://www.haberport.com/haber/denizlide-evinden-silah-sesi-gelen-47-yasindaki-ciftci-hayatini-kaybetti/90885",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Feyza Civelek yine annesinin dizisinde ! Eleştirilere bakın ne cevap verdi",
-     "url": "https://www.gunes.com/magazin/feyza-civelek-yine-annesinin-dizisinde-elestirilere-bakin-ne-cevap-verdi-1231544",
-     "domain": "gunes.com",
-     "date": "20261217T100000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Borsa 17 Aralık Perşembe gününe 10 . 775 , 67 puandan başladı",
-     "url": "https://www.gunes.com/ekonomi/borsa-17-aralik-persembe-gunune-1077567-puandan-basladi-1231548",
-     "domain": "gunes.com",
-     "date": "20261217T100000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Doğum günü partisinde dehşet ! Şarkıcıyı sahneden aşağı itti",
-     "url": "https://www.bursadabugun.com/haber/dogum-gunu-partisinde-dehset-sarkiciyi-sahneden-asagi-itti-1972073.html",
-     "domain": "bursadabugun.com",
-     "date": "20261217T100000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kış geldi Yozgatta kaz mesaisi başladı : Pazar tezgahlarında arabaşı yoğunluğu",
-     "url": "https://www.etikhaber.com/kis-geldi-yozgatta-kaz-mesaisi-basladi-pazar-tezgahlarinda-arabasi-yogunlugu",
-     "domain": "etikhaber.com",
-     "date": "20261217T100000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İzmir Mendereste eve düzenlenen operasyonda 350 litre sahte içki ele geçirildi",
-     "url": "https://www.haberler.com/guncel/izmir-menderes-te-eve-duzenlenen-operasyonda-350-20534511-haberi/",
-     "domain": "haberler.com",
-     "date": "20261217T100000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Özgür Özelden Akın Gürlekin açıklamalarına tepki :  Şahap Kavcıoğlunu kayırdıklarını itiraf etti  ",
-     "url": "https://www.birgun.net/haber/ozgur-ozel-den-akin-gurlek-in-aciklamalarina-tepki-sahap-kavcioglunu-kayirdiklarini-itiraf-etti-752547",
+     "title": "Milyonlarca emekliyi ilgilendiriyor : Meclise kanun teklifi verildi",
+     "url": "https://www.birgun.net/haber/milyonlarca-emekliyi-ilgilendiriyor-meclise-kanun-teklifi-verildi-752923",
      "domain": "birgun.net",
-     "date": "20261217T100000Z",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Türkiye için üper K  uyarısı ! Bu aylara dikkat ... ",
-     "url": "https://www.bursadabugun.com/haber/turkiye-icin-super-k-uyarisi-bu-aylara-dikkat-1972069.html",
-     "domain": "bursadabugun.com",
-     "date": "20261217T100000Z",
+     "title": "Google mühendisi , yapay zeka güvenliği konusundaki endişeler nedeniyle istifa etti",
+     "url": "https://www.radikal.com.tr/ekonomi/google-muhendisi-yapay-zeka-guvenligi-konusundaki-endiseler-nedeniyle-istifa-etti-41815/",
+     "domain": "radikal.com.tr",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Budapeştede ışıklarla süslenen tramvaylar 10 Ocak 2027  ye kadar sefere devam edecek",
-     "url": "https://www.haberler.com/guncel/budapeste-de-isiklarla-suslenen-tramvaylar-10-ocak-20534589-haberi/",
-     "domain": "haberler.com",
-     "date": "20261217T100000Z",
+     "title": "Alperen Şengün 25 sayı attı , Houston Rockets farklı kazandı",
+     "url": "https://www.ntvspor.net/basketbol/alperen-sengun-25-sayi-atti-houston-rockets-farkli-kazandi-435049",
+     "domain": "ntvspor.net",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     },
     {
-     "title": "TBMM Başkanı Kurtulmuş , dijital oligarkları uyuşturucu kartellerine benzetti",
-     "url": "https://www.haberler.com/guncel/tbmm-baskani-kurtulmus-dijital-oligarklari-20534577-haberi/",
-     "domain": "haberler.com",
-     "date": "20261217T100000Z",
+     "title": "Yol verme tartışması kavgaya döndü ! İki sürücüye 270 bin lira ceza",
+     "url": "https://www.hurriyet.com.tr/gundem/yol-verme-tartismasi-kavgaya-dondu-iki-surucuye-270-bin-lira-ceza-43419562",
+     "domain": "hurriyet.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Antalyanın  Fenerci Teyze  diye tanıdığı Fatma Doman 100 yaşına kala hayatını kaybetti",
+     "url": "https://www.haberport.com/haber/antalyanin-fenerci-teyze-diye-tanidigi-fatma-doman-100-yasina-kala-hayatini-kaybetti/90889",
+     "domain": "haberport.com",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İçişleri Bakanlığı duyurdu : Kırmızı bültenle aranan Lider Camgöz Türkiyeye getiriliyor ! ",
+     "url": "https://www.haber7.com/guncel/haber/3686237-icisleri-bakanligi-duyurdu-kirmizi-bultenle-aranan-lider-camgoz-turkiyeye-getiriliyor",
+     "domain": "haber7.com",
+     "date": "20261219T083000Z",
      "lang": "Turkish"
     }
    ],
@@ -657,11 +657,67 @@
    "label": "Ekonomi",
    "articles": [
     {
-     "title": "Ветеран КГБ Кобяков назвал чушью заявления о тотальной слежке Лубянки :: Новости дня / ВЗГЛЯД",
-     "url": "https://vz.ru/news/2026/12/19/1491135.html",
-     "domain": "vz.ru",
+     "title": "2027 : Why Tinubu shouldnt be moving around to campaign – Yahaya Bello",
+     "url": "https://theeagleonline.com.ng/2027-why-tinubu-shouldnt-be-moving-around-to-campaign-yahaya-bello/",
+     "domain": "theeagleonline.com.ng",
      "date": "20261219T083000Z",
-     "lang": "Russian"
+     "lang": "English"
+    },
+    {
+     "title": "Objetivos de alto valor para De la Espriella : los criminales que el presidente expone en redes y por quienes ofrece recompensas",
+     "url": "https://www.semana.com/nacion/barranquilla/articulo/objetivos-de-alto-valor-para-de-la-espriella-los-criminales-que-el-presidente-expone-en-redes-y-por-quienes-ofrece-recompensas/202636/",
+     "domain": "semana.com",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "India trade diversification strategy protects sensitive sectors in deal with US : Report",
+     "url": "https://www.prokerala.com/news/articles/a1850958.html",
+     "domain": "prokerala.com",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Anum - Asamankese Queen Mother Pledges Better Future For Her People – Ghanamma . com",
+     "url": "https://www.ghanamma.com/2026/12/19/anum-asamankese-queen-mother-pledges-better-future-for-her-people-79/",
+     "domain": "ghanamma.com",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "De Epstein a Nvidia : Trump empieza a perder el control de los republicanos",
+     "url": "https://www.larioja.com/internacional/eeuu/epstein-nvidia-trump-empieza-perder-control-republicanos-20261218205046-ntrc.html",
+     "domain": "larioja.com",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "2027 Ocak Memur Zammında 5 Aylık Tablo Ortaya Çıktı : Maaşlar Ne Zaman Netleşecek ? ",
+     "url": "https://www.haberay.com.tr/foto-galeri/ekonomi/2027-ocak-memur-zamminda-5-aylik-tablo-ortaya-cikti-maaslar-ne-zaman-netlesecek-131",
+     "domain": "haberay.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Pardubické novinky - Domácí - Schillerová vyčíslila přínos kontrol . Miliardy zatím jen v odhadech",
+     "url": "https://www.pardubickenovinky.cz/zpravy/politika/schillerova-vycislila-prinos-kontrol-miliardy-zatim-jen-v-odhadech/",
+     "domain": "pardubickenovinky.cz",
+     "date": "20261219T083000Z",
+     "lang": "Czech"
+    },
+    {
+     "title": "New farm bill could have major impact on Montana ranchers , families",
+     "url": "https://www.kxlf.com/news/montana-ranchers-disappointed-by-farm-bill-while-food-assistance-advocates-welcome-snap-relief",
+     "domain": "kxlf.com",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ley de rescate fiscal , la reforma que busca desactivar una grave crisis . ¿ Qué viene ahora ? ",
+     "url": "https://www.semana.com/economia/macroeconomia/articulo/ley-de-rescate-fiscal-la-reforma-que-busca-desactivar-una-grave-crisis-que-viene-ahora/202621/",
+     "domain": "semana.com",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
     },
     {
      "title": "ইউরোপে পোশাকের দাম কমছে , বাজারও হারাচ্ছে বাংলাদেশ : নীতিনির্ধারকেরা কি ঘুমিয়ে ? ",
@@ -671,18 +727,18 @@
      "lang": "Bengali"
     },
     {
-     "title": "西藏自治区推进法治西藏建设情况新闻发布会举行",
-     "url": "http://www.legaldaily.com.cn/index/content/2026-12/19/content_9511525.html",
-     "domain": "legaldaily.com.cn",
+     "title": "Bei Trigema ist man begeistert : „ Wir vereinen gerade zwei Welten  ",
+     "url": "https://www.schwaebische.de/regional/zollernalb/dormettingen/bei-trigema-ist-man-begeistert-wir-vereinen-gerade-zwei-welten-5085050",
+     "domain": "schwaebische.de",
      "date": "20261219T083000Z",
-     "lang": "Chinese"
+     "lang": "German"
     },
     {
-     "title": "Melissa McCarthy steps out with her look - alike daughters",
-     "url": "https://fox42kptm.com/news/entertainment/melissa-mccarthy-steps-out-with-her-look-alike-daughters",
-     "domain": "fox42kptm.com",
+     "title": "Boquilla Giratoria Hozelock Para Manguera – Ajuste Fino A Chorro , Con Conector Aqua Stop , ABS Boquilla Pulverizadora Giratoria",
+     "url": "https://www.motorward.com/Boquilla-Giratoria-Hozelock-Para-Manguera-Ajuste-Fino-A-1037368",
+     "domain": "motorward.com",
      "date": "20261219T083000Z",
-     "lang": "English"
+     "lang": "Spanish"
     },
     {
      "title": "Tre giorni di seduta prima delle feste per il consiglio regionale",
@@ -692,11 +748,74 @@
      "lang": "Italian"
     },
     {
-     "title": "Toàn cảnh vụ cháy khiến 5 người trong gia đình tử vong ở Cần Thơ",
-     "url": "https://dantri.com.vn/thoi-su/toan-canh-vu-chay-khien-5-nguoi-trong-gia-dinh-tu-vong-o-can-tho-20261219132757060.htm",
-     "domain": "dantri.com.vn",
+     "title": "Wien übernimmt Bundesratsvorsitz : Präsident Sandro Beer rückt das Thema Arbeit in den Fokus",
+     "url": "https://www.meinbezirk.at/c-politik/praesident-sandro-beer-rueckt-das-thema-arbeit-in-den-fokus_a9070586",
+     "domain": "meinbezirk.at",
      "date": "20261219T083000Z",
-     "lang": "Vietnamese"
+     "lang": "German"
+    },
+    {
+     "title": "EXCLUSIV 1 , 13 milioane de cazuri de divorț în 35 de ani . Ce arată , de fapt , datele despre căsnicia românească . Avocatul Claudia Chiriță : „ O rată mică a divorțurilor nu înseamnă automat căsnicii mai fericite  ",
+     "url": "https://www.romaniatv.net/exclusiv-113-milioane-de-cazuri-de-divort-in-35-de-ani-ce-arata-de-fapt-datele-despre-casnicia-romaneasca-avocatul-claudia-chirita-o-rata-mica-a-divorturilor-nu-inseamna-automat-casnic_9944968.html",
+     "domain": "romaniatv.net",
+     "date": "20261219T083000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "Pardubické novinky - Domácí - Umělá inteligence slibuje produktivitu . Kde jsou výsledky ? ",
+     "url": "https://www.pardubickenovinky.cz/zpravy/byznys/umela-inteligence-slibuje-produktivitu-kde-jsou-vysledky/",
+     "domain": "pardubickenovinky.cz",
+     "date": "20261219T083000Z",
+     "lang": "Czech"
+    },
+    {
+     "title": "Today front pages - December 19 , 2026",
+     "url": "https://timesofmalta.com/article/today-front-pages-december-19-2026.1138816",
+     "domain": "timesofmalta.com",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "  Agathice  su casa : arte y color para sus todos espacios",
+     "url": "https://www.elnuevosiglo.com.co/bienestar/agathice-su-casa-arte-y-color-para-sus-todos-espacios",
+     "domain": "elnuevosiglo.com.co",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Private member club plans turned down over parking carnage fears",
+     "url": "https://www.birminghammail.co.uk/black-country/private-members-club-plans-turned-35062712",
+     "domain": "birminghammail.co.uk",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Azerbaijan expands scope of law on electronic commerce",
+     "url": "https://en.apa.az/domestic-policy/azerbaijan-expands-scope-of-law-on-electronic-commerce-543199",
+     "domain": "en.apa.az",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Manovra 2027 domani in Aula via libera in commissione agli emendamenti su Quota 64 stipendi su conto personale e stabilizzazione dei precari della ricerca",
+     "url": "https://www.zazoom.it/2026-12-19/manovra-2027-domani-in-aula-via-libera-in-commissione-agli-emendamenti-su-quota-64-stipendi-su-conto-personale-e-stabilizzazione-dei-precari-della-ricerca/20077086/",
+     "domain": "zazoom.it",
+     "date": "20261219T083000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Lituania synon konsensus për aplikimin e Kosovës në BE , por pa garanci për vitin 2027",
+     "url": "https://gazeta10.com/lituania-synon-konsensus-per-aplikimin-e-kosoves-ne-be-por-pa-garanci-per-vitin-2027/",
+     "domain": "gazeta10.com",
+     "date": "20261219T083000Z",
+     "lang": "Albanian"
+    },
+    {
+     "title": "Plötzlich Realschule : Gehen alle Pläne auf , muss bald ein Anbau her",
+     "url": "https://www.schwaebische.de/regional/tuttlingen/emmingen-liptingen/ploetzlich-realschule-gehen-alle-plaene-auf-muss-bald-ein-anbau-her-5085968",
+     "domain": "schwaebische.de",
+     "date": "20261219T083000Z",
+     "lang": "German"
     },
     {
      "title": "AS setuju bayar balik tarif kepada pengimport kecil",
@@ -706,11 +825,185 @@
      "lang": "Malay"
     },
     {
+     "title": "Revealed : How DSS , NIA tracked ex - minister Sylva to united kingdom ",
+     "url": "https://theeagleonline.com.ng/revealed-how-dss-nia-tracked-ex-minister-sylva-to-uk/",
+     "domain": "theeagleonline.com.ng",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Bochumer Abgeordnete meint : Deutsche sollten Türkisch und Arabisch lernen",
+     "url": "https://www.derwesten.de/staedte/bochum/bochum-linke-koektuerk-tuerkisch-arabisch-schule-film-id302219514.html",
+     "domain": "derwesten.de",
+     "date": "20261219T083000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Modelos y política climática",
+     "url": "https://www.elpais.com.uy/opinion/columnistas/modelos-y-politica-climatica",
+     "domain": "elpais.com.uy",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "CFR Cluj riscă să fie dezafiliată de la UEFA . Șmecheria pusă la cale pentru a scăpa de penalizare",
+     "url": "https://ziarulfaclia.ro/cfr-cluj-risca-sa-fie-dezafiliata-de-la-uefa-smecheria-pusa-la-cale-pentru-a-scapa-de-penalizare/",
+     "domain": "ziarulfaclia.ro",
+     "date": "20261219T083000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "輝達不賣晶片當 「 包租公 」 更賺 ？ 華爾街試算暴利驚人 恐逼客戶跳船 - 要聞",
+     "url": "https://www.chinatimes.com/realtimenews/20261219002404-260410",
+     "domain": "chinatimes.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Σταρ του OnlyFans απέρριψε πρόταση 6 , 5 εκατ . δολαρίων για ψηφιακό κλώνο - Η δικαστική διαμάχη με τις εταιρείες AI",
+     "url": "https://www.dnews.gr/eidhseis/texnologia/629305/star-tou-onlyfans-aperripse-protasi-6-5-ekat-dolarion-gia-psifiako-klono-i-dikastiki-diamaxi-me-tis-etaireies-ai",
+     "domain": "dnews.gr",
+     "date": "20261219T083000Z",
+     "lang": "Greek"
+    }
+   ],
+   "count": 30
+  },
+  "bilim": {
+   "label": "Bilim",
+   "articles": [
+    {
+     "title": "Objetivos de alto valor para De la Espriella : los criminales que el presidente expone en redes y por quienes ofrece recompensas",
+     "url": "https://www.semana.com/nacion/barranquilla/articulo/objetivos-de-alto-valor-para-de-la-espriella-los-criminales-que-el-presidente-expone-en-redes-y-por-quienes-ofrece-recompensas/202636/",
+     "domain": "semana.com",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "美聯 ： 今年首11個月第二市場表現兩極 400萬元成分水嶺",
+     "url": "https://www.hkcd.com/hkcdweb/content/2026/12/19/content_8791450.html",
+     "domain": "hkcd.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Anggota DPR minta Polri usut tuntas kematian bos showroom di Depok",
+     "url": "https://www.antaranews.com/berita/5928734/anggota-dpr-minta-polri-usut-tuntas-kematian-bos-showroom-di-depok",
+     "domain": "antaranews.com",
+     "date": "20261219T083000Z",
+     "lang": "Indonesian"
+    },
+    {
+     "title": "2027年最新Kraken邀请码怎么填写 ？ 海妖交易所注册优惠福利 、 比特币交易手续费减免与返佣攻略 - 7b0d3662 的部落格",
+     "url": "http://blog.udn.com/7b0d3662/193279810",
+     "domain": "blog.udn.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "تحليل واحد يكشف 50 نوعاً من السرطان .. النتائج تحمل مفاجأة",
+     "url": "https://www.albayan.ae/lifestyle/health/1572982",
+     "domain": "albayan.ae",
+     "date": "20261219T083000Z",
+     "lang": "Arabic"
+    },
+    {
+     "title": "Alexandria Troas Antik Kentinde 2 bin yıllık Odeion gün yüzüne çıkarılıyor",
+     "url": "https://www.haberturk.com/yasam/alexandria-troas-antik-kenti-nde-2-bin-yillik-odeion-gun-yuzune-cikariliyor-3936200",
+     "domain": "haberturk.com",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Pardubické novinky - Domácí - Umělá inteligence slibuje produktivitu . Kde jsou výsledky ? ",
+     "url": "https://www.pardubickenovinky.cz/zpravy/byznys/umela-inteligence-slibuje-produktivitu-kde-jsou-vysledky/",
+     "domain": "pardubickenovinky.cz",
+     "date": "20261219T083000Z",
+     "lang": "Czech"
+    },
+    {
+     "title": "  Agathice  su casa : arte y color para sus todos espacios",
+     "url": "https://www.elnuevosiglo.com.co/bienestar/agathice-su-casa-arte-y-color-para-sus-todos-espacios",
+     "domain": "elnuevosiglo.com.co",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Forskere opdager nyt landpattedyr i united states - for første gang i 88 år",
+     "url": "https://www.dr.dk/nyheder/udland/forskere-opdager-nyt-landpattedyr-i-usa-foerste-gang-i-88-aar",
+     "domain": "dr.dk",
+     "date": "20261219T083000Z",
+     "lang": "Danish"
+    },
+    {
+     "title": "Более 157 тыс . результатов анализов расшифровали жители Подмосковья с помощью ИИ",
+     "url": "https://www.mskagency.ru/materials/3579839",
+     "domain": "mskagency.ru",
+     "date": "20261219T083000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "MEM Courrier 26 . 10 : double authentification , module RGPD et IA sur site",
+     "url": "https://linuxfr.org/news/mem-courrier-26-10-double-authentification-module-rgpd-et-ia-sur-site",
+     "domain": "linuxfr.org",
+     "date": "20261219T083000Z",
+     "lang": "French"
+    },
+    {
+     "title": "辽宁省律师协会11月工作动态",
+     "url": "http://www.legaldaily.com.cn/index/content/2026-12/19/content_9511520.html",
+     "domain": "legaldaily.com.cn",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Δημοσκόπηση INK : Μπροστά ο Χριστοδουλίδης , τον έχουν από κοντά Μαυρογιάννης , Αβέρωφ , Στεφάνου - Στο 54 % δυσαρεστημένοι με τον Πρόεδρο [ πίνακες ] ",
+     "url": "https://www.politis.com.cy/politis-news/politiki/1086497/dimoskopisi-ink-mprosta-o-xristodoylidis-ton-ekhei-apo-konta-o-mauroghiannis-sto-54-disarestimenoi-me-ton-proedro",
+     "domain": "politis.com.cy",
+     "date": "20261219T083000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "新界西北區暨大灣區毛筆書法比賽頒獎",
+     "url": "https://www.hkcd.com/hkcdweb/content/2026/12/19/content_8791460.html",
+     "domain": "hkcd.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "UHI celebrates earliest employees Jem Taylor and Tara Black for 30 years of service",
+     "url": "https://www.inverness-courier.co.uk/news/earliest-employees-celebrated-as-uhi-marks-long-service-mi-453004/",
+     "domain": "inverness-courier.co.uk",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "新疆 、 重庆 、 浙江等地因地制宜发展假日经济 雪假连秋假 ， 错峰游带动消费热",
+     "url": "https://www.163.com/news/article/LEH81EDP000189FH.html",
+     "domain": "163.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "开发商阶段性担保缴存的按揭保证金 ， 银行享有质权吗 ？ ",
+     "url": "https://www.163.com/dy/article/LEH9P96K0521BAA5.html",
+     "domain": "163.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
      "title": "2026年中国已累计清理废止地方标准2 . 2万项",
      "url": "https://baijiahao.baidu.com/s?id=1884912423909691107",
      "domain": "baijiahao.baidu.com",
      "date": "20261219T083000Z",
      "lang": "Chinese"
+    },
+    {
+     "title": "První zprávy - Domácí - Co se skrývá za protesty na Letné ? Martínek rozebírá miliardové zájmy",
+     "url": "https://www.prvnizpravy.cz/zpravy/politika/co-se-skryva-za-protesty-na-letne-martinek-rozebira-miliardove-zajmy/",
+     "domain": "prvnizpravy.cz",
+     "date": "20261219T083000Z",
+     "lang": "Czech"
     },
     {
      "title": "Pardubické novinky - Domácí - Co se skrývá za protesty na Letné ? Martínek rozebírá miliardové zájmy",
@@ -720,234 +1013,11 @@
      "lang": "Czech"
     },
     {
-     "title": "  梁文锋投的项目 ， 一个都看不懂  |融资|王兴|具身",
-     "url": "https://www.163.com/dy/article/LEH9OIAS05199LET.html",
-     "domain": "163.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Інфляція значно пришвидшилася : чого очікувати далі Нацбанк Finance . ua",
-     "url": "https://news.finance.ua/ua/inflyaciya-znachno-pryshvydshylasya-choho-ochikuvaty-dali-nacbank",
-     "domain": "news.finance.ua",
-     "date": "20261219T083000Z",
-     "lang": "Ukrainian"
-    },
-    {
-     "title": "2026台北馬拉松12月20日開跑 國際跑者5 , 309人創歷屆新高",
-     "url": "https://n.yam.com/Article/20261219379604",
-     "domain": "n.yam.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Patru zodii pentru care astrele „ sparg puşculiţa  până la Crăciun ! Au parte de triplu noroc : Șefii le răsplătesc regește , iar banii curg pe bandă rulantă",
-     "url": "https://www.romaniatv.net/patru-zodii-pentru-care-astrele-sparg-pusculita-pana-la-craciun-au-parte-de-triplu-noroc-sefii-le-rasplatesc-regeste-iar-banii-curg-pe-banda-rulanta_9973003.html",
-     "domain": "romaniatv.net",
-     "date": "20261219T083000Z",
-     "lang": "Romanian"
-    },
-    {
-     "title": "台南專案查緝違法菸酒 菸品績效全國第一 、 酒品第二",
-     "url": "https://n.yam.com/Article/20261219755821",
-     "domain": "n.yam.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Peltede çamura saplanan pancar yüklü kamyon iş makinesiyle çıkarıldı",
-     "url": "https://www.haberport.com/haber/peltede-camura-saplanan-pancar-yuklu-kamyon-is-makinesiyle-cikarildi/90875",
-     "domain": "haberport.com",
-     "date": "20261219T083000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Lombra del pentito morto su Hydra Il figlio in aula | Mio padre non si è ucciso La scia di rivelazioni su politica affari e cold case",
-     "url": "https://www.zazoom.it/2026-12-19/lombra-del-pentito-morto-su-hydra-il-figlio-in-aula-mio-padre-non-si-e-ucciso-la-scia-di-rivelazioni-su-politica-affari-e-cold-case/20077044/",
-     "domain": "zazoom.it",
-     "date": "20261219T083000Z",
-     "lang": "Italian"
-    },
-    {
-     "title": "为促进共同发展聚合力 为完善全球治理谋动力 国际社会高度评价习近平主席出席二十国集团领导人第二十一次峰会 - 泉州网",
-     "url": "https://www.qzwb.com/gb/content/2026-12/19/content_9267980.htm",
-     "domain": "qzwb.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Konut piyasası : Fiyatlardaki reel düşüş neye işaret ediyor ? ",
-     "url": "https://www.bbc.com/turkce/articles/cqdj147x9ljwo",
-     "domain": "bbc.com",
-     "date": "20261219T083000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Schröder obustavlja rad u nadzoru ruskog lanca supermarketa",
-     "url": "https://www.dw.com/hr/biv%C5%A1i-njema%C4%8Dki-kancelar-prijeteljstvo-s-putinom-ili-eu-sankcije/a-80263471",
-     "domain": "dw.com",
+     "title": "Vlasnici pasa i mačaka , ovu hranu sa prazničnog stola nikako ne dajte ljubimcima",
+     "url": "https://www.blic.rs/slobodno-vreme/vlasnici-pasa-i-macaka-ovu-hranu-sa-praznicnog-stola-nikako-ne-dajte-ljubimcima/7tdrx6b",
+     "domain": "blic.rs",
      "date": "20261219T083000Z",
      "lang": "Croatian"
-    },
-    {
-     "title": "Новий Митний кодекс : наближення до Європи ? Finance . ua",
-     "url": "https://news.finance.ua/ua/novyy-mytnyy-kodeks-nablyzhennya-do-yevropy",
-     "domain": "news.finance.ua",
-     "date": "20261219T083000Z",
-     "lang": "Ukrainian"
-    },
-    {
-     "title": "Letters to the Editor - Tribune Chronicle",
-     "url": "https://www.tribtoday.com/opinion/letters-to-the-editor/2026/12/letters-to-the-editor-49/",
-     "domain": "tribtoday.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Stanbic Bank Supports Ga State Thanksgiving With GH¢250 , 000 – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/19/stanbic-bank-supports-ga-state-thanksgiving-with-gh%C2%A2250000/",
-     "domain": "ghanamma.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Denuncian millonaria estafa : la historia de la mujer que habría recaudado casi $10 . 000 millones de inversionistas y hoy no aparece",
-     "url": "https://www.semana.com/nacion/articulo/denuncian-millonaria-estafa-la-historia-de-la-mujer-que-habria-recaudado-casi-10000-millones-de-inversionistas-y-hoy-no-aparece/202654/",
-     "domain": "semana.com",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Pardubické novinky - Domácí - Služba , nebo pohotovost ? Třicet hasičů uspělo u soudu",
-     "url": "https://www.pardubickenovinky.cz/zpravy/politika/sluzba-nebo-pohotovost-tricet-hasicu-uspelo-u-soudu/",
-     "domain": "pardubickenovinky.cz",
-     "date": "20261219T083000Z",
-     "lang": "Czech"
-    },
-    {
-     "title": "El régimen de Nicaragua le quita poder al Ejército en medio de la incertidumbre por la salud del dictador Daniel Ortega",
-     "url": "https://www.infobae.com/nicaragua/2026/12/19/el-regimen-de-nicaragua-le-quita-poder-al-ejercito-en-medio-de-la-incertidumbre-por-la-salud-del-dictador-daniel-ortega/",
-     "domain": "infobae.com",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Funky Taurus Media - Music Photo Agency & Products - Funky Taurus & George Clinton - UFO Brooklyn",
-     "url": "https://www.funkytaurusmedia.com/product_info.php?info=p50_funky-taurus-----george-clinton-----ufo-brooklyn---------exclusiv.html&XTCsid=656ipilrakepr48gi1ae7ssul1",
-     "domain": "funkytaurusmedia.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Countdown on for Merry Hill favourite as closing month set",
-     "url": "https://www.birminghammail.co.uk/whats-on/whats-on-news/countdown-merry-hill-favourite-closing-35066475",
-     "domain": "birminghammail.co.uk",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Snima se dokumentarac o Miši Kovaču , produkcija dobila preko milion eura",
-     "url": "https://www.oslobodjenje.ba/magazin/showbiz/snima-se-dokumentarac-o-misi-kovacu-produkcija-dobila-preko-milion-eura/",
-     "domain": "oslobodjenje.ba",
-     "date": "20261219T083000Z",
-     "lang": "Croatian"
-    },
-    {
-     "title": "30 ditahan berkait skim pelaburan emas",
-     "url": "https://www.freemalaysiatoday.com/category/bahasa/tempatan/2026/12/19/30-ditahan-berkait-skim-pelaburan-emas",
-     "domain": "freemalaysiatoday.com",
-     "date": "20261219T083000Z",
-     "lang": "Malay"
-    },
-    {
-     "title": "山东炼化一线来了个AI  老师傅  ",
-     "url": "https://baijiahao.baidu.com/s?id=1884990186118407119",
-     "domain": "baijiahao.baidu.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    }
-   ],
-   "count": 30
-  },
-  "bilim": {
-   "label": "Bilim",
-   "articles": [
-    {
-     "title": "全球洞察 | 瑞典学者 ： 中国践行大国担当 推动与各国互利共赢",
-     "url": "https://www.163.com/news/article/LEH88DML000189FH.html",
-     "domain": "163.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Hace 31 años Guillermo del Toro y James Cameron se pusieron a ver anime juntos . De aquellos maratones surgieron dos peliculones de ciencia ficción",
-     "url": "https://www.3djuegos.com/tv-series/noticias/hace-31-anos-guillermo-toro-james-cameron-se-pusieron-a-ver-anime-juntos-maratones-surgieron-dos-peliculones-ciencia-ficcion",
-     "domain": "3djuegos.com",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "第9屆政府服務獎頒獎 155個機關參獎 、 29個機關獲獎",
-     "url": "https://n.yam.com/Article/20261219391313",
-     "domain": "n.yam.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "První zprávy - Domácí - Liberecký kraj představil svou novou vizuální identitu",
-     "url": "https://www.prvnizpravy.cz/zpravy/regiony/liberecky-kraj-predstavil-svou-novou-vizualni-identitu/",
-     "domain": "prvnizpravy.cz",
-     "date": "20261219T083000Z",
-     "lang": "Czech"
-    },
-    {
-     "title": "China pulls  Dune  screenings in reported Dalai Lama furore - Americas",
-     "url": "http://www.thejakartapost.com/world/2026/12/19/china-pulls-dune-screenings-in-reported-dalai-lama-furore",
-     "domain": "thejakartapost.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Sci - Fi museum latest additions diversify collection",
-     "url": "https://www.tribtoday.com/news/local-news/2026/12/sci-fi-museums-latest-additions-diversify-collection/",
-     "domain": "tribtoday.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "北市工安科技降災計畫邁入第4年 衛工處辦示範觀摩活動",
-     "url": "https://n.yam.com/Article/20261219925168",
-     "domain": "n.yam.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "La Nación / Alberto Franco Maciel : un emprendedor full time",
-     "url": "https://www.lanacion.com.py/la-nacion-del-finde/2026/12/19/alberto-franco-maciel-un-emprendedor-full-time/",
-     "domain": "lanacion.com.py",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "2026年中国已累计清理废止地方标准2 . 2万项",
-     "url": "https://baijiahao.baidu.com/s?id=1884912423909691107",
-     "domain": "baijiahao.baidu.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": " 【 全球南方Z世代看北京 】 希望以后越来越好 ！ 外国博主对北京科技发展很期待|地标|赛博",
-     "url": "https://www.163.com/news/article/LEH8FE3K000189FH.html",
-     "domain": "163.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Xbox  XP  is partnering with Skydance for Warcraft , Halo cinematic adaptations  Our goal with every adaptation and expansion is to help our franchises reach more people , create deeper connections with players . ",
-     "url": "https://www.windowscentral.com/gaming/xbox/xboxs-xp-is-partnering-with-skydance-for-warcraft-halo-cinematic-adaptations-our-goal-with-every-adaptation-and-expansion-is-to-help-our-franchises-reach-more-people-create-deeper-connections-with-players",
-     "domain": "windowscentral.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
     },
     {
      "title": "Pourquoi le chocolat nest pas forcément mauvais pour la santé , par le Pr Antoine Flahault",
@@ -964,11 +1034,18 @@
      "lang": "German"
     },
     {
-     "title": "深圳蛇口花園城舉辦多彩活動豐盈鄰里歲末生活",
-     "url": "https://www.hkcd.com/hkcdweb/content/2026/12/19/content_8791443.html",
-     "domain": "hkcd.com",
+     "title": "From Coleridge Mount Abora To Ethiopia Wobera : A Historical Name Rediscovered",
+     "url": "https://www.thereporterethiopia.com/54115/",
+     "domain": "thereporterethiopia.com",
      "date": "20261219T083000Z",
-     "lang": "Chinese"
+     "lang": "English"
+    },
+    {
+     "title": "Accident rutier la Bălcaciu : Un șofer din Jidvei , ,, mort de beat , a lovit mașina condusă de o șoferiță din Blaj , și a plecat de la locul faptei . Polițiștii i - au făcut dosar penal",
+     "url": "https://ziarulunirea.ro/accident-rutier-la-balcaciu-un-sofer-din-jidvei-mort-de-beat-a-lovit-masina-condusa-de-o-soferita-din-blaj-si-a-plecat-de-la-locul-faptei-politistii-i-au-facut-dosar-penal-1025103/",
+     "domain": "ziarulunirea.ro",
+     "date": "20261219T083000Z",
+     "lang": "Romanian"
     },
     {
      "title": "  梁文锋投的项目 ， 一个都看不懂  |融资|王兴|具身",
@@ -978,109 +1055,32 @@
      "lang": "Chinese"
     },
     {
-     "title": "2026台北馬拉松12月20日開跑 國際跑者5 , 309人創歷屆新高",
-     "url": "https://n.yam.com/Article/20261219379604",
-     "domain": "n.yam.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Un estudio de la FECYT confirma que los bulos de nutrición y bienestar ya lideran la desinformación en España , con un 40 % de exposición",
-     "url": "https://www.diariovasco.com/egia-guztia/detector/estudio-fecyt-confirma-bulos-nutricion-bienestar-lideran-desinformacion-20261219174446-nt.html",
-     "domain": "diariovasco.com",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Ancient Humans Bred with Completely Unknown Species",
-     "url": "https://www.ancient-origins.net/comment/48742",
-     "domain": "ancient-origins.net",
+     "title": "US widens vetting for citizenship ; seeks phone records of relatives",
+     "url": "https://www.orissapost.com/us-widens-vetting-for-citizenship-seeks-phone-records-of-relatives/",
+     "domain": "orissapost.com",
      "date": "20261219T083000Z",
      "lang": "English"
     },
     {
-     "title": "为促进共同发展聚合力 为完善全球治理谋动力 国际社会高度评价习近平主席出席二十国集团领导人第二十一次峰会 - 泉州网",
-     "url": "https://www.qzwb.com/gb/content/2026-12/19/content_9267980.htm",
-     "domain": "qzwb.com",
+     "title": "India Tops Global AI Adoption in 2026 , be10X Leads the Charge with 5 Million Professionals Certified",
+     "url": "http://www.vietnamtribune.com/news/279512790/india-tops-global-ai-adoption-in-2026-be10x-leads-the-charge-with-5-million-professionals-certified",
+     "domain": "vietnamtribune.com",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "地平线征程7P发布 ： 能跑6000亿参数大模型",
+     "url": "https://www.163.com/dy/article/LEH8STRC0511838M.html",
+     "domain": "163.com",
      "date": "20261219T083000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Del tamaño de un caballo y con brazos diminutos : el dinosaurio que aporta nuevas pistas sobre el origen de las aves",
-     "url": "https://www.eldiario.es/spin/tamano-caballo-brazos-diminutos-dinosaurio-aporta-nuevas-pistas-origen-aves-pm_1_13740800.html",
-     "domain": "eldiario.es",
+     "title": "Campanazo de CPI a régimen chavista | El Nuevo Siglo",
+     "url": "https://www.elnuevosiglo.com.co/editorial/campanazo-de-cpi-regimen-chavista",
+     "domain": "elnuevosiglo.com.co",
      "date": "20261219T083000Z",
      "lang": "Spanish"
-    },
-    {
-     "title": "Plastik kemiğe dayandı",
-     "url": "https://www.sabah.com.tr/saglik/2026/12/19/plastik-kemige-dayandi",
-     "domain": "sabah.com.tr",
-     "date": "20261219T083000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "贵州茅台 ： 把市场稳定作为2027年工作的重中之重 保持渠道低库存 、 动销顺畅的良性态势 _ 东方财富网",
-     "url": "https://finance.eastmoney.com/a/202612193959752180.html",
-     "domain": "finance.eastmoney.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Bakan Kacırdan Suudi Arabistan mesajı ! 250 milyon dolarlık finansman anlaşması",
-     "url": "https://www.milliyet.com.tr/ekonomi/bakan-kacir-suudi-arabistandaki-temaslarini-degerlendirdi-7724866",
-     "domain": "milliyet.com.tr",
-     "date": "20261219T083000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Je to rešitelj človeštva ali pa ga bo pomagal ugonobiti ? ",
-     "url": "https://reporter.si/clanek/svet/dario-amodei-umetna-inteligenca-anthropic-2026-1948935",
-     "domain": "reporter.si",
-     "date": "20261219T083000Z",
-     "lang": "Slovenian"
-    },
-    {
-     "title": "MINDEF perkukuh pertahanan siber negara",
-     "url": "https://www.utusan.com.my/nasional/2026/12/mindef-perkukuh-pertahanan-siber-negara/",
-     "domain": "utusan.com.my",
-     "date": "20261219T083000Z",
-     "lang": "Malay"
-    },
-    {
-     "title": "宁德时代起诉美五角大楼 要求撤销涉军企业认定 _ 东方财富网",
-     "url": "https://finance.eastmoney.com/a/202612193959743960.html",
-     "domain": "finance.eastmoney.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Reemplazar carne roja por pollo : ¿ realmente es mejor para el corazón ? ",
-     "url": "https://www.infobae.com/salud/ciencia/2026/12/19/reemplazar-carne-roja-por-pollo-realmente-es-mejor-para-el-corazon/",
-     "domain": "infobae.com",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Chine . Dune  : Troisième partie  : pourquoi lavant - première officielle et plusieurs séances ont - elles été annulées ? ",
-     "url": "https://www.republicain-lorrain.fr/culture-loisirs/2026/12/19/dune-troisieme-partie-pourquoi-l-avant-premiere-officielle-et-plusieurs-seances-ont-elles-ete-annulees",
-     "domain": "republicain-lorrain.fr",
-     "date": "20261219T083000Z",
-     "lang": "French"
-    },
-    {
-     "title": "يعيش 18 دقيقة دون أكسجين .. حيوان غريب يتنفس عبر جلده ولا يشرب الماء",
-     "url": "https://www.albayan.ae/culture-art/miscellaneous/1572985",
-     "domain": "albayan.ae",
-     "date": "20261219T083000Z",
-     "lang": "Arabic"
-    },
-    {
-     "title": "Hà Nội : Cột điện nghiêng , trơ lõi sắt , phường ý kiến nhiều lần vẫn y nguyên",
-     "url": "https://dantri.com.vn/ban-doc/ha-noi-cot-dien-nghieng-tro-loi-sat-phuong-y-kien-nhieu-lan-van-y-nguyen-20261218210136030.htm",
-     "domain": "dantri.com.vn",
-     "date": "20261219T083000Z",
-     "lang": "Vietnamese"
     }
    ],
    "count": 30
