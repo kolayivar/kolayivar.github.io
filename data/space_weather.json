@@ -1,14 +1,19 @@
 {
- "updated_utc": "2026-12-18T22:28:56Z",
+ "updated_utc": "2026-12-19T00:44:27Z",
  "source": {
   "name": "NOAA Space Weather Prediction Center",
   "url": "https://www.swpc.noaa.gov/"
  },
  "kp_latest": {
-  "time_tag": "2026-12-18T22:23:00",
+  "time_tag": "2026-12-19T00:38:00",
   "kp": 0.0
  },
  "alerts": [
+  {
+   "product_id": "K04W",
+   "issue_datetime": "2026-11-28 19:25:55.520",
+   "message": "Space Weather Message Code: WARK04\r\nSerial Number: 5459\r\nIssue Time: 2026 Nov 28 1925 UTC\r\n\r\nEXTENDED WARNING: Geomagnetic K-index of 4 expected\nExtension to Serial Number: 5458\nValid From: 2026 Nov 28 0056 UTC\nNow Valid Until: 2026 Nov 29 1200 UTC\nWarning Condition: Persistence\n\r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impact"
+  },
   {
    "product_id": "K05W",
    "issue_datetime": "2026-11-28 19:25:01.183",
@@ -53,16 +58,11 @@
    "product_id": "K04A",
    "issue_datetime": "2026-11-19 00:46:31.780",
    "message": "Space Weather Message Code: ALTK04\r\nSerial Number: 2698\r\nIssue Time: 2026 Nov 19 0046 UTC\r\n\r\nALERT: Geomagnetic K-index of 4 \nThreshold Reached: 2026 Nov 19 0042 UTC\nSynoptic Period: 0000-0300\nActive Warning: YES\nComment: \r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area of impact primarily poleward of 65 degrees Geomagn"
-  },
-  {
-   "product_id": "K04W",
-   "issue_datetime": "2026-11-19 00:41:06.337",
-   "message": "Space Weather Message Code: WARK04\r\nSerial Number: 5456\r\nIssue Time: 2026 Nov 19 0041 UTC\r\n\r\nWARNING: Geomagnetic K-index of 4 expected \nValid From: 2026 Nov 19 0040 UTC\nValid To: 2026 Nov 19 0300 UTC\nWarning Conditions: Onset\nComment: \r\n\r\nNOAA Space Weather Scale descriptions can be found at\r\nwww.swpc.noaa.gov/noaa-scales-explanation\r\n\r\nPotential Impacts: Area of impact primarily poleward of 65 d"
   }
  ],
  "xray_latest": {
-  "time_tag": "2026-12-18T22:25:00Z",
-  "flux": 1.3019824507409794e-07,
+  "time_tag": "2026-12-19T00:41:00Z",
+  "flux": 1.1752871387216146e-07,
   "energy": "0.1-0.8nm"
  },
  "aurora_map_url": "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.png",
