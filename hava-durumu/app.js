@@ -85,5 +85,6 @@ function render(p,ts){
 
 city.addEventListener('input',()=>{clearTimeout(city._timer);if(controller)controller.abort();controller=new AbortController();city._timer=setTimeout(async()=>{try{locations=await searchLocations(city.value);suggestions.innerHTML=locations.map((p,i)=>`<button type="button" role="option" data-i="${i}">${safe(placeName(p))}</button>`).join('');suggestions.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>loadWeather(locations[Number(b.dataset.i)])))}catch(e){if(e.name!=='AbortError')suggestions.innerHTML=''}},600)});
 form.addEventListener('submit',e=>{e.preventDefault();const q=city.value.trim();if(!q)return;chooseFirst(q)});
-chooseFirst(en?'London':'İstanbul');
+const qCity=new URLSearchParams(location.search).get('sehir')||new URLSearchParams(location.search).get('city');
+chooseFirst(qCity||(en?'London':'İstanbul'));
 })();

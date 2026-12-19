@@ -19,7 +19,7 @@
 
 <link rel="stylesheet" href="/style.css?v=2026-12-16"><link rel="stylesheet" href="/yeni-ozellikler.css?v=2026-12-03">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Kolayı Var", "url": "https://kolayivar.github.io/", "inLanguage": "tr"}</script>
-<link rel="stylesheet" href="/kiv-system.css?v=2026-12-19h">
+<link rel="stylesheet" href="/kiv-system.css?v=2026-12-19i">
 </head>
 <body>
 <header class="site">
@@ -76,8 +76,11 @@
 <a class="today-data-card fx" href="/doviz-kuru/"><div class="tdc-head"><span class="tdc-ic">💱</span><b>Döviz Kuru</b></div><div id="home-fx-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm kurları gör →</span></a>
 </div>
 <div class="live-grid">
-<a class="today-data-card weather" href="/hava-durumu/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Hava Durumu</b></div><div class="tdc-body"><p class="note">Şehrini ara, saatlik ve 5 günlük tahmini gör.</p></div><span class="tdc-link">Hava durumuna git →</span></a>
-<a class="today-data-card games" href="/ucretsiz-oyunlar/"><div class="tdc-head"><span class="tdc-ic">🎮</span><b>Ücretsiz Oyunlar</b></div><div class="tdc-body"><p class="note">Steam, GOG ve Epic Games'teki ücretsiz oyun ve indirimler.</p></div><span class="tdc-link">Fırsatları gör →</span></a>
+<div class="today-data-card weather">
+<a class="tdc-maina" href="/hava-durumu/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Hava Durumu</b></div><div id="home-weather-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">5 günlük tahmine git →</span></a>
+<form class="tdc-city-form" onsubmit="event.preventDefault();var v=this.q.value.trim();if(v)location.href='/hava-durumu/?sehir='+encodeURIComponent(v);"><input name="q" type="text" placeholder="Başka şehir ara…" aria-label="Şehir ara"><button type="submit" aria-label="Ara">🔎</button></form>
+</div>
+<a class="today-data-card games" href="/ucretsiz-oyunlar/"><div class="tdc-head"><span class="tdc-ic">🎮</span><b>Ücretsiz Oyunlar</b></div><div id="home-games-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm fırsatları gör →</span></a>
 <a class="today-data-card eq" href="/deprem-takip/"><div class="tdc-head"><span class="tdc-ic">🌍</span><b>Deprem Takip Merkezi</b></div><div id="home-eq-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm depremleri gör →</span></a>
 <a class="today-data-card news" href="/dunya-gundemi/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>Dünya Gündemi</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Gündemi gör →</span></a>
 <a class="today-data-card space" href="/uzay-havasi/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Uzay Havası</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Detayları gör →</span></a>
@@ -89,24 +92,89 @@
       .then(function(d){ el.innerHTML = render(d); })
       .catch(function(){ el.innerHTML = '<p class="note">Veri şu anda güncellenemiyor.</p>'; });
   }
+  function timeAgo(iso){
+    if(!iso) return '';
+    var d=new Date(iso.replace(' ','T')+(iso.indexOf('Z')<0&&iso.length<=19?'Z':''));
+    var mins=Math.round((Date.now()-d.getTime())/60000);
+    if(isNaN(mins)) return '';
+    if(mins<1) return 'az önce';
+    if(mins<60) return mins+' dk önce';
+    var hrs=Math.round(mins/60);
+    if(hrs<24) return hrs+' sa önce';
+    return Math.round(hrs/24)+' gün önce';
+  }
   var eqEl = document.getElementById('home-eq-mini');
   if (eqEl) safeLoad('/data/earthquakes.json', eqEl, function(d){
-    var last = (d.turkiye||[])[0];
-    if (!last) return '<p class="note">Veri bulunamadı.</p>';
-    return '<p><b>M' + last.mag.toFixed(1) + '</b> — ' + (last.place||'—') + '</p><p class="note">Son 24s: ' + d.summary_tr_24h.count + ' deprem</p>';
+    var list = (d.turkiye||[]).slice(0,3);
+    if (!list.length) return '<p class="note">Veri bulunamadı.</p>';
+    var rows = list.map(function(q){
+      var sev = q.mag>=4?'eq-sev-hi':(q.mag>=3?'eq-sev-mid':'eq-sev-lo');
+      return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+q.place+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
+    }).join('');
+    return rows + '<p class="note">Son 24 saat: <b>'+d.summary_tr_24h.count+'</b> deprem · en büyük M'+d.summary_tr_24h.max_mag.toFixed(1)+'</p>';
   });
   var newsEl = document.getElementById('home-news-mini');
   if (newsEl) safeLoad('/data/news.json', newsEl, function(d){
     var tr = (d.categories && d.categories.turkiye && d.categories.turkiye.articles) || [];
     if (!tr.length) return '<p class="note">Veri bulunamadı.</p>';
-    return '<p>' + tr[0].title.slice(0,70) + '…</p>';
+    var rows = tr.slice(0,3).map(function(a){
+      return '<a class="news-row" href="'+a.url+'" target="_blank" rel="noopener noreferrer"><span class="news-title">'+a.title.slice(0,78)+(a.title.length>78?'…':'')+'</span><span class="news-src">'+(a.domain||'')+'</span></a>';
+    }).join('');
+    return rows;
   });
   var swEl = document.getElementById('home-sw-mini');
   if (swEl) safeLoad('/data/space_weather.json', swEl, function(d){
     var kp = d.kp_latest ? d.kp_latest.kp : null;
     if (kp == null) return '<p class="note">Veri bulunamadı.</p>';
-    return '<p><b>Kp ' + kp.toFixed(1) + '</b></p><p class="note">' + (d.alerts && d.alerts.length ? d.alerts.length + ' aktif uyarı' : 'Sakin') + '</p>';
+    var durum = kp>=5?'Fırtınalı':(kp>=4?'Hareketli':'Sakin');
+    var alertLine = '';
+    if (d.alerts && d.alerts.length) {
+      var msg = d.alerts[0].message||'';
+      var m = msg.match(/NOAA Scale:[^\n\r]*/) || msg.match(/^[^\n\r]*ALERT[^\n\r]*/i) || msg.split(/\r?\n/).filter(function(l){return l.trim();});
+      var line = Array.isArray(m) ? (m[0]||'') : (m?m[0]:'');
+      alertLine = '<p class="note sw-alert">⚠ '+(line||'Aktif uyarı mevcut').slice(0,90)+'</p>';
+    } else {
+      alertLine = '<p class="note">Aktif uyarı yok</p>';
+    }
+    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+durum+'</span></div>' + alertLine + '<p class="note sw-updated">Güncelleme: '+timeAgo(d.updated_utc)+'</p>';
   });
+  var gamesEl = document.getElementById('home-games-mini');
+  if (gamesEl) safeLoad('/data/games.json', gamesEl, function(d){
+    var fg = (d.free_games||[]).slice(0,3);
+    if (!fg.length) return '<p class="note">Şu anda uygun bir fırsat bulunamadı.</p>';
+    var rows = fg.map(function(g){
+      return '<div class="game-row"><b>'+g.title+'</b><span class="game-store">'+(g.store||'')+' · %100 indirim</span></div>';
+    }).join('');
+    return rows;
+  });
+  var weatherEl = document.getElementById('home-weather-mini');
+  if (weatherEl) {
+    var SYM={clearsky:['Açık','☀️'],fair:['Az bulutlu','🌤️'],partlycloudy:['Parçalı bulutlu','⛅'],cloudy:['Kapalı','☁️'],fog:['Sisli','🌫️'],
+      lightrain:['Hafif yağmur','🌦️'],rain:['Yağmur','🌧️'],heavyrain:['Kuvvetli yağmur','🌧️'],lightrainshowers:['Hafif sağanak','🌦️'],rainshowers:['Sağanak','🌧️'],heavyrainshowers:['Kuvvetli sağanak','⛈️'],
+      lightsleet:['Hafif sulu kar','🌨️'],sleet:['Sulu kar','🌨️'],heavysleet:['Kuvvetli sulu kar','🌨️'],lightsnow:['Hafif kar','🌨️'],snow:['Kar','❄️'],heavysnow:['Kuvvetli kar','❄️'],
+      lightsnowshowers:['Hafif kar sağanağı','🌨️'],snowshowers:['Kar sağanağı','❄️'],heavysnowshowers:['Kuvvetli kar sağanağı','❄️'],
+      rainandthunder:['Gök gürültülü yağmur','⛈️'],heavyrainandthunder:['Gök gürültülü kuvvetli yağmur','⛈️'],sleetandthunder:['Gök gürültülü sulu kar','⛈️'],snowandthunder:['Gök gürültülü kar','⛈️']};
+    function symInfo(code){ if(!code) return ['Değişken','🌡️']; var base=code.replace(/_(day|night|polartwilight)$/,''); return SYM[base]||['Değişken','🌡️']; }
+    fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.8812&lon=41.1351',{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        var ts = d.properties && d.properties.timeseries;
+        if (!ts || !ts.length) throw 0;
+        var now = ts[0], inst = now.data.instant.details;
+        var next1 = now.data.next_1_hours;
+        var cond = symInfo(next1 && next1.summary && next1.summary.symbol_code);
+        var hours = ts.slice(1,5).map(function(e){
+          var w = symInfo(e.data.next_1_hours && e.data.next_1_hours.summary && e.data.next_1_hours.summary.symbol_code);
+          var t = new Date(e.time);
+          return '<div class="wx-hour"><span>'+t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+w[1]+'</span><b>'+Math.round(e.data.instant.details.air_temperature)+'°</b></div>';
+        }).join('');
+        weatherEl.innerHTML = '<div class="wx-now"><span class="wx-ic">'+cond[1]+'</span><b class="wx-t">'+Math.round(inst.air_temperature)+'°</b><span class="wx-cond">'+cond[0]+'</span></div>'+
+          '<div class="wx-metrics-mini"><span>💧 '+(inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—')+'%</span><span>💨 '+(inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—')+' km/sa</span></div>'+
+          '<div class="wx-hours-mini">'+hours+'</div>'+
+          '<p class="note">Batman · MET Norway</p>';
+      })
+      .catch(function(){ weatherEl.innerHTML = '<p class="note">Hava verisi şu anda yüklenemedi.</p>'; });
+  }
 })();
 </script>
 </div>
@@ -114,7 +182,7 @@
 <div class="popular-row"><a class="pop-card" href="/brutten-nete-maas-hesaplama/"><span class="ic">💰</span>Brütten Nete Maaş Hesaplama 2026</a><a class="pop-card" href="/kdv-hesaplama/"><span class="ic">🧾</span>KDV Hesaplama</a><a class="pop-card" href="/kredi-hesaplama/"><span class="ic">🏦</span>Kredi Hesaplama</a><a class="pop-card" href="/yks-puan-hesaplama/"><span class="ic">🚀</span>YKS Puan Hesaplama (TYT – AYT Tahmini)</a><a class="pop-card" href="/pdf-birlestirme/"><span class="ic">📎</span>PDF Birleştirme</a><a class="pop-card" href="/vucut-kitle-indeksi-hesaplama/"><span class="ic">⚖️</span>Vücut Kitle İndeksi Hesaplama</a><a class="pop-card" href="/yas-hesaplama/"><span class="ic">🎂</span>Yaş Hesaplama</a><a class="pop-card" href="/kidem-tazminati-hesaplama/"><span class="ic">💼</span>Kıdem Tazminatı Hesaplama</a></div>
 </div>
 <div class="home-section home-categories"><section class="sec-head"><div><span class="sec-eyebrow">Kategoriler</span><h2>İhtiyacına göre araçlar</h2></div></section>
-<div class="cat-band fin"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">💰</div><div><h3>Finans ve Para</h3><span>15 araç</span></div></div><a class="see-all" href="/finans-ve-para/">Tümünü gör →</a></div><p class="cat-band-desc">Vergi, kredi, maaş, işçilik hakları ve döviz hesaplamalarının tamamı.</p><div class="cat-tools"><a class="mini-tool" href="/kdv-hesaplama/"><span class="mt-ic fin">🧾</span>KDV Hesaplama</a><a class="mini-tool" href="/kredi-hesaplama/"><span class="mt-ic fin">🏦</span>Kredi Hesaplama</a><a class="mini-tool" href="/bilesik-faiz-hesaplama/"><span class="mt-ic fin">💹</span>Bileşik Faiz Hesaplama</a><a class="mini-tool" href="/birikim-meydan-okumasi/"><span class="mt-ic fin">💰</span>30 Günlük Birikim Meydan Okuması</a><a class="mini-tool" href="/brutten-nete-maas-hesaplama/"><span class="mt-ic fin">💰</span>Brütten Nete Maaş Hesaplama 2026</a><a class="mini-tool" href="/kidem-tazminati-hesaplama/"><span class="mt-ic fin">💼</span>Kıdem Tazminatı Hesaplama</a></div></div><div class="cat-band calc"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🧮</div><div><h3>Hesaplama Araçları</h3><span>13 araç</span></div></div><a class="see-all" href="/hesaplama-araclari/">Tümünü gör →</a></div><p class="cat-band-desc">Sağlık, tarih-zaman ve ölçü-dönüştürme hesaplayıcılarının tamamı.</p><div class="cat-tools"><a class="mini-tool" href="/vucut-kitle-indeksi-hesaplama/"><span class="mt-ic calc">⚖️</span>Vücut Kitle İndeksi Hesaplama</a><a class="mini-tool" href="/gebelik-haftasi-hesaplama/"><span class="mt-ic calc">🤰</span>Gebelik Haftası ve Doğum Tarihi Hesaplama</a><a class="mini-tool" href="/gunluk-kalori-ihtiyaci-hesaplama/"><span class="mt-ic calc">🔥</span>Günlük Kalori İhtiyacı Hesaplama</a><a class="mini-tool" href="/ideal-kilo-hesaplama/"><span class="mt-ic calc">🎯</span>İdeal Kilo Hesaplama</a><a class="mini-tool" href="/yas-hesaplama/"><span class="mt-ic calc">🎂</span>Yaş Hesaplama</a><a class="mini-tool" href="/iki-tarih-arasi-gun-hesaplama/"><span class="mt-ic calc">📅</span>İki Tarih Arası Gün Hesaplama</a></div></div><div class="cat-band edu"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎓</div><div><h3>Eğitim ve Sınav</h3><span>12 araç</span></div></div><a class="see-all" href="/egitim-ve-sinav/">Tümünü gör →</a></div><p class="cat-band-desc">Net hesaplama, puan tahmini ve ortalama araçlarının tamamı — 12 ücretsiz araç.</p><div class="cat-tools"><a class="mini-tool" href="/kpss-net-hesaplama/"><span class="mt-ic edu">📝</span>KPSS Net Hesaplama</a><a class="mini-tool" href="/yks-net-hesaplama/"><span class="mt-ic edu">🎓</span>YKS (TYT – AYT) Net Hesaplama</a><a class="mini-tool" href="/lgs-net-hesaplama/"><span class="mt-ic edu">🏫</span>LGS Net Hesaplama</a><a class="mini-tool" href="/ales-net-hesaplama/"><span class="mt-ic edu">📘</span>ALES Net Hesaplama</a><a class="mini-tool" href="/kpss-puan-hesaplama/"><span class="mt-ic edu">🏛️</span>KPSS Puan Hesaplama (Tahmini P3)</a><a class="mini-tool" href="/yks-puan-hesaplama/"><span class="mt-ic edu">🚀</span>YKS Puan Hesaplama (TYT – AYT Tahmini)</a></div></div><div class="cat-band pdf"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">📄</div><div><h3>Dosya ve PDF Araçları</h3><span>7 araç</span></div></div><a class="see-all" href="/dosya-ve-pdf-araclari/">Tümünü gör →</a></div><p class="cat-band-desc">Birleştirme, bölme, döndürme ve dönüştürme — 7/7 araç.</p><div class="cat-tools"><a class="mini-tool" href="/pdf-birlestirme/"><span class="mt-ic pdf">📎</span>PDF Birleştirme</a><a class="mini-tool" href="/pdf-bolme/"><span class="mt-ic pdf">✂️</span>PDF Bölme ve Sayfa Ayırma</a><a class="mini-tool" href="/pdf-dondurme/"><span class="mt-ic pdf">🔄</span>PDF Döndürme</a><a class="mini-tool" href="/jpg-pdf-cevirme/"><span class="mt-ic pdf">🖼️</span>JPG&#x27;den PDF&#x27;e Çevirme</a><a class="mini-tool" href="/pdf-jpg-cevirme/"><span class="mt-ic pdf">🏞️</span>PDF'den JPG'ye Çevirme</a><a class="mini-tool" href="/pdf-word-cevirme/"><span class="mt-ic pdf">📄</span>PDF'den Word'e Çevirme</a></div></div><div class="cat-band tech"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🔐</div><div><h3>Teknoloji ve Metin Araçları</h3><span>4 araç</span></div></div><a class="see-all" href="/teknoloji-ve-metin-araclari/">Tümünü gör →</a></div><p class="cat-band-desc">Şifre, metin ve renk araçlarının tamamı — 4 ücretsiz araç.</p><div class="cat-tools"><a class="mini-tool" href="/kelime-sayaci/"><span class="mt-ic tech">🔤</span>Kelime ve Karakter Sayacı</a><a class="mini-tool" href="/buyuk-kucuk-harf-cevirme/"><span class="mt-ic tech">🔠</span>Büyük Küçük Harf Çevirici</a><a class="mini-tool" href="/sifre-olusturucu/"><span class="mt-ic tech">🔐</span>Güçlü Şifre Oluşturucu</a><a class="mini-tool" href="/renk-paleti-olusturucu/"><span class="mt-ic tech">🖌️</span>Renk Paleti Oluşturucu</a></div></div>
+<div class="cat-band fin"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">💰</div><div><h3>Finans ve Para</h3><span>15 araç</span></div></div><a class="see-all" href="/finans-ve-para/">Tümünü gör →</a></div><p class="cat-band-desc">Vergi, kredi, maaş, işçilik hakları ve döviz hesaplamalarının tamamı.</p><div class="cat-tools"><a class="mini-tool" href="/kdv-hesaplama/"><span class="mt-ic fin">🧾</span>KDV Hesaplama</a><a class="mini-tool" href="/kredi-hesaplama/"><span class="mt-ic fin">🏦</span>Kredi Hesaplama</a><a class="mini-tool" href="/bilesik-faiz-hesaplama/"><span class="mt-ic fin">💹</span>Bileşik Faiz Hesaplama</a><a class="mini-tool" href="/birikim-meydan-okumasi/"><span class="mt-ic fin">💰</span>30 Günlük Birikim Meydan Okuması</a><a class="mini-tool" href="/brutten-nete-maas-hesaplama/"><span class="mt-ic fin">💰</span>Brütten Nete Maaş Hesaplama 2026</a><a class="mini-tool" href="/kidem-tazminati-hesaplama/"><span class="mt-ic fin">💼</span>Kıdem Tazminatı Hesaplama</a><a class="mini-tool" href="/ihbar-tazminati-hesaplama/"><span class="mt-ic fin">📨</span>İhbar Tazminatı Hesaplama</a><a class="mini-tool" href="/zam-hesaplama/"><span class="mt-ic fin">📈</span>Zam Hesaplama</a><a class="mini-tool" href="/kira-artis-hesaplama/"><span class="mt-ic fin">🏠</span>Kira Artışı Hesaplama</a><a class="mini-tool" href="/yillik-izin-hesaplama/"><span class="mt-ic fin">🏖️</span>Yıllık İzin Hesaplama</a><a class="mini-tool" href="/fazla-mesai-hesaplama/"><span class="mt-ic fin">⏱️</span>Fazla Mesai Hesaplama</a><a class="mini-tool" href="/doviz-kuru/"><span class="mt-ic fin">💱</span>Döviz Kuru</a><a class="mini-tool" href="/altin-fiyatlari/"><span class="mt-ic fin">🥇</span>Altın Fiyatları</a><a class="mini-tool" href="/gelir-gider-takibi/"><span class="mt-ic fin">📒</span>Gelir Gider Takibi</a><a class="mini-tool" href="/hesap-bolustur/"><span class="mt-ic fin">🧾</span>Hesabı Bölüştür</a></div></div><div class="cat-band calc"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🧮</div><div><h3>Hesaplama Araçları</h3><span>13 araç</span></div></div><a class="see-all" href="/hesaplama-araclari/">Tümünü gör →</a></div><p class="cat-band-desc">Sağlık, tarih-zaman ve ölçü-dönüştürme hesaplayıcılarının tamamı.</p><div class="cat-tools"><a class="mini-tool" href="/vucut-kitle-indeksi-hesaplama/"><span class="mt-ic calc">⚖️</span>Vücut Kitle İndeksi Hesaplama</a><a class="mini-tool" href="/gebelik-haftasi-hesaplama/"><span class="mt-ic calc">🤰</span>Gebelik Haftası ve Doğum Tarihi Hesaplama</a><a class="mini-tool" href="/gunluk-kalori-ihtiyaci-hesaplama/"><span class="mt-ic calc">🔥</span>Günlük Kalori İhtiyacı Hesaplama</a><a class="mini-tool" href="/ideal-kilo-hesaplama/"><span class="mt-ic calc">🎯</span>İdeal Kilo Hesaplama</a><a class="mini-tool" href="/yas-hesaplama/"><span class="mt-ic calc">🎂</span>Yaş Hesaplama</a><a class="mini-tool" href="/iki-tarih-arasi-gun-hesaplama/"><span class="mt-ic calc">📅</span>İki Tarih Arası Gün Hesaplama</a><a class="mini-tool" href="/saat-dilimi-karsilastirici/"><span class="mt-ic calc">🌍</span>Saat Dilimi Karşılaştırıcı</a><a class="mini-tool" href="/birim-cevirici/"><span class="mt-ic calc">📏</span>Birim Çevirici</a><a class="mini-tool" href="/metrekare-hesaplama/"><span class="mt-ic calc">📐</span>Metrekare Hesaplama</a><a class="mini-tool" href="/desi-hesaplama/"><span class="mt-ic calc">📦</span>Desi Hesaplama (Kargo)</a><a class="mini-tool" href="/yakit-tuketimi-hesaplama/"><span class="mt-ic calc">⛽</span>Yakıt Tüketimi ve Yol Masrafı Hesaplama</a><a class="mini-tool" href="/yuzde-hesaplama/"><span class="mt-ic calc">％</span>Yüzde Hesaplama</a><a class="mini-tool" href="/indirim-hesaplama/"><span class="mt-ic calc">🏷️</span>İndirim Hesaplama</a></div></div><div class="cat-band edu"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎓</div><div><h3>Eğitim ve Sınav</h3><span>12 araç</span></div></div><a class="see-all" href="/egitim-ve-sinav/">Tümünü gör →</a></div><p class="cat-band-desc">Net hesaplama, puan tahmini ve ortalama araçlarının tamamı — 12 ücretsiz araç.</p><div class="cat-tools"><a class="mini-tool" href="/kpss-net-hesaplama/"><span class="mt-ic edu">📝</span>KPSS Net Hesaplama</a><a class="mini-tool" href="/yks-net-hesaplama/"><span class="mt-ic edu">🎓</span>YKS (TYT – AYT) Net Hesaplama</a><a class="mini-tool" href="/lgs-net-hesaplama/"><span class="mt-ic edu">🏫</span>LGS Net Hesaplama</a><a class="mini-tool" href="/ales-net-hesaplama/"><span class="mt-ic edu">📘</span>ALES Net Hesaplama</a><a class="mini-tool" href="/kpss-puan-hesaplama/"><span class="mt-ic edu">🏛️</span>KPSS Puan Hesaplama (Tahmini P3)</a><a class="mini-tool" href="/yks-puan-hesaplama/"><span class="mt-ic edu">🚀</span>YKS Puan Hesaplama (TYT – AYT Tahmini)</a><a class="mini-tool" href="/lgs-puan-hesaplama/"><span class="mt-ic edu">⭐</span>LGS Puan Hesaplama (Tahmini)</a><a class="mini-tool" href="/obp-hesaplama/"><span class="mt-ic edu">🎒</span>OBP Hesaplama (Diploma Notu)</a><a class="mini-tool" href="/universite-ortalama-hesaplama/"><span class="mt-ic edu">🏅</span>Üniversite Ortalama Hesaplama (GANO)</a><a class="mini-tool" href="/karne-ortalamasi-hesaplama/"><span class="mt-ic edu">🏆</span>Karne Ortalaması Hesaplama (Takdir – Teşekkür)</a><a class="mini-tool" href="/vize-final-ortalama-hesaplama/"><span class="mt-ic edu">✍️</span>Vize Final Ortalama Hesaplama</a><a class="mini-tool" href="/deneme-takip/"><span class="mt-ic edu">📊</span>Deneme Takip Defteri</a></div></div><div class="cat-band pdf"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">📄</div><div><h3>Dosya ve PDF Araçları</h3><span>7 araç</span></div></div><a class="see-all" href="/dosya-ve-pdf-araclari/">Tümünü gör →</a></div><p class="cat-band-desc">Birleştirme, bölme, döndürme ve dönüştürme — 7/7 araç.</p><div class="cat-tools"><a class="mini-tool" href="/pdf-birlestirme/"><span class="mt-ic pdf">📎</span>PDF Birleştirme</a><a class="mini-tool" href="/pdf-bolme/"><span class="mt-ic pdf">✂️</span>PDF Bölme ve Sayfa Ayırma</a><a class="mini-tool" href="/pdf-dondurme/"><span class="mt-ic pdf">🔄</span>PDF Döndürme</a><a class="mini-tool" href="/jpg-pdf-cevirme/"><span class="mt-ic pdf">🖼️</span>JPG&#x27;den PDF&#x27;e Çevirme</a><a class="mini-tool" href="/pdf-jpg-cevirme/"><span class="mt-ic pdf">🏞️</span>PDF&#x27;den JPG&#x27;ye Çevirme</a><a class="mini-tool" href="/pdf-word-cevirme/"><span class="mt-ic pdf">📄</span>PDF&#x27;den Word&#x27;e Çevirme</a><a class="mini-tool" href="/word-pdf-cevirme/"><span class="mt-ic pdf">📕</span>Word&#x27;den PDF&#x27;e Çevirme</a></div></div><div class="cat-band tech"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🔐</div><div><h3>Teknoloji ve Metin Araçları</h3><span>4 araç</span></div></div><a class="see-all" href="/teknoloji-ve-metin-araclari/">Tümünü gör →</a></div><p class="cat-band-desc">Şifre, metin ve renk araçlarının tamamı — 4 ücretsiz araç.</p><div class="cat-tools"><a class="mini-tool" href="/kelime-sayaci/"><span class="mt-ic tech">🔤</span>Kelime ve Karakter Sayacı</a><a class="mini-tool" href="/buyuk-kucuk-harf-cevirme/"><span class="mt-ic tech">🔠</span>Büyük Küçük Harf Çevirici</a><a class="mini-tool" href="/sifre-olusturucu/"><span class="mt-ic tech">🔐</span>Güçlü Şifre Oluşturucu</a><a class="mini-tool" href="/renk-paleti-olusturucu/"><span class="mt-ic tech">🖌️</span>Renk Paleti Oluşturucu</a></div></div>
 </div>
 <div class="daily-wrap">
 <div class="daily-head"><div><h2>🎮 Oyunlar ve Günlük Yaşam</h2><p>Zihin Arenası, Günün Kelimesi ve günlük oyunlar — her gün tazeleniyor.</p></div><a class="today-link" href="/bugun/">🎁 Bugün'ün tüm içeriklerini gör ↗</a></div>

@@ -16,7 +16,7 @@
 
 <link rel="stylesheet" href="/style.css?v=2026-12-16">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Kolayı Var", "url": "https://kolayivar.github.io/en/", "inLanguage": "en"}</script>
-<link rel="stylesheet" href="/kiv-system.css?v=2026-12-19h">
+<link rel="stylesheet" href="/kiv-system.css?v=2026-12-19i">
 </head>
 <body>
 <header class="site">
@@ -73,8 +73,11 @@
 <a class="today-data-card fx" href="/en/exchange-rate/"><div class="tdc-head"><span class="tdc-ic">💱</span><b>Exchange Rate</b></div><div id="home-fx-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all rates →</span></a>
 </div>
 <div class="live-grid">
-<a class="today-data-card weather" href="/en/weather/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Weather</b></div><div class="tdc-body"><p class="note">Search your city, see hourly and 5-day forecast.</p></div><span class="tdc-link">Go to weather →</span></a>
-<a class="today-data-card games" href="/en/free-games/"><div class="tdc-head"><span class="tdc-ic">🎮</span><b>Free Games</b></div><div class="tdc-body"><p class="note">Free games and the biggest discounts on Steam, GOG and Epic Games.</p></div><span class="tdc-link">See deals →</span></a>
+<div class="today-data-card weather">
+<a class="tdc-maina" href="/en/weather/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Weather</b></div><div id="home-weather-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See 5-day forecast →</span></a>
+<form class="tdc-city-form" onsubmit="event.preventDefault();var v=this.q.value.trim();if(v)location.href='/en/weather/?city='+encodeURIComponent(v);"><input name="q" type="text" placeholder="Search another city…" aria-label="Search city"><button type="submit" aria-label="Search">🔎</button></form>
+</div>
+<a class="today-data-card games" href="/en/free-games/"><div class="tdc-head"><span class="tdc-ic">🎮</span><b>Free Games</b></div><div id="home-games-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all deals →</span></a>
 <a class="today-data-card eq" href="/en/earthquake-tracker/"><div class="tdc-head"><span class="tdc-ic">🌍</span><b>Earthquake Tracker</b></div><div id="home-eq-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all earthquakes →</span></a>
 <a class="today-data-card news" href="/en/world-news/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>World News</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See the agenda →</span></a>
 <a class="today-data-card space" href="/en/space-weather/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Space Weather</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See details →</span></a>
@@ -86,29 +89,94 @@
       .then(function(d){ el.innerHTML = render(d); })
       .catch(function(){ el.innerHTML = '<p class="note">Data is temporarily unavailable.</p>'; });
   }
+  function timeAgo(iso){
+    if(!iso) return '';
+    var d=new Date(iso.replace(' ','T')+(iso.indexOf('Z')<0&&iso.length<=19?'Z':''));
+    var mins=Math.round((Date.now()-d.getTime())/60000);
+    if(isNaN(mins)) return '';
+    if(mins<1) return 'just now';
+    if(mins<60) return mins+' min ago';
+    var hrs=Math.round(mins/60);
+    if(hrs<24) return hrs+' h ago';
+    return Math.round(hrs/24)+' d ago';
+  }
   var eqEl = document.getElementById('home-eq-mini');
   if (eqEl) safeLoad('/data/earthquakes.json', eqEl, function(d){
-    var last = (d.dunya||[])[0];
-    if (!last) return '<p class="note">No data found.</p>';
-    return '<p><b>M' + last.mag.toFixed(1) + '</b> — ' + (last.place||'—') + '</p><p class="note">Last 24h: ' + d.summary_world_24h.count + ' earthquakes</p>';
+    var list = (d.dunya||[]).slice(0,3);
+    if (!list.length) return '<p class="note">No data found.</p>';
+    var rows = list.map(function(q){
+      var sev = q.mag>=4?'eq-sev-hi':(q.mag>=3?'eq-sev-mid':'eq-sev-lo');
+      return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+(q.place||'—')+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
+    }).join('');
+    return rows + '<p class="note">Last 24h: <b>'+d.summary_world_24h.count+'</b> earthquakes · largest M'+d.summary_world_24h.max_mag.toFixed(1)+'</p>';
   });
   var newsEl = document.getElementById('home-news-mini');
   if (newsEl) safeLoad('/data/news.json', newsEl, function(d){
     var w = (d.categories && d.categories.dunya && d.categories.dunya.articles) || [];
     if (!w.length) return '<p class="note">No data found.</p>';
-    return '<p>' + w[0].title.slice(0,70) + '…</p>';
+    var rows = w.slice(0,3).map(function(a){
+      return '<a class="news-row" href="'+a.url+'" target="_blank" rel="noopener noreferrer"><span class="news-title">'+a.title.slice(0,78)+(a.title.length>78?'…':'')+'</span><span class="news-src">'+(a.domain||'')+'</span></a>';
+    }).join('');
+    return rows;
   });
   var swEl = document.getElementById('home-sw-mini');
   if (swEl) safeLoad('/data/space_weather.json', swEl, function(d){
     var kp = d.kp_latest ? d.kp_latest.kp : null;
     if (kp == null) return '<p class="note">No data found.</p>';
-    return '<p><b>Kp ' + kp.toFixed(1) + '</b></p><p class="note">' + (d.alerts && d.alerts.length ? d.alerts.length + ' active alert(s)' : 'Quiet') + '</p>';
+    var status = kp>=5?'Storming':(kp>=4?'Active':'Quiet');
+    var alertLine = '';
+    if (d.alerts && d.alerts.length) {
+      var msg = d.alerts[0].message||'';
+      var m = msg.match(/NOAA Scale:[^\n\r]*/) || msg.match(/^[^\n\r]*ALERT[^\n\r]*/i) || msg.split(/\r?\n/).filter(function(l){return l.trim();});
+      var line = Array.isArray(m) ? (m[0]||'') : (m?m[0]:'');
+      alertLine = '<p class="note sw-alert">⚠ '+(line||'Active alert').slice(0,90)+'</p>';
+    } else {
+      alertLine = '<p class="note">No active alerts</p>';
+    }
+    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+status+'</span></div>' + alertLine + '<p class="note sw-updated">Updated '+timeAgo(d.updated_utc)+'</p>';
   });
+  var gamesEl = document.getElementById('home-games-mini');
+  if (gamesEl) safeLoad('/data/games.json', gamesEl, function(d){
+    var fg = (d.free_games||[]).slice(0,3);
+    if (!fg.length) return '<p class="note">No current deals found.</p>';
+    var rows = fg.map(function(g){
+      return '<div class="game-row"><b>'+g.title+'</b><span class="game-store">'+(g.store||'')+' · 100% off</span></div>';
+    }).join('');
+    return rows;
+  });
+  var weatherEl = document.getElementById('home-weather-mini');
+  if (weatherEl) {
+    var SYM={clearsky:['Clear','☀️'],fair:['Fair','🌤️'],partlycloudy:['Partly cloudy','⛅'],cloudy:['Cloudy','☁️'],fog:['Fog','🌫️'],
+      lightrain:['Light rain','🌦️'],rain:['Rain','🌧️'],heavyrain:['Heavy rain','🌧️'],lightrainshowers:['Light showers','🌦️'],rainshowers:['Showers','🌧️'],heavyrainshowers:['Heavy showers','⛈️'],
+      lightsleet:['Light sleet','🌨️'],sleet:['Sleet','🌨️'],heavysleet:['Heavy sleet','🌨️'],lightsnow:['Light snow','🌨️'],snow:['Snow','❄️'],heavysnow:['Heavy snow','❄️'],
+      lightsnowshowers:['Light snow showers','🌨️'],snowshowers:['Snow showers','❄️'],heavysnowshowers:['Heavy snow showers','❄️'],
+      rainandthunder:['Rain and thunder','⛈️'],heavyrainandthunder:['Heavy rain and thunder','⛈️'],sleetandthunder:['Sleet and thunder','⛈️'],snowandthunder:['Snow and thunder','⛈️']};
+    function symInfo(code){ if(!code) return ['Variable','🌡️']; var base=code.replace(/_(day|night|polartwilight)$/,''); return SYM[base]||['Variable','🌡️']; }
+    fetch('https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=37.8812&lon=41.1351',{cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw 0; return r.json(); })
+      .then(function(d){
+        var ts = d.properties && d.properties.timeseries;
+        if (!ts || !ts.length) throw 0;
+        var now = ts[0], inst = now.data.instant.details;
+        var next1 = now.data.next_1_hours;
+        var cond = symInfo(next1 && next1.summary && next1.summary.symbol_code);
+        var hours = ts.slice(1,5).map(function(e){
+          var w = symInfo(e.data.next_1_hours && e.data.next_1_hours.summary && e.data.next_1_hours.summary.symbol_code);
+          var t = new Date(e.time);
+          return '<div class="wx-hour"><span>'+t.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</span><span>'+w[1]+'</span><b>'+Math.round(e.data.instant.details.air_temperature)+'°</b></div>';
+        }).join('');
+        weatherEl.innerHTML = '<div class="wx-now"><span class="wx-ic">'+cond[1]+'</span><b class="wx-t">'+Math.round(inst.air_temperature)+'°</b><span class="wx-cond">'+cond[0]+'</span></div>'+
+          '<div class="wx-metrics-mini"><span>💧 '+(inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—')+'%</span><span>💨 '+(inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—')+' km/h</span></div>'+
+          '<div class="wx-hours-mini">'+hours+'</div>'+
+          '<p class="note">Batman, Türkiye · MET Norway</p>';
+      })
+      .catch(function(){ weatherEl.innerHTML = '<p class="note">Weather data could not be loaded right now.</p>'; });
+  }
 })();
 </script>
 </div>
 <div class="home-section home-categories"><section class="sec-head"><div><span class="sec-eyebrow">Categories</span><h2>Tools by need</h2></div></section>
-<div class="cat-band fin"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">💰</div><div><h3>Finance &amp; Money</h3><span>8 free tools</span></div></div><a class="see-all" href="/en/finance-and-money/">See all →</a></div><p class="cat-band-desc">Tax, credit, salary, labor-rights and exchange-rate calculators in one place.</p><div class="cat-tools"><a class="mini-tool" href="/en/vat-calculator/"><span class="mt-ic fin">🧾</span>VAT Calculator</a><a class="mini-tool" href="/en/loan-calculator/"><span class="mt-ic fin">🏦</span>Loan Calculator</a><a class="mini-tool" href="/en/compound-interest-calculator/"><span class="mt-ic fin">💹</span>Compound Interest Calculator</a><a class="mini-tool" href="/en/raise-calculator/"><span class="mt-ic fin">📈</span>Raise Calculator</a><a class="mini-tool" href="/en/overtime-pay-calculator/"><span class="mt-ic fin">⏱️</span>Overtime Pay Calculator</a><a class="mini-tool" href="/en/budget-tracker/"><span class="mt-ic fin">📒</span>Budget Tracker</a></div></div><div class="cat-band calc"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🧮</div><div><h3>Calculators</h3><span>12 free tools</span></div></div><a class="see-all" href="/en/calculators/">See all →</a></div><p class="cat-band-desc">Health, date &amp; time, and unit-conversion calculators for everyday use.</p><div class="cat-tools"><a class="mini-tool" href="/en/bmi-calculator/"><span class="mt-ic calc">⚖️</span>BMI Calculator</a><a class="mini-tool" href="/en/pregnancy-due-date-calculator/"><span class="mt-ic calc">🤰</span>Pregnancy Due Date Calculator</a><a class="mini-tool" href="/en/calorie-calculator/"><span class="mt-ic calc">🔥</span>Calorie Calculator</a><a class="mini-tool" href="/en/ideal-weight-calculator/"><span class="mt-ic calc">🎯</span>Ideal Weight Calculator</a><a class="mini-tool" href="/en/age-calculator/"><span class="mt-ic calc">🎂</span>Age Calculator</a><a class="mini-tool" href="/en/days-between-dates/"><span class="mt-ic calc">📅</span>Days Between Dates</a></div></div><div class="cat-band edu"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎓</div><div><h3>Education &amp; Exams</h3><span>2 free tools</span></div></div><a class="see-all" href="/en/education-and-exams/">See all →</a></div><p class="cat-band-desc">GPA and final-grade calculators for Turkish exams, translated for international students.</p><div class="cat-tools"><a class="mini-tool" href="/en/gpa-calculator/"><span class="mt-ic edu">🏅</span>GPA Calculator</a><a class="mini-tool" href="/en/final-grade-calculator/"><span class="mt-ic edu">✍️</span>Final Grade Calculator</a></div></div><div class="cat-band pdf"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">📄</div><div><h3>PDF &amp; File Tools</h3><span>7 free tools</span></div></div><a class="see-all" href="/en/pdf-and-file-tools/">See all →</a></div><p class="cat-band-desc">Merge, split, rotate and convert PDF and image files, entirely in your browser.</p><div class="cat-tools"><a class="mini-tool" href="/en/merge-pdf/"><span class="mt-ic pdf">📎</span>Merge PDF</a><a class="mini-tool" href="/en/split-pdf/"><span class="mt-ic pdf">✂️</span>Split PDF</a><a class="mini-tool" href="/en/rotate-pdf/"><span class="mt-ic pdf">🔄</span>Rotate PDF</a><a class="mini-tool" href="/en/jpg-to-pdf/"><span class="mt-ic pdf">🖼️</span>JPG to PDF</a><a class="mini-tool" href="/en/pdf-to-jpg/"><span class="mt-ic pdf">🏞️</span>PDF to JPG</a><a class="mini-tool" href="/en/pdf-to-word/"><span class="mt-ic pdf">📄</span>PDF to Word</a></div></div><div class="cat-band game"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎮</div><div><h3>Games &amp; Entertainment</h3><span>2 free tools</span></div></div><a class="see-all" href="/en/games-and-entertainment/">See all →</a></div><p class="cat-band-desc">A zodiac-sign calculator and a free-PC-games tracker to pass the time.</p><div class="cat-tools"><a class="mini-tool" href="/en/zodiac-sign-calculator/"><span class="mt-ic game">♈</span>Zodiac Sign Calculator</a><a class="mini-tool" href="/en/free-games/"><span class="mt-ic game">🎮</span>Free Games</a></div></div><div class="cat-band life"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">☀️</div><div><h3>Daily Life</h3><span>1 free tool</span></div></div><a class="see-all" href="/en/daily-life/">See all →</a></div><p class="cat-band-desc">A live weather forecast and city search, powered by MET Norway.</p><div class="cat-tools"><a class="mini-tool" href="/en/weather/"><span class="mt-ic life">⛅</span>Weather</a></div></div><div class="cat-band tech"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🔐</div><div><h3>Tech &amp; Text Tools</h3><span>3 free tools</span></div></div><a class="see-all" href="/en/tech-and-text-tools/">See all →</a></div><p class="cat-band-desc">A password generator, word counter and case converter for everyday text work.</p><div class="cat-tools"><a class="mini-tool" href="/en/word-counter/"><span class="mt-ic tech">🔤</span>Word Counter</a><a class="mini-tool" href="/en/case-converter/"><span class="mt-ic tech">🔠</span>Case Converter</a><a class="mini-tool" href="/en/password-generator/"><span class="mt-ic tech">🔐</span>Password Generator</a></div></div>
+<div class="cat-band fin"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">💰</div><div><h3>Finance &amp; Money</h3><span>8 free tools</span></div></div><a class="see-all" href="/en/finance-and-money/">See all →</a></div><p class="cat-band-desc">Tax, credit, salary, labor-rights and exchange-rate calculators in one place.</p><div class="cat-tools"><a class="mini-tool" href="/en/vat-calculator/"><span class="mt-ic fin">🧾</span>VAT Calculator</a><a class="mini-tool" href="/en/loan-calculator/"><span class="mt-ic fin">🏦</span>Loan Calculator</a><a class="mini-tool" href="/en/compound-interest-calculator/"><span class="mt-ic fin">💹</span>Compound Interest Calculator</a><a class="mini-tool" href="/en/raise-calculator/"><span class="mt-ic fin">📈</span>Raise Calculator</a><a class="mini-tool" href="/en/overtime-pay-calculator/"><span class="mt-ic fin">⏱️</span>Overtime Pay Calculator</a><a class="mini-tool" href="/en/exchange-rate/"><span class="mt-ic fin">💱</span>Exchange Rate</a><a class="mini-tool" href="/en/gold-prices/"><span class="mt-ic fin">🥇</span>Gold Prices</a><a class="mini-tool" href="/en/budget-tracker/"><span class="mt-ic fin">📒</span>Budget Tracker</a><a class="mini-tool" href="/en/tip-calculator/"><span class="mt-ic fin">🧾</span>Tip &amp; Bill Split Calculator</a></div></div><div class="cat-band calc"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🧮</div><div><h3>Calculators</h3><span>12 free tools</span></div></div><a class="see-all" href="/en/calculators/">See all →</a></div><p class="cat-band-desc">Health, date &amp; time, and unit-conversion calculators for everyday use.</p><div class="cat-tools"><a class="mini-tool" href="/en/bmi-calculator/"><span class="mt-ic calc">⚖️</span>BMI Calculator</a><a class="mini-tool" href="/en/pregnancy-due-date-calculator/"><span class="mt-ic calc">🤰</span>Pregnancy Due Date Calculator</a><a class="mini-tool" href="/en/calorie-calculator/"><span class="mt-ic calc">🔥</span>Calorie Calculator</a><a class="mini-tool" href="/en/ideal-weight-calculator/"><span class="mt-ic calc">🎯</span>Ideal Weight Calculator</a><a class="mini-tool" href="/en/age-calculator/"><span class="mt-ic calc">🎂</span>Age Calculator</a><a class="mini-tool" href="/en/days-between-dates/"><span class="mt-ic calc">📅</span>Days Between Dates</a><a class="mini-tool" href="/en/unit-converter/"><span class="mt-ic calc">📏</span>Unit Converter</a><a class="mini-tool" href="/en/square-meter-calculator/"><span class="mt-ic calc">📐</span>Square Meter Calculator</a><a class="mini-tool" href="/en/dimensional-weight-calculator/"><span class="mt-ic calc">📦</span>Dimensional Weight Calculator</a><a class="mini-tool" href="/en/fuel-cost-calculator/"><span class="mt-ic calc">⛽</span>Fuel Cost Calculator</a><a class="mini-tool" href="/en/percentage-calculator/"><span class="mt-ic calc">％</span>Percentage Calculator</a><a class="mini-tool" href="/en/discount-calculator/"><span class="mt-ic calc">🏷️</span>Discount Calculator</a></div></div><div class="cat-band edu"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎓</div><div><h3>Education &amp; Exams</h3><span>2 free tools</span></div></div><a class="see-all" href="/en/education-and-exams/">See all →</a></div><p class="cat-band-desc">GPA and final-grade calculators for Turkish exams, translated for international students.</p><div class="cat-tools"><a class="mini-tool" href="/en/gpa-calculator/"><span class="mt-ic edu">🏅</span>GPA Calculator</a><a class="mini-tool" href="/en/final-grade-calculator/"><span class="mt-ic edu">✍️</span>Final Grade Calculator</a></div></div><div class="cat-band pdf"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">📄</div><div><h3>PDF &amp; File Tools</h3><span>7 free tools</span></div></div><a class="see-all" href="/en/pdf-and-file-tools/">See all →</a></div><p class="cat-band-desc">Merge, split, rotate and convert PDF and image files, entirely in your browser.</p><div class="cat-tools"><a class="mini-tool" href="/en/merge-pdf/"><span class="mt-ic pdf">📎</span>Merge PDF</a><a class="mini-tool" href="/en/split-pdf/"><span class="mt-ic pdf">✂️</span>Split PDF</a><a class="mini-tool" href="/en/rotate-pdf/"><span class="mt-ic pdf">🔄</span>Rotate PDF</a><a class="mini-tool" href="/en/jpg-to-pdf/"><span class="mt-ic pdf">🖼️</span>JPG to PDF</a><a class="mini-tool" href="/en/pdf-to-jpg/"><span class="mt-ic pdf">🏞️</span>PDF to JPG</a><a class="mini-tool" href="/en/pdf-to-word/"><span class="mt-ic pdf">📄</span>PDF to Word</a><a class="mini-tool" href="/en/word-to-pdf/"><span class="mt-ic pdf">📕</span>Word to PDF</a></div></div><div class="cat-band game"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🎮</div><div><h3>Games &amp; Entertainment</h3><span>2 free tools</span></div></div><a class="see-all" href="/en/games-and-entertainment/">See all →</a></div><p class="cat-band-desc">A zodiac-sign calculator and a free-PC-games tracker to pass the time.</p><div class="cat-tools"><a class="mini-tool" href="/en/zodiac-sign-calculator/"><span class="mt-ic game">♈</span>Zodiac Sign Calculator</a><a class="mini-tool" href="/en/free-games/"><span class="mt-ic game">🎮</span>Free Games</a></div></div><div class="cat-band life"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">☀️</div><div><h3>Daily Life</h3><span>1 free tool</span></div></div><a class="see-all" href="/en/daily-life/">See all →</a></div><p class="cat-band-desc">A live weather forecast and city search, powered by MET Norway.</p><div class="cat-tools"><a class="mini-tool" href="/en/weather/"><span class="mt-ic life">⛅</span>Weather</a></div></div><div class="cat-band tech"><div class="cat-band-head"><div class="cat-band-title"><div class="cat-ic">🔐</div><div><h3>Tech &amp; Text Tools</h3><span>3 free tools</span></div></div><a class="see-all" href="/en/tech-and-text-tools/">See all →</a></div><p class="cat-band-desc">A password generator, word counter and case converter for everyday text work.</p><div class="cat-tools"><a class="mini-tool" href="/en/word-counter/"><span class="mt-ic tech">🔤</span>Word Counter</a><a class="mini-tool" href="/en/case-converter/"><span class="mt-ic tech">🔠</span>Case Converter</a><a class="mini-tool" href="/en/password-generator/"><span class="mt-ic tech">🔐</span>Password Generator</a></div></div>
 </div>
 </div>
 <footer><div class="foot-grid">
