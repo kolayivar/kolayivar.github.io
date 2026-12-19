@@ -401,8 +401,8 @@ footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:
 .tdc-body{position:relative;z-index:1;min-height:40px}
 .tdc-body .note{font-size:12.5px;color:var(--ink-soft);margin:0}
 .tdc-link{position:relative;z-index:1;font-size:12.5px;font-weight:700;color:var(--cc,var(--brand1))}
-@media (max-width:860px){.today-data-grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.today-data-grid{grid-template-columns:1fr}}
+/* Mobil/tablet/masaüstü sütun sayıları artık aşağıda, "ANA SAYFA — KATEGORİLER
+   VE CANLI VERİ ALANLARININ YENİDEN DÜZENLENMESİ" bölümünde (min-width tabanlı). */
 
 /* =========================================================================
    ARAÇ TİPİNE ÖZGÜ GÖRSEL DİL (2. Aşama tasarım projesi)
@@ -510,4 +510,41 @@ footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:
 .cat-hero.pdf::after{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 2px,transparent 2px 18px)}
 .cat-hero.tech::after{background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:30px 30px}
 .cat-hero.edu::after{background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.5px);background-size:28px 28px}
+
+/* =========================================================================
+   ANA SAYFA — KATEGORİLER VE CANLI VERİ ALANLARININ YENİDEN DÜZENLENMESİ
+   Kategori panelleri artık tablet/masaüstünde 2 sütunlu geniş ızgara;
+   canlı veri kartları 2-3 sütun, altın kartı öne çıkan (geniş) kart.
+   Renk kimliği sistemi (--cc/--cc2, 11 sınıf) zaten mevcuttu — burada
+   yalnızca yerleşim, boşluk ve okunabilirlik değişiyor.
+   ========================================================================= */
+.home-categories{display:grid;grid-template-columns:1fr;gap:20px}
+.home-categories .sec-head{grid-column:1/-1;margin-bottom:0}
+.home-categories .cat-band{margin-bottom:0}
+.home-categories .cat-band:last-child{margin-bottom:0}
+@media (min-width:700px){
+  .home-categories{grid-template-columns:repeat(2,1fr)}
+  .home-categories .cat-tools{grid-template-columns:repeat(2,1fr)}
+}
+.home-categories .cat-band{padding:28px}
+.home-categories .cat-ic{width:52px;height:52px;border-radius:14px;font-size:22px}
+.home-categories .cat-band-title h3{font-size:19px}
+.home-categories .cat-band-desc{font-size:13.5px;margin-bottom:20px}
+.home-categories .mini-tool{padding:15px;font-size:13.5px}
+.home-categories .mini-tool .mt-ic{width:32px;height:32px}
+@media (max-width:700px){.home-categories .cat-band{padding:22px}}
+
+.today-data-grid{grid-template-columns:1fr;gap:16px}
+@media (min-width:620px){.today-data-grid{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:980px){.today-data-grid{grid-template-columns:repeat(3,1fr)}}
+.today-data-card{padding:20px 20px 20px 22px;gap:12px}
+.today-data-card.gold{grid-column:span 1}
+@media (min-width:620px){.today-data-card.gold{grid-column:span 2}}
+.tdc-head{font-size:16px}
+.tdc-ic{font-size:22px}
+.tdc-body{min-height:48px}
+.tdc-body .note{font-size:13px;line-height:1.5}
+.tdc-body .fx-row{background:none;border:none;padding:0;font-size:inherit;gap:6px}
+.tdc-body .fx-row b{font-size:18px}
+.tdc-link{margin-top:2px;display:inline-block}
 .cat-hero.calc::after{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:18px 18px}
