@@ -1,11 +1,11 @@
 {
- "updated_utc": "2026-12-19T13:25:44Z",
+ "updated_utc": "2026-12-19T18:38:11Z",
  "source": {
   "name": "NOAA Space Weather Prediction Center",
   "url": "https://www.swpc.noaa.gov/"
  },
  "kp_latest": {
-  "time_tag": "2026-12-19T13:21:00",
+  "time_tag": "2026-12-19T18:32:00",
   "kp": 0.0
  },
  "alerts": [
@@ -61,8 +61,8 @@
   }
  ],
  "xray_latest": {
-  "time_tag": "2026-12-19T13:22:00Z",
-  "flux": 1.0869727873341617e-07,
+  "time_tag": "2026-12-19T18:35:00Z",
+  "flux": 1.0023828878047425e-07,
   "energy": "0.1-0.8nm"
  },
  "aurora_map_url": "https://services.swpc.noaa.gov/images/aurora-forecast-northern-hemisphere.png",
