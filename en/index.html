@@ -193,26 +193,60 @@
 <script>
 (() => {
   const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—');
+
   const goldEl = document.getElementById('home-gold-mini');
   if (goldEl) {
-    fetch('/data/gold.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    let goldLastHtml = null, goldLastAt = null;
+    function renderGold(d, checkedAt) {
       const g = d && d.items && d.items.gram;
       if (!g) throw 0;
-      goldEl.innerHTML = `<div class="fx-row"><b>Gram Gold</b> <span class="fx-name">Buy: <b>${fmt(g.buy)} TRY</b> · Sell: <b>${fmt(g.sell)} TRY</b></span></div><p class="note">Source: Darphane (MIT-licensed open data project)</p>`;
-    }).catch(() => {
-      goldEl.innerHTML = '<p class="note">Data not found. Gold prices will be added soon.</p>';
-    });
+      const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+      const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
+      const html = `<div class="fx-row"><b>Gram Gold</b> <span class="fx-name">Buy: <b>${fmt(g.buy)} TRY</b> · Sell: <b>${fmt(g.sell)} TRY</b></span></div><p class="note">Source: Darphane (MIT-licensed open data project)${checkedHtml}</p>${staleHtml}`;
+      goldLastHtml = html; goldLastAt = checkedAt;
+      goldEl.innerHTML = html;
+    }
+    function goldErr() {
+      const when = goldLastAt && window.kivFreshness ? window.kivFreshness.checkedLabel(goldLastAt, 'en') : (goldLastAt ? goldLastAt.toLocaleTimeString('en-US') : null);
+      const errNote = '<p class="note kiv-stale-warn">⚠️ Connection error — data could not be fetched right now.' + (when ? ' Last successful update: ' + when + '.' : ' No data has been fetched yet.') + '</p>';
+      goldEl.innerHTML = (goldLastHtml || '') + errNote;
+    }
+    if (window.kivFreshness) {
+      window.kivFreshness.watch('/data/gold.json', (d, m) => {
+        if (m.error) { goldErr(); return; }
+        try { renderGold(d, m.checkedAt); } catch (e) { goldErr(); }
+      }, { intervalMs: 15 * 60 * 1000, getVersion: d => d && d.rate_date });
+    } else {
+      fetch('/data/gold.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => renderGold(d, new Date())).catch(goldErr);
+    }
   }
+
   const fxEl = document.getElementById('home-fx-mini');
   if (fxEl) {
-    fetch('/data/fx.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    let fxLastHtml = null, fxLastAt = null;
+    function renderFx(d, checkedAt) {
       const usd = d.rates && d.rates.USD;
       if (!usd) throw 0;
       const tl = (1 / usd).toFixed(2);
-      fxEl.innerHTML = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TRY</b></div><p class="note">Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}</p>`;
-    }).catch(() => {
-      fxEl.innerHTML = '<p class="note">Rates could not be loaded right now.</p>';
-    });
+      const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+      const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
+      const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TRY</b></div><p class="note">Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}${checkedHtml}</p>${staleHtml}`;
+      fxLastHtml = html; fxLastAt = checkedAt;
+      fxEl.innerHTML = html;
+    }
+    function fxErr() {
+      const when = fxLastAt && window.kivFreshness ? window.kivFreshness.checkedLabel(fxLastAt, 'en') : (fxLastAt ? fxLastAt.toLocaleTimeString('en-US') : null);
+      const errNote = '<p class="note kiv-stale-warn">⚠️ Connection error — rates could not be fetched right now.' + (when ? ' Last successful update: ' + when + '.' : ' No data has been fetched yet.') + '</p>';
+      fxEl.innerHTML = (fxLastHtml || '') + errNote;
+    }
+    if (window.kivFreshness) {
+      window.kivFreshness.watch('/data/fx.json', (d, m) => {
+        if (m.error) { fxErr(); return; }
+        try { renderFx(d, m.checkedAt); } catch (e) { fxErr(); }
+      }, { intervalMs: 15 * 60 * 1000, getVersion: d => d && d.rate_date });
+    } else {
+      fetch('/data/fx.json', {cache: 'no-store'}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => renderFx(d, new Date())).catch(fxErr);
+    }
   }
 })();
 </script>
