@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-18T22:36:20Z",
+ "updated_utc": "2026-12-19T00:43:12Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -657,11 +657,32 @@
    "label": "Ekonomi",
    "articles": [
     {
-     "title": "Ank rashifal 18th december 2026 - सभी मूलांक वालों के लिए कैसा रहेगा",
-     "url": "https://www.punjabkesari.in/dharm/news/ank-rashifal-2410125",
-     "domain": "punjabkesari.in",
+     "title": "Beyond the Numbers : The Real Cost of Public Safety in Kelowna",
+     "url": "https://www.kelownadailycourier.ca/article_ab8fc027-9475-4f10-ad5e-49a1504a5c66.html",
+     "domain": "kelownadailycourier.ca",
      "date": "20261217T100000Z",
-     "lang": "Hindi"
+     "lang": "English"
+    },
+    {
+     "title": "Gasspeicher - Sorgen : Müssen arme Haushalte bald frieren ? ",
+     "url": "https://www.hna.de/wirtschaft/hohe-gaspreise-muessen-aermere-haushalte-heizung-drosseln-zr-94643392.html",
+     "domain": "hna.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Marcelo Castellanos , Grupul Băncii Mondiale : „ În imobiliare aud mereu locaţie , locaţie , locaţie . Pentru dezvoltarea economică , aş spune energie , energie , energie . Energia este piatra de temelie  ",
+     "url": "https://www.zfcorporate.ro/burse-fonduri-mutuale/marcelo-castellanos-grupul-bancii-mondiale-in-imobiliare-aud-mereu-locatie-locatie-locatie-pentru-dezvoltarea-economica-as-spune-energie-energie-energie-energia-este-piatra-de-temelie-23307206",
+     "domain": "zfcorporate.ro",
+     "date": "20261217T100000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "LEuropa , la sua identità e gli uccellini della Bce",
+     "url": "https://opinione.it/editoriali/2026/12/17/gustavo-micheletti-bce-nuovo-euro-fiumi-uccellini-identita-cultura/",
+     "domain": "opinione.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
     },
     {
      "title": "Lurah Kedunghalang Ajak Warga Manfaatkan Koperasi Merah Putih untuk Ekonomi Kreatif",
@@ -671,23 +692,65 @@
      "lang": "Indonesian"
     },
     {
-     "title": "Σερβία : Δύο μέρες μετά την έκρηξη το εργοστάσιο θα έστελνε 16 τόνους εκρηκτικών σε προμηθευτή της Ουκρανίας",
-     "url": "https://www.voria.gr/article/serbia-dyo-meres-meta-tin-ekrixi-ergostasio-tha-estelne-16-tonoys-ekriktikon-se-promitheyti",
-     "domain": "voria.gr",
-     "date": "20261217T100000Z",
-     "lang": "Greek"
-    },
-    {
-     "title": "15 of the best last - minute holidays for winter sun",
-     "url": "https://www.aol.com/articles/15-best-last-minute-holidays-081409000.html",
-     "domain": "aol.com",
+     "title": "First Hydrogen Secures Interest in RoboticsCo",
+     "url": "https://www.theobserver.ca/press-releases/newsfile/first-hydrogen-secures-interest-in-roboticsco/",
+     "domain": "theobserver.ca",
      "date": "20261217T100000Z",
      "lang": "English"
     },
     {
-     "title": "Le spectacle thtral  Nous le Red Star  invite lauditoire à plonger dans le passé pour ressusciter le présent",
-     "url": "https://www.midilibre.fr/2026/12/17/le-spectacle-theatral-nous-le-red-star-invite-lauditoire-a-plonger-dans-le-passe-pour-ressusciter-le-present-13707940.php",
-     "domain": "midilibre.fr",
+     "title": "ΒΟΑΚ : Στη Βουλή ο κόμβος Ανώπολης και η σύνδεση του Καρτερού",
+     "url": "https://www.cretalive.gr/kriti/boak-sti-boyli-o-kombos-anopolis-kai-i-syndesi-toy-karteroy",
+     "domain": "cretalive.gr",
+     "date": "20261217T100000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Bund weitet Emissionen 2027 auf 596 Mrd EUR aus",
+     "url": "https://www.finanznachrichten.de/nachrichten-2026-12/70411723-bund-weitet-emissionen-2027-auf-596-mrd-eur-aus-015.htm",
+     "domain": "finanznachrichten.de",
+     "date": "20261217T100000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Saudi - led marketing strengthens local audience engagement across the Kingdom",
+     "url": "https://oxfordbusinessgroup.com/articles-interviews/saudi-led-marketing-strengthens-local-audience-engagement-across-the-kingdom-report-research/",
+     "domain": "oxfordbusinessgroup.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "रक्षा मंत्रालय में अधिकारियों के वित्तीय अधिकार बढ़े , 1 . 25 लाख करोड़ रुपये से अधिक की खरीद का रास्ता साफ",
+     "url": "https://navabharat.com/?p=651582",
+     "domain": "navabharat.com",
+     "date": "20261217T100000Z",
+     "lang": "Hindi"
+    },
+    {
+     "title": "David Henry Benson - Marshall Independent",
+     "url": "https://www.marshallindependent.com/obituaries/2026/12/david-henry-benson/",
+     "domain": "marshallindependent.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "The AI Bill Of Rights – Protection Or Control ? | Armstrong Economics",
+     "url": "https://www.armstrongeconomics.com/armstrongeconomics101/ai-computers/the-ai-bill-of-rights-protection-or-control/",
+     "domain": "armstrongeconomics.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "UE își reafirmă sprijinul pentru Zelenski după summitul G20",
+     "url": "https://www.ziarulnational.md/ue-isi-reafirma-sprijinul-pentru-zelenski-dupa-summitul-g20/",
+     "domain": "ziarulnational.md",
+     "date": "20261217T100000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "Arcom : Martin Ajdari annonce un Livre blanc sur lavenir de la TNT et 13 000 blocages contre le piratage en 2026",
+     "url": "https://www.telesatellite.com/actu/70465-arcom-martin-ajdari-annonce-un-livre-blanc-sur-avenir-de-la.html",
+     "domain": "telesatellite.com",
      "date": "20261217T100000Z",
      "lang": "French"
     },
@@ -706,11 +769,32 @@
      "lang": "Russian"
     },
     {
-     "title": "負責人失聯 ！ 知名團購藍海饌無預警停業 新北市府今稽查人去樓空 | 生活新聞 | 生活",
-     "url": "https://udn.com/news/story/7266/9946618",
-     "domain": "udn.com",
+     "title": "Ukraine : Attacks on Energy Infrastructure Threaten Essential Services",
+     "url": "http://www.philippinetimes.com/news/279508920/ukraine-attacks-on-energy-infrastructure-threaten-essential-services",
+     "domain": "philippinetimes.com",
      "date": "20261217T100000Z",
-     "lang": "Chinese"
+     "lang": "English"
+    },
+    {
+     "title": "Il femminicidio di Floriana , la Cgil :  Il rispetto diventi fondamento della convivenza civile . Il dolore non sia solo silenzio e commozione  – Giornale Ibleo",
+     "url": "https://www.giornaleibleo.it/2026/12/17/il-femminicidio-di-floriana-la-cgil-il-rispetto-diventi-fondamento-della-convivenza-civile-il-dolore-non-sia-solo-silenzio-e-commozione/",
+     "domain": "giornaleibleo.it",
+     "date": "20261217T100000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Growing monetisation of Ghanaian politics weakens democratic institutions – Sarpong – Ghanamma . com",
+     "url": "https://www.ghanamma.com/2026/12/17/growing-monetisation-of-ghanaian-politics-weakens-democratic-institutions-sarpong-201/",
+     "domain": "ghanamma.com",
+     "date": "20261217T100000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trend - in əməkdaşı jurnalist müsabiqəsinin qalibi olub",
+     "url": "https://news.day.az/azerinews/1882293.html",
+     "domain": "news.day.az",
+     "date": "20261217T100000Z",
+     "lang": "Azerbaijani"
     },
     {
      "title": "ANAF - Antifraudă verifică 25 de interpreţi muzicali , în prima etapă a unei operaţiuni naţionale privind veniturile din divertisment",
@@ -720,11 +804,32 @@
      "lang": "Romanian"
     },
     {
-     "title": "Have your say on how Redditch Borough Council spends your money",
-     "url": "https://redditchstandard.co.uk/news/have-your-say-on-how-redditch-borough-council-spends-your-money/",
-     "domain": "redditchstandard.co.uk",
+     "title": "DAX mit starkem Handelsauftakt , Volkswagen und Nordex im Fokus",
+     "url": "https://www.finanzen.net/nachricht/zertifikate/dax-mit-starkem-handelsauftakt-volkswagen-und-nordex-im-fokus-16122404",
+     "domain": "finanzen.net",
      "date": "20261217T100000Z",
-     "lang": "English"
+     "lang": "German"
+    },
+    {
+     "title": "  Orgueil et Préjugés  sur Netflix  : Jane Austen , reine de la Génération Z",
+     "url": "https://www.franceinfo.fr/replay-radio/l-il-de-constance/orgueil-et-prejuges-sur-netflix-jane-austen-reine-de-la-generation-z_8311986.html",
+     "domain": "franceinfo.fr",
+     "date": "20261217T100000Z",
+     "lang": "French"
+    },
+    {
+     "title": "Ungaria renunță la veto - ul privind aderarea Ucrainei la UE . Negocierile pot avansa",
+     "url": "https://www.digi24.ro/stiri/externe/ue/ungaria-renunta-la-veto-ul-privind-aderarea-ucrainei-la-ue-negocierile-pot-avansa-4083901",
+     "domain": "digi24.ro",
+     "date": "20261217T100000Z",
+     "lang": "Romanian"
+    },
+    {
+     "title": "一则消息 ， 彻底引爆 ！ 尾盘核能概念股异动拉升",
+     "url": "https://www.stcn.com/article/detail/4385525.html",
+     "domain": "stcn.com",
+     "date": "20261217T100000Z",
+     "lang": "Chinese"
     },
     {
      "title": "Comunicat de presă - Institutul Aspen România",
@@ -734,137 +839,32 @@
      "lang": "Romanian"
     },
     {
-     "title": "SIBS 2026潜在交易额达99 . 6亿 4天展会吸引4逾万名访客 | 市场快讯",
-     "url": "https://www.orientaldaily.com.my/news/advertorial/2026/12/17/871139",
-     "domain": "orientaldaily.com.my",
+     "title": "El PSOE reclama 26 millones de euros más al Gobierno canario",
+     "url": "https://www.canarias7.es/canarias/lanzarote/psoe-reclama-millones-euros-gobierno-canario-20261217070700-nt.html",
+     "domain": "canarias7.es",
      "date": "20261217T100000Z",
-     "lang": "Chinese"
+     "lang": "Spanish"
     },
     {
-     "title": "Empfehlungen allein reichen nicht mehr : Tobias Riedl von Riedl Webmarketing erklärt , ... ",
-     "url": "https://www.presseportal.de/pm/183548/6412158",
-     "domain": "presseportal.de",
+     "title": "Televizyonu olmayandan bile para alacaklar : İngilterede zorunlu BBC ücreti ortalığı karıştırdı ! ",
+     "url": "https://www.milliyet.com.tr/dunya/televizyonu-olmayandan-bile-para-alacaklar-ingilterede-zorunlu-bbc-ucreti-ortaligi-karistirdi-7723529",
+     "domain": "milliyet.com.tr",
      "date": "20261217T100000Z",
-     "lang": "German"
+     "lang": "Turkish"
     },
     {
-     "title": "Đưa thông tin và sinh kế đến từng người dân ở vùng khó",
-     "url": "https://dantri.com.vn/lao-dong-viec-lam/dua-thong-tin-va-sinh-ke-den-tung-nguoi-dan-o-vung-kho-20261217111230990.htm",
-     "domain": "dantri.com.vn",
+     "title": "रिलायंस , ONGC विदेश , रेप्सोल ने वेनेजुएला के साथ 7 . 5 अरब डॉलर का तेल समझौता किया - reliance ongc videsh repsol sign 7 5 billion oil deal with venezuela",
+     "url": "https://www.punjabkesari.in/business/news/reliance-ongc-videsh-repsol-sign-7-5-billion-oil-deal-with-venezuela-2410128",
+     "domain": "punjabkesari.in",
      "date": "20261217T100000Z",
-     "lang": "Vietnamese"
+     "lang": "Hindi"
     },
     {
-     "title": "Indústria de alta tecnologia encolhe no Brasil e contraria ritmo mundial",
-     "url": "https://www.brasil247.com/industria/industria-de-alta-tecnologia-encolhe-no-brasil-e-contraria-ritmo-mundial/",
-     "domain": "brasil247.com",
+     "title": "Earnings recovery , private investment key to India equity market performance in 2027 : Bernstein",
+     "url": "http://www.taiwansun.com/news/279508984/earnings-recovery-private-investment-key-to-india-equity-market-performance-in-2027-bernstein",
+     "domain": "taiwansun.com",
      "date": "20261217T100000Z",
-     "lang": "Portuguese"
-    },
-    {
-     "title": "Lisa Mazzone réclame le départ immédiat de la patronne du Seco Helene Budliger",
-     "url": "https://www.lematin.ch/story/lingot-offert-a-trump-lisa-mazzone-reclame-le-depart-immediat-de-la-patronne-du-seco-103686954",
-     "domain": "lematin.ch",
-     "date": "20261217T100000Z",
-     "lang": "French"
-    },
-    {
-     "title": "裕日車總經理換將 ！ 李昌益升任 姚振祥完成階段性任務",
-     "url": "https://ec.ltn.com.tw/article/breakingnews/5676024",
-     "domain": "ec.ltn.com.tw",
-     "date": "20261217T100000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "2027年或等来  救星  金价有望重返5500美元 ？ | 财经 | 東方網 馬來西亞東方日報",
-     "url": "https://www.orientaldaily.com.my/news/business/2026/12/17/871154",
-     "domain": "orientaldaily.com.my",
-     "date": "20261217T100000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Từ kỳ tích 10 tỷ USD đến mục tiêu 12 tỷ USD năm 2027 của rau quả Việt",
-     "url": "https://thanhtra.com.vn/tieu-dung-AA9F50895/tu-ky-tich-10-ty-usd-den-muc-tieu-12-ty-usd-nam-2027-cua-rau-qua-viet-91328d967.html",
-     "domain": "thanhtra.com.vn",
-     "date": "20261217T100000Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "Требования Евросоюза к Москве : Журова о перемирии , Черном море и переговорах по Украине",
-     "url": "https://news.mail.ru/politics/73510733/",
-     "domain": "news.mail.ru",
-     "date": "20261217T100000Z",
-     "lang": "Russian"
-    },
-    {
-     "title": "台央行升息半碼 房市管制4大鬆綁 | 中央銀行 | 選擇性信用管制",
-     "url": "https://www.ntdtv.com/b5/2026/12/17/a104159921.html",
-     "domain": "ntdtv.com",
-     "date": "20261217T100000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Nicuşor Dan , despre securitatea României după incidentul baloanelor meteo :  Sunt 5 ani de război şi nu avem victime cetăţeni români , deci să avem încredere  ",
-     "url": "https://www.romaniatv.net/nicusor-dan-despre-securitatea-romaniei-dupa-incidentul-baloanelor-meteo-sunt-5-ani-de-razboi-si-nu-avem-victime-cetateni-romani-deci-sa-avem-incredere_9983071.html",
-     "domain": "romaniatv.net",
-     "date": "20261217T100000Z",
-     "lang": "Romanian"
-    },
-    {
-     "title": "一脉清韵越千年 | 华夏清酒根脉历史溯源文化交流会在河南省博物院举行",
-     "url": "https://www.163.com/dy/article/LECA9KVG0550B6IS.html",
-     "domain": "163.com",
-     "date": "20261217T100000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Dasar Atau Rebut Kuasa ? Anwar Persoal Motif Cubaan Jatuhkan Kerajaan",
-     "url": "https://www.rotikaya.com/dasar-atau-rebut-kuasa-anwar-persoal-motif-cubaan-jatuhkan-kerajaan/",
-     "domain": "rotikaya.com",
-     "date": "20261217T100000Z",
-     "lang": "Malay"
-    },
-    {
-     "title": "São Vicente recebe Noite do Mercado com música , folclore e fogo de artifício",
-     "url": "https://sapo.pt/artigo/sao-vicente-recebe-noite-do-mercado-com-musica-folclore-e-fogo-de-artificio-6b23a9ef7663c142d7af09b9",
-     "domain": "sapo.pt",
-     "date": "20261217T100000Z",
-     "lang": "Portuguese"
-    },
-    {
-     "title": "Україна виконала умови для траншу ЄС на 1 , 45 млрд євро",
-     "url": "https://ricardo.com.ua/news/economics/yes-makrofinansova-dopomoha-1-45-mlrd-ievro/",
-     "domain": "ricardo.com.ua",
-     "date": "20261217T100000Z",
-     "lang": "Ukrainian"
-    },
-    {
-     "title": "造船工業会 ・ 檜垣会長 、 LNG船建造 「 人やノウハウで支援 」 ",
-     "url": "https://www.nikkei.com/article/DGXZQOUC178370X11C26A2000000/",
-     "domain": "nikkei.com",
-     "date": "20261217T100000Z",
-     "lang": "Japanese"
-    },
-    {
-     "title": "Chủ tịch Quốc hội nói về KPI lớn nhất của Quốc hội",
-     "url": "https://thanhtra.com.vn/doi-noi-52FA82FBF/chu-tich-quoc-hoi-noi-ve-kpi-lon-nhat-cua-quoc-hoi-91328e579.html",
-     "domain": "thanhtra.com.vn",
-     "date": "20261217T100000Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "Revista de imprensa . O abono de família a dobrar , as Pousadas de Portugal e a TAP",
-     "url": "https://sapo.pt/artigo/revista-de-imprensa-o-abono-de-familia-a-dobrar-as-pousadas-de-portugal-e-a-tap-6b23aa794ded98ad67d56256",
-     "domain": "sapo.pt",
-     "date": "20261217T100000Z",
-     "lang": "Portuguese"
-    },
-    {
-     "title": "Ректор МГИМО : Неприглашение генсека ООН на G20 указало на роль ИИ :: Новости дня / ВЗГЛЯД",
-     "url": "https://vz.ru/news/2026/12/17/1490257.html",
-     "domain": "vz.ru",
-     "date": "20261217T100000Z",
-     "lang": "Russian"
+     "lang": "English"
     }
    ],
    "count": 30
