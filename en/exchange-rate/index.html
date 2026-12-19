@@ -107,6 +107,7 @@
 <div class="box">
 <div id="fx-panel" aria-live="polite"><p class="note">Loading rates…</p></div>
 </div>
+<div id="crypto-indicator" class="crypto-indicator-box"></div>
 
 <article><h2>What is this rate, and where does it come from?</h2><p>The figures on this page are the daily reference rates published by the <b>European Central Bank (ECB)</b>, fetched automatically through the free, open-source <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter API</a>. This differs from the buy/sell price you see at a bank or exchange counter — a reference rate is a single midpoint, and banks add their own margin on top to set their buy and sell prices. If you're making an actual currency transaction, check your bank's live rate at that moment.</p>
 <h3>Example: reference rate vs. bank rate</h3><p>Say the reference rate is 1 USD = 51.25 TRY. A bank selling dollars typically quotes a bit above that level (e.g. 51.40 TRY), and buying dollars a bit below (e.g. 51.10 TRY). That gap is the bank's margin; the reference rate sits right in the middle of the two.</p>
@@ -127,6 +128,8 @@
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
 <script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-crypto-indicator.js?v=2026-12-20a"></script>
+<script>if (window.kivCrypto) window.kivCrypto.mount('crypto-indicator', { lang: 'en', symbols: ['USDTTRY'] });</script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {

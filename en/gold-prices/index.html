@@ -107,6 +107,7 @@
 <div class="box">
 <div id="gold-panel" aria-live="polite"><p class="note">Loading gold prices…</p></div>
 </div>
+<div id="crypto-indicator" class="crypto-indicator-box"></div>
 
 <article><h2>Where do these gold prices come from?</h2><p>All buy/sell prices on this page come from <b>Darphane</b>, an MIT-licensed, fully open and free data project (<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">github.com/kessinc/darphane</a>). <b>This data is not investment advice.</b> If the source data is older than 36 hours, the page automatically falls back to a data-not-found state — stale data is never shown as current. The source name and update time are always shown below.</p>
 <h3>Are the quarter, half, full, ata and gremse gold prices real?</h3><p>Yes. The quarter, half, full, ata and gremse gold prices on this page are <b>real buy/sell prices</b> from the Darphane source — not estimates calculated from the gram price. Gram gold, bullion-reference gold and 22-karat bracelet gold each also have their own separate buy/sell prices.</p>
@@ -127,6 +128,8 @@
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
 <script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-crypto-indicator.js?v=2026-12-20a"></script>
+<script>if (window.kivCrypto) window.kivCrypto.mount('crypto-indicator', { lang: 'en', symbols: ['PAXGUSDT','XAUTUSDT'] });</script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {

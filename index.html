@@ -75,6 +75,7 @@
 <a class="today-data-card gold" href="/altin-fiyatlari/"><div class="tdc-head"><span class="tdc-ic">🥇</span><b>Altın Fiyatları</b></div><div id="home-gold-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm fiyatları ve hesaplamaları gör →</span></a>
 <a class="today-data-card fx" href="/doviz-kuru/"><div class="tdc-head"><span class="tdc-ic">💱</span><b>Döviz Kuru</b></div><div id="home-fx-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Tüm kurları gör →</span></a>
 </div>
+<div id="home-crypto-indicator" class="crypto-indicator-box"></div>
 <div class="live-grid">
 <div class="today-data-card weather">
 <a class="tdc-maina" href="/hava-durumu/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Hava Durumu</b></div><div id="home-weather-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">5 günlük tahmine git →</span></a>
@@ -86,6 +87,8 @@
 <a class="today-data-card space" href="/uzay-havasi/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Uzay Havası</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Detayları gör →</span></a>
 </div>
 <script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-crypto-indicator.js?v=2026-12-20a"></script>
+<script>if (window.kivCrypto) window.kivCrypto.mount('home-crypto-indicator', { lang: 'tr', symbols: ['USDTTRY','PAXGUSDT','XAUTUSDT'] });</script>
 <script>
 (function(){
   function watchMini(url, el, render, intervalMs, label){

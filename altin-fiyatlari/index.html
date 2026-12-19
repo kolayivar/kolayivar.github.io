@@ -107,6 +107,7 @@
 <div class="box">
 <div id="gold-panel" aria-live="polite"><p class="note">Altın fiyatları yükleniyor…</p></div>
 </div>
+<div id="crypto-indicator" class="crypto-indicator-box"></div>
 
 <article><h2>Bu sayfadaki altın fiyatları nereden geliyor?</h2><p>Bu sayfadaki tüm alış/satış fiyatları, <b>Darphane</b> adlı MIT lisanslı, tamamen açık ve ücretsiz bir veri projesinden (<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">github.com/kessinc/darphane</a>) alınır. <b>Bu veriler yatırım tavsiyesi değildir.</b> Kaynak verisi 36 saatten eskiyse sayfa otomatik olarak "veri bulunamadı" durumuna geçer; bayat veri hiçbir zaman güncelmiş gibi gösterilmez. Kaynak adı ve verinin tarihi her zaman aşağıda gösterilir.</p>
 <h3>Çeyrek, yarım, tam, ata ve gremse altın fiyatları gerçek mi?</h3><p>Evet. Bu sayfadaki çeyrek, yarım, tam, ata ve gremse altın fiyatları Darphane kaynağından alınan <b>gerçek alış/satış fiyatlarıdır</b> — gram fiyatından hesaplanan tahmini değerler değildir. Gram altın (22 ayar işlenmiş), külçe altın (24 ayar) ve 22 ayar bilezik için de ayrı alış/satış fiyatları gösterilir.</p>
@@ -127,6 +128,8 @@
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
 <script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-crypto-indicator.js?v=2026-12-20a"></script>
+<script>if (window.kivCrypto) window.kivCrypto.mount('crypto-indicator', { lang: 'tr', symbols: ['PAXGUSDT','XAUTUSDT'] });</script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {

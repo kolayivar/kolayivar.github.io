@@ -107,6 +107,7 @@
 <div class="box">
 <div id="fx-panel" aria-live="polite"><p class="note">Kurlar yükleniyor…</p></div>
 </div>
+<div id="crypto-indicator" class="crypto-indicator-box"></div>
 
 <article><h2>Bu sayfadaki kur nedir, nereden geliyor?</h2><p>Buradaki rakamlar <b>Avrupa Merkez Bankası (ECB)</b>'nın yayımladığı günlük referans kurlarıdır; ücretsiz ve açık kaynaklı <a href="https://www.frankfurter.app/" target="_blank" rel="noopener noreferrer">Frankfurter API</a> üzerinden otomatik olarak çekilir. Bu, bankaların döviz bürolarında gördüğünüz alış/satış fiyatından farklıdır — referans kuru tek bir orta noktadır, bankalar buna kendi marjlarını ekleyerek alış ve satış fiyatlarını belirler. Gerçek bir döviz işlemi yapacaksanız bankanızın o anki güncel kurunu kontrol etmeniz gerekir.</p>
 <h3>Örnek: referans kuru ile banka kuru arasındaki fark</h3><p>Diyelim ki referans kuru 1 USD = 51,25 TL olsun. Bir banka dolar satarken genelde bu seviyenin biraz üzerinde bir fiyat uygular (örneğin 51,40 TL), dolar alırken ise biraz altında (örneğin 51,10 TL) bir fiyat verir. Aradaki fark bankanın kâr marjıdır; referans kuru bu iki fiyatın tam ortasını gösterir.</p>
@@ -127,6 +128,8 @@
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
 <script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-crypto-indicator.js?v=2026-12-20a"></script>
+<script>if (window.kivCrypto) window.kivCrypto.mount('crypto-indicator', { lang: 'tr', symbols: ['USDTTRY'] });</script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {

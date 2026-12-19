@@ -72,6 +72,7 @@
 <a class="today-data-card gold" href="/en/gold-prices/"><div class="tdc-head"><span class="tdc-ic">🥇</span><b>Gold Prices</b></div><div id="home-gold-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all prices and calculations →</span></a>
 <a class="today-data-card fx" href="/en/exchange-rate/"><div class="tdc-head"><span class="tdc-ic">💱</span><b>Exchange Rate</b></div><div id="home-fx-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See all rates →</span></a>
 </div>
+<div id="home-crypto-indicator" class="crypto-indicator-box"></div>
 <div class="live-grid">
 <div class="today-data-card weather">
 <a class="tdc-maina" href="/en/weather/"><div class="tdc-head"><span class="tdc-ic">⛅</span><b>Weather</b></div><div id="home-weather-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See 5-day forecast →</span></a>
@@ -83,6 +84,8 @@
 <a class="today-data-card space" href="/en/space-weather/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Space Weather</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See details →</span></a>
 </div>
 <script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-crypto-indicator.js?v=2026-12-20a"></script>
+<script>if (window.kivCrypto) window.kivCrypto.mount('home-crypto-indicator', { lang: 'en', symbols: ['USDTTRY','PAXGUSDT','XAUTUSDT'] });</script>
 <script>
 (function(){
   function watchMini(url, el, render, intervalMs, label){
