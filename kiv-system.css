@@ -554,8 +554,8 @@ footer p.copy{font-size:11.5px;color:var(--ink-faint);margin-top:24px;max-width:
 .vitrine-grid .tdc-head{font-size:18px}
 .vitrine-grid .tdc-ic{font-size:26px}
 .vitrine-grid .tdc-body{min-height:64px}
-.vitrine-grid .tdc-body .fx-row{background:none;border:none;padding:0;gap:8px;flex-direction:column;align-items:flex-start}
-.vitrine-grid .tdc-body .fx-row b{font-size:28px;letter-spacing:-.01em}
+.vitrine-grid .tdc-body .fx-row{background:none;border:none;padding:0;gap:8px 10px;align-items:baseline;row-gap:4px}
+.vitrine-grid .tdc-body .fx-row b{font-size:26px;letter-spacing:-.01em}
 .vitrine-grid .tdc-body .fx-name{font-size:14px}
 .vitrine-grid .tdc-body .note{font-size:13px}
 .vitrine-grid .tdc-link{font-size:13.5px;margin-top:4px}
