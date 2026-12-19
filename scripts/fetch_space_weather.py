@@ -71,9 +71,27 @@ def main():
         except Exception:
             kp_latest = None
 
+    def _alert_sort_key(a):
+        # NOAA genelde en yeniden en eskiye sıralı veriyor, ama bu sıralamaya
+        # körü körüne güvenmiyoruz: "issue_datetime" alanını açıkça ayrıştırıp
+        # kendimiz en yeniden en eskiye sıralıyoruz. Ayrıştırılamayan bir kayıt,
+        # en eski kabul edilip listenin sonuna düşer (yanlışlıkla "en yeni 10"a
+        # girip gösterilmesin diye).
+        raw = (a or {}).get("issue_datetime")
+        if not raw:
+            return datetime.min.replace(tzinfo=timezone.utc)
+        raw = str(raw).strip()
+        for fmt in ("%Y-%m-%d %H:%M:%S.%f", "%Y-%m-%d %H:%M:%S"):
+            try:
+                return datetime.strptime(raw, fmt).replace(tzinfo=timezone.utc)
+            except ValueError:
+                continue
+        return datetime.min.replace(tzinfo=timezone.utc)
+
     alerts = []
     if isinstance(alerts_raw, list):
-        for a in alerts_raw[-10:]:
+        sorted_alerts = sorted(alerts_raw, key=_alert_sort_key, reverse=True)
+        for a in sorted_alerts[:10]:
             alerts.append({
                 "product_id": a.get("product_id"),
                 "issue_datetime": a.get("issue_datetime"),

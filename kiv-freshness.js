@@ -10,6 +10,25 @@
 (function (global) {
   "use strict";
 
+  /* Zaman aşımlı fetch: AbortController ile, varsayılan 8 saniye.
+     Normal durumda aynı-origin /data/*.json isteği çok hızlı döner; bu yalnızca
+     isteğin "askıda" kalıp (ne başarı ne hata) sonsuza dek bekletmesini
+     önlemek için bir güvenlik sınırı. Zaman aşımı, diğer ağ hatalarıyla
+     aynı şekilde (catch) işlenir; eski veri asla "yeni" gibi gösterilmez. */
+  function fetchWithTimeout(url, fetchOpts, timeoutMs) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var opts = fetchOpts || {};
+    if (controller) opts.signal = controller.signal;
+    var timer = controller
+      ? setTimeout(function () {
+          controller.abort();
+        }, timeoutMs || 8000)
+      : null;
+    return fetch(url, opts).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
   function hoursSince(isoTimestamp) {
     if (!isoTimestamp) return null;
     var t = Date.parse(isoTimestamp);
@@ -72,9 +91,12 @@
       };
     var lastVersion = null;
     var timer = null;
+    var inFlight = false; // önceki istek (zaman aşımı dahil) bitmeden yenisi başlamasın
 
     function tick() {
-      fetch(url, { cache: "no-store" })
+      if (inFlight) return; // üst üste biriken istek yok
+      inFlight = true;
+      fetchWithTimeout(url, { cache: "no-store" }, opts.timeoutMs || 8000)
         .then(function (r) {
           if (!r.ok) throw new Error("http " + r.status);
           return r.json();
@@ -87,6 +109,9 @@
         })
         .catch(function () {
           onData(null, { changed: false, checkedAt: new Date(), error: true });
+        })
+        .finally(function () {
+          inFlight = false;
         });
     }
 

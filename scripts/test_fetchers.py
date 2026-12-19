@@ -87,6 +87,101 @@ test_fx_writes_on_success()
 test_fx_keeps_old_on_empty_response()
 test_fx_skips_write_when_unchanged()
 
+# ---------- fetch_space_weather.py ----------
+import fetch_space_weather
+
+@with_tmp_data
+def test_space_weather_alerts_sorted_newest_first_even_if_source_is_not(tmp):
+    out = os.path.join(tmp, "data", "space_weather.json")
+
+    def fake_fetch(url, label):
+        if "alerts" in url:
+            # Kasıtlı olarak KARIŞIK sırada (NOAA'nın her zaman en yeniden en
+            # eskiye sıralı verdiğine güvenmiyoruz): en eski önce, en yeni
+            # ortada, bir tane de ortada bir tarih -- script kendi sıralamasını
+            # yapmalı, kaynağın sırasına güvenmemeli.
+            return [
+                {"product_id": "OLD1", "issue_datetime": "2026-11-24 14:19:26.753", "message": "eski-1"},
+                {"product_id": "NEW1", "issue_datetime": "2026-12-18 14:57:31.720", "message": "en-yeni"},
+                {"product_id": "MID1", "issue_datetime": "2026-12-01 05:01:48.073", "message": "orta"},
+                {"product_id": "NEW2", "issue_datetime": "2026-12-17 08:36:08.173", "message": "ikinci-yeni"},
+                {"product_id": "BAD1", "issue_datetime": None, "message": "tarihsiz-kayit"},
+                {"product_id": "BAD2", "issue_datetime": "bozuk-tarih-formati", "message": "ayristirilamayan"},
+            ]
+        if "planetary_k_index" in url:
+            return [{"time_tag": "2026-12-19T22:00:00", "kp_index": 2.0}, {"time_tag": "2026-12-19T22:18:00", "kp_index": 2.0}]
+        if "xrays" in url:
+            return [{"time_tag": "2026-12-19T22:19:00Z", "flux": 9e-8, "energy": "0.1-0.8nm"}]
+        return None
+
+    fetch_space_weather.fetch = fake_fetch
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        fetch_space_weather.main()
+    data = json.load(open(out, encoding="utf-8"))
+    ids_in_order = [a["product_id"] for a in data["alerts"]]
+    check("space_weather: newest alert (NEW1, 18 Dec) is first, not the oldest",
+          ids_in_order[0] == "NEW1")
+    check("space_weather: second-newest (NEW2, 17 Dec) is second",
+          ids_in_order[1] == "NEW2")
+    check("space_weather: unparseable/missing dates are NOT promoted to the top",
+          ids_in_order[0] not in ("BAD1", "BAD2") and ids_in_order[1] not in ("BAD1", "BAD2"))
+    check("space_weather: 18-day-old alert (OLD1) is NOT in the top-10 ahead of newer ones"
+          " -- it's ranked after every real dated alert",
+          ids_in_order.index("OLD1") > ids_in_order.index("MID1"))
+
+@with_tmp_data
+def test_space_weather_handles_noaa_native_newest_first_order_too(tmp):
+    # NOAA'nın bilinen gerçek davranışı: zaten en yeniden en eskiye sıralı
+    # veriyor. Script bunu da doğru işlemeli (ters sıralamamalı).
+    out = os.path.join(tmp, "data", "space_weather.json")
+
+    def fake_fetch(url, label):
+        if "alerts" in url:
+            return [
+                {"product_id": "NEWEST", "issue_datetime": "2026-12-18 14:57:31.720", "message": "m"},
+                {"product_id": "SECOND", "issue_datetime": "2026-12-17 08:36:08.173", "message": "m"},
+                {"product_id": "OLDEST", "issue_datetime": "2026-11-24 14:19:26.753", "message": "m"},
+            ]
+        return None
+
+    fetch_space_weather.fetch = fake_fetch
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        fetch_space_weather.main()
+    data = json.load(open(out, encoding="utf-8"))
+    ids_in_order = [a["product_id"] for a in data["alerts"]]
+    check("space_weather: already-sorted (newest-first) NOAA order is preserved correctly",
+          ids_in_order == ["NEWEST", "SECOND", "OLDEST"])
+
+@with_tmp_data
+def test_space_weather_keeps_old_alerts_when_source_unreachable(tmp):
+    out = os.path.join(tmp, "data", "space_weather.json")
+    old_payload = {"updated_utc": "2026-12-19T00:00:00Z", "alerts": [{"product_id": "OLD-GOOD", "issue_datetime": "x", "message": "m"}],
+                   "kp_latest": {"time_tag": "x", "kp": 1.0}, "xray_latest": None,
+                   "source": {}, "aurora_map_url": "", "note_tr": "", "note_en": ""}
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(old_payload, f)
+
+    def fake_fetch(url, label):
+        return None  # tüm NOAA uçları erişilemez
+
+    fetch_space_weather.fetch = fake_fetch
+    import io, contextlib
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        fetch_space_weather.main()
+    data = json.load(open(out, encoding="utf-8"))
+    check("space_weather: alerts untouched (old preserved) when NOAA totally unreachable",
+          data["alerts"] == old_payload["alerts"])
+
+test_space_weather_alerts_sorted_newest_first_even_if_source_is_not()
+test_space_weather_handles_noaa_native_newest_first_order_too()
+test_space_weather_keeps_old_alerts_when_source_unreachable()
+
+
 # ---------- fetch_games.py ----------
 import fetch_games
 

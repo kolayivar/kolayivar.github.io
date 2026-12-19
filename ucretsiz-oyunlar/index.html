@@ -124,7 +124,7 @@
 <script src="/kiv-tools-data.tr.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-freshness.js?v=2026-12-20b"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
@@ -143,7 +143,15 @@
     if (hot) html += `<h3>En yüksek indirimler</h3><div class="game-grid">${hot}</div>`;
     const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
     const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
-    html += `<p class="note">Son güncelleme: ${d.updated_utc || ''}${checkedHtml} · Kaynak: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
+    // Diğer tüm sayfalarla tutarlı olsun diye (deprem-takip, dünya gündemi,
+    // uzay havası) ham ISO zaman damgası yerine yerelleştirilmiş tarih/saat
+    // gösteriliyor; ISO ayrıştırılamazsa ham değere geri dönülür.
+    let updatedLabel = d.updated_utc || '';
+    if (updatedLabel) {
+      const parsed = new Date(updatedLabel);
+      if (!isNaN(parsed.getTime())) updatedLabel = parsed.toLocaleString('tr-TR', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+    html += `<p class="note">Son güncelleme: ${updatedLabel}${checkedHtml} · Kaynak: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
     lastGoodHtml = html; lastGoodAt = checkedAt || new Date();
     el.innerHTML = html;
   }

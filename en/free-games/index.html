@@ -124,7 +124,7 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-20a"></script>
+<script src="/kiv-freshness.js?v=2026-12-20b"></script>
 <script src="/app.js?v=2026-11-16" defer></script>
 <script>
 (() => {
@@ -143,7 +143,15 @@
     if (hot) html += `<h3>Biggest discounts</h3><div class="game-grid">${hot}</div>`;
     const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
     const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
-    html += `<p class="note">Last updated: ${d.updated_utc || ''}${checkedHtml} · Source: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
+    // Localized date/time for consistency with the rest of the site
+    // (earthquake tracker, world news, space weather) instead of a raw ISO
+    // timestamp; falls back to the raw value if it can't be parsed.
+    let updatedLabel = d.updated_utc || '';
+    if (updatedLabel) {
+      const parsed = new Date(updatedLabel);
+      if (!isNaN(parsed.getTime())) updatedLabel = parsed.toLocaleString('en-US', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+    html += `<p class="note">Last updated: ${updatedLabel}${checkedHtml} · Source: ${d.source_name || 'CheapShark'}</p>${staleHtml}`;
     lastGoodHtml = html; lastGoodAt = checkedAt || new Date();
     el.innerHTML = html;
   }

@@ -44,14 +44,19 @@ async function loadWeather(p){
     const d=await r.json();
     const ts=d.properties&&d.properties.timeseries;
     if(!ts||!ts.length)throw Error(tx('Bu konum için tahmin bulunamadı.','No forecast is available for this location.'));
-    render(p,ts);
+    // "Son kontrol" (bu tarayıcının MET Norway'den veriyi az önce ne zaman
+    // aldığı) ile tahmin satırlarının kendi geçerlilik saatini (wx-time,
+    // wx-hour) karıştırmamak için ayrı tutuyoruz: biri "ne zaman kontrol
+    // ettik", diğeri "bu tahmin hangi saat için".
+    const checkedAt=new Date();
+    render(p,ts,checkedAt);
     status.textContent=tx(`${placeName(p)} için son tahmin`,`Latest forecast for ${placeName(p)}`);
   }catch(e){
     status.innerHTML=`<span class="wx-error">${safe(e.message||tx('Tahmin alınamadı. İnternet bağlantını kontrol edip yeniden dene.','Could not load the forecast. Check your connection and try again.'))}</span>`;
   }
 }
 
-function render(p,ts){
+function render(p,ts,checkedAt){
   const now=ts[0], nd=now.data, inst=nd.instant.details;
   const next1=nd.next_1_hours||nd.next_6_hours||{};
   const cond=symbolInfo(next1.summary&&next1.summary.symbol_code);
@@ -79,7 +84,11 @@ function render(p,ts){
     const label=i===0?tx('Bugün','Today'):i===1?tx('Yarın','Tomorrow'):dt.toLocaleDateString(en?'en-GB':'tr-TR',{weekday:'short',day:'numeric',month:'short'});
     return `<article class="wx-day"><b class="wx-day-name">${label}</b><span class="wx-day-icon" aria-label="${w[0]}">${w[1]}</span><span class="wx-day-condition">${w[0]}</span><div class="wx-range"><span>${Math.round(d.min)}°</span><b>${Math.round(d.max)}°</b></div></article>`;
   }).join('');
-  result.innerHTML=`<div class="wx-current"><div><div class="wx-city">${safe(placeName(p))}</div><div class="wx-condition">${cond[0]}</div><div class="wx-time">${new Date(now.time).toLocaleString(en?'en-GB':'tr-TR',{weekday:'long',hour:'2-digit',minute:'2-digit'})} ${tx('yerel saat','local time')}</div></div><div class="wx-temp">${Math.round(inst.air_temperature)}°</div><div class="wx-metrics"><div class="wx-metric"><span>${tx('Nem','Humidity')}</span><b>${inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—'}%</b></div><div class="wx-metric"><span>${tx('Rüzgâr','Wind')}</span><b>${inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—'} ${tx('km/sa','km/h')}</b></div><div class="wx-metric"><span>${tx('Basınç','Pressure')}</span><b>${inst.air_pressure_at_sea_level!=null?Math.round(inst.air_pressure_at_sea_level):'—'} hPa</b></div></div></div><section class="wx-section"><h2>${tx('Saatlik tahmin','Hourly forecast')}</h2><div class="wx-hours">${hourHtml}</div></section><section class="wx-section"><h2>${tx('5 günlük tahmin','5-day forecast')}</h2><div class="wx-days">${dayHtml}</div></section><p class="wx-updated">${tx('Veri: MET Norway (CC BY 4.0) · Şehir arama: OpenStreetMap Nominatim · Tahminler değişebilir.','Data: MET Norway (CC BY 4.0) · City search: OpenStreetMap Nominatim · Forecasts may change.')}</p>`;
+  // "Son kontrol": bu tarayıcının MET Norway'e az önce ne zaman sorduğu
+  // (checkedAt) — üstteki "wx-time" (tahminin geçerli olduğu saat) ile
+  // karıştırılmasın diye ayrı, açık etiketli bir satırda gösteriliyor.
+  const checkedHtml=checkedAt?`<p class="wx-updated">${tx('Son kontrol','Last checked')}: ${checkedAt.toLocaleTimeString(en?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit'})}</p>`:'';
+  result.innerHTML=`<div class="wx-current"><div><div class="wx-city">${safe(placeName(p))}</div><div class="wx-condition">${cond[0]}</div><div class="wx-time">${new Date(now.time).toLocaleString(en?'en-GB':'tr-TR',{weekday:'long',hour:'2-digit',minute:'2-digit'})} ${tx('yerel saat (tahminin geçerli olduğu saat)','local time (the forecast\'s own valid time)')}</div></div><div class="wx-temp">${Math.round(inst.air_temperature)}°</div><div class="wx-metrics"><div class="wx-metric"><span>${tx('Nem','Humidity')}</span><b>${inst.relative_humidity!=null?Math.round(inst.relative_humidity):'—'}%</b></div><div class="wx-metric"><span>${tx('Rüzgâr','Wind')}</span><b>${inst.wind_speed!=null?Math.round(inst.wind_speed*3.6):'—'} ${tx('km/sa','km/h')}</b></div><div class="wx-metric"><span>${tx('Basınç','Pressure')}</span><b>${inst.air_pressure_at_sea_level!=null?Math.round(inst.air_pressure_at_sea_level):'—'} hPa</b></div></div></div><section class="wx-section"><h2>${tx('Saatlik tahmin','Hourly forecast')}</h2><div class="wx-hours">${hourHtml}</div></section><section class="wx-section"><h2>${tx('5 günlük tahmin','5-day forecast')}</h2><div class="wx-days">${dayHtml}</div></section><p class="wx-updated">${tx('Veri: MET Norway (CC BY 4.0) · Şehir arama: OpenStreetMap Nominatim · Tahminler değişebilir.','Data: MET Norway (CC BY 4.0) · City search: OpenStreetMap Nominatim · Forecasts may change.')}</p>${checkedHtml}`;
   result.hidden=false;if(window.kvTrack)window.kvTrack('weather_forecast_loaded');
 }
 

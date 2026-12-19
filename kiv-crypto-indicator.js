@@ -24,6 +24,25 @@
 
   var BASE = "https://data-api.binance.vision/api/v3/ticker/bookTicker?symbol=";
 
+  /* Zaman aşımlı fetch: AbortController ile, varsayılan 8 saniye (10 sn'lik
+     yenileme aralığından kısa tutuluyor ki bir istek "askıda" kalırsa bir
+     sonraki tur üst üste binmesin). Zaman aşımı, diğer bağlantı hatalarıyla
+     aynı şekilde işlenir: eski (son başarılı) fiyat korunur, yeniymiş gibi
+     gösterilmez. */
+  function fetchWithTimeout(url, fetchOpts, timeoutMs) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var opts = fetchOpts || {};
+    if (controller) opts.signal = controller.signal;
+    var timer = controller
+      ? setTimeout(function () {
+          controller.abort();
+        }, timeoutMs || 8000)
+      : null;
+    return fetch(url, opts).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
   var TXT = {
     tr: {
       title: "⚡ Anlık Piyasa Göstergesi (Binance)",
@@ -162,7 +181,7 @@
     }
 
     function tickOne(sym) {
-      return fetch(BASE + sym, { cache: "no-store" })
+      return fetchWithTimeout(BASE + sym, { cache: "no-store" }, Math.min(8000, intervalMs))
         .then(function (r) {
           if (!r.ok) throw new Error("http " + r.status);
           return r.json();
@@ -179,8 +198,16 @@
         });
     }
 
+    var inFlight = false; // önceki tur (zaman aşımı dahil) bitmeden yenisi başlamasın
+
     function tick() {
-      Promise.all(symbols.map(tickOne)).then(renderAll);
+      if (inFlight) return; // üst üste biriken istek yok
+      inFlight = true;
+      Promise.all(symbols.map(tickOne))
+        .then(renderAll)
+        .finally(function () {
+          inFlight = false;
+        });
     }
 
     tick();
