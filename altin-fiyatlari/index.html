@@ -127,7 +127,7 @@
 <script src="/kiv-tools-data.tr.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-20b"></script>
+<script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script src="/kiv-crypto-indicator.js?v=2026-12-20b"></script>
 <script>if (window.kivCrypto) window.kivCrypto.mount('crypto-indicator', { lang: 'tr', symbols: ['PAXGUSDT','XAUTUSDT'] });</script>
 <script src="/app.js?v=2026-11-16" defer></script>
@@ -144,7 +144,7 @@
       const it = items[k];
       return `<div class="fx-row"><b>${it.label_tr}</b> <span class="fx-name">Alış: <b>${fmt(it.buy)} TL</b> · Satış: <b>${fmt(it.sell)} TL</b></span></div>`;
     }).join('');
-    const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
+    const staleHtml = (window.kivFreshness && window.kivFreshness.sourceDateWarningHtml(d.rate_date, '+03:00', 36, 'tr')) || '';
     const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
     const attribution = d.attribution_html || '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">Kaynak: Darphane (MIT)</a>';
     const html = `<div class="fx-table">${rows}</div><p class="note">Veri tarihi: ${d.rate_date || '—'}${checkedHtml} · ${attribution}</p><p class="note">${d.note_tr || ''}</p>${staleHtml}`;

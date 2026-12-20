@@ -127,7 +127,7 @@
 <script src="/kiv-tools-data.tr.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-20b"></script>
+<script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script src="/kiv-crypto-indicator.js?v=2026-12-20b"></script>
 <script>if (window.kivCrypto) window.kivCrypto.mount('crypto-indicator', { lang: 'tr', symbols: ['USDTTRY'] });</script>
 <script src="/app.js?v=2026-11-16" defer></script>
@@ -153,7 +153,7 @@
     }).join('');
     if (!rows) throw new Error('fx: boş veri');
     const updated = d.rate_date || '';
-    const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
+    const staleHtml = (window.kivFreshness && window.kivFreshness.ecbStatusHtml(d.rate_date, 'tr')) || '';
     const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
     const html = `<div class="fx-table">${rows}</div><p class="note">Son güncelleme: ${updated}${checkedHtml} · Kaynak: ${d.source_name || 'Frankfurter API'}</p><p class="note">${d.note_tr || ''}</p>${staleHtml}`;
     lastGoodHtml = html; lastGoodAt = checkedAt || new Date();
