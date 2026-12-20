@@ -617,3 +617,10 @@ a.daily-card:hover .dc-title{color:var(--t-red)!important;text-decoration:underl
 .cv-editor .fields{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 @media (max-width:560px){.cv-editor .fields,.cv-entry{grid-template-columns:1fr}}
 @media (max-width:960px){.cv-page{aspect-ratio:auto;overflow:visible}.cv-preview-wrap{position:static}}
+.footer-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem}
+.oc-piece small{opacity:1}
+.oc-sw{flex-direction:column;align-items:stretch;padding:0;overflow:hidden;background:#fff;color:var(--ink,#1B2430);min-height:0}
+.oc-sw i{display:block;height:40px;border-bottom:1px solid rgba(27,36,48,.12)}
+.oc-sw span{padding:.3rem .4rem;font-size:.8rem;line-height:1.2}
+.oc-piece small{color:inherit;opacity:1}
+#oc-result{min-height:40rem}

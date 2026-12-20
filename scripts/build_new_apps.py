@@ -155,7 +155,11 @@ PAGES += [
 OC = {"tr": ("Ana parçanın rengini seç", "Ya da istediğin rengi seç"), "en": ("Choose the main piece's colour", "Or pick any colour")}
 def oc_main(l):
     a, b = OC[l]
-    return f'''<div class="box"><h2 class="oc-h">{a}</h2><div id="oc-grid" class="oc-grid"></div>
+    js = open(os.path.join(ROOT, "apps", "outfit-colors.js"), encoding="utf-8").read()
+    idx = 0 if l == "tr" else 1
+    sw = "".join('<button type="button" class="oc-sw" data-hex="{0}" aria-pressed="false"><i style="background:{0}"></i><span>{1}</span></button>'.format(n[2], n[idx])
+                 for n in re.findall(r'\["([^"]+)", "([^"]+)", "(#[0-9a-f]{6})"\]', js))
+    return f'''<div class="box"><h2 class="oc-h">{a}</h2><div id="oc-grid" class="oc-grid">{sw}</div>
 <div class="field oc-custom"><label for="oc-custom">{b}</label><input id="oc-custom" type="color" value="#1f2a44"></div>
 <div id="oc-result" aria-live="polite"></div></div>'''
 OC_ART = {

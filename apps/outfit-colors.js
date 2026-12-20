@@ -61,7 +61,7 @@
     });
     return best;
   }
-  function textOn(hex) { var r = hex2rgb(hex).map(lin), Y = .2126 * r[0] + .7152 * r[1] + .0722 * r[2]; return Y > .32 ? "#1B2430" : "#FFFFFF"; }
+  function textOn(hex) { var r = hex2rgb(hex).map(lin), Y = .2126 * r[0] + .7152 * r[1] + .0722 * r[2]; return (1.05 / (Y + .05)) >= ((Y + .05) / (.0222 + .05)) ? "#FFFFFF" : "#1B2430"; }
   function nameOf(n) { return EN ? n[1] : n[0]; }
 
   function schemes(base) {
@@ -83,8 +83,8 @@
   }
   var $ = function (q) { return document.querySelector(q); };
   var grid = $("#oc-grid"), res = $("#oc-result"), custom = $("#oc-custom");
-  grid.innerHTML = NAMED.map(function (n, i) {
-    return '<button type="button" class="oc-sw" style="background:' + n[2] + ";color:" + textOn(n[2]) + '" data-hex="' + n[2] + '" aria-pressed="false"><span>' + nameOf(n) + "</span></button>";
+  if (!grid.children.length) grid.innerHTML = NAMED.map(function (n) {
+    return '<button type="button" class="oc-sw" data-hex="' + n[2] + '" aria-pressed="false"><i style="background:' + n[2] + '"></i><span>' + nameOf(n) + "</span></button>";
   }).join("");
   function show(base, label) {
     [].forEach.call(grid.querySelectorAll(".oc-sw"), function (b) { b.setAttribute("aria-pressed", String(b.dataset.hex === base)); });

@@ -34,16 +34,18 @@
   function parse(s) { var p = s.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function addDays(d, n) { var x = new Date(d); x.setDate(x.getDate() + n); return x; }
 
+  var uid = 0;
   function addRow(v) {
     v = v || ["", 5, 2, ""];
     var i = rows.children.length + 1;
     var div = document.createElement("div");
     div.className = "sp-row";
+    var u = "sp" + (++uid);
     div.innerHTML =
-      '<div class="field"><label>' + T.subject + ' ' + i + '</label><input name="s" maxlength="60" required value="' + esc(v[0]) + '"></div>' +
-      '<div class="field sp-n"><label>' + T.topics + '</label><input name="n" type="number" min="1" max="80" inputmode="numeric" value="' + v[1] + '"></div>' +
-      '<div class="field sp-d"><label>' + T.diff + '</label><select name="d"><option value="1">' + T.easy + '</option><option value="2">' + T.mid + '</option><option value="3">' + T.hard + '</option></select></div>' +
-      '<div class="field sp-names"><label>' + T.names + '</label><input name="t" maxlength="600" value="' + esc(v[3] || "") + '"></div>' +
+      '<div class="field"><label for="' + u + 's">' + T.subject + ' ' + i + '</label><input id="' + u + 's" name="s" maxlength="60" required value="' + esc(v[0]) + '"></div>' +
+      '<div class="field sp-n"><label for="' + u + 'n">' + T.topics + '</label><input id="' + u + 'n" name="n" type="number" min="1" max="80" inputmode="numeric" value="' + v[1] + '"></div>' +
+      '<div class="field sp-d"><label for="' + u + 'd">' + T.diff + '</label><select id="' + u + 'd" name="d"><option value="1">' + T.easy + '</option><option value="2">' + T.mid + '</option><option value="3">' + T.hard + '</option></select></div>' +
+      '<div class="field sp-names"><label for="' + u + 't">' + T.names + '</label><input id="' + u + 't" name="t" maxlength="600" value="' + esc(v[3] || "") + '"></div>' +
       '<button type="button" class="btn ghost sp-del" aria-label="' + T.remove + ' ' + i + '">' + T.remove + '</button>';
     div.querySelector("select").value = String(v[2]);
     div.querySelector(".sp-del").onclick = function () { div.remove(); renumber(); };
