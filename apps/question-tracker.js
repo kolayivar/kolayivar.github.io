@@ -26,7 +26,7 @@
     // son 30 gün çubukları
     var rows = [], max = 1;
     for (var i = 29; i >= 0; i--) { var k = K.addDays(t, -i), v = sum(days[k] || [], "q"); rows.push([k, v]); if (v > max) max = v; }
-    $("#qt-chart").innerHTML = '<h3>' + T.last30 + '</h3><div class="qt-cols" role="img" aria-label="' + T.last30 + ": " + rows.map(function (r) { return r[1]; }).join(", ") + '">' +
+    $("#qt-chart").innerHTML = '<h2 class="sp-sub">' + T.last30 + '</h2><div class="qt-cols" role="img" aria-label="' + T.last30 + ": " + rows.map(function (r) { return r[1]; }).join(", ") + '">' +
       rows.map(function (r) {
         var p = r[0].split("-");
         return '<div class="qt-col' + (r[1] >= st.goal ? " hit" : "") + '" title="' + p[2] + "." + p[1] + ": " + r[1] + '"><i style="height:' + Math.round(r[1] / max * 100) + '%"></i></div>';

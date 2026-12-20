@@ -1,5 +1,5 @@
-const CACHE = 'kolayivar-shell-2026-12-20-v3';
-const SHELL = ['/', '/bugun/', '/offline.html', '/style.css?v=2026-12-16', '/kiv-theme.css?v=3.0.0', '/fonts/archivo-latin.woff2', '/consent.js?v=2026-11-16', '/app.js?v=2026-11-16', '/manifest.webmanifest', '/app-icon-192.png', '/app-icon-512.png', '/app-icon.svg', '/favicon.svg'];
+const CACHE = 'kolayivar-shell-2026-12-21-v4';
+const SHELL = ['/', '/bugun/', '/offline.html', '/style.css?v=2026-12-16', '/kiv-theme.css?v=3.7.0', '/fonts/archivo-latin.woff2', '/consent.js?v=2026-11-16', '/app.js?v=2026-11-16', '/manifest.webmanifest', '/app-icon-192.png', '/app-icon-512.png', '/app-icon.svg', '/favicon.svg', '/favicon.ico', '/brand/icon.svg', '/apps/kv-store.js?v=1'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(SHELL)).then(() => self.skipWaiting()));

@@ -785,3 +785,14 @@ main:has(.crumb) article h2,main:has(.crumb) .faq h2{border-left:4px solid var(-
   .hc-ic{width:38px;height:38px;font-size:1.15rem}
   .hc-t b{font-size:.95rem;line-height:1.25}.hc-t small{font-size:.8rem}
 }
+/* v3.7 başlık hiyerarşisi: h3 -> h2 (görünüm aynı) */
+.subcat-block>h2{font-size:20px!important;font-stretch:85%;font-weight:750!important;margin:0 0 12px;padding:0 0 10px;border-bottom:2px solid var(--cat);color:var(--cat)!important}
+.rgroup>h2{margin:4px 0 10px;font-size:1rem;display:inline-block;padding:5px 13px;border-radius:99px;color:#fff;background:var(--cat,#1B2430)}
+/* v3.8 — JS ile dolan alanlar için yer ayır (CLS) */
+#tt-today{min-height:5.6rem}
+#tt-grid{min-height:calc(var(--tt-rows,7)*78px + 44px)}
+#mp-grid{min-height:calc(7*49px + 40px)}
+#mp-shop{min-height:9rem}#mp-recipes{min-height:12rem}
+#qt-today{min-height:144px}#qt-chart{min-height:190px}
+#fc-stats{min-height:178px}#fc-list{min-height:6rem}
+#cd-list{min-height:4rem}
