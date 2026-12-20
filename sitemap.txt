@@ -150,3 +150,13 @@ https://kolayivar.github.io/cv-hazirlama/
 https://kolayivar.github.io/en/resume-builder/
 https://kolayivar.github.io/kiyafet-renk-uyumu/
 https://kolayivar.github.io/en/outfit-color-matcher/
+https://kolayivar.github.io/kelime-kartlari/
+https://kolayivar.github.io/en/flashcards/
+https://kolayivar.github.io/geri-sayim/
+https://kolayivar.github.io/en/countdown/
+https://kolayivar.github.io/ders-programi/
+https://kolayivar.github.io/en/class-timetable/
+https://kolayivar.github.io/soru-takip/
+https://kolayivar.github.io/en/practice-question-tracker/
+https://kolayivar.github.io/haftalik-yemek-plani/
+https://kolayivar.github.io/en/meal-planner/
