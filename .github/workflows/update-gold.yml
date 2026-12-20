@@ -2,12 +2,10 @@ name: Altın fiyatları güncelle (Darphane)
 
 on:
   schedule:
-    # Darphane, GitHub'ın kendi CDN'inden sunulan ücretsiz/anahtarsız bir
-    # raw JSON dosyasıdır; sık sorgulanması kaynağa ek yük bindirmez (rate
-    # limit yoktur). Bu yüzden her 15 dakikada bir kontrol edilir ki
-    # kaynağın gün içinde yaptığı fiyat güncellemeleri mümkün olan en kısa
-    # gecikmeyle yansısın.
-    - cron: "*/15 * * * *"
+    # Darphane kaynağı (kessinc/darphane) geçmiş verimize göre günde
+    # yaklaşık bir kez güncelleniyor; saatte bir kontrol yeterli. Değişiklik
+    # yoksa script dosyayı yazmaz, commit oluşmaz. Dakika :23 (saat başı değil).
+    - cron: "23 * * * *"
   workflow_dispatch: {}
 
 permissions:

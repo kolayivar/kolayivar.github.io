@@ -1,19 +1,22 @@
 #!/usr/bin/env python3
-"""AFAD (Türkiye) + USGS (dünya) -> data/earthquakes.json
+"""AFAD (Türkiye) -> data/earthquakes.json
 
 Kaynaklar:
   - Türkiye: AFAD Deprem Dairesi resmi servisi (servisnet.afad.gov.tr),
     ücretsiz, anahtar gerektirmez. Eski deprem.afad.gov.tr adresi
     KULLANILMAZ.
-  - Dünya: USGS Earthquake Hazards Program FDSNWS event API
-    (earthquake.usgs.gov), kamu malı (public domain), ücretsiz,
-    anahtar gerektirmez.
+  - Dünya depremleri (USGS) artık burada ÇEKİLMEZ: USGS'nin resmi,
+    dakikada bir yenilenen GeoJSON beslemesi CORS'a açık olduğu için
+    deprem-takip sayfası onu doğrudan ziyaretçinin tarayıcısından okur
+    (kiv-live-sources.js). Aynı veriyi hem burada hem tarayıcıda çekmemek
+    için USGS bu script'ten çıkarıldı. AFAD'ın servisi CORS başlığı
+    göndermediği için Türkiye verisi sunucu tarafında (bu script) kalır.
 
 Yalnızca ÖLÇÜLMÜŞ (gerçekleşmiş) olaylar gösterilir; hiçbir tahmin,
 kesin tehlike öngörüsü veya bilimsel dayanağı olmayan risk uyarısı
 üretilmez.
 
-Önbellek: cron en sık saatte bir çalışır; AFAD/USGS'e 10 saniyeden
+Önbellek: cron 10 dakikada bir (saat başı dışında) tetiklenir; AFAD'a 10 saniyeden
 sık istek gönderilmez (tek script çalıştırması başına birkaç istek).
 API başarısız olursa eski veri korunur, sahte veri asla yazılmaz.
 """
@@ -71,13 +74,6 @@ def main():
         "AFAD",
     )
 
-    usgs_start = (now - datetime.timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%S")
-    usgs = fetch(
-        "https://earthquake.usgs.gov/fdsnws/event/1/query"
-        f"?format=geojson&starttime={usgs_start}&minmagnitude=4.0&orderby=time&limit=200",
-        "USGS",
-    )
-
     old = None
     if os.path.exists(OUT):
         try:
@@ -86,8 +82,8 @@ def main():
         except Exception:
             old = None
 
-    if afad is None and usgs is None:
-        summary("### ⚠️ Deprem verisi güncellenemedi\n\nHem AFAD hem USGS'e erişilemedi. "
+    if afad is None:
+        summary("### ⚠️ Deprem verisi güncellenemedi\n\nAFAD'a erişilemedi. "
                  + ("Eski veri korunuyor." if old else "Daha önce başarılı veri de yok."))
         return 0
 
@@ -112,28 +108,8 @@ def main():
     elif afad is not None:
         summary("### ⚠️ AFAD yanıtı beklenmeyen biçimde — Türkiye verisi atlandı (eski veri korunuyor).")
 
-    world_events = []
-    if isinstance(usgs, dict) and isinstance(usgs.get("features"), list):
-        for f in usgs["features"]:
-            props = f.get("properties") or {}
-            geom = f.get("geometry") or {}
-            coords = geom.get("coordinates") or [None, None, None]
-            mag = props.get("mag")
-            if mag is None:
-                continue
-            world_events.append({
-                "id": f.get("id"),
-                "time_utc": datetime.datetime.fromtimestamp(props["time"] / 1000, datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if props.get("time") else None,
-                "lat": coords[1], "lon": coords[0], "depth_km": coords[2],
-                "mag": mag, "mag_type": props.get("magType"),
-                "place": props.get("place"),
-                "url": props.get("url"),
-            })
-    elif usgs is not None:
-        summary("### ⚠️ USGS yanıtı beklenmeyen biçimde — dünya verisi atlandı (eski veri korunuyor).")
-
-    if not tr_events and not world_events:
-        summary("### ⚠️ Her iki kaynaktan da geçerli olay gelmedi — eski veri korunuyor.")
+    if not tr_events:
+        summary("### ⚠️ AFAD'dan geçerli olay gelmedi — eski veri korunuyor.")
         return 0
 
     def summarize(events, hours):
@@ -155,17 +131,13 @@ def main():
         return {"count": count, "max_mag": round(max_mag, 1)}
 
     tr_events.sort(key=lambda e: e.get("time_utc") or "", reverse=True)
-    world_events.sort(key=lambda e: e.get("time_utc") or "", reverse=True)
 
     payload = {
         "updated_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_tr": {"name": "AFAD Deprem Dairesi Başkanlığı", "url": "https://deprem.afad.gov.tr/"},
-        "source_world": {"name": "USGS Earthquake Hazards Program", "url": "https://earthquake.usgs.gov/"},
         "summary_tr_24h": summarize(tr_events, 24),
         "summary_tr_7d": summarize(tr_events, 24 * 7),
-        "summary_world_24h": summarize(world_events, 24),
         "turkiye": tr_events[:300],
-        "dunya": world_events[:150],
         "note_tr": "Yalnızca ölçülmüş depremler gösterilir. Bu sayfa bir deprem tahmini veya bilimsel risk değerlendirmesi değildir.",
         "note_en": "Only measured earthquakes are shown. This page is not an earthquake prediction or scientific hazard assessment.",
     }
@@ -173,7 +145,7 @@ def main():
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
-    summary(f"### ✅ Deprem verisi güncellendi\n\nTürkiye: {len(tr_events)} olay · Dünya: {len(world_events)} olay (M4.0+)")
+    summary(f"### ✅ Deprem verisi güncellendi\n\nTürkiye (AFAD): {len(tr_events)} olay")
     return 0
 
 

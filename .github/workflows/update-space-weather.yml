@@ -1,11 +1,11 @@
 name: Uzay Havası verisi güncelle (NOAA)
 
 on:
-  schedule:
-    # NOAA SWPC'nin kendi Kp endeksi "1m" olarak güncellenir; her 5 dakikada
-    # bir kontrol bu kaynağın gerçek tazeliğine mümkün olduğunca yaklaşır.
-    # Ücretsiz, anahtarsız, kamuya açık JSON servisleri; rate limit yoktur.
-    - cron: "2-57/5 * * * *"
+  # Zamanlama KALDIRILDI: NOAA SWPC verisi (Kp, X-ray, uyarılar) CORS'a açık
+  # olduğu için uzay havası sayfası ve ana sayfa kartı onu doğrudan
+  # ziyaretçinin tarayıcısından okuyor (kiv-live-sources.js). Aynı veriyi
+  # GitHub Actions ile de çekmek gereksiz olurdu. Elle tetikleme bakım
+  # amaçlı bırakıldı; data/space_weather.json artık sayfalarca kullanılmıyor.
   workflow_dispatch: {}
 
 permissions:

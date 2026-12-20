@@ -128,6 +128,18 @@ def main():
         "note_tr": "Bu veri Darphane adlı açık kaynak, MIT lisanslı bir projeden alınmaktadır; resmî bir kurumun piyasa fiyatı değildir ve yatırım tavsiyesi niteliği taşımaz.",
         "note_en": "This data comes from Darphane, an open-source, MIT-licensed project; it is not an official institution's market price and does not constitute investment advice.",
     }
+    # Darphane kaynağı günde yaklaşık bir kez güncelleniyor. Kaynak tarihi ve
+    # fiyatlar değişmediyse dosyayı yeniden yazmıyoruz: aksi hâlde her
+    # çalıştırmada yalnızca "updated_utc" değişip gereksiz commit oluşur.
+    # Arayüz güncelliği zaten kaynak tarihine (rate_date) göre değerlendirir.
+    try:
+        with open("data/gold.json", encoding="utf-8") as f:
+            old = json.load(f)
+        if old.get("rate_date") == payload["rate_date"] and old.get("items") == payload["items"]:
+            summary(f"ℹ️ Darphane verisi değişmemiş (kaynak tarihi {rate_date_raw}); dosya yeniden yazılmadı.")
+            return 0
+    except (OSError, ValueError):
+        pass
     os.makedirs("data", exist_ok=True)
     with open("data/gold.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=1)

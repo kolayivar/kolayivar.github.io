@@ -1,12 +1,13 @@
-name: Deprem verisi güncelle (AFAD + USGS)
+name: Deprem verisi güncelle (AFAD)
 
 on:
   schedule:
-    # Her 5 dakikada bir; deprem afet açısından zaman-kritik olduğu için
-    # mümkün olan en hızlı tazelik hedeflenir. AFAD ve USGS'e yine
-    # 10 saniyeden sık istek gönderilmez (çalıştırma başına birkaç istek).
-    # Kaynaklar ücretsiz/anahtarsız ve bu sıklıkta sorgulanmaya uygundur.
-    - cron: "*/5 * * * *"
+    # Yalnızca AFAD (Türkiye). Dünya depremleri (USGS) artık tarayıcıdan
+    # doğrudan okunuyor, burada çekilmiyor. 10 dakikada bir; GitHub'ın
+    # belgelediği saat başı yoğunluğundan kaçınmak için dakikalar :04, :14 ...
+    # GitHub zamanlanmış çalıştırmaları geciktirebilir/atlayabilir; arayüz bu
+    # yüzden "son güncelleme" saatini her zaman gerçek değeriyle gösterir.
+    - cron: "4-54/10 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -23,7 +24,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Fetch AFAD + USGS earthquake data
+      - name: Fetch AFAD (Türkiye) earthquake data
         run: python3 scripts/fetch_earthquakes.py
 
       - name: Commit if changed
@@ -35,7 +36,7 @@ jobs:
           git config user.name "kolayivar-earthquake-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/earthquakes.json
-          git commit -m "chore: deprem verisi güncellendi (AFAD + USGS)"
+          git commit -m "chore: deprem verisi güncellendi (AFAD)"
           n=0
           until git pull --rebase origin main && git push; do
             n=$((n+1))

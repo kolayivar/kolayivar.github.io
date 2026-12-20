@@ -193,7 +193,7 @@ def test_games_429_keeps_old_data(tmp):
     old_payload = {"free_games": [{"title": "Eski Oyun"}], "hot_deals": []}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(old_payload, f)
-    def fake_fetch(url):
+    def fake_fetch(url, *args, **kwargs):  # fetch_games.fetch(url, label) imzasına uyum
         # simulate the real fetch()'s own 429 handling: it swallows the error
         # and exits 0 rather than raising, so the workflow doesn't fail hard
         # and the existing committed data.json is left untouched.
@@ -212,7 +212,7 @@ def test_games_writes_on_success_and_uses_redirect_links(tmp):
     out = os.path.join(tmp, "data", "games.json")
     fetch_games.OUT = out
     fetch_games.STORES_CACHE = os.path.join(tmp, "data", "_stores_cache.json")
-    def fake_fetch(url):
+    def fake_fetch(url, *args, **kwargs):  # fetch_games.fetch(url, label) imzasına uyum
         if "stores" in url:
             return [{"storeID": "1", "storeName": "Steam", "isActive": 1}]
         if "upperPrice=0" in url:
@@ -236,7 +236,7 @@ def test_games_empty_response_keeps_old(tmp):
     old_payload = {"free_games": [{"title": "Değişmeyen"}], "hot_deals": []}
     with open(out, "w", encoding="utf-8") as f:
         json.dump(old_payload, f)
-    def fake_fetch(url):
+    def fake_fetch(url, *args, **kwargs):  # fetch_games.fetch(url, label) imzasına uyum
         if "stores" in url:
             return [{"storeID": "1", "storeName": "Steam", "isActive": 1}]
         return []
@@ -248,6 +248,67 @@ def test_games_empty_response_keeps_old(tmp):
 test_games_429_keeps_old_data()
 test_games_writes_on_success_and_uses_redirect_links()
 test_games_empty_response_keeps_old()
+
+# ---------- fetch_gold.py ----------
+import fetch_gold
+
+@with_tmp_data
+def test_gold_skips_rewrite_when_source_unchanged(tmp):
+    from datetime import datetime, timedelta
+    code = next(iter(fetch_gold.MAP))
+    stamp = (datetime.utcnow() + timedelta(hours=3) - timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S")
+    fetch_gold.fetch = lambda: {"son_guncelleme": stamp, "altin_ve_emtia": {code: {"alis": "100", "satis": "101"}}}
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        fetch_gold.main()
+    out = os.path.join(tmp, "data", "gold.json")
+    first = open(out, encoding="utf-8").read()
+    import time; time.sleep(1.1)
+    with contextlib.redirect_stdout(io.StringIO()):
+        fetch_gold.main()
+    check("gold: unchanged source -> file not rewritten (no updated_utc-only commit)", open(out, encoding="utf-8").read() == first)
+    fetch_gold.fetch = lambda: {"son_guncelleme": stamp, "altin_ve_emtia": {code: {"alis": "200", "satis": "201"}}}
+    with contextlib.redirect_stdout(io.StringIO()):
+        fetch_gold.main()
+    check("gold: changed prices -> file rewritten", open(out, encoding="utf-8").read() != first)
+
+test_gold_skips_rewrite_when_source_unchanged()
+
+# ---------- fetch_earthquakes.py ----------
+import fetch_earthquakes
+
+@with_tmp_data
+def test_earthquakes_afad_only(tmp):
+    out = os.path.join(tmp, "data", "earthquakes.json")
+    fetch_earthquakes.OUT = out
+    called = []
+    def fake_fetch(url, label):
+        called.append(url)
+        return [{"eventID": "1", "date": "2026-12-19T21:49:22", "latitude": "38.9", "longitude": "43.6",
+                 "depth": "7", "magnitude": "2.4", "type": "ML", "province": "Van", "district": "Muradiye"}]
+    fetch_earthquakes.fetch = fake_fetch
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        fetch_earthquakes.main()
+    data = json.load(open(out, encoding="utf-8"))
+    check("earthquakes: only AFAD is requested server-side (USGS moved to browser)", len(called) == 1 and "afad" in called[0])
+    check("earthquakes: no stale world fields written", "dunya" not in data and "summary_world_24h" not in data)
+    check("earthquakes: AFAD events written", len(data["turkiye"]) == 1)
+
+@with_tmp_data
+def test_earthquakes_keeps_old_when_afad_down(tmp):
+    out = os.path.join(tmp, "data", "earthquakes.json")
+    fetch_earthquakes.OUT = out
+    old = {"turkiye": [{"id": "old"}], "updated_utc": "2026-12-19T00:00:00Z"}
+    json.dump(old, open(out, "w", encoding="utf-8"))
+    fetch_earthquakes.fetch = lambda url, label: None
+    import io, contextlib
+    with contextlib.redirect_stdout(io.StringIO()):
+        fetch_earthquakes.main()
+    check("earthquakes: old data preserved when AFAD unreachable", json.load(open(out, encoding="utf-8")) == old)
+
+test_earthquakes_afad_only()
+test_earthquakes_keeps_old_when_afad_down()
 
 print()
 failed = [n for n, ok in results if not ok]
