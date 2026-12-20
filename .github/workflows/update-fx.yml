@@ -44,6 +44,7 @@ jobs:
           git commit -m "chore: döviz kuru verisi güncellendi (Frankfurter API)"
           n=0
           until git pull --rebase origin main && git push; do
+            git rebase --abort 2>/dev/null || true
             n=$((n+1))
             if [ "$n" -ge 6 ]; then
               echo "Push 6 denemeden sonra başarısız oldu, vazgeçiliyor." >&2
