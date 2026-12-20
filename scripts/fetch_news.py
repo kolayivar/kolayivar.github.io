@@ -7,6 +7,9 @@ Hiçbir haber metni/fotoğrafı kopyalanmaz; yalnızca başlık + yayıncı + ta
 + orijinal link gösterilir. API hata verirse eski veri korunur, sahte haber
 veya sayı asla üretilmez."""
 import json, os, sys, time, urllib.request, urllib.parse, urllib.error
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from kiv_io import write_json_atomic
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,8 +126,7 @@ def main():
         "note_en": "Headlines and metadata come from GDELT's open data service; full article text or images are never copied. Each item links to the original publisher.",
     }
     os.makedirs("data", exist_ok=True)
-    with open("data/news.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
+    write_json_atomic("data/news.json", payload, indent=1)
     total = sum(len(v.get("articles", [])) for v in results.values())
     summary(f"✅ Haber verisi güncellendi: {total} başlık, {len(CATS)} kategori, {payload['updated_utc']}")
     return 0

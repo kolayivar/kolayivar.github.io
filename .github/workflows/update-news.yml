@@ -27,6 +27,11 @@ jobs:
           python-version: "3.12"
       - name: GDELT haber verisini çek
         run: python3 scripts/fetch_news.py
+
+      - name: Veriyi doğrula (yapı + güncellik)
+        # Bozuk/boş veri geçerli dosyayı ezemez (geri yüklenir, çıkış 1);
+        # kaynak eşikten uzun süre erişilemezse gerçek arıza olarak bildirilir (çıkış 2).
+        run: python3 scripts/validate_data.py news data/news.json
       - name: Değişiklik varsa commit et
         run: |
           if [ -n "$(git status --porcelain -- data/news.json)" ]; then
@@ -36,6 +41,7 @@ jobs:
             git commit -m "chore: dünya gündemi verisi güncellendi (GDELT)"
             n=0
             until git pull --rebase origin main && git push; do
+              git rebase --abort 2>/dev/null || true
               n=$((n+1))
               if [ "$n" -ge 6 ]; then
                 echo "Push 6 denemeden sonra başarısız oldu, vazgeçiliyor." >&2
@@ -62,3 +68,14 @@ jobs:
             } else {
               await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ["automation"] });
             }
+
+      - name: Sorun düzeldiyse açık bildirimi kapat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Haber verisi güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "✅ İş akışı yeniden başarıyla çalıştı ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID); veri doğrulandı. Bildirim otomatik kapatılıyor."
+            gh issue close "$N" --repo "$GITHUB_REPOSITORY"
+          fi

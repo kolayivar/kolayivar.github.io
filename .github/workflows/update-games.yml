@@ -31,6 +31,11 @@ jobs:
       - name: Fetch CheapShark deals
         run: python3 scripts/fetch_games.py
 
+      - name: Veriyi doğrula (yapı + güncellik)
+        # Bozuk/boş veri geçerli dosyayı ezemez (geri yüklenir, çıkış 1);
+        # kaynak eşikten uzun süre erişilemezse gerçek arıza olarak bildirilir (çıkış 2).
+        run: python3 scripts/validate_data.py games data/games.json
+
       - name: Commit if changed
         run: |
           if [ -z "$(git status --porcelain -- data/games.json data/_stores_cache.json 2>/dev/null)" ]; then
@@ -43,6 +48,7 @@ jobs:
           git commit -m "chore: oyun fırsatları verisi güncellendi (CheapShark API)"
           n=0
           until git pull --rebase origin main && git push; do
+            git rebase --abort 2>/dev/null || true
             n=$((n+1))
             if [ "$n" -ge 6 ]; then
               echo "Push 6 denemeden sonra başarısız oldu, vazgeçiliyor." >&2
@@ -65,4 +71,15 @@ jobs:
             gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Oyun fırsatları güncelleme başarısız oldu" --label "bug" --body "$BODY"
+          fi
+
+      - name: Sorun düzeldiyse açık bildirimi kapat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Oyun fırsatları güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "✅ İş akışı yeniden başarıyla çalıştı ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID); veri doğrulandı. Bildirim otomatik kapatılıyor."
+            gh issue close "$N" --repo "$GITHUB_REPOSITORY"
           fi

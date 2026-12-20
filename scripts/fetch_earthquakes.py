@@ -21,6 +21,9 @@ sık istek gönderilmez (tek script çalıştırması başına birkaç istek).
 API başarısız olursa eski veri korunur, sahte veri asla yazılmaz.
 """
 import json, sys, time, urllib.request, urllib.error, datetime, os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from kiv_io import write_json_atomic
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "earthquakes.json")
 UA = "kolayivar.github.io-earthquake-bot/1.0 (+https://kolayivar.github.io/)"
@@ -143,8 +146,7 @@ def main():
     }
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    write_json_atomic(OUT, payload, indent=2)
     summary(f"### ✅ Deprem verisi güncellendi\n\nTürkiye (AFAD): {len(tr_events)} olay")
     return 0
 

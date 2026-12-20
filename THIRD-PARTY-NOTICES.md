@@ -11,7 +11,13 @@ This site includes or uses the following third-party software and data services.
 ## Data and hosted assets
 
 - **Open-Meteo geocoding and weather data** are requested by the city weather pages. The site displays attribution and uses the data under the applicable terms and CC BY 4.0 attribution requirements. The free API is limited to non-commercial use; Open-Meteo lists advertising-supported websites as commercial. Do not enable ads on the weather feature while using the free endpoint. If the site becomes ad-supported, obtain a commercial API licence or replace the data source first. [Terms](https://open-meteo.com/en/terms) · [Attribution licence](https://open-meteo.com/en/license).
-- Google Fonts requests were removed from HTML on 2026-11-16. The site now uses system font fallbacks; no external font files are loaded.
+- Google Fonts requests were removed from HTML on 2026-11-16 (and from `gunun-kelimesi/style.css` on 2026-12-20). The site uses the self-hosted Archivo font (SIL OFL 1.1, see below); no external font files are loaded.
 - `adsense-logo.png` and `favicon.svg` are project assets; no third-party stock-photo or illustration files were found in the repository scan. Ownership/provenance of project-created assets and quiz wording still depends on the original author records.
 
 The site's original HTML, CSS, JavaScript, branding and written copy have no repository-wide open-source licence declaration. No license is granted here to reuse those project materials. Contact the site owner before reuse.
+
+## Archivo (typeface)
+
+- Source: The Archivo Project Authors (Omnibus-Type), via the `@fontsource-variable/archivo` package (`/fonts/archivo-latin.woff2`, `/fonts/archivo-latin-ext.woff2`)
+- Licence: SIL Open Font License 1.1 — full text in `/fonts/ARCHIVO-OFL.txt`
+- Self-hosted; no request is sent to a third-party font server.
