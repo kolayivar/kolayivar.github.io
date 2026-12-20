@@ -83,8 +83,9 @@
 <a class="today-data-card news" href="/en/world-news/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>World News</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See the agenda →</span></a>
 <a class="today-data-card space" href="/en/space-weather/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Space Weather</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">See details →</span></a>
 </div>
-<script src="/kiv-freshness.js?v=2026-12-20b"></script>
+<script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script src="/kiv-crypto-indicator.js?v=2026-12-20b"></script>
+<script src="/kiv-live-sources.js?v=2026-12-20c"></script>
 <script>if (window.kivCrypto) window.kivCrypto.mount('home-crypto-indicator', { lang: 'en', symbols: ['USDTTRY','PAXGUSDT','XAUTUSDT'] });</script>
 <script>
 (function(){
@@ -123,15 +124,24 @@
     return Math.round(hrs/24)+' d ago';
   }
   var eqEl = document.getElementById('home-eq-mini');
-  if (eqEl) watchMini('/data/earthquakes.json', eqEl, function(d){
-    var list = (d.dunya||[]).slice(0,3);
-    if (!list.length) return '<p class="note">No data found.</p>';
-    var rows = list.map(function(q){
-      var sev = q.mag>=4?'eq-sev-hi':(q.mag>=3?'eq-sev-mid':'eq-sev-lo');
-      return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+(q.place||'—')+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
-    }).join('');
-    return rows + '<p class="note">Last 24h: <b>'+d.summary_world_24h.count+'</b> earthquakes · largest M'+d.summary_world_24h.max_mag.toFixed(1)+'</p>';
-  }, 5*60*1000, 'Earthquake data');
+  // World earthquakes read directly from USGS's official feed in the browser (kiv-live-sources.js).
+  if (eqEl && window.kivLive) {
+    window.kivLive.watchUsgs(function(st, meta){
+      if (!st) { eqEl.innerHTML = '<p class="note kiv-stale-warn">⚠️ USGS earthquake data cannot be reached right now.</p>'; return; }
+      var list = st.events.slice(0,3);
+      var cut = Date.now() - 24*3600e3, n = 0, mx = null;
+      st.events.forEach(function(e){ if (new Date(e.time_utc).getTime() >= cut) { n++; if (mx == null || e.mag > mx) mx = e.mag; } });
+      var rows = list.length ? list.map(function(q){
+        var sev = q.mag>=5?'eq-sev-hi':(q.mag>=4.5?'eq-sev-mid':'eq-sev-lo');
+        return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+String(q.place||'—').replace(/[<>&]/g,'')+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
+      }).join('') : '<p class="note">No M4.5+ earthquakes in the USGS feed.</p>';
+      var html = rows + '<p class="note">Last 24h (USGS, M4.5+): <b>'+n+'</b> earthquakes' + (mx != null ? ' · largest M'+mx.toFixed(1) : '') + '</p>' +
+        '<p class="note">' + window.kivFreshness.checkedLabel(meta.checkedAt, 'en') + '</p>';
+      if (st.generated) html += window.kivFreshness.sourceDateWarningHtml(st.generated.toISOString(), 'Z', 1, 'en');
+      if (meta.error) html += window.kivFreshness.connectionErrorHtml(st.fetchedAt, 'en', 'Earthquake data');
+      eqEl.innerHTML = html;
+    }, 5*60*1000);
+  }
   var newsEl = document.getElementById('home-news-mini');
   if (newsEl) watchMini('/data/news.json', newsEl, function(d){
     var w = (d.categories && d.categories.dunya && d.categories.dunya.articles) || [];
@@ -142,21 +152,26 @@
     return rows;
   }, 15*60*1000, 'News data');
   var swEl = document.getElementById('home-sw-mini');
-  if (swEl) watchMini('/data/space_weather.json', swEl, function(d){
-    var kp = d.kp_latest ? d.kp_latest.kp : null;
-    if (kp == null) return '<p class="note">No data found.</p>';
-    var status = kp>=5?'Storming':(kp>=4?'Active':'Quiet');
-    var alertLine = '';
-    if (d.alerts && d.alerts.length) {
-      var msg = d.alerts[0].message||'';
-      var m = msg.match(/NOAA Scale:[^\n\r]*/) || msg.match(/[^\n\r]*ALERT[^\n\r]*/i) || msg.split(/\r?\n/).filter(function(l){return l.trim();});
-      var line = Array.isArray(m) ? (m[0]||'') : (m?m[0]:'');
-      alertLine = '<p class="note sw-alert">⚠ '+(line||'Active alert').slice(0,90)+'</p>';
-    } else {
-      alertLine = '<p class="note">No active alerts</p>';
-    }
-    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+status+'</span></div>' + alertLine;
-  }, 5*60*1000, 'Space weather data');
+  // NOAA SWPC doğrudan tarayıcıdan (kiv-live-sources.js); GitHub Actions'a bağlı değil.
+  if (swEl && window.kivLive) {
+    window.kivLive.watchNoaa(function(st, meta){
+      if (!st.kp) { swEl.innerHTML = '<p class="note kiv-stale-warn">⚠️ NOAA data cannot be reached right now.</p>'; return; }
+      var kp = st.kp.kp;
+      var durum = kp>=5?'Storming':(kp>=4?'Active':'Quiet');
+      var alertLine = '<p class="note">No NOAA alerts in the last 24 hours</p>';
+      var a = st.alerts && st.alerts.list[0];
+      if (a && a.issued && (Date.now() - a.issued.getTime()) < 24*3600e3) {
+        var lines = (a.message||'').split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+        var line = lines.filter(function(l){return /^(ALERT|WARNING|WATCH|SUMMARY|CONTINUED ALERT|EXTENDED WARNING)/i.test(l);})[0] || lines[0] || '';
+        alertLine = '<p class="note sw-alert">⚠ Latest NOAA alert: '+line.replace(/[<>&]/g,'').slice(0,80)+' · '+timeAgo(a.issued.toISOString())+'</p>';
+      }
+      var html = '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+durum+'</span></div>' + alertLine +
+        '<p class="note">Measured (NOAA): '+st.kp.time.toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'})+' · '+window.kivFreshness.checkedLabel(meta.checkedAt, 'en')+'</p>';
+      html += window.kivFreshness.sourceDateWarningHtml(st.kp.time.toISOString(), 'Z', 1, 'en');
+      if (meta.allFailed) html += window.kivFreshness.connectionErrorHtml(st.kp.fetchedAt, 'en', 'Space weather data');
+      swEl.innerHTML = html;
+    }, 5*60*1000);
+  }
   var gamesEl = document.getElementById('home-games-mini');
   if (gamesEl) watchMini('/data/games.json', gamesEl, function(d){
     var fg = (d.free_games||[]).slice(0,3);
@@ -226,7 +241,7 @@
 <script src="/kiv-tools-data.en.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-20b"></script>
+<script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script>
 (() => {
   const fmt = n => (typeof n === 'number' ? n.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—');
@@ -237,9 +252,9 @@
     function renderGold(d, checkedAt) {
       const g = d && d.items && d.items.gram;
       if (!g) throw 0;
-      const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+      const staleHtml = (window.kivFreshness && window.kivFreshness.sourceDateWarningHtml(d.rate_date, '+03:00', 36, 'en')) || '';
       const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
-      const html = `<div class="fx-row"><b>Gram Gold</b> <span class="fx-name">Buy: <b>${fmt(g.buy)} TRY</b> · Sell: <b>${fmt(g.sell)} TRY</b></span></div><p class="note">Source: Darphane (MIT-licensed open data project)${checkedHtml}</p>${staleHtml}`;
+      const html = `<div class="fx-row"><b>Gram Gold</b> <span class="fx-name">Buy: <b>${fmt(g.buy)} TRY</b> · Sell: <b>${fmt(g.sell)} TRY</b></span></div><p class="note">Data date: ${d.rate_date || '—'} · Source: Darphane (MIT-licensed open data project)${checkedHtml}</p>${staleHtml}`;
       goldLastHtml = html; goldLastAt = checkedAt;
       goldEl.innerHTML = html;
     }
@@ -265,7 +280,7 @@
       const usd = d.rates && d.rates.USD;
       if (!usd) throw 0;
       const tl = (1 / usd).toFixed(2);
-      const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'en')) || '';
+      const staleHtml = (window.kivFreshness && window.kivFreshness.ecbStatusHtml(d.rate_date, 'en')) || '';
       const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'en')) : '';
       const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TRY</b></div><p class="note">Source: ${d.source_name_en || d.source_name || 'Frankfurter API'}${checkedHtml}</p><p class="note">${d.note_en || ''}</p>${staleHtml}`;
       fxLastHtml = html; fxLastAt = checkedAt;

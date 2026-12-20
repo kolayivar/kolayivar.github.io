@@ -185,7 +185,68 @@
     return lang === "en" ? "Last checked: " + t : "Son kontrol: " + t;
   }
 
+  /**
+   * Kaynağın KENDİ veri tarihine göre (bizim kontrol zamanımıza göre değil)
+   * bayatlık uyarısı. Ör. Darphane "rate_date" alanı Türkiye saatiyle
+   * yazılır: "2026-12-19 17:18:54" -> tzOffset "+03:00".
+   */
+  function sourceDateWarningHtml(dateStr, tzOffset, maxHours, lang) {
+    var isTr = lang !== "en";
+    if (!dateStr) return staleWarningHtml(null, maxHours, lang);
+    var s = String(dateStr).trim().replace(" ", "T");
+    if (!/[zZ]|[+-]\d\d:\d\d$/.test(s)) s += tzOffset || "Z";
+    var hrs = hoursSince(s);
+    if (hrs === null) return staleWarningHtml(null, maxHours, lang);
+    if (hrs <= maxHours) return "";
+    var h = Math.round(hrs);
+    return (
+      '<p class="note kiv-stale-warn">⚠️ ' +
+      (isTr
+        ? "Kaynağın yayımladığı en son veri yaklaşık " + h + " saat önceki tarihli; kaynak o zamandan beri yeni veri yayımlamadı veya alınamadı. Güncel durumdan farklı olabilir."
+        : "The newest data published by the source is about " + h + " hours old; the source has not published newer data since, or it could not be fetched. It may differ from the current situation.") +
+      "</p>"
+    );
+  }
+
+  /**
+   * ECB referans kurunun tarihini, ECB'nin yayın takvimine göre değerlendirir.
+   * ECB yalnızca iş günlerinde (~15:00-16:00 UTC) yayımlar; hafta sonu kuru
+   * Cuma tarihli kalır ve bu bir arıza değildir. Tatilleri (TARGET) bilmediğimiz
+   * için beklenen tarih geçildiyse "tatil veya gecikme olabilir" denir.
+   */
+  function ecbStatusHtml(rateDate, lang) {
+    var isTr = lang !== "en";
+    if (!rateDate || !/^\d{4}-\d{2}-\d{2}$/.test(rateDate)) return staleWarningHtml(null, 0, lang);
+    var now = new Date();
+    var exp = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+    var dow = exp.getUTCDay();
+    // Bugünün kuru, yayın + yansıma payıyla ~17:00 UTC'den sonra beklenir.
+    if (dow === 0 || dow === 6 || now.getUTCHours() < 17) {
+      do { exp.setUTCDate(exp.getUTCDate() - 1); } while (exp.getUTCDay() === 0 || exp.getUTCDay() === 6);
+    }
+    var expStr = exp.toISOString().slice(0, 10);
+    if (rateDate >= expStr) {
+      return (
+        '<p class="note">ℹ️ ' +
+        (isTr
+          ? "Bu, ECB'nin yayımladığı en son referans kurdur (" + rateDate + " tarihli). ECB hafta sonu ve resmî tatillerde kur yayımlamaz; anlık piyasa kuru değildir."
+          : "This is the latest ECB reference rate (dated " + rateDate + "). The ECB does not publish on weekends or holidays; it is not a live market rate.") +
+        "</p>"
+      );
+    }
+    return (
+      '<p class="note kiv-stale-warn">⚠️ ' +
+      (isTr
+        ? "Gösterilen kur " + rateDate + " tarihli; normalde " + expStr + " tarihli ECB kuru beklenirdi. Resmî tatil olabilir veya güncelleme gecikmiş olabilir."
+        : "The rate shown is dated " + rateDate + "; an ECB rate dated " + expStr + " would normally be expected. It may be a holiday, or the update may be delayed.") +
+      "</p>"
+    );
+  }
+
   global.kivFreshness = {
+    fetchWithTimeout: fetchWithTimeout,
+    sourceDateWarningHtml: sourceDateWarningHtml,
+    ecbStatusHtml: ecbStatusHtml,
     staleWarningHtml: staleWarningHtml,
     hoursSince: hoursSince,
     watch: watch,

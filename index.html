@@ -86,8 +86,9 @@
 <a class="today-data-card news" href="/dunya-gundemi/"><div class="tdc-head"><span class="tdc-ic">📰</span><b>Dünya Gündemi</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Gündemi gör →</span></a>
 <a class="today-data-card space" href="/uzay-havasi/"><div class="tdc-head"><span class="tdc-ic">🌌</span><b>Uzay Havası</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Yükleniyor…</p></div><span class="tdc-link">Detayları gör →</span></a>
 </div>
-<script src="/kiv-freshness.js?v=2026-12-20b"></script>
+<script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script src="/kiv-crypto-indicator.js?v=2026-12-20b"></script>
+<script src="/kiv-live-sources.js?v=2026-12-20c"></script>
 <script>if (window.kivCrypto) window.kivCrypto.mount('home-crypto-indicator', { lang: 'tr', symbols: ['USDTTRY','PAXGUSDT','XAUTUSDT'] });</script>
 <script>
 (function(){
@@ -133,7 +134,9 @@
       var sev = q.mag>=4?'eq-sev-hi':(q.mag>=3?'eq-sev-mid':'eq-sev-lo');
       return '<div class="eq-row"><span class="eq-dot '+sev+'"></span><b>M'+q.mag.toFixed(1)+'</b><span class="eq-place">'+q.place+'</span><span class="eq-time">'+timeAgo(q.time_utc)+'</span></div>';
     }).join('');
-    return rows + '<p class="note">Son 24 saat: <b>'+d.summary_tr_24h.count+'</b> deprem · en büyük M'+d.summary_tr_24h.max_mag.toFixed(1)+'</p>';
+    var upd = d.updated_utc ? new Date(d.updated_utc).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'}) : '—';
+    return rows + '<p class="note">Son 24 saat (AFAD): <b>'+d.summary_tr_24h.count+'</b> deprem · en büyük M'+d.summary_tr_24h.max_mag.toFixed(1)+'</p>' +
+      '<p class="note">AFAD verisi güncelleme: '+upd+'</p>' + ((window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 6, 'tr')) || '');
   }, 5*60*1000, 'Deprem verisi');
   var newsEl = document.getElementById('home-news-mini');
   if (newsEl) watchMini('/data/news.json', newsEl, function(d){
@@ -145,21 +148,26 @@
     return rows;
   }, 15*60*1000, 'Haber verisi');
   var swEl = document.getElementById('home-sw-mini');
-  if (swEl) watchMini('/data/space_weather.json', swEl, function(d){
-    var kp = d.kp_latest ? d.kp_latest.kp : null;
-    if (kp == null) return '<p class="note">Veri bulunamadı.</p>';
-    var durum = kp>=5?'Fırtınalı':(kp>=4?'Hareketli':'Sakin');
-    var alertLine = '';
-    if (d.alerts && d.alerts.length) {
-      var msg = d.alerts[0].message||'';
-      var m = msg.match(/NOAA Scale:[^\n\r]*/) || msg.match(/[^\n\r]*ALERT[^\n\r]*/i) || msg.split(/\r?\n/).filter(function(l){return l.trim();});
-      var line = Array.isArray(m) ? (m[0]||'') : (m?m[0]:'');
-      alertLine = '<p class="note sw-alert">⚠ '+(line||'Aktif uyarı mevcut').slice(0,90)+'</p>';
-    } else {
-      alertLine = '<p class="note">Aktif uyarı yok</p>';
-    }
-    return '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+durum+'</span></div>' + alertLine;
-  }, 5*60*1000, 'Uzay havası verisi');
+  // NOAA SWPC doğrudan tarayıcıdan (kiv-live-sources.js); GitHub Actions'a bağlı değil.
+  if (swEl && window.kivLive) {
+    window.kivLive.watchNoaa(function(st, meta){
+      if (!st.kp) { swEl.innerHTML = '<p class="note kiv-stale-warn">⚠️ NOAA verisine şu anda ulaşılamıyor.</p>'; return; }
+      var kp = st.kp.kp;
+      var durum = kp>=5?'Fırtınalı':(kp>=4?'Hareketli':'Sakin');
+      var alertLine = '<p class="note">Son 24 saatte NOAA uyarısı yok</p>';
+      var a = st.alerts && st.alerts.list[0];
+      if (a && a.issued && (Date.now() - a.issued.getTime()) < 24*3600e3) {
+        var lines = (a.message||'').split(/\r?\n/).map(function(l){return l.trim();}).filter(Boolean);
+        var line = lines.filter(function(l){return /^(ALERT|WARNING|WATCH|SUMMARY|CONTINUED ALERT|EXTENDED WARNING)/i.test(l);})[0] || lines[0] || '';
+        alertLine = '<p class="note sw-alert">⚠ Son NOAA uyarısı: '+line.replace(/[<>&]/g,'').slice(0,80)+' · '+timeAgo(a.issued.toISOString())+'</p>';
+      }
+      var html = '<div class="sw-kp"><b>Kp '+kp.toFixed(1)+'</b><span class="sw-tag">'+durum+'</span></div>' + alertLine +
+        '<p class="note">Ölçüm (NOAA): '+st.kp.time.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})+' · '+window.kivFreshness.checkedLabel(meta.checkedAt, 'tr')+'</p>';
+      html += window.kivFreshness.sourceDateWarningHtml(st.kp.time.toISOString(), 'Z', 1, 'tr');
+      if (meta.allFailed) html += window.kivFreshness.connectionErrorHtml(st.kp.fetchedAt, 'tr', 'Uzay havası verisi');
+      swEl.innerHTML = html;
+    }, 5*60*1000);
+  }
   var gamesEl = document.getElementById('home-games-mini');
   if (gamesEl) watchMini('/data/games.json', gamesEl, function(d){
     var fg = (d.free_games||[]).slice(0,3);
@@ -236,7 +244,7 @@
 <script src="/kiv-tools-data.tr.js"></script>
 <script src="/kiv-nav.js"></script>
 <script src="/kiv-search.js"></script>
-<script src="/kiv-freshness.js?v=2026-12-20b"></script>
+<script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script>
 (() => {
   const fmt = n => (typeof n === 'number' ? n.toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2}) : '—');
@@ -247,9 +255,9 @@
     function renderGold(d, checkedAt) {
       const g = d && d.items && d.items.gram;
       if (!g) throw 0;
-      const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
+      const staleHtml = (window.kivFreshness && window.kivFreshness.sourceDateWarningHtml(d.rate_date, '+03:00', 36, 'tr')) || '';
       const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
-      const html = `<div class="fx-row"><b>Gram Altın</b> <span class="fx-name">Alış: <b>${fmt(g.buy)} TL</b> · Satış: <b>${fmt(g.sell)} TL</b></span></div><p class="note">${d.attribution_html || 'Kaynak: Darphane'}${checkedHtml}</p>${staleHtml}`;
+      const html = `<div class="fx-row"><b>Gram Altın</b> <span class="fx-name">Alış: <b>${fmt(g.buy)} TL</b> · Satış: <b>${fmt(g.sell)} TL</b></span></div><p class="note">Veri tarihi: ${d.rate_date || '—'} · ${d.attribution_html || 'Kaynak: Darphane'}${checkedHtml}</p>${staleHtml}`;
       goldLastHtml = html; goldLastAt = checkedAt;
       goldEl.innerHTML = html;
     }
@@ -275,7 +283,7 @@
       const usd = d.rates && d.rates.USD;
       if (!usd) throw 0;
       const tl = (1 / usd).toFixed(2).replace('.', ',');
-      const staleHtml = (window.kivFreshness && window.kivFreshness.staleWarningHtml(d.updated_utc, 20, 'tr')) || '';
+      const staleHtml = (window.kivFreshness && window.kivFreshness.ecbStatusHtml(d.rate_date, 'tr')) || '';
       const checkedHtml = (checkedAt && window.kivFreshness) ? (' · ' + window.kivFreshness.checkedLabel(checkedAt, 'tr')) : '';
       const html = `<div class="fx-row"><b>1 USD</b> = <b>${tl} TL</b></div><p class="note">Kaynak: ${d.source_name || 'Frankfurter API'}${checkedHtml}</p><p class="note">${d.note_tr || ''}</p>${staleHtml}`;
       fxLastHtml = html; fxLastAt = checkedAt;
