@@ -14,6 +14,9 @@ taahhüdüne rağmen durabilir), veri güncel kabul edilmez ve sayfa "veri
 bulunamadı" durumuna düşer — asla bayat veri güncelmiş gibi gösterilmez.
 API'ye hiçbir şekilde erişilemezse eski (son geçerli) veri korunur."""
 import json, os, sys, time, urllib.request, urllib.error
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from kiv_io import write_json_atomic
 from datetime import datetime, timezone, timedelta
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -141,8 +144,7 @@ def main():
     except (OSError, ValueError):
         pass
     os.makedirs("data", exist_ok=True)
-    with open("data/gold.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
+    write_json_atomic("data/gold.json", payload, indent=1)
     summary(f"✅ Altın fiyatları güncellendi: {len(items)} kalem, kaynak tarihi {rate_date_raw}, {payload['updated_utc']}")
     return 0
 

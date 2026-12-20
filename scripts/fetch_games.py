@@ -16,6 +16,9 @@ gereken: sonsuz denememek, eski veriyi KORUMAK, ve nedeni GITHUB_STEP_SUMMARY'ye
 açıkça yazmaktır — asla sessizce eski veriyi güncelmiş gibi göstermemek.
 """
 import json, sys, time, urllib.request, urllib.error, datetime, os
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from kiv_io import write_json_atomic
 
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "games.json")
 STORES_CACHE = os.path.join(os.path.dirname(__file__), "..", "data", "_stores_cache.json")
@@ -154,8 +157,7 @@ def main():
         return 0
 
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    write_json_atomic(OUT, payload, indent=2)
     summary(f"### ✅ Oyun fırsatları güncellendi\n\n{len(free_list)} ücretsiz, {len(hot_list)} indirimli fırsat yazıldı.")
     return 0
 

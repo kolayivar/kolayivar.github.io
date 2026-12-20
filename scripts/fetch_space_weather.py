@@ -5,6 +5,9 @@ Center'ın kamuya açık (public domain, anahtarsız) JSON servislerinden Kp
 indeksi, jeomanyetik uyarılar, güneş rüzgarı ve X-ray flux verisi çeker.
 Hata durumunda eski veri korunur, hiçbir tahmin/ölçüm uydurulmaz."""
 import json, os, sys, time, urllib.request, urllib.error
+import os as _os, sys as _sys
+_sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
+from kiv_io import write_json_atomic
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -114,8 +117,7 @@ def main():
         "note_en": "Values are NOAA's official measured and short-term forecast data. Exact aurora visibility cannot be guaranteed; only NOAA's own forecast map is shown.",
     }
     os.makedirs("data", exist_ok=True)
-    with open("data/space_weather.json", "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=1)
+    write_json_atomic("data/space_weather.json", payload, indent=1)
     summary(f"✅ Uzay havası verisi güncellendi: Kp={kp_latest}, {len(alerts)} uyarı, {payload['updated_utc']}")
     return 0
 

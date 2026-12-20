@@ -26,6 +26,11 @@ jobs:
           python-version: "3.12"
       - name: NOAA uzay havası verisini çek
         run: python3 scripts/fetch_space_weather.py
+
+      - name: Veriyi doğrula (yapı + güncellik)
+        # Bozuk/boş veri geçerli dosyayı ezemez (geri yüklenir, çıkış 1);
+        # kaynak eşikten uzun süre erişilemezse gerçek arıza olarak bildirilir (çıkış 2).
+        run: python3 scripts/validate_data.py space_weather data/space_weather.json
       - name: Değişiklik varsa commit et
         run: |
           if [ -n "$(git status --porcelain -- data/space_weather.json)" ]; then

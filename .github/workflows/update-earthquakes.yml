@@ -27,6 +27,11 @@ jobs:
       - name: Fetch AFAD (Türkiye) earthquake data
         run: python3 scripts/fetch_earthquakes.py
 
+      - name: Veriyi doğrula (yapı + güncellik)
+        # Bozuk/boş veri geçerli dosyayı ezemez (geri yüklenir, çıkış 1);
+        # kaynak eşikten uzun süre erişilemezse gerçek arıza olarak bildirilir (çıkış 2).
+        run: python3 scripts/validate_data.py earthquakes data/earthquakes.json
+
       - name: Commit if changed
         run: |
           if [ -z "$(git status --porcelain -- data/earthquakes.json 2>/dev/null)" ]; then
@@ -59,4 +64,15 @@ jobs:
             gh issue comment "$EXISTING" --repo "$GITHUB_REPOSITORY" --body "$BODY"
           else
             gh issue create --repo "$GITHUB_REPOSITORY" --title "⚠️ Deprem verisi güncelleme başarısız oldu" --label "bug" --body "$BODY"
+          fi
+
+      - name: Sorun düzeldiyse açık bildirimi kapat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Deprem verisi güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "✅ İş akışı yeniden başarıyla çalıştı ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID); veri doğrulandı. Bildirim otomatik kapatılıyor."
+            gh issue close "$N" --repo "$GITHUB_REPOSITORY"
           fi

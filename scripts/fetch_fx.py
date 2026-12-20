@@ -4,6 +4,12 @@ Free, no API key, explicitly permitted for commercial use per frankfurter.dev FA
 Source: https://api.frankfurter.app  (mirrors https://api.frankfurter.dev)
 Writes only if values actually changed (avoid no-op commits)."""
 import json, sys, time, urllib.request, urllib.error, datetime, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from kiv_io import write_json_atomic, warn
+
+
+class SourceUnavailable(Exception):
+    pass
 
 PAIRS = ["USD", "EUR", "GBP"]
 OUT = os.path.join(os.path.dirname(__file__), "..", "data", "fx.json")
@@ -22,8 +28,7 @@ def fetch(url):
             print(f"fetch_fx: attempt {attempt}/{MAX_ATTEMPTS} failed for {url}: {e}", file=sys.stderr)
             if attempt < MAX_ATTEMPTS:
                 time.sleep(RETRY_DELAY_SECONDS)
-    print(f"fetch_fx: all {MAX_ATTEMPTS} attempts failed for {url}: {last_err}", file=sys.stderr)
-    sys.exit(1)
+    raise SourceUnavailable(f"Frankfurter/ECB {MAX_ATTEMPTS} denemede yanıt vermedi: {last_err}")
 
 def main():
     latest = fetch("https://api.frankfurter.dev/v1/latest?from=TRY&to=" + ",".join(PAIRS))
@@ -31,7 +36,8 @@ def main():
     rates = latest.get("rates", {})
     if not rates:
         print("fetch_fx: empty rates in response, aborting without touching existing file", file=sys.stderr)
-        sys.exit(1)
+        warn("Frankfurter boş kur yanıtı döndürdü; mevcut fx.json korunuyor.")
+        return
 
     # 7-day history per pair (TRY -> pair), used for simple sparkline/daily change
     start = (datetime.date.today() - datetime.timedelta(days=9)).isoformat()
@@ -71,10 +77,14 @@ def main():
         print("fetch_fx: no change since last run, skipping write")
         return
 
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(payload, f, ensure_ascii=False, indent=2)
+    write_json_atomic(OUT, payload, indent=2)
     print("fetch_fx: wrote", OUT)
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except SourceUnavailable as e:
+        # Geçici kaynak kesintisi: eski geçerli veri korunur, iş akışı kırılmaz.
+        # Kesinti uzarsa validate_data.py güncellik eşiği gerçek arızayı bildirir.
+        warn(f"{e} — mevcut fx.json korunuyor.")
+        sys.exit(0)

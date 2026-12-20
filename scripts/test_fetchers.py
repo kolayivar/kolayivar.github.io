@@ -310,6 +310,62 @@ def test_earthquakes_keeps_old_when_afad_down(tmp):
 test_earthquakes_afad_only()
 test_earthquakes_keeps_old_when_afad_down()
 
+# ---------- sağlamlaştırma: kesinti, doğrulama, atomik yazım ----------
+import subprocess, kiv_io
+
+@with_tmp_data
+def test_fx_network_outage_keeps_old_and_exits_zero(tmp):
+    out = os.path.join(tmp, "data", "fx.json"); fetch_fx.OUT = out
+    old = {"rate_date": "2026-12-18", "rates": {"USD": 0.0194, "EUR": 0.0181, "GBP": 0.0152}}
+    json.dump(old, open(out, "w", encoding="utf-8"))
+    def boom(url):
+        raise fetch_fx.SourceUnavailable("test: zaman aşımı")
+    fetch_fx.fetch = boom
+    code = 0
+    try:
+        fetch_fx.main()
+    except fetch_fx.SourceUnavailable:
+        code = "raised"   # __main__ bloğu bunu yakalayıp 0 ile çıkar
+    check("fx: outage raises SourceUnavailable (handled as soft failure in __main__)", code == "raised")
+    check("fx: outage leaves old fx.json untouched", json.load(open(out, encoding="utf-8")) == old)
+
+@with_tmp_data
+def test_atomic_write_never_leaves_partial_file(tmp):
+    path = os.path.join(tmp, "data", "x.json")
+    kiv_io.write_json_atomic(path, {"a": 1})
+    class Bad: pass
+    try:
+        kiv_io.write_json_atomic(path, {"a": Bad()})
+    except TypeError:
+        pass
+    leftovers = [f for f in os.listdir(os.path.dirname(path)) if f.startswith(".tmp-")]
+    check("atomic: failed serialization keeps previous valid file", json.load(open(path)) == {"a": 1})
+    check("atomic: no temp files left behind", not leftovers)
+
+def test_validate_rejects_and_restores_broken_file():
+    d = tempfile.mkdtemp()
+    run = lambda *a: subprocess.run(list(a), cwd=d, capture_output=True, text=True)
+    run("git", "init", "-q"); run("git", "config", "user.email", "t@t"); run("git", "config", "user.name", "t")
+    os.makedirs(os.path.join(d, "data"))
+    good = {"updated_utc": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "turkiye": [{"id": "1"}], "summary_tr_24h": {"count": 1}}
+    f = os.path.join(d, "data", "earthquakes.json")
+    json.dump(good, open(f, "w")); run("git", "add", "."); run("git", "commit", "-qm", "init")
+    open(f, "w").write('{"turkiye": [')  # yarım/bozuk JSON
+    r = run(sys.executable, "-I", os.path.join(os.path.abspath(HERE), "validate_data.py"), "earthquakes", "data/earthquakes.json")
+    check("validate: broken JSON -> exit 1", r.returncode == 1)
+    check("validate: broken JSON restored to last valid version", json.load(open(f)) == good)
+    json.dump({"turkiye": [], "summary_tr_24h": {}, "updated_utc": good["updated_utc"]}, open(f, "w"))
+    r = run(sys.executable, "-I", os.path.join(os.path.abspath(HERE), "validate_data.py"), "earthquakes", "data/earthquakes.json")
+    check("validate: empty event list rejected (does not overwrite valid data)", r.returncode == 1 and json.load(open(f)) == good)
+    old = dict(good, updated_utc="2026-01-01T00:00:00Z"); json.dump(old, open(f, "w"))
+    r = run(sys.executable, "-I", os.path.join(os.path.abspath(HERE), "validate_data.py"), "earthquakes", "data/earthquakes.json")
+    check("validate: long-stale data -> exit 2 (real outage is reported)", r.returncode == 2)
+
+test_fx_network_outage_keeps_old_and_exits_zero()
+test_atomic_write_never_leaves_partial_file()
+test_validate_rejects_and_restores_broken_file()
+
 print()
 failed = [n for n, ok in results if not ok]
 print(f"{len(results)-len(failed)}/{len(results)} passed")
