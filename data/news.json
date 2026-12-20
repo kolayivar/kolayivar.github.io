@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-20T05:28:42Z",
+ "updated_utc": "2026-12-20T11:13:42Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -873,123 +873,60 @@
    "label": "Bilim",
    "articles": [
     {
-     "title": "Objetivos de alto valor para De la Espriella : los criminales que el presidente expone en redes y por quienes ofrece recompensas",
-     "url": "https://www.semana.com/nacion/barranquilla/articulo/objetivos-de-alto-valor-para-de-la-espriella-los-criminales-que-el-presidente-expone-en-redes-y-por-quienes-ofrece-recompensas/202636/",
-     "domain": "semana.com",
+     "title": "全球洞察 | 瑞典学者 ： 中国践行大国担当 推动与各国互利共赢",
+     "url": "https://www.163.com/news/article/LEH88DML000189FH.html",
+     "domain": "163.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Hace 31 años Guillermo del Toro y James Cameron se pusieron a ver anime juntos . De aquellos maratones surgieron dos peliculones de ciencia ficción",
+     "url": "https://www.3djuegos.com/tv-series/noticias/hace-31-anos-guillermo-toro-james-cameron-se-pusieron-a-ver-anime-juntos-maratones-surgieron-dos-peliculones-ciencia-ficcion",
+     "domain": "3djuegos.com",
      "date": "20261219T083000Z",
      "lang": "Spanish"
     },
     {
-     "title": "美聯 ： 今年首11個月第二市場表現兩極 400萬元成分水嶺",
-     "url": "https://www.hkcd.com/hkcdweb/content/2026/12/19/content_8791450.html",
-     "domain": "hkcd.com",
+     "title": "第9屆政府服務獎頒獎 155個機關參獎 、 29個機關獲獎",
+     "url": "https://n.yam.com/Article/20261219391313",
+     "domain": "n.yam.com",
      "date": "20261219T083000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Anggota DPR minta Polri usut tuntas kematian bos showroom di Depok",
-     "url": "https://www.antaranews.com/berita/5928734/anggota-dpr-minta-polri-usut-tuntas-kematian-bos-showroom-di-depok",
-     "domain": "antaranews.com",
-     "date": "20261219T083000Z",
-     "lang": "Indonesian"
-    },
-    {
-     "title": "2027年最新Kraken邀请码怎么填写 ？ 海妖交易所注册优惠福利 、 比特币交易手续费减免与返佣攻略 - 7b0d3662 的部落格",
-     "url": "http://blog.udn.com/7b0d3662/193279810",
-     "domain": "blog.udn.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "تحليل واحد يكشف 50 نوعاً من السرطان .. النتائج تحمل مفاجأة",
-     "url": "https://www.albayan.ae/lifestyle/health/1572982",
-     "domain": "albayan.ae",
-     "date": "20261219T083000Z",
-     "lang": "Arabic"
-    },
-    {
-     "title": "Alexandria Troas Antik Kentinde 2 bin yıllık Odeion gün yüzüne çıkarılıyor",
-     "url": "https://www.haberturk.com/yasam/alexandria-troas-antik-kenti-nde-2-bin-yillik-odeion-gun-yuzune-cikariliyor-3936200",
-     "domain": "haberturk.com",
-     "date": "20261219T083000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Pardubické novinky - Domácí - Umělá inteligence slibuje produktivitu . Kde jsou výsledky ? ",
-     "url": "https://www.pardubickenovinky.cz/zpravy/byznys/umela-inteligence-slibuje-produktivitu-kde-jsou-vysledky/",
-     "domain": "pardubickenovinky.cz",
+     "title": "První zprávy - Domácí - Liberecký kraj představil svou novou vizuální identitu",
+     "url": "https://www.prvnizpravy.cz/zpravy/regiony/liberecky-kraj-predstavil-svou-novou-vizualni-identitu/",
+     "domain": "prvnizpravy.cz",
      "date": "20261219T083000Z",
      "lang": "Czech"
     },
     {
-     "title": "  Agathice  su casa : arte y color para sus todos espacios",
-     "url": "https://www.elnuevosiglo.com.co/bienestar/agathice-su-casa-arte-y-color-para-sus-todos-espacios",
-     "domain": "elnuevosiglo.com.co",
-     "date": "20261219T083000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Forskere opdager nyt landpattedyr i united states - for første gang i 88 år",
-     "url": "https://www.dr.dk/nyheder/udland/forskere-opdager-nyt-landpattedyr-i-usa-foerste-gang-i-88-aar",
-     "domain": "dr.dk",
-     "date": "20261219T083000Z",
-     "lang": "Danish"
-    },
-    {
-     "title": "Более 157 тыс . результатов анализов расшифровали жители Подмосковья с помощью ИИ",
-     "url": "https://www.mskagency.ru/materials/3579839",
-     "domain": "mskagency.ru",
-     "date": "20261219T083000Z",
-     "lang": "Russian"
-    },
-    {
-     "title": "MEM Courrier 26 . 10 : double authentification , module RGPD et IA sur site",
-     "url": "https://linuxfr.org/news/mem-courrier-26-10-double-authentification-module-rgpd-et-ia-sur-site",
-     "domain": "linuxfr.org",
-     "date": "20261219T083000Z",
-     "lang": "French"
-    },
-    {
-     "title": "辽宁省律师协会11月工作动态",
-     "url": "http://www.legaldaily.com.cn/index/content/2026-12/19/content_9511520.html",
-     "domain": "legaldaily.com.cn",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Δημοσκόπηση INK : Μπροστά ο Χριστοδουλίδης , τον έχουν από κοντά Μαυρογιάννης , Αβέρωφ , Στεφάνου - Στο 54 % δυσαρεστημένοι με τον Πρόεδρο [ πίνακες ] ",
-     "url": "https://www.politis.com.cy/politis-news/politiki/1086497/dimoskopisi-ink-mprosta-o-xristodoylidis-ton-ekhei-apo-konta-o-mauroghiannis-sto-54-disarestimenoi-me-ton-proedro",
-     "domain": "politis.com.cy",
-     "date": "20261219T083000Z",
-     "lang": "Greek"
-    },
-    {
-     "title": "新界西北區暨大灣區毛筆書法比賽頒獎",
-     "url": "https://www.hkcd.com/hkcdweb/content/2026/12/19/content_8791460.html",
-     "domain": "hkcd.com",
-     "date": "20261219T083000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "UHI celebrates earliest employees Jem Taylor and Tara Black for 30 years of service",
-     "url": "https://www.inverness-courier.co.uk/news/earliest-employees-celebrated-as-uhi-marks-long-service-mi-453004/",
-     "domain": "inverness-courier.co.uk",
+     "title": "China pulls  Dune  screenings in reported Dalai Lama furore - Americas",
+     "url": "http://www.thejakartapost.com/world/2026/12/19/china-pulls-dune-screenings-in-reported-dalai-lama-furore",
+     "domain": "thejakartapost.com",
      "date": "20261219T083000Z",
      "lang": "English"
     },
     {
-     "title": "新疆 、 重庆 、 浙江等地因地制宜发展假日经济 雪假连秋假 ， 错峰游带动消费热",
-     "url": "https://www.163.com/news/article/LEH81EDP000189FH.html",
-     "domain": "163.com",
+     "title": "Sci - Fi museum latest additions diversify collection",
+     "url": "https://www.tribtoday.com/news/local-news/2026/12/sci-fi-museums-latest-additions-diversify-collection/",
+     "domain": "tribtoday.com",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "北市工安科技降災計畫邁入第4年 衛工處辦示範觀摩活動",
+     "url": "https://n.yam.com/Article/20261219925168",
+     "domain": "n.yam.com",
      "date": "20261219T083000Z",
      "lang": "Chinese"
     },
     {
-     "title": "开发商阶段性担保缴存的按揭保证金 ， 银行享有质权吗 ？ ",
-     "url": "https://www.163.com/dy/article/LEH9P96K0521BAA5.html",
-     "domain": "163.com",
+     "title": "La Nación / Alberto Franco Maciel : un emprendedor full time",
+     "url": "https://www.lanacion.com.py/la-nacion-del-finde/2026/12/19/alberto-franco-maciel-un-emprendedor-full-time/",
+     "domain": "lanacion.com.py",
      "date": "20261219T083000Z",
-     "lang": "Chinese"
+     "lang": "Spanish"
     },
     {
      "title": "2026年中国已累计清理废止地方标准2 . 2万项",
@@ -999,25 +936,18 @@
      "lang": "Chinese"
     },
     {
-     "title": "První zprávy - Domácí - Co se skrývá za protesty na Letné ? Martínek rozebírá miliardové zájmy",
-     "url": "https://www.prvnizpravy.cz/zpravy/politika/co-se-skryva-za-protesty-na-letne-martinek-rozebira-miliardove-zajmy/",
-     "domain": "prvnizpravy.cz",
+     "title": " 【 全球南方Z世代看北京 】 希望以后越来越好 ！ 外国博主对北京科技发展很期待|地标|赛博",
+     "url": "https://www.163.com/news/article/LEH8FE3K000189FH.html",
+     "domain": "163.com",
      "date": "20261219T083000Z",
-     "lang": "Czech"
+     "lang": "Chinese"
     },
     {
-     "title": "Pardubické novinky - Domácí - Co se skrývá za protesty na Letné ? Martínek rozebírá miliardové zájmy",
-     "url": "https://www.pardubickenovinky.cz/zpravy/politika/co-se-skryva-za-protesty-na-letne-martinek-rozebira-miliardove-zajmy/",
-     "domain": "pardubickenovinky.cz",
+     "title": "Xbox  XP  is partnering with Skydance for Warcraft , Halo cinematic adaptations  Our goal with every adaptation and expansion is to help our franchises reach more people , create deeper connections with players . ",
+     "url": "https://www.windowscentral.com/gaming/xbox/xboxs-xp-is-partnering-with-skydance-for-warcraft-halo-cinematic-adaptations-our-goal-with-every-adaptation-and-expansion-is-to-help-our-franchises-reach-more-people-create-deeper-connections-with-players",
+     "domain": "windowscentral.com",
      "date": "20261219T083000Z",
-     "lang": "Czech"
-    },
-    {
-     "title": "Vlasnici pasa i mačaka , ovu hranu sa prazničnog stola nikako ne dajte ljubimcima",
-     "url": "https://www.blic.rs/slobodno-vreme/vlasnici-pasa-i-macaka-ovu-hranu-sa-praznicnog-stola-nikako-ne-dajte-ljubimcima/7tdrx6b",
-     "domain": "blic.rs",
-     "date": "20261219T083000Z",
-     "lang": "Croatian"
+     "lang": "English"
     },
     {
      "title": "Pourquoi le chocolat nest pas forcément mauvais pour la santé , par le Pr Antoine Flahault",
@@ -1034,18 +964,11 @@
      "lang": "German"
     },
     {
-     "title": "From Coleridge Mount Abora To Ethiopia Wobera : A Historical Name Rediscovered",
-     "url": "https://www.thereporterethiopia.com/54115/",
-     "domain": "thereporterethiopia.com",
+     "title": "深圳蛇口花園城舉辦多彩活動豐盈鄰里歲末生活",
+     "url": "https://www.hkcd.com/hkcdweb/content/2026/12/19/content_8791443.html",
+     "domain": "hkcd.com",
      "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Accident rutier la Bălcaciu : Un șofer din Jidvei , ,, mort de beat , a lovit mașina condusă de o șoferiță din Blaj , și a plecat de la locul faptei . Polițiștii i - au făcut dosar penal",
-     "url": "https://ziarulunirea.ro/accident-rutier-la-balcaciu-un-sofer-din-jidvei-mort-de-beat-a-lovit-masina-condusa-de-o-soferita-din-blaj-si-a-plecat-de-la-locul-faptei-politistii-i-au-facut-dosar-penal-1025103/",
-     "domain": "ziarulunirea.ro",
-     "date": "20261219T083000Z",
-     "lang": "Romanian"
+     "lang": "Chinese"
     },
     {
      "title": "  梁文锋投的项目 ， 一个都看不懂  |融资|王兴|具身",
@@ -1055,32 +978,109 @@
      "lang": "Chinese"
     },
     {
-     "title": "US widens vetting for citizenship ; seeks phone records of relatives",
-     "url": "https://www.orissapost.com/us-widens-vetting-for-citizenship-seeks-phone-records-of-relatives/",
-     "domain": "orissapost.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "India Tops Global AI Adoption in 2026 , be10X Leads the Charge with 5 Million Professionals Certified",
-     "url": "http://www.vietnamtribune.com/news/279512790/india-tops-global-ai-adoption-in-2026-be10x-leads-the-charge-with-5-million-professionals-certified",
-     "domain": "vietnamtribune.com",
-     "date": "20261219T083000Z",
-     "lang": "English"
-    },
-    {
-     "title": "地平线征程7P发布 ： 能跑6000亿参数大模型",
-     "url": "https://www.163.com/dy/article/LEH8STRC0511838M.html",
-     "domain": "163.com",
+     "title": "2026台北馬拉松12月20日開跑 國際跑者5 , 309人創歷屆新高",
+     "url": "https://n.yam.com/Article/20261219379604",
+     "domain": "n.yam.com",
      "date": "20261219T083000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Campanazo de CPI a régimen chavista | El Nuevo Siglo",
-     "url": "https://www.elnuevosiglo.com.co/editorial/campanazo-de-cpi-regimen-chavista",
-     "domain": "elnuevosiglo.com.co",
+     "title": "Un estudio de la FECYT confirma que los bulos de nutrición y bienestar ya lideran la desinformación en España , con un 40 % de exposición",
+     "url": "https://www.diariovasco.com/egia-guztia/detector/estudio-fecyt-confirma-bulos-nutricion-bienestar-lideran-desinformacion-20261219174446-nt.html",
+     "domain": "diariovasco.com",
      "date": "20261219T083000Z",
      "lang": "Spanish"
+    },
+    {
+     "title": "Ancient Humans Bred with Completely Unknown Species",
+     "url": "https://www.ancient-origins.net/comment/48742",
+     "domain": "ancient-origins.net",
+     "date": "20261219T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "为促进共同发展聚合力 为完善全球治理谋动力 国际社会高度评价习近平主席出席二十国集团领导人第二十一次峰会 - 泉州网",
+     "url": "https://www.qzwb.com/gb/content/2026-12/19/content_9267980.htm",
+     "domain": "qzwb.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Del tamaño de un caballo y con brazos diminutos : el dinosaurio que aporta nuevas pistas sobre el origen de las aves",
+     "url": "https://www.eldiario.es/spin/tamano-caballo-brazos-diminutos-dinosaurio-aporta-nuevas-pistas-origen-aves-pm_1_13740800.html",
+     "domain": "eldiario.es",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Plastik kemiğe dayandı",
+     "url": "https://www.sabah.com.tr/saglik/2026/12/19/plastik-kemige-dayandi",
+     "domain": "sabah.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "贵州茅台 ： 把市场稳定作为2027年工作的重中之重 保持渠道低库存 、 动销顺畅的良性态势 _ 东方财富网",
+     "url": "https://finance.eastmoney.com/a/202612193959752180.html",
+     "domain": "finance.eastmoney.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Bakan Kacırdan Suudi Arabistan mesajı ! 250 milyon dolarlık finansman anlaşması",
+     "url": "https://www.milliyet.com.tr/ekonomi/bakan-kacir-suudi-arabistandaki-temaslarini-degerlendirdi-7724866",
+     "domain": "milliyet.com.tr",
+     "date": "20261219T083000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Je to rešitelj človeštva ali pa ga bo pomagal ugonobiti ? ",
+     "url": "https://reporter.si/clanek/svet/dario-amodei-umetna-inteligenca-anthropic-2026-1948935",
+     "domain": "reporter.si",
+     "date": "20261219T083000Z",
+     "lang": "Slovenian"
+    },
+    {
+     "title": "MINDEF perkukuh pertahanan siber negara",
+     "url": "https://www.utusan.com.my/nasional/2026/12/mindef-perkukuh-pertahanan-siber-negara/",
+     "domain": "utusan.com.my",
+     "date": "20261219T083000Z",
+     "lang": "Malay"
+    },
+    {
+     "title": "宁德时代起诉美五角大楼 要求撤销涉军企业认定 _ 东方财富网",
+     "url": "https://finance.eastmoney.com/a/202612193959743960.html",
+     "domain": "finance.eastmoney.com",
+     "date": "20261219T083000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Reemplazar carne roja por pollo : ¿ realmente es mejor para el corazón ? ",
+     "url": "https://www.infobae.com/salud/ciencia/2026/12/19/reemplazar-carne-roja-por-pollo-realmente-es-mejor-para-el-corazon/",
+     "domain": "infobae.com",
+     "date": "20261219T083000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Chine . Dune  : Troisième partie  : pourquoi lavant - première officielle et plusieurs séances ont - elles été annulées ? ",
+     "url": "https://www.republicain-lorrain.fr/culture-loisirs/2026/12/19/dune-troisieme-partie-pourquoi-l-avant-premiere-officielle-et-plusieurs-seances-ont-elles-ete-annulees",
+     "domain": "republicain-lorrain.fr",
+     "date": "20261219T083000Z",
+     "lang": "French"
+    },
+    {
+     "title": "يعيش 18 دقيقة دون أكسجين .. حيوان غريب يتنفس عبر جلده ولا يشرب الماء",
+     "url": "https://www.albayan.ae/culture-art/miscellaneous/1572985",
+     "domain": "albayan.ae",
+     "date": "20261219T083000Z",
+     "lang": "Arabic"
+    },
+    {
+     "title": "Hà Nội : Cột điện nghiêng , trơ lõi sắt , phường ý kiến nhiều lần vẫn y nguyên",
+     "url": "https://dantri.com.vn/ban-doc/ha-noi-cot-dien-nghieng-tro-loi-sat-phuong-y-kien-nhieu-lan-van-y-nguyen-20261218210136030.htm",
+     "domain": "dantri.com.vn",
+     "date": "20261219T083000Z",
+     "lang": "Vietnamese"
     }
    ],
    "count": 30
