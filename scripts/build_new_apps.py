@@ -227,17 +227,17 @@ def build(p):
             f'<div class="wrap app-page">\n{p["main"]}\n{p["art"]}\n{faq_html(p["faq"])}\n</div>\n</main>')
     s = re.sub(r"<main>.*</main>", lambda m: main, s, count=1, flags=re.S)
     js = p["js"] if isinstance(p["js"], list) else [p["js"]]
-    s = s.replace("</body>", "".join(f'<script src="/apps/{j}?v=1" defer></script>\n' for j in js) + "</body>", 1)
+    s = s.replace("</body>", "".join((f'<script src="{j}" defer></script>\n' if j.startswith("/") else f'<script src="/apps/{j}?v=2" defer></script>\n') for j in js) + "</body>", 1)
     out = os.path.join(ROOT, p["slug"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(s)
     return p["slug"]
 
-try:
-    from build_daily_apps import PAGES as _P2
-    PAGES += _P2
-except ImportError:
-    pass
+for _m in ("build_daily_apps", "build_pro_apps"):
+    try:
+        PAGES += __import__(_m).PAGES
+    except ImportError:
+        pass
 
 if __name__ == "__main__":
     for p in PAGES:

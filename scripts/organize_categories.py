@@ -1,0 +1,96 @@
+#!/usr/bin/env python3
+"""Kategori sayfalarını amaç odaklı alt gruplara düzenler; yeni araç kartlarını ekler ve Yeni/Canlı etiketleri koyar.
+Mevcut kartların HTML'i olduğu gibi korunur; hiçbir kart silinmez (her çalıştırmada doğrulanır). Tekrar çalıştırılabilir."""
+import os, re, sys
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, "scripts")
+from build_pro_apps import PAGES as PRO
+CATKEY = {"/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
+          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life"}
+NEWSET = {"/" + p["slug"] + "/" for p in PRO}
+LIVE = {"/altin-fiyatlari/", "/doviz-kuru/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/gold-prices/", "/en/exchange-rates/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
+# sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
+G = {
+ "dosya-ve-pdf-araclari": [("PDF düzenleme ve dönüştürme", ["/pdf-birlestirme/", "/pdf-bolme/", "/pdf-dondurme/", "/pdf-sikistirma/", "/pdf-jpg-cevirme/", "/jpg-pdf-cevirme/", "/pdf-word-cevirme/", "/word-pdf-cevirme/"]),
+                           ("Tarama ve yazı tanıma", ["/belge-tarayici/", "/resimden-yaziya-ocr/"]),
+                           ("Fotoğraf ve görsel", ["/gorsel-sikistirma/", "/fotograf-duzenleme/", "/arka-plan-temizleme/"]), ("Ses", ["/ses-kesme/"])],
+ "en/pdf-and-file-tools": [("Edit and convert PDFs", ["/en/merge-pdf/", "/en/split-pdf/", "/en/rotate-pdf/", "/en/compress-pdf/", "/en/pdf-to-jpg/", "/en/jpg-to-pdf/", "/en/pdf-to-word/", "/en/word-to-pdf/"]),
+                           ("Scanning and text recognition", ["/en/document-scanner/", "/en/image-to-text-ocr/"]),
+                           ("Photos and images", ["/en/image-compressor/", "/en/photo-editor/", "/en/background-remover/"]), ("Audio", ["/en/audio-trimmer/"])],
+ "teknoloji-ve-metin-araclari": [("Metin ve belge", ["/cv-hazirlama/", "/kelime-sayaci/", "/buyuk-kucuk-harf-cevirme/"]), ("Kod, renk ve tasarım", ["/qr-kod-olusturucu/", "/barkod-olusturucu/", "/renk-kontrast-kontrolu/", "/renk-paleti-olusturucu/", "/sifre-olusturucu/"]),
+                                 ("Bağlantı ve cihaz testleri", ["/internet-hiz-testi/", "/ip-adresim/", "/kamera-mikrofon-testi/"])],
+ "en/tech-and-text-tools": [("Text and documents", ["/en/resume-builder/", "/en/word-counter/", "/en/case-converter/"]), ("Codes, colour and design", ["/en/qr-code-generator/", "/en/barcode-generator/", "/en/color-contrast-checker/", "/en/password-generator/"]),
+                            ("Connection and device tests", ["/en/internet-speed-test/", "/en/what-is-my-ip/", "/en/camera-mic-test/"])],
+ "finans-ve-para": [("İşletme ve alışveriş", ["/kar-maliyet-analizi/", "/teklif-olusturucu/", "/birim-fiyat-karsilastirma/", "/sepet-karsilastirma/", "/hesap-bolustur/"])],
+ "en/finance-and-money": [("Business and shopping", ["/en/profit-margin-calculator/", "/en/quote-maker/", "/en/unit-price-comparison/", "/en/basket-comparison/"])],
+ "gunluk-yasam-kategori": [("Mutfak ve stil", ["/tarif-olcekleme/"]), ("Etkinlik, hediye ve el işi", ["/kura-cekilis/", "/etiket-tasarimci/"])],
+ "en/daily-life": [("Planning", ["/en/countdown/"]), ("Kitchen and style", ["/en/meal-planner/", "/en/recipe-scaler/", "/en/outfit-color-matcher/"]), ("Events and crafts", ["/en/random-draw/", "/en/label-maker/"]), ("Weather", ["/en/weather/"])],
+}
+NEWW = {"tr": "Yeni", "en": "New"}; LIVEW = {"tr": "Canlı", "en": "Live"}
+def card(p, ck):
+    d = p["desc"] if len(p["desc"]) <= 120 else p["desc"][:118].rsplit(" ", 1)[0] + "…"
+    return f'<a class="tool-card" href="/{p["slug"]}/"><div class="tc-ic {ck}">{p["icon"]}</div><b>{p["h1"]}</b><p>{d}</p></a>'
+total_before = total_after = 0
+for page, groups in G.items():
+    f = page + "/index.html"; s = open(f, encoding="utf-8").read(); lang = "en" if page.startswith("en/") else "tr"
+    ck = re.search(r'<div class="subcat-block ([a-z]+)"', s).group(1)
+    blocks = list(re.finditer(r'<div class="subcat-block [a-z]+" id="sub-\d+"><h2>(.*?)</h2><div class="tool-grid">(.*?)</div></div>', s, re.S))
+    cards = {}; order = []
+    for b in blocks:
+        for c in re.findall(r'<a class="tool-card" href="[^"]+">.*?</a>', b.group(2), re.S):
+            h = re.search(r'href="([^"]+)"', c).group(1); cards[h] = c; order.append((b.group(1), h))
+    before = len(cards); total_before += before
+    for p in PRO:
+        if p["lang"] == lang and CATKEY.get(p["cat"][1]) and p["cat"][1].strip("/") == page and ("/" + p["slug"] + "/") not in cards:
+            cards["/" + p["slug"] + "/"] = card(p, ck)
+    # grupları kur: tanımlı gruplar + tanımsız kalan mevcut kartlar kendi eski grubunda
+    placed = set(); out = []
+    existing_titles = [b.group(1) for b in blocks]
+    def grp(title, hs):
+        items = [cards[h] for h in hs if h in cards and h not in placed]; placed.update(h for h in hs if h in cards); return (title, items)
+    newgroups = [grp(t, hs) for t, hs in groups]
+    keep = []
+    for t in existing_titles:
+        if t in ("Tüm Araçlar", "All Tools"): continue
+        keep.append((t, [cards[h] for (bt, h) in order if bt == t and h not in placed]))
+        placed.update(h for (bt, h) in order if bt == t)
+    rest = [cards[h] for h in cards if h not in placed]
+    # sıra: finans/yaşam gibi zaten gruplu sayfalarda eski gruplar önce, yeni gruplar sonra; diğerlerinde tanımlı gruplar
+    if keep:
+        merged = []
+        for t, items in keep:
+            extra = [g for g in newgroups if g[0] == t]
+            merged.append((t, items + (extra[0][1] if extra else [])))
+        merged += [g for g in newgroups if g[0] not in dict(keep)]
+        allg = merged
+    else:
+        allg = newgroups
+    if rest:
+        allg.append(("Diğer araçlar" if lang == "tr" else "More tools", rest))
+    allg = [(t, it) for t, it in allg if it]
+    def badge(c):
+        h = re.search(r'href="([^"]+)"', c).group(1); c = re.sub(r'<span class="tc-badge[^"]*">[^<]*</span>', "", c)
+        if h in NEWSET: c = c.replace("</b>", f' <span class="tc-badge new">{NEWW[lang]}</span></b>', 1)
+        elif h in LIVE: c = c.replace("</b>", f' <span class="tc-badge live">{LIVEW[lang]}</span></b>', 1)
+        return c
+    html = "".join(f'<div class="subcat-block {ck}" id="sub-{i}"><h2>{t}</h2><div class="tool-grid">' + "".join(badge(c) for c in it) + "</div></div>" for i, (t, it) in enumerate(allg))
+    start, end = blocks[0].start(), blocks[-1].end()
+    s = s[:start] + html + s[end:]
+    tabs = "".join(f'<button class="subcat-tab{" active" if i == 0 else ""}" data-target="sub-{i}">{t}</button>' for i, (t, _) in enumerate(allg))
+    s = re.sub(r'<div class="subcat-tabs">.*?</div>', '<div class="subcat-tabs">' + tabs + "</div>", s, count=1, flags=re.S)
+    n = sum(len(it) for _, it in allg); total_after += n
+    assert n == len(cards), (page, n, len(cards))
+    # kategori açıklamasındaki araç sayısı
+    s = re.sub(r"(Bu kategoride )\d+( ücretsiz araç var\.)", lambda m: m.group(1) + str(n) + m.group(2), s)
+    s = re.sub(r"(\b)\d+( free tools? in this category\.)", lambda m: m.group(1) + str(n) + " free tools in this category.", s)
+    open(f, "w", encoding="utf-8").write(s)
+    print(f"{page}: {before} -> {n} kart, gruplar: {[t for t, _ in allg]}")
+# canlı etiketi diğer kategori sayfalarındaki kartlara da
+for page in ["afet-ve-deprem", "dunya-gundemi-kategori", "uzay-ve-bilim", "cevre-ve-hava-kalitesi", "en/disaster-and-earthquake", "en/world-news-category", "en/space-and-science"]:
+    f = page + "/index.html"
+    if not os.path.exists(f): continue
+    s = open(f, encoding="utf-8").read(); lang = "en" if page.startswith("en/") else "tr"
+    def lb(m):
+        c = m.group(0); h = re.search(r'href="([^"]+)"', c).group(1)
+        if h in LIVE and "tc-badge" not in c: c = c.replace("</b>", f' <span class="tc-badge live">{LIVEW[lang]}</span></b>', 1)
+        return c
+    open(f, "w", encoding="utf-8").write(re.sub(r'<a class="tool-card" href="[^"]+">.*?</a>', lb, s, flags=re.S))

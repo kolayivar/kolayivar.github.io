@@ -21,3 +21,9 @@ The site's original HTML, CSS, JavaScript, branding and written copy have no rep
 - Source: The Archivo Project Authors (Omnibus-Type), via the `@fontsource-variable/archivo` package (`/fonts/archivo-latin.woff2`, `/fonts/archivo-latin-ext.woff2`)
 - Licence: SIL Open Font License 1.1 — full text in `/fonts/ARCHIVO-OFL.txt`
 - Self-hosted; no request is sent to a third-party font server.
+
+## qrcode-generator 1.4.4
+Copyright (c) 2009 Kazuhiko Arase. MIT License. Used by the QR Code Studio (`/lib/qrcode.js`).
+
+## tesseract.js 5.1.1 (loaded on demand from cdn.jsdelivr.net)
+Copyright (c) 2016 Naptha / tesseract.js contributors. Apache License 2.0. Used by the OCR tool; language data from the tessdata project (Apache License 2.0).

@@ -42,5 +42,23 @@
     el.textContent = msg; el.classList.add("kv-flash");
     setTimeout(function () { el.classList.remove("kv-flash"); }, 1600);
   }
-  window.KV = { EN: EN, load: load, save: save, esc: esc, download: download, backup: backup, restore: restore, today: today, addDays: addDays, toast: toast };
+  function fmtBytes(n) { var u = ["B", "KB", "MB", "GB"], i = 0; while (n >= 1024 && i < 3) { n /= 1024; i++; } return (i ? n.toFixed(1) : n) + " " + u[i]; }
+  function loadImage(file) {
+    return new Promise(function (res, rej) {
+      var u = URL.createObjectURL(file), im = new Image();
+      im.onload = function () { res(im); }; im.onerror = function () { URL.revokeObjectURL(u); rej(new Error("img")); }; im.src = u;
+    });
+  }
+  function toBlob(canvas, type, q) { return new Promise(function (r) { canvas.toBlob(r, type, q); }); }
+  function saveBlob(blob, name) {
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+  }
+  function copy(text, el, ok) {
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast(el, ok || (EN ? "Copied" : "Kopyalandı")); }, function () {});
+  }
+  function num(v) { v = String(v == null ? "" : v).trim().replace(/\s/g, ""); if (/,\d{1,}$/.test(v) && v.indexOf(".") > -1 && v.indexOf(".") < v.lastIndexOf(",")) v = v.replace(/\./g, ""); return parseFloat(v.replace(",", ".")); }
+  function money(n, cur) { return isFinite(n) ? n.toLocaleString(EN ? "en-GB" : "tr-TR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + (cur ? " " + cur : "") : "–"; }
+  function pct(n, d) { var v = (d == null ? n : n.toFixed(d)); v = EN ? v + "%" : "%" + String(v).replace(".", ","); return v; }
+  window.KV = { EN: EN, load: load, save: save, esc: esc, download: download, backup: backup, restore: restore, today: today, addDays: addDays, toast: toast, fmtBytes: fmtBytes, loadImage: loadImage, toBlob: toBlob, saveBlob: saveBlob, copy: copy, num: num, money: money, pct: pct };
 })();
