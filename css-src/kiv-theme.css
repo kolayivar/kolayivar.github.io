@@ -796,3 +796,19 @@ main:has(.crumb) article h2,main:has(.crumb) .faq h2{border-left:4px solid var(-
 #qt-today{min-height:144px}#qt-chart{min-height:190px}
 #fc-stats{min-height:178px}#fc-list{min-height:6rem}
 #cd-list{min-height:4rem}
+
+/* ===== v3.9 — kategori sayfaları: ferah kart ızgarası ===== */
+.subcat-block{margin:0 0 2.6rem!important;scroll-margin-top:90px}
+.subcat-block>h2{display:flex;align-items:baseline;gap:.6rem;margin:0 0 1rem!important;padding:0 0 .6rem!important;border-bottom:2px solid var(--cat)!important}
+.subcat-block>.tool-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))!important;gap:14px!important;border:0!important;margin:0!important;padding:0!important}
+.subcat-block .tool-card{display:grid!important;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px;row-gap:4px;align-content:start;
+  background:#fff!important;border:1px solid var(--rule,#D9DDD6)!important;border-radius:10px!important;padding:18px!important;margin:0!important;
+  box-shadow:0 1px 0 rgba(27,36,48,.04)!important;color:var(--ink,#1B2430)!important;text-decoration:none!important;
+  transition:border-color .15s,box-shadow .15s,transform .15s}
+.subcat-block .tool-card:hover,.subcat-block .tool-card:focus-visible{border-color:var(--cat)!important;box-shadow:0 10px 24px -16px rgba(27,36,48,.45)!important;transform:translateY(-2px)}
+.subcat-block .tool-card .tc-ic{grid-row:1/3;width:48px!important;height:48px!important;border-radius:10px!important;display:grid!important;place-items:center;font-size:1.4rem!important;margin:0!important}
+.subcat-block .tool-card b{font-size:1.04rem;line-height:1.3;margin:0!important;align-self:center}
+.subcat-block .tool-card p{margin:0!important;font-size:.9rem;line-height:1.5;color:var(--lead,#5B6573)!important;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.subcat-tabs{gap:.25rem;margin-bottom:1.6rem!important}
+@media (prefers-reduced-motion:reduce){.subcat-block .tool-card{transition:none}.subcat-block .tool-card:hover{transform:none}}
+@media (max-width:640px){.subcat-block .tool-card{padding:14px!important;grid-template-columns:42px minmax(0,1fr)}.subcat-block .tool-card .tc-ic{width:42px!important;height:42px!important}.subcat-block{margin-bottom:2rem!important}}
