@@ -4,7 +4,7 @@ Mevcut kartların HTML'i olduğu gibi korunur; hiçbir kart silinmez (her çalı
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, "scripts")
 from build_pro_apps import PAGES as PRO
-CATKEY = {"/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
+CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
           "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life"}
 NEWSET = {"/" + p["slug"] + "/" for p in PRO}
 LIVE = {"/altin-fiyatlari/", "/doviz-kuru/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/gold-prices/", "/en/exchange-rates/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
@@ -22,6 +22,7 @@ G = {
                             ("Connection and device tests", ["/en/internet-speed-test/", "/en/what-is-my-ip/", "/en/camera-mic-test/"])],
  "finans-ve-para": [("İşletme ve alışveriş", ["/kar-maliyet-analizi/", "/teklif-olusturucu/", "/birim-fiyat-karsilastirma/", "/sepet-karsilastirma/", "/hesap-bolustur/"])],
  "en/finance-and-money": [("Business and shopping", ["/en/profit-margin-calculator/", "/en/quote-maker/", "/en/unit-price-comparison/", "/en/basket-comparison/"])],
+ "en/education-and-exams": [("Grade calculators", ["/en/gpa-calculator/", "/en/final-grade-calculator/"]), ("Study tools", ["/en/study-planner/", "/en/flashcards/", "/en/practice-question-tracker/", "/en/class-timetable/"])],
  "gunluk-yasam-kategori": [("Mutfak ve stil", ["/tarif-olcekleme/"]), ("Etkinlik, hediye ve el işi", ["/kura-cekilis/", "/etiket-tasarimci/"])],
  "en/daily-life": [("Planning", ["/en/countdown/"]), ("Kitchen and style", ["/en/meal-planner/", "/en/recipe-scaler/", "/en/outfit-color-matcher/"]), ("Events and crafts", ["/en/random-draw/", "/en/label-maker/"]), ("Weather", ["/en/weather/"])],
 }

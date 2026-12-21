@@ -53,28 +53,43 @@ for f, l in [("index.html", "tr"), ("en/index.html", "en")]:
                      for h, ic, t in re.findall(r'<a class="tool-card" href="([^"]+)"><div class="tc-ic [a-z]+">([^<]*)</div><b>(.*?)</b>', body, re.S)]
             groups.append((strip(gt), gi, items))
         return name, lede, groups
-    NEWW, LIVEW, MORE = ("Yeni", "Canlı", "+{} araç") if l == "tr" else ("New", "Live", "+{} more")
-    def toolli(h, ic, t, nw, lv):
-        tag = f' <em class="cb-tag new">{NEWW}</em>' if nw else (f' <em class="cb-tag live">{LIVEW}</em>' if lv else "")
-        return f'<li><a href="{h}"><span class="cb-ic" aria-hidden="true">{ic}</span><span class="cb-t">{html.escape(t)}{tag}</span></a></li>'
-    bands = []; live = []
+    NEWW, LIVEW = ("Yeni", "Canlı") if l == "tr" else ("New", "Live")
+    TX = dict(tr=dict(h="Tüm araçlar, kategorilere göre", p="Her kategori kendi renginde. Alt gruplar ve araçlar burada; kategoriye girmeden doğrudan açabilirsin.",
+                      all="Tüm {} aracı gör", fold="Tüm alt gruplar ve araçlar ({})", jump="Kategoriye git", livename="Canlı veri merkezleri",
+                      livedesc="Deprem, dünya gündemi ve uzay havası; veriler kaynağından düzenli güncellenir."),
+              en=dict(h="Every tool, by category", p="Each category has its own colour. Groups and tools are listed right here, so you can open any tool directly.",
+                      all="See all {} tools", fold="All groups and tools ({})", jump="Jump to a category", livename="Live data hubs",
+                      livedesc="Earthquakes, world news and space weather, refreshed from their sources."))[l]
+    def tag(nw, lv):
+        return f' <span class="cx-new">{NEWW}</span>' if nw else (f' <span class="cx-live">{LIVEW}</span>' if lv else "")
+    def li(h, ic, t, nw, lv):
+        return f'<li><a href="{h}">{html.escape(t)}{tag(nw, lv)}</a></li>'
+    rows = []; jump = []; live = []
     for key, icon, url in CATS[l]:
         name, lede, groups = bandinfo(url)
         total = sum(len(g[2]) for g in groups)
         if key in ("eq", "news", "space"):
             live.append((key, icon, url, name, lede, [it for g in groups for it in g[2]])); continue
-        cols = "".join(f'<div class="cb-group"><h4><a href="{url}#sub-{gi}">{html.escape(gt if gt not in ("Tüm Araçlar", "All Tools") else name)}</a></h4><ul>'
-                       + "".join(toolli(*it) for it in items) + "</ul>"
-                       + (f'<a class="cb-more" href="{url}#sub-{gi}">{MORE.format(len(items) - 4)}</a>' if len(items) > 4 else "") + "</div>" for gt, gi, items in groups)
-        bands.append(f'<section class="cat-band2 hc-{key}" data-ic="{icon}" aria-labelledby="cb-{key}"><header class="cb-head"><span class="cb-icon" aria-hidden="true">{icon}</span><div><h3 id="cb-{key}"><a href="{url}">{html.escape(name)}</a></h3><p>{html.escape(lede)}</p></div>'
-                     f'<a class="cb-all" href="{url}">{T["all"]} <span>({total})</span></a></header><details class="cb-fold" open><summary>{T["show"].format(len(groups), total)}</summary><div class="cb-groups" style="--n:{len(groups)}">{cols}</div></details></section>')
-    LT = ("Canlı veri merkezleri", "Deprem, dünya gündemi ve uzay havası; veriler kaynağından düzenli güncellenir.") if l == "tr" else ("Live data hubs", "Earthquakes, world news and space weather, refreshed from their sources.")
-    lcols = "".join(f'<div class="cb-live hc-{k}"><h4><span aria-hidden="true">{ic}</span> <a href="{u}">{html.escape(n)}</a></h4><p>{html.escape(ld)}</p><ul>' + "".join(toolli(*it) for it in items) + "</ul></div>" for k, ic, u, n, ld, items in live)
-    bands.append(f'<section class="cat-band2 cb-livewrap" aria-labelledby="cb-live"><header class="cb-head"><span class="cb-icon" aria-hidden="true">📡</span><div><h3 id="cb-live">{LT[0]}</h3><p>{LT[1]}</p></div></header><div class="cb-groups cb-livegrid">{lcols}</div></section>')
-    tiles = bands
-    catsec = (f'<div class="home-section home-categories"><section class="sec-head"><div><h2>{T["cat"]}</h2><p>{T["catp"]}</p></div></section>'
-              f'<div class="cat-bands2">{"".join(bands)}</div>'
-              '<script>(function(){if(!matchMedia("(max-width:640px)").matches)return;var d=document.querySelectorAll(".cb-fold");for(var i=1;i<d.length;i++)d[i].open=false;})();</script></div>\n')
+        jump.append(f'<a class="hc-{key}" href="#kat-{key}"><i aria-hidden="true"></i>{html.escape(name)}</a>')
+        picks = [g[2][0] for g in groups if g[2]][:3]
+        if len(picks) < 3:
+            for g in groups:
+                for it in g[2]:
+                    if it not in picks and len(picks) < 3: picks.append(it)
+        pk = "".join(f'<li><a href="{h}"><span class="cx-pic" aria-hidden="true">{ic}</span><span>{html.escape(t)}{tag(nw, lv)}</span></a></li>' for h, ic, t, nw, lv in picks)
+        gr = "".join(f'<div class="cx-group"><h4><a href="{url}#sub-{gi}">{html.escape(gt if gt not in ("Tüm Araçlar", "All Tools") else name)}</a></h4><ul>' + "".join(li(*it) for it in items) + "</ul></div>" for gt, gi, items in groups)
+        rows.append(f'<section class="cx-row hc-{key}" id="kat-{key}" aria-labelledby="cx-{key}"><div class="cx-id" data-ic="{icon}"><span class="cx-ic" aria-hidden="true">{icon}</span>'
+                    f'<h3 id="cx-{key}"><a href="{url}">{html.escape(name)}</a></h3><p>{html.escape(lede)}</p><a class="cx-all" href="{url}">{TX["all"].format(total)}<span aria-hidden="true"> →</span></a></div>'
+                    f'<div class="cx-body"><ul class="cx-picks">{pk}</ul><details class="cx-fold" open><summary>{TX["fold"].format(total)}</summary><div class="cx-groups">{gr}</div></details></div></section>')
+    lg = "".join(f'<div class="cx-group cx-hub hc-{k}"><h4><a href="{u}">{html.escape(n)}</a></h4><p>{html.escape(ld)}</p><ul>' + "".join(li(*it) for it in items) + "</ul></div>" for k, ic, u, n, ld, items in live)
+    jump.append(f'<a class="hc-eq" href="#kat-live"><i aria-hidden="true"></i>{TX["livename"]}</a>')
+    rows.append(f'<section class="cx-row cx-liverow" id="kat-live" aria-labelledby="cx-live"><div class="cx-id" data-ic="📡"><span class="cx-ic" aria-hidden="true">📡</span><h3 id="cx-live">{TX["livename"]}</h3><p>{TX["livedesc"]}</p></div>'
+                f'<div class="cx-body"><div class="cx-groups cx-hubs">{lg}</div></div></section>')
+    tiles = rows
+    catsec = (f'<div class="home-section home-categories"><div class="cx-intro"><h2>{TX["h"]}</h2><p>{TX["p"]}</p>'
+              f'<nav class="cx-jump" aria-label="{TX["jump"]}">{"".join(jump)}</nav></div>'
+              f'<div class="cx-wrap">{"".join(rows)}</div>'
+              '<script>(function(){if(!matchMedia("(max-width:700px)").matches)return;var d=document.querySelectorAll(".cx-fold");for(var i=0;i<d.length;i++)d[i].open=false;})();</script></div>\n')
     m = re.search(r'<div class="home-section home-categories">.*?(?=<div class="daily-wrap">|<div class="home-section|</main>|<footer)', s, re.S)
     s = s[:m.start()] + catsec + s[m.end():]
     # 3) Sıra: Keşfet canlı verilerden önce kalsın (zaten öyle)
