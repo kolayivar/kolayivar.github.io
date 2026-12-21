@@ -883,3 +883,71 @@ meter{width:100%;height:18px}
 .tc-badge.live{background:#B3232A;color:#fff}.tc-badge.live::before{content:"";display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:#fff;margin-right:.3rem;vertical-align:1px}
 #qr-out{min-height:296px}#pm-out{min-height:430px}#up-out{min-height:7rem}#bk-out{min-height:6rem}#cc-out{min-height:150px}#rs-out{min-height:12rem}#qt2-doc{min-height:420px}
 @media (max-width:860px){#qr-out{min-height:0;aspect-ratio:1}}
+
+/* ===== v5 — ana sayfa: Keşfet, canlı pano, kategori kartları; kategori sayfası: renkli bant + panel gruplar ===== */
+/* Keşfet: üç sütun liste */
+.ex-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ex-col{background:#fff;border:1px solid var(--rule,#D9DDD6);border-radius:14px;padding:18px 18px 10px}
+.ex-col h3{margin:0 0 10px;font-size:1.05rem;padding-bottom:10px;border-bottom:1px solid var(--rule,#D9DDD6)}
+.ex-col ul{list-style:none;margin:0;padding:0}
+.ex-item{display:flex;gap:12px;align-items:center;padding:9px 6px;margin:0 -6px;border-radius:10px;color:var(--ink,#1B2430)!important;text-decoration:none!important}
+.ex-item:hover,.ex-item:focus-visible{background:var(--cat-tint)}
+.ex-item .hc-ic{width:40px;height:40px;font-size:1.2rem;border-radius:10px;flex:none}
+.ex-item b{font-size:.98rem}.ex-item small{display:block;color:var(--lead,#5B6573);font-size:.84rem;line-height:1.35}
+@media (max-width:960px){.ex-grid{grid-template-columns:1fr}}
+/* Canlı veriler: pano ızgarası */
+.home-live .vitrine-grid,.home-live .live-grid{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))!important;gap:14px!important}
+.home-live .vitrine-grid{margin-bottom:14px}
+.home-live .today-data-card{background:#fff!important;border:1px solid var(--rule,#D9DDD6)!important;border-radius:14px!important;padding:16px 18px!important;display:flex!important;flex-direction:column;gap:6px;border-top:4px solid var(--card-c,#1B2430)!important;min-width:0}
+.home-live .today-data-card.gold{--card-c:#7A5A06}.home-live .today-data-card.fx{--card-c:#0B7250}.home-live .today-data-card.weather{--card-c:#0B7383}.home-live .today-data-card.games{--card-c:#A8246F}.home-live .today-data-card.eq{--card-c:#B3232A}.home-live .today-data-card.news{--card-c:#334155}.home-live .today-data-card.space{--card-c:#2B3490}
+.home-live .tdc-head{display:flex!important;align-items:center;gap:10px}.home-live .tdc-head b{font-size:1.05rem}
+.home-live .tdc-link{margin-top:auto;font-weight:700;font-size:.9rem;color:var(--card-c)!important}
+.home-live .crypto-indicator-box{background:#fff;border:1px solid var(--rule,#D9DDD6);border-radius:14px;padding:14px 18px;margin:0 0 14px}
+/* Kategori kartları (ana sayfa) */
+.cat-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.cat-tile{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:2px;height:100%;box-sizing:border-box;padding:18px;border-radius:16px;background:var(--cat-tint);color:var(--ink,#1B2430)!important;text-decoration:none!important;border:1px solid transparent;transition:border-color .15s,transform .15s,box-shadow .15s;overflow:hidden}
+.cat-tile::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--cat)}
+.cat-tile:hover,.cat-tile:focus-visible{border-color:var(--cat);transform:translateY(-2px);box-shadow:0 12px 26px -18px rgba(27,36,48,.5)}
+.ct-ic{grid-row:1/4;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.5rem;background:var(--cat);color:#fff}
+.ct-name{font-weight:800;font-size:1.08rem;line-height:1.25;color:var(--cat)}
+.ct-count{font-size:.85rem;font-weight:700;color:var(--ink,#1B2430)}
+.ct-groups{font-size:.84rem;color:var(--lead,#5B6573);line-height:1.4;margin-top:4px}
+@media (prefers-reduced-motion:reduce){.cat-tile,.hc-card{transition:none}.cat-tile:hover{transform:none}}
+.home-section{margin-top:56px!important}
+@media (max-width:640px){.home-section{margin-top:40px!important}.cat-tiles{grid-template-columns:1fr 1fr;gap:10px}.cat-tile{grid-template-columns:1fr;padding:14px;row-gap:4px}.ct-ic{grid-row:auto;width:42px;height:42px;font-size:1.25rem;margin-bottom:4px}.ct-groups{display:none}}
+/* Kategori sayfası: koyu renk bant + panel gruplar */
+.cat-hero{background:var(--cat)!important;box-shadow:0 0 0 100vmax var(--cat)!important;clip-path:inset(0 -100vmax)!important;color:#fff!important;padding-top:2rem!important;padding-bottom:2rem!important}
+.cat-hero h1,.cat-hero p,.cat-hero .lede{color:#fff!important}
+.cat-hero p{opacity:.92}
+.cat-hero .cat-ic,.cat-hero [class*="ic"]:not(h1){background:rgba(255,255,255,.16)!important;border:2px solid rgba(255,255,255,.55)!important;color:#fff}
+main:has(.cat-hero) .crumb a,main:has(.cat-hero) .crumb{color:var(--lead,#5B6573)!important}
+.subcat-tabs{position:sticky;top:0;z-index:5;background:#F6F7F4;padding-top:8px}
+.subcat-tab.active,.subcat-tab[aria-selected=true]{background:var(--cat)!important;color:#fff!important;border-radius:999px;border-bottom-color:transparent!important}
+.subcat-tab{border-radius:999px!important;padding:8px 14px!important;min-height:40px}
+.subcat-block{background:var(--cat-tint)!important;border-radius:18px!important;padding:22px!important;margin:0 0 22px!important}
+.subcat-block>h2{border-bottom:0!important;padding:0 0 4px!important;margin:0 0 14px!important;font-size:1.25rem!important}
+.subcat-block>h2::after{content:attr(data-n);margin-left:auto;font-size:.78rem;font-weight:700;color:var(--cat);background:#fff;border-radius:999px;padding:3px 10px}
+.subcat-block .tool-card{border-color:transparent!important;box-shadow:0 1px 2px rgba(27,36,48,.06)!important}
+.subcat-block .tool-card:hover,.subcat-block .tool-card:focus-visible{border-color:var(--cat)!important}
+.subcat-block .tool-card .tc-ic{background:var(--cat-tint)!important}
+.cat-guide{background:#fff;border:1px solid var(--rule,#D9DDD6);border-radius:18px;padding:22px}
+@media (max-width:640px){.subcat-block{padding:14px!important;border-radius:14px!important}.subcat-block>.tool-grid{grid-template-columns:1fr!important}}
+.home-categories{display:block!important}
+.home-live .live-grid>*,.home-live .vitrine-grid>*{grid-column:auto!important;grid-row:auto!important;width:auto!important;max-width:none!important}
+.subcat-tabs{background:#F6F7F4!important;border:0!important;border-bottom:1px solid var(--rule,#D9DDD6)!important;padding:10px 0!important;display:flex;flex-wrap:wrap;gap:6px!important;border-radius:0!important}
+.subcat-tab{background:#fff!important;color:var(--ink,#1B2430)!important;border:1px solid var(--rule,#D9DDD6)!important;font-weight:700}
+.subcat-tab:hover{border-color:var(--cat)!important}
+.subcat-tab.active,.subcat-tab[aria-selected=true]{background:var(--cat)!important;color:#fff!important;border-color:var(--cat)!important}
+.tool-card .tc-badge.new,.tc-badge.new{background:var(--mark,#FFE14D)!important;color:#1B2430!important}
+.tool-card .tc-badge.live,.tc-badge.live{background:#B3232A!important;color:#fff!important}
+.home-live #home-crypto-indicator{padding-left:18px!important}
+@media (max-width:640px){.subcat-tabs{flex-wrap:nowrap;overflow-x:auto}.subcat-tab{flex:none}}
+@media (max-width:640px){.ex-col li:nth-child(n+5){display:none}}
+.related-tools{margin:2.4rem 0 1rem;padding:22px;border-radius:18px;background:var(--cat-tint,#EEF0EC)}
+.related-tools h2{margin-top:0}
+.related-tools .grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))!important;gap:12px!important}
+.related-tools .card{background:#fff!important;border:1px solid transparent!important;border-radius:12px!important;display:flex!important;gap:12px;padding:14px!important;color:var(--ink,#1B2430)!important;text-decoration:none!important}
+.related-tools .card:hover,.related-tools .card:focus-visible{border-color:var(--cat,#1B2430)!important}
+.related-tools .card small{display:block;color:var(--lead,#5B6573);font-size:.85rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.related-tools .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--cat-tint,#EEF0EC);font-size:1.2rem}
+.related-all{margin:14px 0 0;font-weight:700}.related-all a{color:var(--cat,#1B2430)}
