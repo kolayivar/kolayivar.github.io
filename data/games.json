@@ -1,16 +1,26 @@
 {
-  "updated_utc": "2026-12-21T11:43:25Z",
+  "updated_utc": "2026-12-21T22:05:26Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
     {
-      "title": "Graveyard Keeper",
+      "title": "Train Sim World 7: Metrolink Holiday Train Pack",
       "store": "Epic Games Store",
       "salePrice": "0.00",
-      "normalPrice": "19.99",
+      "normalPrice": "5.99",
       "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/599140/cd8cb8097f236a6cfcaa2a08381f31775693fac1/capsule_231x87.jpg?t=1796125337",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=OLvl44w7DwFouwpDFiVL9Ge7K2Lsqak%2FMEGjpj7mU%2FQ%3D",
+      "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=5%2BMc7IHXNKt6mnRKhhenVWkbEAKOiY33%2FWuhd7HWyjw%3D",
+      "dealRating": "8.8"
+    },
+    {
+      "title": "- Demonic Mahjong",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "16.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3444020/206b262204aad30e225f430e89486c95192baff1/capsule_231x87.jpg?t=1793351047",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=SJ2h0kQOCwBwAyqk32j9AIakcGEvXcIqBCAs1B%2F10fY%3D",
       "dealRating": "10.0"
     },
     {
@@ -106,16 +116,6 @@
       "dealRating": "10.0"
     },
     {
-      "title": "Graveyard Keeper",
-      "store": "Epic Games Store",
-      "salePrice": "0.00",
-      "normalPrice": "19.99",
-      "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/599140/cd8cb8097f236a6cfcaa2a08381f31775693fac1/capsule_231x87.jpg?t=1796125337",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=OLvl44w7DwFouwpDFiVL9Ge7K2Lsqak%2FMEGjpj7mU%2FQ%3D",
-      "dealRating": "10.0"
-    },
-    {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "GameBillet",
       "salePrice": "2.87",
@@ -153,6 +153,16 @@
       "savings": 95.0,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=nElHdz4mfGHOefEMRTpTnrjE5pvPoQzCxzW%2BG51Wd1s%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Gray Zone Warfare",
+      "store": "Steam",
+      "salePrice": "25.99",
+      "normalPrice": "39.99",
+      "savings": 35.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=TWtp9Qcp5CDEu0qsteGxrM0WpdAifR%2FsOMtW0yURvjo%3D",
       "dealRating": "10.0"
     }
   ]
