@@ -7,7 +7,7 @@ on:
     # Bu yüzden yalnızca hafta içi 14-18 UTC arası, :17'de kontrol ediliyor.
     # Hafta sonu/gece kontrolü yeni veri getirmez. Değişiklik yoksa script
     # dosyayı yazmaz.
-    - cron: "17 14-18 * * 1-5"
+    - cron: "17 */3 * * *"
   workflow_dispatch: {}
 
 permissions:
