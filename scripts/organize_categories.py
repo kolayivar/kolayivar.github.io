@@ -69,7 +69,7 @@ for page, groups in G.items():
         allg.append(("Diğer araçlar" if lang == "tr" else "More tools", rest))
     allg = [(t, it) for t, it in allg if it]
     def badge(c):
-        h = re.search(r'href="([^"]+)"', c).group(1); c = re.sub(r'<span class="tc-badge[^"]*">[^<]*</span>', "", c)
+        h = re.search(r'href="([^"]+)"', c).group(1); c = re.sub(r'\s*<span class="tc-badge[^"]*">[^<]*</span>', "", c)
         if h in NEWSET: c = c.replace("</b>", f' <span class="tc-badge new">{NEWW[lang]}</span></b>', 1)
         elif h in LIVE: c = c.replace("</b>", f' <span class="tc-badge live">{LIVEW[lang]}</span></b>', 1)
         return c

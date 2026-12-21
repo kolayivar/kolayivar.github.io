@@ -12,6 +12,8 @@ import html, json, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 META = {
+    "": (None, "Yaklaşık 100 ücretsiz araç: maaş, KDV, kredi, sınav puanı, PDF, hava durumu ve deprem takibi. Kayıt gerekmez, hesaplamalar tarayıcında yapılır."),
+    "en": (None, "More than 60 free online tools: percentage, VAT, loan, BMI, grade and PDF tools, plus weather and earthquake tracking. No sign-up; everything runs in your browser."),
     "brutten-nete-maas-hesaplama": (
         "Brütten Nete Maaş Hesaplama 2026 – 12 Aylık Net Maaş Tablosu",
         "Brüt maaşınızı girin; 2026 için SGK, işsizlik, kümülatif gelir vergisi ve damga vergisi kesintileriyle 12 aylık brütten nete maaş tablonuzu anında görün."),
