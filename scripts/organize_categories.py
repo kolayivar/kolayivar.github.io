@@ -33,7 +33,7 @@ total_before = total_after = 0
 for page, groups in G.items():
     f = page + "/index.html"; s = open(f, encoding="utf-8").read(); lang = "en" if page.startswith("en/") else "tr"
     ck = re.search(r'<div class="subcat-block ([a-z]+)"', s).group(1)
-    blocks = list(re.finditer(r'<div class="subcat-block [a-z]+" id="sub-\d+"><h2>(.*?)</h2><div class="tool-grid">(.*?)</div></div>', s, re.S))
+    blocks = list(re.finditer(r'<div class="subcat-block [a-z]+" id="sub-\d+"><h2(?: data-n="[^"]*")?>(.*?)</h2><div class="tool-grid">(.*?)</div></div>', s, re.S))
     cards = {}; order = []
     for b in blocks:
         for c in re.findall(r'<a class="tool-card" href="[^"]+">.*?</a>', b.group(2), re.S):
@@ -72,7 +72,7 @@ for page, groups in G.items():
         if h in NEWSET: c = c.replace("</b>", f' <span class="tc-badge new">{NEWW[lang]}</span></b>', 1)
         elif h in LIVE: c = c.replace("</b>", f' <span class="tc-badge live">{LIVEW[lang]}</span></b>', 1)
         return c
-    html = "".join(f'<div class="subcat-block {ck}" id="sub-{i}"><h2>{t}</h2><div class="tool-grid">' + "".join(badge(c) for c in it) + "</div></div>" for i, (t, it) in enumerate(allg))
+    html = "".join(f'<div class="subcat-block {ck}" id="sub-{i}"><h2 data-n="{len(it)} {("tool" if len(it) == 1 else "tools") if lang == "en" else "araç"}">{t}</h2><div class="tool-grid">' + "".join(badge(c) for c in it) + "</div></div>" for i, (t, it) in enumerate(allg))
     start, end = blocks[0].start(), blocks[-1].end()
     s = s[:start] + html + s[end:]
     tabs = "".join(f'<button class="subcat-tab{" active" if i == 0 else ""}" data-target="sub-{i}">{t}</button>' for i, (t, _) in enumerate(allg))
