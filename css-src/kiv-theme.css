@@ -951,3 +951,5 @@ main:has(.cat-hero) .crumb a,main:has(.cat-hero) .crumb{color:var(--lead,#5B6573
 .related-tools .card small{display:block;color:var(--lead,#5B6573);font-size:.85rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .related-tools .ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--cat-tint,#EEF0EC);font-size:1.2rem}
 .related-all{margin:14px 0 0;font-weight:700}.related-all a{color:var(--cat,#1B2430)}
+/* ara genişlikler (≈900–1240px): menü taşmasın */
+@media (max-width:1240px){.main-nav{flex-wrap:wrap!important;row-gap:2px!important;max-width:100%}.main-nav .nav-btn{padding-left:7px!important;padding-right:7px!important;font-size:13.5px!important}}
