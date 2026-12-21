@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Search Console sorgu verisine dayalı küçük SEO iyileştirmeleri (22 Aralık 2026).
+
+- Belirli sayfaların <title> ve meta açıklamasını (og:/twitter: eşleriyle) günceller.
+- SSS bölümüne yeni soru-cevaplar ekler; aynı soruyu FAQPage JSON-LD'ye de ekler.
+- Kısa bir bilgi bloğunu (ör. soru dağılımı tablosu) SSS bölümünden hemen önce ekler.
+Tekrar çalıştırmak güvenlidir: var olan soru veya blok yeniden eklenmez.
+Hesaplama mantığına ve sayfa betiklerine dokunmaz.
+"""
+import html, json, re, sys, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+META = {
+    "brutten-nete-maas-hesaplama": (
+        "Brütten Nete Maaş Hesaplama 2026 – 12 Aylık Net Maaş Tablosu",
+        "Brüt maaşınızı girin; 2026 için SGK, işsizlik, kümülatif gelir vergisi ve damga vergisi kesintileriyle 12 aylık brütten nete maaş tablonuzu anında görün."),
+    "kpss-puan-hesaplama": (
+        "KPSS Puan Hesaplama 2026 – Tahmini KPSS P3 Puanı (Lisans)",
+        "KPSS Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girin; netlerinizi ve geçmiş yıl verilerine dayalı tahmini KPSS P3 (lisans) puan aralığınızı görün."),
+    "lgs-net-hesaplama": (
+        "LGS Net Hesaplama 2026 – Ders Ders Net (3 Yanlış 1 Doğru)",
+        "LGS doğru ve yanlış sayılarınızı girin; Türkçe, Matematik, Fen, İnkılap, Din ve İngilizce netlerinizi 3 yanlış 1 doğru kuralıyla ders ders hesaplayın."),
+    "yks-net-hesaplama": (
+        "YKS Net Hesaplama – TYT (120 Soru) ve AYT Net Hesaplayıcı",
+        "TYT ve AYT doğru-yanlış sayılarınızı girin; 4 yanlış 1 doğru kuralıyla Türkçe, Matematik, Fen, Sosyal ve tüm AYT testleri için netinizi anında görün."),
+    "vucut-kitle-indeksi-hesaplama": (None,
+        "Boy ve kilonuzu girin; vücut kitle indeksinizi (VKİ / BMI), sınıfınızı ve boyunuza göre sağlıklı kilo aralığını öğrenin. Yaşa göre yorum notlarıyla."),
+    "ales-net-hesaplama": (None,
+        "ALES sayısal ve sözel doğru-yanlış sayılarınızı girin; 4 yanlış 1 doğru kuralıyla test test ve toplam ALES netinizi anında hesaplayın."),
+    "burc-hesaplama": (None,
+        "Doğum tarihinizi girin; güneş burcunuzu, elementini ve burcunuzun tarih aralığını anında öğrenin. Burç sınırındaki günler için not içerir."),
+    "desi-hesaplama": (None,
+        "Paketinizin en, boy ve yüksekliğini girin; kargo desisini ve gerçek ağırlıkla karşılaştırarak ücretlendirmeye esas ağırlığı anında hesaplayın."),
+    "en/calculators": (None,
+        "Free everyday calculators for health, dates and time, and unit conversion: BMI, age, days between dates, percentages and more. No sign-up."),
+    "en/finance-and-money": (None,
+        "Free calculators for VAT, loans, compound interest, salary raises, overtime and live exchange rates. Everything runs in your browser."),
+    "en/games-and-entertainment": (None,
+        "A zodiac-sign calculator and a tracker of free PC game deals with the source and date shown for every offer. Free, no sign-up."),
+    "en/bmi-calculator": (None,
+        "Enter your height and weight to get your body mass index (BMI), its category and the healthy weight range for your height, with notes on age."),
+}
+
+BLOCKS = {
+    "lgs-net-hesaplama": ("lgs-dagilim", """<section class="seo-extra" id="lgs-dagilim"><h2>LGS soru dağılımı</h2>
+<p>LGS iki oturumda toplam 90 sorudan oluşur. Netler ders ders hesaplanır; her derste 3 yanlış 1 doğruyu götürür.</p>
+<table><thead><tr><th>Oturum</th><th>Ders</th><th>Soru</th></tr></thead><tbody>
+<tr><td>Sözel</td><td>Türkçe</td><td>20</td></tr>
+<tr><td>Sözel</td><td>T.C. İnkılap Tarihi ve Atatürkçülük</td><td>10</td></tr>
+<tr><td>Sözel</td><td>Din Kültürü ve Ahlak Bilgisi</td><td>10</td></tr>
+<tr><td>Sözel</td><td>Yabancı Dil</td><td>10</td></tr>
+<tr><td>Sayısal</td><td>Matematik</td><td>20</td></tr>
+<tr><td>Sayısal</td><td>Fen Bilimleri</td><td>20</td></tr>
+</tbody></table>
+<p>Netlerinizi bulduktan sonra tahmini puanınızı <a href="/lgs-puan-hesaplama/">LGS puan hesaplama</a> aracıyla görebilirsiniz.</p></section>"""),
+    "yks-net-hesaplama": ("tyt-dagilim", """<section class="seo-extra" id="tyt-dagilim"><h2>TYT'de 120 soru nasıl dağılır?</h2>
+<table><thead><tr><th>Test</th><th>Soru</th></tr></thead><tbody>
+<tr><td>Türkçe</td><td>40</td></tr><tr><td>Sosyal Bilimler</td><td>20</td></tr>
+<tr><td>Temel Matematik</td><td>40</td></tr><tr><td>Fen Bilimleri</td><td>20</td></tr>
+</tbody></table>
+<p>Hem TYT'de hem AYT'de net, Doğru − (Yanlış / 4) formülüyle bulunur. Netten tahmini puana geçmek için <a href="/yks-puan-hesaplama/">YKS puan hesaplama</a> aracını kullanabilirsiniz.</p></section>"""),
+}
+
+FAQ = {
+    "lgs-net-hesaplama": [
+        ("LGS kaç soru ve kaç dakika?", "LGS toplam 90 sorudur: sözel oturumda 50 soru (75 dakika), sayısal oturumda 40 soru (80 dakika)."),
+        ("LGS neti puana nasıl çevrilir?", "Puan, derslerin katsayıları ve MEB'in o yılki standartlaştırmasıyla 100–500 arasında hesaplanır. Tahmini değer için LGS puan hesaplama aracını kullanabilirsiniz."),
+    ],
+    "yks-net-hesaplama": [
+        ("TYT kaç soru?", "TYT 120 sorudur: Türkçe 40, Sosyal Bilimler 20, Temel Matematik 40, Fen Bilimleri 20."),
+        ("AYT neti nasıl hesaplanır?", "AYT'de de 4 yanlış 1 doğruyu götürür. Her testin neti Doğru − (Yanlış / 4) ile ayrı bulunur; alanınıza giren testlerin netleri toplanır."),
+    ],
+    "kpss-puan-hesaplama": [
+        ("KPSS tahmini sıralamam kaç olur?", "Sıralama, o yıl sınava giren adayların puan dağılımına bağlıdır ve ÖSYM sonuçlarla birlikte açıklar. Bu araç sıralama tahmini yapmaz; yalnızca geçmiş yıl istatistiklerine dayalı tahmini P3 puan aralığını gösterir."),
+        ("KPSS P3 hangi adaylar için kullanılır?", "P3 puanı, KPSS lisans düzeyinde Genel Yetenek ve Genel Kültür testlerinden hesaplanan ve lisans mezunu kadro tercihlerinde kullanılan puan türüdür."),
+    ],
+    "vucut-kitle-indeksi-hesaplama": [
+        ("VKİ yaşa göre değişir mi?", "Yetişkinlerde (18 yaş ve üzeri) aynı sınırlar kullanılır. Çocuk ve ergenlerde VKİ, yaşa ve cinsiyete göre persentil tablolarıyla yorumlanır; bu araç yetişkin sınıflandırmasını gösterir. İleri yaşta ideal aralık kişiye göre değişebileceği için doktor değerlendirmesi önemlidir."),
+    ],
+    "yas-hesaplama": [
+        ("1990 doğumlu 2026'da kaç yaşında?", "2026'da doğum gününüz geçtiyse 36, henüz gelmediyse 35 yaşındasınız. Gün gün kesin sonuç için doğum tarihinizi araca girin."),
+        ("Doğum yılından yaş nasıl hesaplanır?", "Hesaplanan yıldan doğum yılını çıkarın; doğum gününüz o yıl henüz gelmediyse sonuçtan 1 eksiltin. Örneğin 2026'da 2000 doğumlu biri 25 ya da 26 yaşındadır."),
+    ],
+    "en/bmi-calculator": [
+        ("Does BMI change with age?", "Adults (18 and over) use the same BMI categories. For children and teens, BMI is read against age- and sex-specific percentile charts; this calculator shows the adult classification. In older age a healthy range can differ from person to person, so a doctor's view matters."),
+    ],
+    "en/age-calculator": [
+        ("How old is someone born in 1990 in 2026?", "In 2026 they are 36 if their birthday has already passed, or 35 if it has not. Enter the exact date of birth for a day-by-day result."),
+    ],
+}
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+
+def set_meta(h, title, desc):
+    if title:
+        h = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", h, count=1, flags=re.S)
+        for p in ('property="og:title"', 'name="twitter:title"'):
+            h = re.sub(rf'(<meta {p} content=")[^"]*(")', lambda m: m[1] + esc(title) + m[2], h)
+    if desc:
+        for p in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
+            h = re.sub(rf'(<meta {p} content=")[^"]*(")', lambda m: m[1] + esc(desc) + m[2], h)
+    return h
+
+
+def add_faq(h, items):
+    sec = re.search(r'<section class="faq">.*?</section>', h, re.S)
+    if not sec:
+        return h, 0
+    added = 0
+    block = sec.group(0)
+    for q, a in items:
+        if esc(q) in block or q in block:
+            continue
+        block = block.replace("</section>", f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details></section>", 1)
+        added += 1
+    h = h[:sec.start()] + block + h[sec.end():]
+    # JSON-LD
+    for m in re.finditer(r'(<script type="application/ld\+json">)(.*?)(</script>)', h, re.S):
+        try:
+            data = json.loads(m.group(2))
+        except Exception:
+            continue
+        nodes = data if isinstance(data, list) else data.get("@graph", [data]) if isinstance(data, dict) else []
+        faq = next((n for n in nodes if isinstance(n, dict) and n.get("@type") == "FAQPage"), None)
+        if not faq:
+            continue
+        have = {q.get("name") for q in faq["mainEntity"]}
+        for q, a in items:
+            if q not in have:
+                faq["mainEntity"].append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}})
+        new = m.group(1) + json.dumps(data, ensure_ascii=False) + m.group(3)
+        h = h[:m.start()] + new + h[m.end():]
+        break
+    return h, added
+
+
+def add_block(h, key, block):
+    if f'id="{key}"' in h:
+        return h
+    return h.replace('<section class="faq">', block + "\n" + '<section class="faq">', 1)
+
+
+def main():
+    changed = 0
+    for slug in sorted(set(META) | set(FAQ) | set(BLOCKS)):
+        f = ROOT / slug / "index.html"
+        h0 = h = f.read_text(encoding="utf-8")
+        if slug in META:
+            h = set_meta(h, *META[slug])
+        if slug in BLOCKS:
+            h = add_block(h, *BLOCKS[slug])
+        if slug in FAQ:
+            h, _ = add_faq(h, FAQ[slug])
+        if h != h0:
+            f.write_text(h, encoding="utf-8")
+            changed += 1
+    print(f"seo_enrich: {changed} sayfa güncellendi")
+
+
+if __name__ == "__main__":
+    main()

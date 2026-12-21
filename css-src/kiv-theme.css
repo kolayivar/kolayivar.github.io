@@ -1110,3 +1110,10 @@ main:has(.cat-hero) .crumb a,main:has(.cat-hero) .crumb{color:var(--lead,#5B6573
   .cx-id::after{font-size:96px;bottom:-22px;right:-14px}
 }
 @media (min-width:701px){.cx-groups:has(>.cx-group:only-child){columns:1}.cx-groups>.cx-group:only-child ul{columns:2 220px;column-gap:44px}}
+
+/* v7.2 — SEO bilgi blokları (soru dağılımı tabloları) */
+.seo-extra{margin:28px 0}
+.seo-extra table{width:100%;max-width:560px;border-collapse:collapse;margin:12px 0;font-size:15px}
+.seo-extra th,.seo-extra td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line,#D9DDD6)}
+.seo-extra td:last-child,.seo-extra th:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.seo-extra thead th{font-size:13px;color:var(--ink-soft,#5B6573);font-weight:600}

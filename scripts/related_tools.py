@@ -28,8 +28,8 @@ for href, t in tools.items():
         f'<a class="card" href="{x["href"]}"><span class="ic">{x["ic"]}</span><span><b>{esc(x["title"])}</b><small>{esc(x["desc"])}</small></span></a>' for x in pick)
         + f'</div><p class="related-all"><a href="{t["cat"]}">{esc(H[lang][1].format(t["cname"]))}</a></p></section>')
     o = s
-    s = re.sub(r'<section class="related-tools">.*?</section>', "", s, flags=re.S)
+    s = re.sub(r'\n*<section class="related-tools">.*?</section>', "", s, flags=re.S)
     s = re.sub(r'\n?<h2>(?:Diğer hesaplama araçları|Diğer araçlar|More calculators|More tools)</h2><div class="grid">(?:<a class="card[^"]*" href="[^"]+">.*?</a>)*</div>', "", s, flags=re.S)
-    s = s.replace("</main>", block + "\n</main>", 1) if "</main>" in s else s
+    s = s.replace("</main>", "\n" + block + "\n</main>", 1) if "</main>" in s else s
     if s != o: open(f, "w", encoding="utf-8").write(s); n += 1
 print("güncellenen araç sayfası:", n, "/ bilinen araç:", len(tools))

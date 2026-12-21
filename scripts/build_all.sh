@@ -6,6 +6,7 @@ python3 scripts/build_new_apps.py >/dev/null      # uygulama sayfaları (kdv/vat
 python3 scripts/register_new_apps.py              # menü, arama, sitemap
 python3 scripts/organize_categories.py >/dev/null # kategori grupları, Yeni/Canlı etiketleri
 python3 scripts/related_tools.py                  # ilgili araçlar
+python3 scripts/seo_enrich.py                     # Search Console verisine dayalı başlık/açıklama/SSS
 python3 scripts/build_home.py                     # ana sayfa keşfet + kategori kartları
 npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-theme.css -o kiv-theme.css
 npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-system.css -o kiv-system.css
