@@ -1,8 +1,18 @@
 {
-  "updated_utc": "2026-12-22T11:26:55Z",
+  "updated_utc": "2026-12-22T20:26:16Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
+    {
+      "title": "Dungeon Clawler",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "14.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2356780/4b5b964b1af5aa3006e38a07b336beeb559d5686/capsule_231x87.jpg?t=1795093669",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=xWytuU7V0Dci0n62Fmme46pqcv7NCHkCqsl6fi4iAtk%3D",
+      "dealRating": "10.0"
+    },
     {
       "title": "Train Sim World 7: Metrolink Holiday Train Pack",
       "store": "Epic Games Store",
@@ -12,16 +22,6 @@
       "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=5%2BMc7IHXNKt6mnRKhhenVWkbEAKOiY33%2FWuhd7HWyjw%3D",
       "dealRating": "8.7"
-    },
-    {
-      "title": "- Demonic Mahjong",
-      "store": "Epic Games Store",
-      "salePrice": "0.00",
-      "normalPrice": "16.99",
-      "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3444020/206b262204aad30e225f430e89486c95192baff1/capsule_231x87.jpg?t=1793351047",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=SJ2h0kQOCwBwAyqk32j9AIakcGEvXcIqBCAs1B%2F10fY%3D",
-      "dealRating": "10.0"
     },
     {
       "title": "Courier of the Dead",
@@ -73,26 +73,6 @@
       "savings": 43.9,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2686570/7314e7b13896ad8a13478dbb78ba5a7bb499da92/capsule_231x87.jpg?t=1796709170",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=hKHWcOEZrD4DLe0gVt%2Bqh0q6I8HuZXAyZJ9KXVCUOBE%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Hoodies Squad: Alcoholypse",
-      "store": "Steam",
-      "salePrice": "12.56",
-      "normalPrice": "37.98",
-      "savings": 66.9,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2845310/2228c01cafe66238bcb4b6e2a0a138bec966eb71/capsule_231x87.jpg?t=1797433138",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=yBxLOJwsFYqBjKTd8RTl4Fkk43Hbe4%2FczotUNaRuSn8%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "The Serena Villa Files",
-      "store": "Steam",
-      "salePrice": "14.48",
-      "normalPrice": "30.98",
-      "savings": 53.3,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/4893850/ac448f7b8542b28815d724203ecf498873e07024/capsule_231x87_alt_assets_0.jpg?t=1797554508",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=FSU%2FQCeRl9oHGssyhSon5TD8FnLNOvL86BLM6LpLN00%3D",
       "dealRating": "10.0"
     },
     {
@@ -163,6 +143,26 @@
       "savings": 35.0,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=TWtp9Qcp5CDEu0qsteGxrM0WpdAifR%2FsOMtW0yURvjo%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Gray Zone Warfare",
+      "store": "GreenManGaming",
+      "salePrice": "25.99",
+      "normalPrice": "39.99",
+      "savings": 35.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=nugMKgw%2BrFITk2HauITu32gSKG%2FfqavqESMi7cLKg0k%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "RiMS Ultimate Edition",
+      "store": "GamersGate",
+      "salePrice": "3.47",
+      "normalPrice": "69.50",
+      "savings": 95.0,
+      "thumb": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
       "dealRating": "10.0"
     }
   ]
