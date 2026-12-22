@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-22T02:02:55Z",
+ "updated_utc": "2026-12-22T08:51:55Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,213 +9,213 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Kayseri Melikgazide polis , sürücüde uyuşturucu hap buldu , 10 bin TL ceza yazıldı",
-     "url": "https://www.haberler.com/3-sayfa/kayseri-melikgazi-de-polis-surucude-uyusturucu-hap-20548427-haberi/",
-     "domain": "haberler.com",
-     "date": "20261222T011500Z",
+     "title": "Gram Altın Ne Kadar ? Altın Neden Düştü ? Çeyrek Altın Fiyatı",
+     "url": "https://onedio.com/haber/altini-olanlara-kotu-haber-altin-fiyatlari-dusuyor-son-3-haftanin-dibini-gordu-1404450",
+     "domain": "onedio.com",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Konyada 6 katlı binada kısmi kme ; 1 öl , 6 kişi kurtarıldı , 6 kişi enkaz altında ( 6 ) - Konya Haber",
-     "url": "https://yerel-haberler.haberturk.com/konya-haberleri/konyada-6-katli-binada-kismi-cokme-1-olu-6-kisi-kurtarildi-6-kisi-enkaz-altinda-6-119558504",
+     "title": "Konyada ken bina gün ağarınca görntülendi ! Gözler enkaz altındaki 3 kişide",
+     "url": "https://www.yenikonya.com.tr/konya/konya_da_coken_bina_gun_agarinca_goruntulendi_gozler_enkaz_altindaki_3_kiside-1990091",
+     "domain": "yenikonya.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Tekirdağ  da polis denetimlerinde 5 şüpheli uyuşturucuyla yakalandı , gözaltına alındı",
+     "url": "https://www.haberler.com/guncel/tekirdag-da-polis-denetimlerinde-5-supheli-20548630-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konya Karatayda kısmi ken 6 katlı apartmanda 1 kişi öldü , 10 kişi kurtarıldı",
+     "url": "https://www.haberler.com/3-sayfa/konya-karatay-da-kismi-coken-6-katli-apartmanda-1-20548571-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Savcýlýk 2 . tetikçinin peþinde",
+     "url": "https://www.aksam.com.tr/yasam/savcilik-2-tetikcinin-pesinde/haber-1724374",
+     "domain": "aksam.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bilecik Pazaryerinde 1083 hak sahibine arazi toplulaştırma tapusu verildi",
+     "url": "https://www.haberler.com/guncel/bilecik-pazaryeri-nde-1083-hak-sahibine-arazi-20548632-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hatay Kırıkhanda seyir halindeki motosiklet yandı , can kaybı ve yaralanma olmadı",
+     "url": "https://www.haberler.com/3-sayfa/hatay-kirikhan-da-seyir-halindeki-motosiklet-yandi-20548556-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konyada ken binada 9 kişi kurtarıldı ! 3 kişi enkaz altında",
+     "url": "https://www.yenikonya.com.tr/konya/konya_da_coken_binada_9_kisi_kurtarildi_3_kisi_enkaz_altinda-1990090",
+     "domain": "yenikonya.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konya Karatayda kmede baba ve kız 9 saat sonra kurtarıldı , 11 kişi sağ çıkarıldı",
+     "url": "https://www.haberler.com/guncel/konya-karatay-da-cokmede-baba-ve-kiz-9-saat-sonra-20548598-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Halil İbrahim Kurumun annesi bakın kim çıktı ! Meğer ünlü şarkıcıymış",
+     "url": "https://www.haberler.com/magazin/halil-ibrahim-kurumun-annesi-bakin-kim-cikti-20548576-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hakan Kutlu kimdir , 6 - 2  lik yenilgiden sonra ne dedi ? ",
+     "url": "https://www.haberler.com/haber/hakan-kutlu-kimdir-6-2lik-yenilgiden-sonra-ne-dedi-20548586-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konyada 6 katlı bina ktü ! Bir kişi hayatını kaybetti ! 4 kişi enkaz altında",
+     "url": "https://www.yenikonya.com.tr/konya/konya_da_6_katli_bina_coktu_bir_kisi_hayatini_kaybetti_4_kisi_enkaz_altinda-1990089",
+     "domain": "yenikonya.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Alihan Kuriş örgütüne operasyon : 38 gözaltı kararı",
+     "url": "https://www.ntv.com.tr/turkiye/alihan-kuris-orgutune-operasyon-38-gozalti-karari-1756651",
+     "domain": "ntv.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Claude Opus 5 . 6 ve Sonnet 5 . 6 Tanıtıldı : Opus 5 . 6 Nedir ? ",
+     "url": "https://onedio.com/haber/claude-opus-5-6-ve-sonnet-5-6-tanitildi-biri-kodla-film-yapiyor-digeri-ucretsiz-kullaniliyor-1404434",
+     "domain": "onedio.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Facianın boyutu gün ağarınca ortaya çıktı ! İşte Konyada ken binanın son hali",
+     "url": "https://www.turkiyegazetesi.com.tr/gundem/facianin-boyutu-gun-agarinca-ortaya-cikti-iste-konyada-coken-binanin-son-hali-1837508",
+     "domain": "turkiyegazetesi.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İnsanlığı Öldürme Yasağının Kapsamı Genişletildi",
+     "url": "https://onedio.com/haber/claude-un-anayasasi-yenilendi-insanligi-oldurme-yasaginin-kapsami-genisletildi-1404432",
+     "domain": "onedio.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurumda çorbacı 8 yıldır askıda çorbayla günde ortalama 60 çorba ikram ediyor",
+     "url": "https://www.haberler.com/yerel/erzurum-da-corbaci-8-yildir-askida-corbayla-gunde-20548634-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul polisi 23 ton tütün ve 160 bin paket sigaraya el koydu , 16 kişi gözaltına alındı",
+     "url": "https://www.haberler.com/guncel/istanbul-polisi-23-ton-tutun-ve-160-bin-paket-20548602-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "6 Þubatta son anda kurtulmuþlardý ! Konyada ken binayla ilgili kahreden detay",
+     "url": "https://www.aksam.com.tr/yasam/6-subatta-son-anda-kurtulmuslardi-konyada-coken-binayla-ilgili-kahreden-detay/haber-1724363",
+     "domain": "aksam.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "En Çok Ülkeye Satılan Türk Dizileri Belli Oldu",
+     "url": "https://onedio.com/haber/turk-dizileri-dunyayi-boyle-sardi-en-cok-ulkeye-satilan-yapimlar-listesinde-zirve-belli-oldu-1404448",
+     "domain": "onedio.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Denizli İl Tarım ve Orman Müdürlüğü haftalık toplantıda üretici desteklerini görüştü",
+     "url": "https://www.haberler.com/ekonomi/denizli-il-tarim-ve-orman-mudurlugu-haftalik-20548616-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurumda  Halk Buluşmaları  nın adresi Palandöken oldu - Erzurum Haber",
+     "url": "https://yerel-haberler.haberturk.com/erzurum-haberleri/erzurumda-halk-bulusmalarinin-adresi-palandoken-oldu-119558549",
      "domain": "yerel-haberler.haberturk.com",
-     "date": "20261222T011500Z",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Irak Savunma Bakanlığında üst düzey görev değişiklikleri yapıldı - Dünya Haberleri",
-     "url": "https://www.haberturk.com/dunya/irak-savunma-bakanliginda-ust-duzey-gorev-degisiklikleri-yapildi-3936797",
-     "domain": "haberturk.com",
-     "date": "20261222T011500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Polisi görünce ters yöne girdi , üzerinden uyuşturucu hap çıktı",
-     "url": "https://www.haberport.com/haber/polisi-gorunce-ters-yone-girdi-uzerinden-uyusturucu-hap-cikti/92438",
-     "domain": "haberport.com",
-     "date": "20261222T011500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "GÜNCELLEME 4 - Konyada 6 katlı bir bina kısmen ktü - Konya Haberleri",
-     "url": "https://yerel-haberler.haberturk.com/konya-haberleri/guncelleme-4-konyada-6-katli-bir-bina-kismen-coktu-119558505",
-     "domain": "yerel-haberler.haberturk.com",
-     "date": "20261222T011500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kayseride şüphe üzerine durdurulan sürücünün üzerinden uyuşturucu hap çıktı - Kayseri Son Dakika Haberleri",
-     "url": "https://yerel-haberler.haberturk.com/kayseri-haberleri/kayseride-suphe-uzerine-durdurulan-surucunun-uzerinden-uyusturucu-hap-cikti-119558506",
-     "domain": "yerel-haberler.haberturk.com",
-     "date": "20261222T011500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mardinde metruk binadaki çadırda sandalye üzerinde ölü bulundu",
-     "url": "https://www.haber7.com/3sayfa/haber/3686906-mardinde-metruk-binadaki-cadirda-sandalye-uzerinde-olu-bulundu",
-     "domain": "haber7.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trabzonspora Kocaelispor Darbesi ! Seri Sona Erdi",
-     "url": "https://www.haberts.com/trabzonspora-kocaelispor-darbesi-seri-sona-erdi",
-     "domain": "haberts.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İmamoğlu İçin 2 Bin 352 Yıla Kadar Hapis Talebi",
-     "url": "https://www.haberts.com/imamoglu-icin-2-bin-352-yila-kadar-hapis-talebi",
-     "domain": "haberts.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Vanda Okul Servisinde Acı Olay : 8 Yaşında Öldü",
-     "url": "https://www.haberts.com/vanda-okul-servisinde-aci-olay-8-yasinda-oldu",
-     "domain": "haberts.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mersin Yenişehirde Yol Var , Geçiş Yok ! Vatandaşın Yolu Demir Perde İle Kapatıldı ! ",
-     "url": "https://www.haberlermersin.com/mersin-yenisehirde-yol-var-gecis-yok-vatandasin-yolu-demir-perde-ile-kapatildi",
-     "domain": "haberlermersin.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "AP Türkiye Raportörü Amor , Türkiyede yargıda çifte standart olduğunu savundu",
-     "url": "https://www.haberler.com/guncel/ap-turkiye-raportoru-amor-turkiye-de-yargida-cifte-20548399-haberi/",
+     "title": "Meteoroloji Genel Müdürlüğü Marmaranın batısı ve Egede sağanak ve fırtına öngörüyor",
+     "url": "https://www.haberler.com/yerel/meteoroloji-genel-mudurlugu-marmara-nin-batisi-ve-20548604-haberi/",
      "domain": "haberler.com",
-     "date": "20261221T233000Z",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "15 Gün İçin 350 Bin TL ! Kk Üretici Bu Yarışın Neresinde ? ",
-     "url": "https://www.haberlermersin.com/15-gun-icin-350-bin-tl-kucuk-uretici-bu-yarisin-neresinde",
-     "domain": "haberlermersin.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sağlık Bakanlığı 8 bin 939 işçi alacak : Başvurular İŞKURda başladı",
-     "url": "https://www.yeniakit.com.tr/haber/saglik-bakanligi-8-bin-939-isci-alacak-basvurular-iskurda-basladi-2040242.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Tayfurdan Salah açıklaması ! Son dakika öğrendik - Trabzon Haber Sayfası",
-     "url": "https://www.61saat.com/tayfurdan-salah-aciklamasi-son-dakika-ogrendik",
-     "domain": "61saat.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trabzonda eğitim gören Afrikalı öğrenciler kültürlerini tanıttı",
-     "url": "https://www.61saat.com/trabzonda-egitim-goren-afrikali-ogrenciler-kulturlerini-tanitti",
-     "domain": "61saat.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "27 Yıldır Kamu Alanında ! 49 Yıllık Siyasetçiye Kim Dur Diyecek ? ",
-     "url": "https://www.haberlermersin.com/27-yildir-kamu-alaninda-49-yillik-siyasetciye-kim-dur-diyecek",
-     "domain": "haberlermersin.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kırıkkalede yasa dışı bahis operasyonunda 9 şüpheli tutuklandı",
-     "url": "https://www.sabah.com.tr/yasam/kirikkalede-siber-suc-operasyonunda-10-supheli-gozaltina-alindi-7726809",
-     "domain": "sabah.com.tr",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konyada altı katlı bina ktü ! Enkazdan acı haber geldi ! Peş peşe açıklamalar",
-     "url": "https://www.haber7.com/guncel/haber/3686894-konyada-alti-katli-bina-coktu-enkazdan-aci-haber-geldi-pes-pese-aciklamalar",
-     "domain": "haber7.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Thomas Reis açıkladı !  İstediğimi yapmadılar  ",
-     "url": "https://www.61saat.com/thomas-reis-acikladi-istedigimi-yapmadilar",
-     "domain": "61saat.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kocaelispor , Trabzonspor karşısında 24 yıl sonra başardı ! ",
-     "url": "https://www.61saat.com/kocaelispor-trabzonspor-karsisinda-24-yil-sonra-basardi",
-     "domain": "61saat.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trabzonspor , ayağına gelen fırsatı tepti ! ",
-     "url": "https://www.61saat.com/trabzonspor-ayagina-gelen-firsati-tepti",
-     "domain": "61saat.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Musk ve SpaceXin bağışladığı hisseler 9 milyondan fazla Trump Hesabı  na yatırıldı",
-     "url": "https://www.haberler.com/ekonomi/musk-ve-spacex-in-bagisladigi-hisseler-9-milyondan-20548401-haberi/",
+     "title": "Hollanda hükümeti , ABDnin MATCH Yasasına AB ortaklarıyla itiraz edecek",
+     "url": "https://www.haberler.com/guncel/hollanda-hukumeti-abd-nin-match-yasasina-ab-20548609-haberi/",
      "domain": "haberler.com",
-     "date": "20261221T233000Z",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "mraniyede binanın çatısı ktü : Molozlar sokağa savruldu ! ",
-     "url": "https://www.sabah.com.tr/yasam/umraniyede-binanin-catisi-coktu-molozlar-sokaga-savruldu-7726878",
-     "domain": "sabah.com.tr",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Thomas Reisten transfer ve ayrılık açıklaması ! - Trabzon Haber Sayfası",
-     "url": "https://www.61saat.com/thomas-reisten-transfer-ve-ayrilik-aciklamasi",
-     "domain": "61saat.com",
-     "date": "20261221T233000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "II . Ramsesin ailesine ait mezar bulundu ! Mühürlü odadan iki granit lahit çıktı",
-     "url": "https://www.haberler.com/dunya/ii-ramsesin-ailesine-ait-mezar-bulundu-muhurlu-20548403-haberi/",
+     "title": "Samsun Of - Çaykara Derneği kadınlara kadın hastalıkları ve menopoz eğitimi verdi",
+     "url": "https://www.haberler.com/guncel/samsun-of-caykara-dernegi-kadinlara-kadin-20548607-haberi/",
      "domain": "haberler.com",
-     "date": "20261221T233000Z",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Trabzonspora Kocaelispor Şoku ! Zirve Fırsatı Kaçtı",
-     "url": "https://www.haberts.com/trabzonspora-uzatmalarda-agir-darbe",
-     "domain": "haberts.com",
-     "date": "20261221T233000Z",
+     "title": "CHP Genel Başkanı Kılıçdaroğlu , delegeler aday gösterirse kabul edeceğini söyledi",
+     "url": "https://www.haberler.com/guncel/chp-genel-baskani-kilicdaroglu-delegeler-aday-20548613-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Serhat Öztaşdelen Maç Sonunda Onanayı Tebrik Etti",
-     "url": "https://www.haberts.com/serhat-oztasdelen-mac-sonunda-onanayi-tebrik-etti",
-     "domain": "haberts.com",
-     "date": "20261221T233000Z",
+     "title": "Dink murder : Back at the crime scene 20 years later",
+     "url": "https://bianet.org/yazi/dink-murder-back-at-the-crime-scene-20-years-later-326519",
+     "domain": "bianet.org",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Okul katliamında şok detay ! Planını 3 gün önce Discordda anlatmış",
+     "url": "https://www.haberler.com/guncel/isa-aras-mersinli-discord-da-unlu-olmaliyim-yazdi-20548507-haberi/",
+     "domain": "haberler.com",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Tayfur Bingöl : Salah  ın Oynayacağını Son Dakikada Öğrendik",
-     "url": "https://www.haberts.com/tayfur-bingol-salahin-oynayacagini-son-dakikada-ogrendik",
-     "domain": "haberts.com",
-     "date": "20261221T233000Z",
+     "title": "Kaçak ilaç operasyonunda 3 pheli yakaland",
+     "url": "https://www.aksam.com.tr/guncel/kacak-ilac-operasyonunda-3-supheli-yakalandi/haber-1724364",
+     "domain": "aksam.com.tr",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Suudi Arabistan  ın doğusunda saldırı alarmı verildi , ardından kaldırıldı",
-     "url": "https://www.yeniakit.com.tr/haber/suudi-arabistanin-dogusunda-saldiri-alarmi-verildi-ardindan-kaldirildi-2040241.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261221T233000Z",
+     "title": "Konyada ken binanın enkazından 11  inci kişide sağ çıkarıldı",
+     "url": "https://www.yenikonya.com.tr/konya/konya_da_coken_binanin_enkazindan_11_inci_kiside_sag_cikarildi-1990093",
+     "domain": "yenikonya.com.tr",
+     "date": "20261222T063000Z",
      "lang": "Turkish"
     }
    ],
@@ -441,214 +441,214 @@
    "label": "Teknoloji",
    "articles": [
     {
-     "title": "LG디스플레이 , CES 2027서 세계 최대 97인치 OLED 공개 … 밝기 140 % 개선",
-     "url": "https://www.etoday.co.kr/news/view/2663752",
-     "domain": "etoday.co.kr",
-     "date": "20261222T011500Z",
-     "lang": "Korean"
+     "title": "Beyond building rockets : Chinese universities rethink how to train deep - space explorers",
+     "url": "http://www.cambodiantimes.com/news/279517963/beyond-building-rockets-chinese-universities-rethink-how-to-train-deep-space-explorers",
+     "domain": "cambodiantimes.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
     },
     {
-     "title": " [ 2027 해외 유망주 ] 유제품 대장주  이리  주목① 기술주 독주 속 소비주 반격",
-     "url": "https://www.newspim.com/news/view/20261221000654",
-     "domain": "newspim.com",
-     "date": "20261222T011500Z",
-     "lang": "Korean"
+     "title": "Deal στις ΗΠΑ για Σωληνουργεία Κορίνθου",
+     "url": "https://www.kathimerini.gr/economy/diktis/564669622/deal-stis-ipa-gia-solinoyrgeia-korinthoy/",
+     "domain": "kathimerini.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
     },
     {
-     "title": "中央安全生产考核巡查组第四组向江西省反馈考核巡查情况",
-     "url": "https://jx.ifeng.com/c/8z2US5i6xKS",
-     "domain": "jx.ifeng.com",
-     "date": "20261222T011500Z",
+     "title": "Bảo tàng cung điện quốc gia Hàn Quốc nâng cấp trải nghiệm thực tế ảo",
+     "url": "https://world.kbs.co.kr/service/news_view.htm?lang=v&Seq_Code=73041",
+     "domain": "world.kbs.co.kr",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Ένα γουρούνι στον ουρανό του Λονδίνου : Η περιπέτεια πίσω από ένα θρυλικό εξώφυλλο",
+     "url": "https://www.news247.gr/politismos/mousiki/ena-gourouni-ston-ourano-tou-londinou-i-peripeteia-piso-apo-ena-thriliko-exofillo/",
+     "domain": "news247.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "  Hyped up : expert slams proposed gambling reforms",
+     "url": "https://www.juneesoutherncross.com.au/story/9413005/hyped-up-expert-slams-proposed-gambling-reforms/",
+     "domain": "juneesoutherncross.com.au",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Kim Jong Un calls for more nuclear forces in 2027",
+     "url": "https://www.wmtw.com/article/kim-jong-un-nuclear-forces-2027-north-korea/74765213",
+     "domain": "wmtw.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "China launches two CentiSpace satellites aboard Kuaizhou - 1A rocket",
+     "url": "https://news.webindia123.com/news/Articles/World/20261222/4536017.html",
+     "domain": "news.webindia123.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Cú siết luật tuyệt đối từ Washington và lời đáp trả sẵn sàng từ Bắc Kinh",
+     "url": "https://baomoi.com/cu-siet-luat-tuyet-doi-tu-washington-va-loi-dap-tra-san-sang-tu-bac-kinh-c56818560.epi",
+     "domain": "baomoi.com",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "UK faces growing calls to tax AI before profits shift from workers to bots",
+     "url": "https://www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
+     "domain": "business-standard.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Fumata nera sullauto Ue . Stellantis risale in Borsa – il Giornale",
+     "url": "https://www.ilgiornale.it/news/politica-economica/fumata-nera-sullauto-ue-stellantis-risale-in-borsa/",
+     "domain": "ilgiornale.it",
+     "date": "20261222T063000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "智能戒指登京东榜首 奋达科技高管收警示函",
+     "url": "https://finance.qianlong.com/2026/1222/8766147.shtml",
+     "domain": "finance.qianlong.com",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Глава Бурятии проверил два предприятия пищевой промышленности региона | Байкал - Дейли - Новости Бурятии и Улан - Удэ в реальном времени",
-     "url": "https://www.baikal-daily.ru/news/15/536781/",
-     "domain": "baikal-daily.ru",
-     "date": "20261222T011500Z",
+     "title": "Το νέο αγροτικό της Chery έχει plug - in hybrid diesel μοτέρ 469 ίππων",
+     "url": "https://www.inewsgr.com/184/to-neo-agrotiko-tis-Chery-echei-plug-in-hybrid-diesel-moter-469-ippon.htm",
+     "domain": "inewsgr.com",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "North Wales businesses offered share of £5m growth fund | Denbighshire Free Press",
+     "url": "https://www.denbighshirefreepress.co.uk/news/26834600.north-wales-businesses-offered-share-5m-growth-fund/",
+     "domain": "denbighshirefreepress.co.uk",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "AI 반도체 공정용  일체형 유리기판  기술 상용화",
+     "url": "https://biz.heraldcorp.com/article/10977396",
+     "domain": "biz.heraldcorp.com",
+     "date": "20261222T063000Z",
+     "lang": "Korean"
+    },
+    {
+     "title": "What rural hospitals can teach mines and industry about power",
+     "url": "https://www.esi-africa.com/industry-sectors/asset-maintenance/what-rural-hospitals-teach-mines-industry-about-power/",
+     "domain": "esi-africa.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "矩鼎证券 ： 产业景气度成市场焦点 ， 2027年重点行业展望 _ 南方网",
+     "url": "https://economy.southcn.com/node_71505a4d28/f1d53a955c.shtml",
+     "domain": "economy.southcn.com",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Ninjas Assemble to Bring Ninja Show NARUTO to Life : Group & Solo Key Visuals Revealed",
+     "url": "https://www.prnewswire.com/news-releases/ninjas-assemble-to-bring-ninja-show-naruto-to-life-group--solo-key-visuals-revealed-302973392.html",
+     "domain": "prnewswire.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Aneh tetapi Praktis , Honda Rilis Motor Bebek Tanpa Rem Kaki dan Ban Belang",
+     "url": "https://www.beritasatu.com/ototekno/3050371/aneh-tetapi-praktis-honda-rilis-motor-bebek-tanpa-rem-kaki-dan-ban-belang",
+     "domain": "beritasatu.com",
+     "date": "20261222T063000Z",
+     "lang": "Indonesian"
+    },
+    {
+     "title": "Nigeria Police reel out successes in 2026 as CPs take charge of preparations for 2027 polls",
+     "url": "https://blueprint.ng/nigeria-police-reel-out-successes-in-2026-as-cps-take-charge-of-preparations-for-2027-polls/",
+     "domain": "blueprint.ng",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Vì sao trái phiếu doanh nghiệp niêm yết cần chuyển sang thanh toán T+0 ? ",
+     "url": "https://baomoi.com/vi-sao-trai-phieu-doanh-nghiep-niem-yet-can-chuyen-sang-thanh-toan-t-0-c56818663.epi",
+     "domain": "baomoi.com",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Как БРК становится цифровым институтом развития",
+     "url": "https://kazpravda.kz/n/kak-brk-stanovitsya-tsifrovym-institutom-razvitiya/",
+     "domain": "kazpravda.kz",
+     "date": "20261222T063000Z",
      "lang": "Russian"
     },
     {
-     "title": "Warnings of an AI catastrophe grow as researchers , lawmakers call for safeguards",
-     "url": "https://kfdm.com/news/nation-world/warnings-of-an-ai-catastrophe-grow-as-researchers-lawmakers-call-for-safeguards-national-security",
-     "domain": "kfdm.com",
-     "date": "20261222T011500Z",
+     "title": "엠로 , 올해 최우수 · 우수 파트너  9개사  선정 … 지속가능한 협력관계 구축  ",
+     "url": "https://biz.heraldcorp.com/article/10977385",
+     "domain": "biz.heraldcorp.com",
+     "date": "20261222T063000Z",
+     "lang": "Korean"
+    },
+    {
+     "title": "She represented India and won gold in powerlifting , now leads Google AI Search innovation : Who is Bhavana Motwani ? ",
+     "url": "https://www.moneycontrol.com/education/she-represented-india-and-won-gold-in-powerlifting-now-leads-google-s-ai-search-innovation-who-is-bhavana-motwani-article-14109157.html",
+     "domain": "moneycontrol.com",
+     "date": "20261222T063000Z",
      "lang": "English"
     },
     {
-     "title": "杭州东站西广场再添产业平台 具身智能在这里  跑  进真实场景",
-     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-12/22/content_9440860.htm",
-     "domain": "hznews.hangzhou.com.cn",
-     "date": "20261222T011500Z",
+     "title": "23 Instansi Pusat yang Resmi Perpanjang Pendaftaran CPNS 2026",
+     "url": "https://www.beritasatu.com/nasional/3050403/23-instansi-pusat-yang-resmi-perpanjang-pendaftaran-cpns-2026",
+     "domain": "beritasatu.com",
+     "date": "20261222T063000Z",
+     "lang": "Indonesian"
+    },
+    {
+     "title": "Fidelity Bank Ghana PLC Lists on the GSE Following Ghana Largest - Ever Banking IPO , Raising GH¢1 . 65 Billion – Ghanamma . com",
+     "url": "https://www.ghanamma.com/2026/12/22/fidelity-bank-ghana-plc-lists-on-the-gse-following-ghanas-largest-ever-banking-ipo-raising-gh%C2%A21-65-billion-52/",
+     "domain": "ghanamma.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "  让孩子多睡会儿  如何稳稳落地 - 半月谈",
+     "url": "http://www.banyuetan.org/jy/detail/20261222/1000200033136041797908101634021596_1.html",
+     "domain": "banyuetan.org",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Asian Tiger fragile growth spike - The HinduBusinessLine",
-     "url": "https://www.thehindubusinessline.com/opinion/asian-tigers-fragile-growth-spike/article71842148.ece",
-     "domain": "thehindubusinessline.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
+     "title": "Οι τρεις που κυβερνούν τον κόσμο – και τους δύο δεν τους ξέρεις",
+     "url": "https://www.news247.gr/magazine/world/oi-treis-pou-kivernoun-ton-kosmo-kai-tous-dio-den-tous-xereis/",
+     "domain": "news247.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
     },
     {
-     "title": "Ericsson Strengthens Hyperscaler Partnerships with Global Cloud & AI Infrastructure Delivery Services",
-     "url": "https://www.thefastmode.com/technology-solutions/51871-ericsson-strengthens-hyperscaler-partnerships-with-global-cloud-ai-infrastructure-delivery-services",
-     "domain": "thefastmode.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
+     "title": "Завершена сертификация отечественной системы управления самолетом « Суперджет ». Новости . Первый канал",
+     "url": "https://www.1tv.ru/news/2026-12-22/562293",
+     "domain": "1tv.ru",
+     "date": "20261222T063000Z",
+     "lang": "Russian"
     },
     {
-     "title": "Nueve predicciones que cambiarán la forma de viajar en 2027",
-     "url": "https://www.elespectador.com/turismo/nueve-predicciones-que-cambiaran-la-forma-de-viajar-en-2027/",
-     "domain": "elespectador.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Trading cards attract thieves as $200K in NJ shipments vanish – NBC10 Philadelphia",
-     "url": "https://www.nbcphiladelphia.com/news/local/trading-pokemon-cards-thieves-new-jersey/4513409/",
-     "domain": "nbcphiladelphia.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Bowen Media Launches Newly Redesigned Official Website to Strengthen Its Digital Presence",
-     "url": "https://www.thesudburystar.com/press-releases/newsfile/bowen-media-launches-newly-redesigned-official-website-to-strengthen-its-digital-presence/",
-     "domain": "thesudburystar.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "美股AI软件板块普遍上涨 ， 谷歌涨2 . 72 % 丨美股复盘",
-     "url": "https://www.163.com/dy/article/LEO848RG05199NPP.html",
-     "domain": "163.com",
-     "date": "20261222T011500Z",
+     "title": "五味通四海 - 焦作网WWW . JZRB . COM",
+     "url": "http://www.jzrb.com/szxw/yaowen/202612/969947.html",
+     "domain": "jzrb.com",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Warnings of an AI catastrophe grow as researchers , lawmakers call for safeguards",
-     "url": "https://foxsanantonio.com/news/nation-world/warnings-of-an-ai-catastrophe-grow-as-researchers-lawmakers-call-for-safeguards-national-security",
-     "domain": "foxsanantonio.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Encore Technologies Announces Appointment of New Chief Financial Officer",
-     "url": "https://www.thesudburystar.com/press-releases/globe-newswire/encore-technologies-announces-appointment-of-new-chief-financial-officer/",
-     "domain": "thesudburystar.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Meta智慧眼鏡導入Muse AI語音助理 首波支援語音購物與收信",
-     "url": "https://n.yam.com/Article/20261222221206",
-     "domain": "n.yam.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "台州  单人成军  服务规范立项省级地方标准",
-     "url": "https://news.hangzhou.com.cn/zjnews/content/2026-12/22/content_9440937.htm",
-     "domain": "news.hangzhou.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "横向对比中照见中国经济逆势领跑的底气",
-     "url": "https://baijiahao.baidu.com/s?id=1885234859684843796",
-     "domain": "baijiahao.baidu.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Encore Technologies Announces Appointment of New Chief Financial Officer",
-     "url": "https://www.standard-freeholder.com/press-releases/globe-newswire/encore-technologies-announces-appointment-of-new-chief-financial-officer/",
-     "domain": "standard-freeholder.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "轨道交通工匠张杰 ： 以匠心追求国产技术突破",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyhzy8283957.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "NORAD Military Santa Tracker Sparks Demand From PETA :  Retire the Reindeer  ",
-     "url": "https://www.military.com/norad-military-santa-tracker-sparks-demand-from-peta-retire-the-reindeer",
-     "domain": "military.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Hà Nội và TP HCM chiếm trên 60 % quy mô thị trường thương mại điện tử cả nước",
-     "url": "https://baomoi.com/ha-noi-va-tp-hcm-chiem-tren-60-quy-mo-thi-truong-thuong-mai-dien-tu-ca-nuoc-c56815607.epi",
-     "domain": "baomoi.com",
-     "date": "20261222T011500Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "For Sale ( 20 Pieces ) New Apple iPhone 18 Pro / 18 Pro Max 256GB Unlocked $19 , 980CAD",
-     "url": "https://www.dhal3.com/vb/showthread.php?s=fc314f1461d7252ba444d28d49098f4e&p=1672318",
-     "domain": "dhal3.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Cambridge civic assembly releases report on ShotSpotter",
-     "url": "https://www.boston.com/news/local-news/2026/12/21/cambridge-civic-assembly-shotspottter/",
-     "domain": "boston.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "The Extraordinary History of Books in  The Bookshop  ",
-     "url": "https://www.theepochtimes.com/bright/the-extraordinary-history-of-books-in-the-bookshop-6138772",
-     "domain": "theepochtimes.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "KOITO to Exhibit at CES 2027",
-     "url": "https://www.prnewswire.com/news-releases/koito-to-exhibit-at-ces-2027-302973221.html",
-     "domain": "prnewswire.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nâng cao mức độ tự chủ , khả năng chống chịu của chuỗi cung ứng năng lượng",
-     "url": "https://baomoi.com/nang-cao-muc-do-tu-chu-kha-nang-chong-chiu-cua-chuoi-cung-ung-nang-luong-c56815619.epi",
-     "domain": "baomoi.com",
-     "date": "20261222T011500Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": " _ 中国长城 ( 000066 ) 股吧 _ 东方财富网股吧",
-     "url": "https://guba.eastmoney.com/o/news,000066,1812788763.html",
-     "domain": "guba.eastmoney.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Los dueños de Transener le echan la culpa a los aires acondicionados por el apagón en el norte",
-     "url": "https://www.lapoliticaonline.com:443/energia/transener/",
-     "domain": "lapoliticaonline.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "INEC : THE IMPERATIVE OF IMPARTIALITY – THISDAYLIVE",
-     "url": "https://www.thisdaylive.com/2026/12/22/inec-the-imperative-of-impartiality/",
-     "domain": "thisdaylive.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "宇树王兴兴见到周杰伦笑容藏不住 ！ 主动上前握手 开口就是杰伦哥",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyaue2714362.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Il nostro futuro tra carta e tv",
+     "url": "https://www.laprovinciaunicatv.it/stories/editoriali/il-nostro-futuro-tra-carta-e-tv-o_4020786_11/",
+     "domain": "laprovinciaunicatv.it",
+     "date": "20261222T063000Z",
+     "lang": "Italian"
     }
    ],
    "count": 30
@@ -657,214 +657,214 @@
    "label": "Ekonomi",
    "articles": [
     {
-     "title": "Noticias SIN – Últimas noticias de República Dominicana y el mundo",
-     "url": "https://noticiassin.com/mundo/2026/12/22/bitar-ordena-arrestos-de-ex-altos-mandos-por-la-explosion-de-beirut-2193720/%20class=en-portada-main%20aria-label=/",
-     "domain": "noticiassin.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
+     "title": "山西太原健全普惠养老服务体系 让老年人安享幸福晚年",
+     "url": "https://life.gmw.cn/2026-12/22/content_39165825.htm",
+     "domain": "life.gmw.cn",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
     },
     {
-     "title": "Noticias SIN – Últimas noticias de República Dominicana y el mundo",
-     "url": "https://noticiassin.com/mundo/2026/12/22/bitar-ordena-arrestos-de-ex-altos-mandos-por-la-explosion-de-beirut-2193720/%20class=uh-pp-img%20aria-label=/",
-     "domain": "noticiassin.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
+     "title": "Culisele negocierilor care au alarmat Europa . Cum a ajuns Putin să ceară din nou retragere NATO : „ Asta este ceea ce ne trebuie  ",
+     "url": "https://www.antena3.ro/externe/culisele-negocierilor-care-au-alarmat-europa-cum-a-ajuns-putin-sa-ceara-din-nou-retragere-nato-asta-este-ceea-ce-ne-trebuie-815682.html",
+     "domain": "antena3.ro",
+     "date": "20261222T063000Z",
+     "lang": "Romanian"
     },
     {
-     "title": "Глава Бурятии проверил два предприятия пищевой промышленности региона | Байкал - Дейли - Новости Бурятии и Улан - Удэ в реальном времени",
-     "url": "https://www.baikal-daily.ru/news/15/536781/",
-     "domain": "baikal-daily.ru",
-     "date": "20261222T011500Z",
+     "title": "ИИ в госуправлении Китая : в ДВФУ изучили опыт пяти городов",
+     "url": "https://www.eastrussia.ru/news/ii-v-gosupravlenii-kitaya-v-dvfu-izuchili-opyt-pyati-gorodov/",
+     "domain": "eastrussia.ru",
+     "date": "20261222T063000Z",
      "lang": "Russian"
     },
     {
-     "title": "Noticias SIN – Últimas noticias de República Dominicana y el mundo",
-     "url": "https://noticiassin.com/deportes/futbol/2026/12/22/neymar-renueva-con-el-santos-hasta-diciembre-de-2027-2193724/%20class=en-portada-main%20aria-label=/",
-     "domain": "noticiassin.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
+     "title": "Cú siết luật tuyệt đối từ Washington và lời đáp trả sẵn sàng từ Bắc Kinh",
+     "url": "https://baomoi.com/cu-siet-luat-tuyet-doi-tu-washington-va-loi-dap-tra-san-sang-tu-bac-kinh-c56818560.epi",
+     "domain": "baomoi.com",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
     },
     {
-     "title": "Asian Tiger fragile growth spike - The HinduBusinessLine",
-     "url": "https://www.thehindubusinessline.com/opinion/asian-tigers-fragile-growth-spike/article71842148.ece",
-     "domain": "thehindubusinessline.com",
-     "date": "20261222T011500Z",
+     "title": "UK faces growing calls to tax AI before profits shift from workers to bots",
+     "url": "https://www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
+     "domain": "business-standard.com",
+     "date": "20261222T063000Z",
      "lang": "English"
     },
     {
-     "title": "US plans to send more military personnel to Guantanamo Bay as questions swirl about Cuba",
-     "url": "https://www.mesabitribune.com/ap/washington/us-plans-to-send-more-military-personnel-to-guantanamo-bay-as-questions-swirl-about-cuba/article_f82595be-9d50-5f2b-aa5f-ff55fd3ec7bd.html",
-     "domain": "mesabitribune.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "UN Security Council recommends Guyana Catherine Pollard as caretaker secretary - general | World News",
-     "url": "https://jamaica-gleaner.com/article/world-news/20261221/un-security-council-recommends-guyanas-catherine-pollard-caretaker",
-     "domain": "jamaica-gleaner.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "شريان حياة ميليشيا الحوثي الإرهابية",
-     "url": "https://aawsat.com/%D8%A7%D9%84%D8%B1%D8%A3%D9%8A/5355436-%D8%B4%D8%B1%D9%8A%D8%A7%D9%86-%D8%AD%D9%8A%D8%A7%D8%A9-%D9%85%D9%8A%D9%84%D9%8A%D8%B4%D9%8A%D8%A7-%D8%A7%D9%84%D8%AD%D9%88%D8%AB%D9%8A-%D8%A7%D9%84%D8%A5%D8%B1%D9%87%D8%A7%D8%A8%D9%8A%D8%A9",
-     "domain": "aawsat.com",
-     "date": "20261222T011500Z",
-     "lang": "Arabic"
-    },
-    {
-     "title": "  Organisaties kennen hun verzuimpercentage , maar niet hun risico en productiviteit  ",
-     "url": "https://drimble.nl/regio/friesland/leeuwarden/108982979/organisaties-kennen-hun-verzuimpercentage-maar-niet-hun-risicos-en-productiviteit.html",
-     "domain": "drimble.nl",
-     "date": "20261222T011500Z",
-     "lang": "Dutch"
-    },
-    {
-     "title": "Mercogliano , frana a Montevergine . Parla lAbate : « Il presidente Mattarella ci aiuti a riaprire la strada » ",
-     "url": "https://www.ilmattino.it/avellino/mercogliano_frana_a_montevergine_parla_l_abate_il_presidente_mattarella_ci_aiuti_a_riaprire_la_strada-9965232.html",
-     "domain": "ilmattino.it",
-     "date": "20261222T011500Z",
+     "title": "Sesaab , nuovo assetto societario",
+     "url": "https://www.ecodibergamo.it/stories/premium/bergamo-citta/sesaab-nuovo-assetto-societario-mario-ratti-presidente-onorario-o_4020788_11/",
+     "domain": "ecodibergamo.it",
+     "date": "20261222T063000Z",
      "lang": "Italian"
     },
     {
-     "title": "台州  单人成军  服务规范立项省级地方标准",
-     "url": "https://news.hangzhou.com.cn/zjnews/content/2026-12/22/content_9440937.htm",
-     "domain": "news.hangzhou.com.cn",
-     "date": "20261222T011500Z",
+     "title": "NTT targetkan 1 . 000 desa jadi pusat pertumbuhan ekonomi baru pada 2027",
+     "url": "https://www.antaranews.com/berita/5932352/ntt-targetkan-1000-desa-jadi-pusat-pertumbuhan-ekonomi-baru-pada-2027",
+     "domain": "antaranews.com",
+     "date": "20261222T063000Z",
+     "lang": "Indonesian"
+    },
+    {
+     "title": "North Wales businesses offered share of £5m growth fund | Denbighshire Free Press",
+     "url": "https://www.denbighshirefreepress.co.uk/news/26834600.north-wales-businesses-offered-share-5m-growth-fund/",
+     "domain": "denbighshirefreepress.co.uk",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "赏冰乐雪不一样的冬日",
+     "url": "https://www.hljnews.cn/whly/content/2026-12/22/content_922034.html",
+     "domain": "hljnews.cn",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Farmers pleased to see Farm Bill on president desk for first time in eight years",
-     "url": "https://www.sdpb.org/politics/2026-12-21/farmers-pleased-to-see-farm-bill-on-presidents-desk-for-first-time-in-eight-years",
-     "domain": "sdpb.org",
-     "date": "20261222T011500Z",
+     "title": "市政协党组扩大会议召开<br / >传达学习中央经济工作会议和市委十三届二次全会精神 研究市政协十六届一次会议筹备工作 - 焦作网WWW . JZRB . COM",
+     "url": "http://www.jzrb.com/news/bendi/202612/969982.shtml",
+     "domain": "jzrb.com",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "명성민 여수해양경찰서장 , 여수 · 광양항 안전관리 실태 점검 … 주요 항로 · 정박지 등 점검",
+     "url": "https://womannews.net/detail.php?number=461842&thread=22r12r01%20style=",
+     "domain": "womannews.net",
+     "date": "20261222T063000Z",
+     "lang": "Korean"
+    },
+    {
+     "title": "Chân dung người phụ nữ được Hội đồng Bảo an Liên hợp quốc đề cử làm Tổng Thư ký lâm thời",
+     "url": "https://baomoi.com/chan-dung-nguoi-phu-nu-duoc-hoi-dong-bao-an-lien-hop-quoc-de-cu-lam-tong-thu-ky-lam-thoi-c56818518.epi",
+     "domain": "baomoi.com",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Noel chegou mais cedo na Praça dos Três Poderes , menos para Bolsonaro",
+     "url": "https://www.em.com.br/colunistas/luiz-carlos-azedo/2026/12/7558103-noel-chegou-mais-cedo-na-praca-dos-tres-poderes-menos-para-bolsonaro.html",
+     "domain": "em.com.br",
+     "date": "20261222T063000Z",
+     "lang": "Portuguese"
+    },
+    {
+     "title": "Scharfe Kritik der Grünen – Patienten warten bis zu 10 Wochen auf Geld von Kasse",
+     "url": "https://www.heute.at/s/wahlaerzte-ministerin-schumann-im-blindflug-unterwegs-120299969",
+     "domain": "heute.at",
+     "date": "20261222T063000Z",
+     "lang": "German"
+    },
+    {
+     "title": "培根铸魂担使命 凝心聚力育新人 双鸭山全力推进  凝心铸魂育人  工程走深走实",
+     "url": "https://www.hljnews.cn/wtjy/content/2026-12/22/content_922048.html",
+     "domain": "hljnews.cn",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Как БРК становится цифровым институтом развития",
+     "url": "https://kazpravda.kz/n/kak-brk-stanovitsya-tsifrovym-institutom-razvitiya/",
+     "domain": "kazpravda.kz",
+     "date": "20261222T063000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "Sudan Inflation Hits 49 %, Food Prices Double",
+     "url": "https://www.riotimesonline.com/sudan-inflation-49-percent-november-food-prices-double/",
+     "domain": "riotimesonline.com",
+     "date": "20261222T063000Z",
      "lang": "English"
     },
     {
-     "title": "Republic Of Africa & Wear Ghana Co - Founder Participates In British Council Creative DNA Programme At Africa Fashion Week London 2026 – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/22/republic-of-africa-wear-ghana-co-founder-participates-in-british-councils-creative-dna-programme-at-africa-fashion-week-london-2026-38/",
-     "domain": "ghanamma.com",
-     "date": "20261222T011500Z",
+     "title": "В Госдуме рассказали , за какие допуслуги в квитанциях ЖКХ можно не платить",
+     "url": "https://news.mail.ru/society/73565866/",
+     "domain": "news.mail.ru",
+     "date": "20261222T063000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "Brisbane dining 2026 in review",
+     "url": "https://www.smh.com.au/goodfood/brisbane-eating-out/the-best-2026-additions-to-brisbane-s-dining-scene-and-the-notable-exits-20261222-p61o00.html",
+     "domain": "smh.com.au",
+     "date": "20261222T063000Z",
      "lang": "English"
     },
     {
-     "title": "Estados Unidos , bajo sospecha por un ataque contra asesores iraníes en Irak",
-     "url": "https://www.negocios.com/programas/presunto-ataque-ee-uu-irak-dron-mata-asesores-iranies-cerca-basora/20261221223354500219.html",
-     "domain": "negocios.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
+     "title": "Chủ tịch Hội LHPN Việt Nam Lê Thị Thủy chúc mừng Ủy ban Đoàn kết Công giáo Việt Nam TP Hà Nội nhân dịp Giáng sinh",
+     "url": "https://baomoi.com/chu-tich-hoi-lhpn-viet-nam-le-thi-thuy-chuc-mung-uy-ban-doan-ket-cong-giao-viet-nam-tp-ha-noi-nhan-dip-giang-sinh-c56818553.epi",
+     "domain": "baomoi.com",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
     },
     {
-     "title": "横向对比中照见中国经济逆势领跑的底气",
-     "url": "https://baijiahao.baidu.com/s?id=1885234859684843796",
+     "title": "Morocco Fuel Price Cap Would Cost US$5 . 6bn",
+     "url": "https://www.riotimesonline.com/morocco-fuel-price-cap-cost-el-mansouri-2026/",
+     "domain": "riotimesonline.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Mauritania Miner Said to Set Sales Record",
+     "url": "https://www.riotimesonline.com/mauritania-snim-record-iron-ore-sales-2026/",
+     "domain": "riotimesonline.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "学术探讨｜绿色金融驱动传统产业向着集约高效发展",
+     "url": "https://www.hljnews.cn/wtjy/content/2026-12/22/content_922039.html",
+     "domain": "hljnews.cn",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "破解算力结构性失衡问题 聚焦国产TPU技术路线发力正当时",
+     "url": "https://www.163.com/dy/article/LEOQAG8U0514R9OJ.html",
+     "domain": "163.com",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "HKTB Presents BOCHK Hong Kong New Year Countdown 2027 with Largest - Ever 15 - Minute Fireworks Display Over Victoria Harbour",
+     "url": "https://news.webindia123.com/news/Articles/Business/20261222/4536042.html",
+     "domain": "news.webindia123.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "服务  六张网  建设 渤海银行以  国铁运费票  拓展场景金融版图 - 银行 - 金融界",
+     "url": "https://bank.jrj.com.cn/2026/12/22132259602401.shtml",
+     "domain": "bank.jrj.com.cn",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Notícia no Seu Tempo : Governabilidade e ajuste fiscal vão pautar primeiros 100 dias de Lula 4",
+     "url": "https://www.estadao.com.br/brasil/estadao-podcasts/noticia-no-seu-tempo-governabilidade-e-ajuste-fiscal-vao-pautar-primeiros-100-dias-de-lula-4/",
+     "domain": "estadao.com.br",
+     "date": "20261222T063000Z",
+     "lang": "Portuguese"
+    },
+    {
+     "title": "从  中国游  到  中国购 - 焦作网WWW . JZRB . COM",
+     "url": "http://www.jzrb.com/jzwjzly/hysj/202612/969987.html",
+     "domain": "jzrb.com",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "习近平听取李家超述职报告",
+     "url": "http://www.banyuetan.org/yw/detail/20261222/1000200033137441797861256742912803_1.html",
+     "domain": "banyuetan.org",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "马斯克捐的股票到账 ， 920万美国儿童成SpaceX股东 ！ 还有超6000万个账户没申领 ， 特朗普催家长 ： 赶快去领",
+     "url": "https://baijiahao.baidu.com/s?id=1885254858068308404",
      "domain": "baijiahao.baidu.com",
-     "date": "20261222T011500Z",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
-    },
-    {
-     "title": "Hà Nội và TP HCM chiếm trên 60 % quy mô thị trường thương mại điện tử cả nước",
-     "url": "https://baomoi.com/ha-noi-va-tp-hcm-chiem-tren-60-quy-mo-thi-truong-thuong-mai-dien-tu-ca-nuoc-c56815607.epi",
-     "domain": "baomoi.com",
-     "date": "20261222T011500Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "Por qué las cerealeras se bajaron de la licitación del Belgrano Cargas",
-     "url": "https://www.iprofesional.com/negocios/472944-grandes-ausentes-por-que-cerealeras-se-bajaron-de-licitacion-del-belgrano-cargas",
-     "domain": "iprofesional.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "经参思享汇 · 年终智见丨申万宏源证券首席经济学家赵伟 ： 以政策优化促扩容提质2027年消费边际改善可期",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyiaa2609314.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "ราคาน้ำมันวันนี้ 22 / 12 / 69 ล่าสุดน้ำมัน  เบนซิน - ดีเซล - แก๊สโซฮอล์  ลิตรละกี่บาท",
-     "url": "https://www.sanook.com/money/963267/",
-     "domain": "sanook.com",
-     "date": "20261222T011500Z",
-     "lang": "Thai"
-    },
-    {
-     "title": "Nâng cao mức độ tự chủ , khả năng chống chịu của chuỗi cung ứng năng lượng",
-     "url": "https://baomoi.com/nang-cao-muc-do-tu-chu-kha-nang-chong-chiu-cua-chuoi-cung-ung-nang-luong-c56815619.epi",
-     "domain": "baomoi.com",
-     "date": "20261222T011500Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "Hospo trades spared from government chopping block",
-     "url": "https://www.bluemountainsgazette.com.au/story/9413004/hospo-trades-spared-from-government-chopping-block/",
-     "domain": "bluemountainsgazette.com.au",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": " # 出租 新聞 | 鉅亨網",
-     "url": "https://news.cnyes.com/tag/%E5%87%BA%E7%A7%9F",
-     "domain": "news.cnyes.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Los dueños de Transener le echan la culpa a los aires acondicionados por el apagón en el norte",
-     "url": "https://www.lapoliticaonline.com:443/energia/transener/",
-     "domain": "lapoliticaonline.com",
-     "date": "20261222T011500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "国家医保局出台新规 创新药挂网进入  快车道 _ 新浪科技 _ 新浪网",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyhzv7216688.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "U . S . plans to send more military personnel to Guantanamo Bay – NBC10 Philadelphia",
-     "url": "https://www.nbcphiladelphia.com/news/national-international/us-military-personnel-guantanamo-bay-cuba/4515793/",
-     "domain": "nbcphiladelphia.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Racket a Napoli , lappello del generale dei carabinieri Rosario Castello : « Denunciare e fare squadra » ",
-     "url": "https://www.ilmattino.it/napoli/cronaca/racket_a_napoli_l_appello_del_generale_dei_carabinieri_rosario_castello_denunciare_e_fare_squadra-9965188.html",
-     "domain": "ilmattino.it",
-     "date": "20261222T011500Z",
-     "lang": "Italian"
-    },
-    {
-     "title": "رئيس الهستدروت أرنون بار دافيد :  لا مكان للكراهية والعنف بيننا ، لا في أماكن العمل ولا خارجها  – موقع الصنارة نت",
-     "url": "https://sonara.net/%D8%B1%D8%A6%D9%8A%D8%B3-%D8%A7%D9%84%D9%87%D8%B3%D8%AA%D8%AF%D8%B1%D9%88%D8%AA-%D8%A3%D8%B1%D9%86%D9%88%D9%86-%D8%A8%D8%A7%D8%B1-%D8%AF%D8%A7%D9%81%D9%8A%D8%AF-%D9%84%D8%A7-%D9%85%D9%83%D8%A7/",
-     "domain": "sonara.net",
-     "date": "20261222T011500Z",
-     "lang": "Arabic"
-    },
-    {
-     "title": "Cdn . Government Launches Phase 2 Of Quantum Champions Program , Will Invest Up To $200M",
-     "url": "https://www.canadianmanufacturing.com/manufacturing/cdn-government-launches-phase-2-of-quantum-champions-program-will-invest-up-to-200m-323632/",
-     "domain": "canadianmanufacturing.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "LPR连续19个月维持不变",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyiae0908334.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Dmitry Trenin : Russia is moving closer to peace in Ukraine than to war with NATO",
-     "url": "http://www.heraldglobe.com/news/279517528/dmitry-trenin-russia-is-moving-closer-to-peace-in-ukraine-than-to-war-with-nato",
-     "domain": "heraldglobe.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
     }
    ],
    "count": 30
@@ -873,214 +873,214 @@
    "label": "Bilim",
    "articles": [
     {
-     "title": "中央安全生产考核巡查组第四组向江西省反馈考核巡查情况",
-     "url": "https://jx.ifeng.com/c/8z2US5i6xKS",
-     "domain": "jx.ifeng.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Beyond building rockets : Chinese universities rethink how to train deep - space explorers",
+     "url": "http://www.cambodiantimes.com/news/279517963/beyond-building-rockets-chinese-universities-rethink-how-to-train-deep-space-explorers",
+     "domain": "cambodiantimes.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
     },
     {
-     "title": "杭州东站西广场再添产业平台 具身智能在这里  跑  进真实场景",
-     "url": "https://hznews.hangzhou.com.cn/chengshi/content/2026-12/22/content_9440860.htm",
-     "domain": "hznews.hangzhou.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "江西省2027年上半年中小学教师资格考试 （ 笔试 ） 1月8日开始报名",
-     "url": "https://jx.ifeng.com/c/8z2Eiju1oBJ",
-     "domain": "jx.ifeng.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "美股AI软件板块普遍上涨 ， 谷歌涨2 . 72 % 丨美股复盘",
-     "url": "https://www.163.com/dy/article/LEO848RG05199NPP.html",
-     "domain": "163.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "BRICS : Municipio de Brasil , Aparecida de Goiânia recibe los primeros 5 millones de dólares del Nuevo Banco de Desarrollo",
-     "url": "https://www.elciudadano.com/actualidad/brics-municipio-de-brasil-aparecida-de-goiania-recibe-los-primeros-5-millones-de-dolares-del-nuevo-banco-de-desarrollo/12/21/",
-     "domain": "elciudadano.com",
-     "date": "20261222T011500Z",
+     "title": "Federación Mexicana de Futbol suspende a 10 futbolistas por apuestas y amaño de partidos",
+     "url": "https://lajornadasanluis.com.mx/federacion-mexicana-de-futbol-suspende-a-10-futbolistas-por-apuestas-y-amano-de-partidos/",
+     "domain": "lajornadasanluis.com.mx",
+     "date": "20261222T063000Z",
      "lang": "Spanish"
     },
     {
-     "title": "Meta智慧眼鏡導入Muse AI語音助理 首波支援語音購物與收信",
-     "url": "https://n.yam.com/Article/20261222221206",
-     "domain": "n.yam.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Tata stks strong on charts : Jatin Gedia picks Trent , Voltas , Indian Hotels",
+     "url": "https://www.business-standard.com/markets/news/tata-group-stocks-strong-on-charts-jatin-gedia-picks-trent-voltas-indian-hotels-here-s-why-126122200225_1.html",
+     "domain": "business-standard.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
     },
     {
-     "title": "台州  单人成军  服务规范立项省级地方标准",
-     "url": "https://news.hangzhou.com.cn/zjnews/content/2026-12/22/content_9440937.htm",
-     "domain": "news.hangzhou.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Bảo tàng cung điện quốc gia Hàn Quốc nâng cấp trải nghiệm thực tế ảo",
+     "url": "https://world.kbs.co.kr/service/news_view.htm?lang=v&Seq_Code=73041",
+     "domain": "world.kbs.co.kr",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
     },
     {
-     "title": "横向对比中照见中国经济逆势领跑的底气",
-     "url": "https://baijiahao.baidu.com/s?id=1885234859684843796",
-     "domain": "baijiahao.baidu.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Ο « Ατλας » των δημοσίων συμβάσεων",
+     "url": "https://www.kathimerini.gr/economy/564665476/o-atlas-ton-dimosion-symvaseon/",
+     "domain": "kathimerini.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
     },
     {
-     "title": "轨道交通工匠张杰 ： 以匠心追求国产技术突破",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyhzy8283957.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Los negocios ligados a Bono en Dominicana acaban en Dimas de Andrés , el hombre de los mensajes a la trama Koldo",
+     "url": "https://www.libertaddigital.com/espana/2026-12-22/los-negocios-ligados-a-bono-en-dominicana-acaban-en-dimas-de-andres-el-hombre-de-los-mensajes-a-la-trama-koldo-7508036/",
+     "domain": "libertaddigital.com",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
     },
     {
-     "title": "Монголын анхны мэдээллийн сайт",
-     "url": "https://sonin.mn/newsDetail/20704",
-     "domain": "sonin.mn",
-     "date": "20261222T011500Z",
-     "lang": "Mongolian"
+     "title": "Σαν σήμερα ο καιρός - 22 Δεκεμβρίου : Από τις πλημμύρες της Αθήνας στους −69 , 6°C της Γροιλανδίας",
+     "url": "https://www.newsbomb.gr/kairos/story/1784810/kolydas-o-kairos-san-simera-apo-tis-plimmyres-tis-athinas-stous-69-6-c-tis-groilandias",
+     "domain": "newsbomb.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
     },
     {
-     "title": "日本首位奧運女子獎牌得主人見絹枝 100公尺失利改拚800公尺奪銀 18歲曾來台教田徑",
-     "url": "https://n.yam.com/Article/20261222396130",
-     "domain": "n.yam.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": " _ 中国长城 ( 000066 ) 股吧 _ 东方财富网股吧",
-     "url": "https://guba.eastmoney.com/o/news,000066,1812788763.html",
-     "domain": "guba.eastmoney.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "宇树王兴兴见到周杰伦笑容藏不住 ！ 主动上前握手 开口就是杰伦哥",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyaue2714362.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "国家医保局出台新规 创新药挂网进入  快车道 _ 新浪科技 _ 新浪网",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyhzv7216688.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Berliner Maskenbildnerin mit « Dune 3 » weiter auf Oscar - Kurs - Kultur",
-     "url": "https://www.rheinpfalz.de/kultur_artikel,-berliner-maskenbildnerin-mit-dune-3-weiter-auf-oscar-kurs-_arid,5960636.html",
-     "domain": "rheinpfalz.de",
-     "date": "20261222T011500Z",
+     "title": "Wie Juliane Koepcke elf Tage dem Tod trotzte",
+     "url": "https://www.gmx.ch/magazine/panorama/menschen-schicksale/juliane-koepcke-tage-tod-trotzte-43074260",
+     "domain": "gmx.ch",
+     "date": "20261222T063000Z",
      "lang": "German"
     },
     {
-     "title": "离谱 ！ 买TCL电视送爱奇艺 「 终身会员 」 结果12年失效 ， 客服称电视超出 「 安全使用期限 」； DeepSeek将向普通用户收费 ； 黄仁勋向全体员工致歉",
-     "url": "https://www.163.com/dy/article/LEO7T0NB05118HA4.html",
-     "domain": "163.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Hàn Quốc khẳng định thặng dư thương mại với Mỹ tăng chủ yếu do chíp bán dẫn",
+     "url": "https://world.kbs.co.kr/service/news_view.htm?lang=v&Seq_Code=73043",
+     "domain": "world.kbs.co.kr",
+     "date": "20261222T063000Z",
+     "lang": "Vietnamese"
     },
     {
-     "title": "量血壓賺點數 ！ 南投 「 智慧健康量測站 」 一同量測顧健康",
-     "url": "https://n.yam.com/Article/20261222288903",
-     "domain": "n.yam.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "5 Best Lance Henriksen TV Roles , Ranked",
-     "url": "https://www.tvline.com/2353499/lance-henriksen-best-tv-roles-ranked/",
-     "domain": "tvline.com",
-     "date": "20261222T011500Z",
+     "title": "UK faces growing calls to tax AI before profits shift from workers to bots",
+     "url": "https://www.business-standard.com/world-news/uk-faces-growing-calls-to-tax-ai-before-profits-shift-from-workers-to-bots-126122200200_1.html",
+     "domain": "business-standard.com",
+     "date": "20261222T063000Z",
      "lang": "English"
     },
     {
-     "title": "LPR连续19个月维持不变",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyiae0908334.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
+     "title": "Huaweis intelligenter Agent schützt den Stromverbrauch von Haushalten in Xiangtan",
+     "url": "https://www.prnewswire.com/news-releases/huaweis-intelligenter-agent-schutzt-den-stromverbrauch-von-haushalten-in-xiangtan-302973381.html",
+     "domain": "prnewswire.com",
+     "date": "20261222T063000Z",
+     "lang": "German"
+    },
+    {
+     "title": "Rivera Schatz cuestiona si nominación a juez del exadministrador de ADSEF fue un acomodo político",
+     "url": "https://www.metro.pr/noticias/2026/12/22/rivera-schatz-cuestiona-si-nominacion-a-juez-del-exadministrador-de-adsef-fue-un-acomodo-politico/",
+     "domain": "metro.pr",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "多氟多三十七年深耕新材料赛道稳健发展 - 焦作网WWW . JZRB . COM",
+     "url": "http://www.jzrb.com/jzwjzcj/news/202612/969962.html",
+     "domain": "jzrb.com",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "盛秋平率队在京开展汽车产业创新合作考察",
-     "url": "https://jx.ifeng.com/c/8z2foHa9jwg",
-     "domain": "jx.ifeng.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "جو 24 : الفنان ربيع زيتون : أربعة عقود من العطاء بين التمثيل والتأليف .. وشغف لا يعرف الاكتفاء",
+     "url": "https://jo24.net/article/586785",
+     "domain": "jo24.net",
+     "date": "20261222T063000Z",
+     "lang": "Arabic"
     },
     {
-     "title": "2026最搞笑AI事故 ： 人类让AI优化芯片 ， AI却只想结婚生娃",
-     "url": "https://www.163.com/dy/article/LEO884QK0552CSHY.html",
-     "domain": "163.com",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
+     "title": "Το Δωδεκαήμερο των Χριστουγέννων : 12 μέρες , αιώνες παραδόσεων",
+     "url": "https://www.kathimerini.gr/k/gastronomos/564667537/to-dodekaimero-ton-christoygennon-12-meres-aiones-paradoseon/",
+     "domain": "kathimerini.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
     },
     {
-     "title": "Biting the hand that feeds you : How the US got access to Indian basmati germplasm",
-     "url": "https://www.thehindubusinessline.com/economy/agri-business/biting-the-hand-that-feeds-you-how-the-us-got-access-to-indian-basmati-germplasm/article71841484.ece",
-     "domain": "thehindubusinessline.com",
-     "date": "20261222T011500Z",
+     "title": "Access Holdings gain 2 . 42 % in bid price - Blueprint Newspapers Limited",
+     "url": "https://blueprint.ng/access-holdings-gain-2-42-in-bid-price/",
+     "domain": "blueprint.ng",
+     "date": "20261222T063000Z",
      "lang": "English"
     },
     {
-     "title": "两项能量密度指标跻身国内先进水平 浙产电池  扶摇  直上",
-     "url": "https://news.hangzhou.com.cn/zjnews/content/2026-12/22/content_9440936.htm",
-     "domain": "news.hangzhou.com.cn",
-     "date": "20261222T011500Z",
+     "title": "ohnungsbau bricht ein : IW erwartet 2026 nur 190 . 000 Wohnungen",
+     "url": "https://www.come-on.de/wirtschaft/ohnungsbau-bricht-ein-iw-erwartet-2026-nur-190-000-wohnungen-zr-94649300.html",
+     "domain": "come-on.de",
+     "date": "20261222T063000Z",
+     "lang": "German"
+    },
+    {
+     "title": "赏冰乐雪不一样的冬日",
+     "url": "https://www.hljnews.cn/whly/content/2026-12/22/content_922034.html",
+     "domain": "hljnews.cn",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Tạo đòn bẩy đổi mới công nghệ",
-     "url": "https://baomoi.com/tao-don-bay-doi-moi-cong-nghe-c56815610.epi",
+     "title": "Υπερωρίες : Πόσο συχνά δουλεύουν οι Έλληνες Σαββατοκύριακα και νυχτερινά - Πόσοι τις πληρώνονται",
+     "url": "https://www.typosthes.gr/ellada/452613_yperories-poso-syhna-doyleyoyn-oi-ellines-sabbatokyriaka-kai-nyhterina-posoi-tis",
+     "domain": "typosthes.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "What rural hospitals can teach mines and industry about power",
+     "url": "https://www.esi-africa.com/industry-sectors/asset-maintenance/what-rural-hospitals-teach-mines-industry-about-power/",
+     "domain": "esi-africa.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Motociclista muere al chocar contra poste y atropellar a mujer en Libramiento Moreles , en León",
+     "url": "https://periodicocorreo.com.mx/seguridad/2026/dec/21/motociclista-muere-al-chocar-contra-poste-y-atropellar-a-mujer-en-libramiento-moreles-en-leon-174510.html",
+     "domain": "periodicocorreo.com.mx",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "市政协党组扩大会议召开<br / >传达学习中央经济工作会议和市委十三届二次全会精神 研究市政协十六届一次会议筹备工作 - 焦作网WWW . JZRB . COM",
+     "url": "http://www.jzrb.com/news/bendi/202612/969982.shtml",
+     "domain": "jzrb.com",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Η Σοφία Αντωνίου επιστρέφει με δύο ήρωες στα όρια της κατάρρευσης",
+     "url": "https://www.news247.gr/politismos/theatro/i-sofia-antoniou-epistrefei-me-dio-iroes-sta-oria-tis-katarrefsis/",
+     "domain": "news247.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Γουατεμάλα : Εξέγερση σε φυλακή με έξι νεκρούς",
+     "url": "https://www.kathimerini.gr/world/564669688/goyatemala-exegersi-se-fylaki-me-exi-nekroys/",
+     "domain": "kathimerini.gr",
+     "date": "20261222T063000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Welspun Living shares fall 5 % after company reports cybersecurity incident",
+     "url": "https://www.business-standard.com/markets/news/welspun-living-shares-fall-5-after-company-reports-cybersecurity-incident-126122200202_1.html",
+     "domain": "business-standard.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": " 【 紅白 】 出場決定の中島みゆき 、 主な記録 ミリオン達成シングル 「 4作 」 ほか 【 オリコンランキング 】： 紀伊民報AGARA｜和歌山県のニュースサイト",
+     "url": "https://www.agara.co.jp/article/730003",
+     "domain": "agara.co.jp",
+     "date": "20261222T063000Z",
+     "lang": "Japanese"
+    },
+    {
+     "title": "Vì sao trái phiếu doanh nghiệp niêm yết cần chuyển sang thanh toán T+0 ? ",
+     "url": "https://baomoi.com/vi-sao-trai-phieu-doanh-nghiep-niem-yet-can-chuyen-sang-thanh-toan-t-0-c56818663.epi",
      "domain": "baomoi.com",
-     "date": "20261222T011500Z",
+     "date": "20261222T063000Z",
      "lang": "Vietnamese"
     },
     {
-     "title": "聚焦聚力建设创新浙江这个战略抓手 省委经济工作会议侧记",
-     "url": "https://news.hangzhou.com.cn/zjnews/content/2026-12/22/content_9440932.htm",
-     "domain": "news.hangzhou.com.cn",
-     "date": "20261222T011500Z",
+     "title": "Histoires crépues , le petit média antiraciste devenu grand",
+     "url": "https://www.marianne.net/societe/medias/histoires-crepues-le-petit-media-antiraciste-devenu-grand",
+     "domain": "marianne.net",
+     "date": "20261222T063000Z",
+     "lang": "French"
+    },
+    {
+     "title": "Udaremniony rosyjski sabotaż . Wyroki za tragedię w escape roomie . 5 ważnych tematów na dziś",
+     "url": "https://www.polityka.pl/tygodnikpolityka/kraj/2368283,1,udaremniony-rosyjski-sabotaz-wyroki-za-tragedie-w-escape-roomie-5-waznych-tematow-na-dzis.read",
+     "domain": "polityka.pl",
+     "date": "20261222T063000Z",
+     "lang": "Polish"
+    },
+    {
+     "title": "培根铸魂担使命 凝心聚力育新人 双鸭山全力推进  凝心铸魂育人  工程走深走实",
+     "url": "https://www.hljnews.cn/wtjy/content/2026-12/22/content_922048.html",
+     "domain": "hljnews.cn",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
-    },
-    {
-     "title": "解码中央经济工作会议丨完善稳市机制 适配科技创新 中央经济工作会议定调资本市场改革方向",
-     "url": "https://finance.sina.com.cn/tech/roll/2026-12-22/doc-inkeyhzy8283985.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "工具化产品下一站 ： 公募ETF迈向质量提升与配置阶段",
-     "url": "https://finance.sina.com.cn/money/fund/2026-12-22/doc-inkeyatx7302149.shtml",
-     "domain": "finance.sina.com.cn",
-     "date": "20261222T011500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Nỗ lực bảo đảm cung ứng điện cho mục tiêu tăng trưởng 2 con số",
-     "url": "https://daidoanket.vn/no-luc-bao-dam-cung-ung-dien-cho-muc-tieu-tang-truong-2-con-so.html",
-     "domain": "daidoanket.vn",
-     "date": "20261222T011500Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "Dalpha Raises $35M to Build Human Behaviour AI Models",
-     "url": "https://ventureburn.com/dalpha-raises-35m-series-a-social-world-models/",
-     "domain": "ventureburn.com",
-     "date": "20261222T011500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nước Nga năm 2026 : Những chuyển động và dấu ấn",
-     "url": "http://vov.vn/the-gioi/nuoc-nga-nam-2026-nhung-chuyen-dong-va-dau-an-post1800085.vov",
-     "domain": "vov.vn",
-     "date": "20261222T011500Z",
-     "lang": "Vietnamese"
     }
    ],
    "count": 30
@@ -1521,214 +1521,214 @@
    "label": "Spor",
    "articles": [
     {
-     "title": "Πανικός στον Βόλο : Αυτοκίνητο « εισέβαλε » σε κατάστημα στο κέντρο της πόλης και έσπασε το πόδι πεζού [ εικόνες ] ",
-     "url": "https://www.inewsgr.com/351/panikos-ston-volo-aftokinito-eisevale-se-katastima-sto-kentro-tis-polis-kai-espase-to-podi-pezou-eikones.htm",
-     "domain": "inewsgr.com",
-     "date": "20261220T174500Z",
-     "lang": "Greek"
-    },
-    {
-     "title": "How Wed Spec It : Good - Looking and Fun Cars That Are Actually Affordable",
-     "url": "https://www.caranddriver.com/news/a74653343/best-looking-fun-affordable-cars-build-price-spec/",
-     "domain": "caranddriver.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "To Those Who Lost , Youre Still Valuable To The Party – Mahama Says … Congratulates Newly Elected Executives – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/20/to-those-who-lost-youre-still-valuable-to-the-party-mahama-says-congratulates-newly-elected-executives-41/",
-     "domain": "ghanamma.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "زيارة الأقارب ومساعدة الجيران .. دليل صحي جديد يضع العلاقات الاجتماعية ضمن مفاتيح الحفاظ على الصحة",
-     "url": "https://www.akhbarona.com/health/437919.html",
-     "domain": "akhbarona.com",
-     "date": "20261220T174500Z",
+     "title": "جو 24 : برشلونة يغلق ملف الموهبة المغربية .. لماذا انهارت صفقة إلياس الحيداوي ؟ ",
+     "url": "https://jo24.net/article/586787",
+     "domain": "jo24.net",
+     "date": "20261222T063000Z",
      "lang": "Arabic"
     },
     {
-     "title": "Un arquero auxilió a un rival que quedó inconsciente tras un choque y evitó una tragedia",
-     "url": "https://www.ellitoral.com/deportes/farid-chaal-exaucia-moanda-futbol-africano-copa-confederacion-caf-arquero-cr-belouizdad-as-maniema-union_0_hZ9it7KYN1.html",
-     "domain": "ellitoral.com",
-     "date": "20261220T174500Z",
+     "title": "  既然当过兵 ， 关键的时候就得冲在最前面 ！ ",
+     "url": "https://baijiahao.baidu.com/s?id=1885243906006167150",
+     "domain": "baijiahao.baidu.com",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Las JAC , arquitectos en los territorios",
+     "url": "https://www.lanacion.com.co/las-jac-arquitectos-en-los-territorios/",
+     "domain": "lanacion.com.co",
+     "date": "20261222T063000Z",
      "lang": "Spanish"
     },
     {
-     "title": "ENKA , Türkiye Tenis Liginde kadınlarda 9 ., erkeklerde 2 . kez üst üste şampiyon oldu",
-     "url": "https://www.haberler.com/spor/enka-turkiye-tenis-ligi-nde-kadinlarda-9-20544837-haberi/",
-     "domain": "haberler.com",
-     "date": "20261220T174500Z",
-     "lang": "Turkish"
+     "title": "Humane Society of Marathon County cautions against surprise pet gifts",
+     "url": "https://www.wsaw.com/2026/12/22/humane-society-marathon-county-cautions-against-surprise-pet-gifts/",
+     "domain": "wsaw.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
     },
     {
-     "title": "Acesso de clube da Patagônia após 102 anos gera críticas por elo com a AFA",
-     "url": "https://www.lance.com.br/futebol-internacional/clube-da-patagonia-chega-a-elite-argentina-apos-102-anos-mas-carrega-historico-de-polemicas.html",
-     "domain": "lance.com.br",
-     "date": "20261220T174500Z",
+     "title": "赏冰乐雪不一样的冬日",
+     "url": "https://www.hljnews.cn/whly/content/2026-12/22/content_922034.html",
+     "domain": "hljnews.cn",
+     "date": "20261222T063000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Noel chegou mais cedo na Praça dos Três Poderes , menos para Bolsonaro",
+     "url": "https://www.em.com.br/colunistas/luiz-carlos-azedo/2026/12/7558103-noel-chegou-mais-cedo-na-praca-dos-tres-poderes-menos-para-bolsonaro.html",
+     "domain": "em.com.br",
+     "date": "20261222T063000Z",
      "lang": "Portuguese"
     },
     {
-     "title": "Inside North Staffordshire school with kind , respectful and welcoming children",
-     "url": "https://www.stokesentinel.co.uk/news/stoke-on-trent-news/inside-north-staffordshire-school-children-11272496",
-     "domain": "stokesentinel.co.uk",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Philadelphia teen nonprofit collects professional blazers for people in need",
-     "url": "https://whyy.org/articles/philadelphia-nonprofit-professional-blazers-westchester/",
-     "domain": "whyy.org",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "NBA fines Milwaukee Bucks $15M over Gary Trent Jr . contract",
-     "url": "https://aa.com.tr/en/world/nba-fines-milwaukee-bucks-15m-over-gary-trent-jr-contract/4165318",
-     "domain": "aa.com.tr",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Sunday Sports Headlines and Scores presented by Barton Community College",
-     "url": "https://greatbendpost.com/posts/336266e1-d1f1-4141-b3c1-532075238cdf",
-     "domain": "greatbendpost.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "拉菲尼亚4分46秒梅开二度 ， 距苏鲁图萨纪录仍差近2分钟",
-     "url": "https://www.163.com/dy/article/LEKRNMO80549BAP0.html",
-     "domain": "163.com",
-     "date": "20261220T174500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Last order dates for Christmas delivery 2026 from Amazon and more",
-     "url": "https://www.runcornandwidnesworld.co.uk/news/26830427.last-order-dates-christmas-delivery-2026-amazon/",
-     "domain": "runcornandwidnesworld.co.uk",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Ohio Supreme Court upholds ban on gender - affirming care for minors",
-     "url": "https://www.fox7austin.com/news/ohio-supreme-court-gender-affirming-care-minors",
-     "domain": "fox7austin.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Twórca CCC sprzedał połowę HalfPricea . Zdradza powody [ TYLKO U NAS ] - Biznes",
-     "url": "https://www.forbes.pl/biznes/tworca-ccc-sprzedal-polowe-halfpricea-zdradza-powody-tylko-u-nas/w9gk410",
-     "domain": "forbes.pl",
-     "date": "20261220T174500Z",
+     "title": "Udaremniony rosyjski sabotaż . Wyroki za tragedię w escape roomie . 5 ważnych tematów na dziś",
+     "url": "https://www.polityka.pl/tygodnikpolityka/kraj/2368283,1,udaremniony-rosyjski-sabotaz-wyroki-za-tragedie-w-escape-roomie-5-waznych-tematow-na-dzis.read",
+     "domain": "polityka.pl",
+     "date": "20261222T063000Z",
      "lang": "Polish"
     },
     {
-     "title": "Triển khai nền tảng vé điện tử dùng chung của ngành VHTTDL",
-     "url": "https://baomoi.com/trien-khai-nen-tang-ve-dien-tu-dung-chung-cua-nganh-vhttdl-c56806532.epi",
-     "domain": "baomoi.com",
-     "date": "20261220T174500Z",
-     "lang": "Vietnamese"
+     "title": "جو 24 : مبابي خارج شاشات التلفزيون الصيني .. أزمة مستمرة رغم اعتذاره",
+     "url": "https://jo24.net/article/586800",
+     "domain": "jo24.net",
+     "date": "20261222T063000Z",
+     "lang": "Arabic"
     },
     {
-     "title": "22场29球 ， 拉菲尼亚落选金球30人名单后迎来爆发",
-     "url": "https://www.163.com/dy/article/LEKRNMPE0549BAP0.html",
-     "domain": "163.com",
-     "date": "20261220T174500Z",
+     "title": "  बिग बॉस  मध्ये राजकीय हस्तक्षेप ? शिव ठाकरेने सांगितलं Yung DSA जिंकण्यामागचं कारण",
+     "url": "https://www.lokmat.com/filmy/television/shiv-thakare-reveals-how-yung-dsa-won-bigg-boss-20-is-there-any-political-involvement-a945/",
+     "domain": "lokmat.com",
+     "date": "20261222T063000Z",
+     "lang": "Marathi"
+    },
+    {
+     "title": "Dos boricuas clasifican y se preparan rumbo al Mundial de 5k en China",
+     "url": "https://wapa.tv/noticias/deportes/dos-boricuas-clasifican-y-se-preparan-rumbo-al-mundial-de-5k-en-china/article_0440c5b7-1eee-4669-8f9b-3fdc77624e40.html",
+     "domain": "wapa.tv",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "立命大が関学大破り３連覇 、 通算１１度目の優勝 甲子園ボウル",
+     "url": "https://www.47news.jp/15416699.html",
+     "domain": "47news.jp",
+     "date": "20261222T063000Z",
+     "lang": "Japanese"
+    },
+    {
+     "title": "Лучшие на лучшем",
+     "url": "https://iz.ru/2223318/dmitrii-kuznetcov/luchshie-na-luchshem",
+     "domain": "iz.ru",
+     "date": "20261222T063000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "Asesinan a  El Boss , influencer de Ciudad Juárez ; detienen a tres presuntos implicados",
+     "url": "https://intoleranciadiario.com/articles/nacional/2026/12/21/1061904-asesinan-a-el-boss-influencer-de-ciudad-juarez-detienen-a-tres-presuntos-implicados.html",
+     "domain": "intoleranciadiario.com",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Tres excordobesistas miran con ambición el futuro del Córdoba CF : « Se han asentado las bases perfectas para estar en Primera » ",
+     "url": "https://www.abc.es/espana/andalucia/cordoba/cordoba-cf/tres-excordobesistas-miran-ambicion-futuro-cordoba-asentado-20261222065545-nts.html",
+     "domain": "abc.es",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Peugeot e - T16 má šanci na sériovou výrobu",
+     "url": "https://www.novinky.cz/clanek/auto-peugeot-e-t16-ma-sanci-na-seriovou-vyrobu-muze-mit-pres-1000-koni-40614846",
+     "domain": "novinky.cz",
+     "date": "20261222T063000Z",
+     "lang": "Czech"
+    },
+    {
+     "title": "I prefabrikovaná chata může být vkusnou budovou s osobitou atmosférou",
+     "url": "https://www.novinky.cz/clanek/bydleni-i-prefabrikovana-chata-muze-byt-vkusnou-budovou-s-osobitou-atmosferou-40613672",
+     "domain": "novinky.cz",
+     "date": "20261222T063000Z",
+     "lang": "Czech"
+    },
+    {
+     "title": "Emily Walker chasing a fourth Tas Carnival wheel - race win | The Examiner",
+     "url": "https://www.examiner.com.au/story/9413027/emily-walker-chasing-a-fourth-tas-carnival-wheel-race-win/",
+     "domain": "examiner.com.au",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Congress moves to ban prediction market bets on deaths , assassinations and wars",
+     "url": "https://www.wmtw.com/article/congress-ban-prediction-market-bets-deaths-assassinations-wars/74763062",
+     "domain": "wmtw.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "جو 24 : حسان يوجّه بتوسعة مدرسة جلول الثانوية المختلطة وتأهيل مرافقها",
+     "url": "https://jo24.net/article/586802",
+     "domain": "jo24.net",
+     "date": "20261222T063000Z",
+     "lang": "Arabic"
+    },
+    {
+     "title": "Park Seo Joon , Song Joong Ki shows highlight upcoming Disney+ Korean content",
+     "url": "https://www.philstar.com/entertainment/korean-wave/2026/12/22/2578485/park-seo-joon-song-joong-ki-shows-highlight-upcoming-disney-korean-content",
+     "domain": "philstar.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "PAT : THE PLAY Comes to Maryville College for Feb , 4 – 7 engagement",
+     "url": "http://www.thedailytimes.com/community/pat-the-play-comes-to-maryville-college-for-feb-4-7-engagement/article_cde2afc7-7fd6-4167-89e8-83c919dccfea.html",
+     "domain": "thedailytimes.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Konyada bina ktü , Devletler silahlanıyor , Mutfaklardaki yapay taşlar ölm saçıyor | Türkiye Gazetesinde bugün ( 22 . 12 . 2026 ) ",
+     "url": "https://www.turkiyegazetesi.com.tr/gundem/konyada-bina-coktu-devletler-silahlaniyor-mutfaklardaki-yapay-taslar-olum-saciyor-tur-1837504",
+     "domain": "turkiyegazetesi.com.tr",
+     "date": "20261222T063000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Congress moves to ban prediction market bets on deaths , assassinations and wars",
+     "url": "https://www.wapt.com/article/congress-ban-prediction-market-bets-deaths-assassinations-wars/74763062",
+     "domain": "wapt.com",
+     "date": "20261222T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "광고 만들라더니 계약서는 6개월 뒤에 ?… 광고대행사 5곳 제재",
+     "url": "https://biz.heraldcorp.com/article/10977392",
+     "domain": "biz.heraldcorp.com",
+     "date": "20261222T063000Z",
+     "lang": "Korean"
+    },
+    {
+     "title": "Реформата на чиновническия апарат се отлага",
+     "url": "https://www.segabg.com/hot/category-bulgaria/reformata-na-chinovnicheskiya-aparat-se-otlaga",
+     "domain": "segabg.com",
+     "date": "20261222T063000Z",
+     "lang": "Bulgarian"
+    },
+    {
+     "title": "جو 24 : نيمار يمدّد عقده مع سانتوس حتى عام 2027",
+     "url": "https://jo24.net/article/586799",
+     "domain": "jo24.net",
+     "date": "20261222T063000Z",
+     "lang": "Arabic"
+    },
+    {
+     "title": "El « 1x1 » del Deportivo hasta las Navidades",
+     "url": "https://www.lavozdegalicia.es/noticia/torremarathon/2026/12/21/1x1-deportivo-navidades/00031797883575363480723.htm",
+     "domain": "lavozdegalicia.es",
+     "date": "20261222T063000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "台灣最強品牌是誰 ？ 華碩蟬聯第一 、 台達電成長居冠 、 明緯新進榜",
+     "url": "https://newtalk.tw/news/view/2026-12-22/1078219",
+     "domain": "newtalk.tw",
+     "date": "20261222T063000Z",
      "lang": "Chinese"
     },
     {
-     "title": "Senate burns the midnight oil in last gasp of 119th Congress",
-     "url": "https://www.hppr.org/npr-news/2026-12-20/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
-     "domain": "hppr.org",
-     "date": "20261220T174500Z",
-     "lang": "English"
+     "title": "오산시 , 생활체육 저변 확대 … 2028년 경기도생활체육대축전 준비",
+     "url": "https://womannews.net/detail.php?number=461820&thread=22r12r01",
+     "domain": "womannews.net",
+     "date": "20261222T063000Z",
+     "lang": "Korean"
     },
     {
-     "title": "NDC congress :  Im not happy about the ostentation , opulence Im witnessing  Haruna Iddrisu on money politics – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/20/ndc-congress-im-not-happy-about-the-ostentation-opulence-im-witnessing-haruna-iddrisu-on-money-politics-4/",
-     "domain": "ghanamma.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Anthropic stock may rise 41 % in 2027 as analysts set price targets up to $185 amid valuation concerns",
-     "url": "https://www.hindustantimes.com/world-news/anthropic-stock-may-rise-41-in-2027-as-analysts-set-price-targets-up-to-185-amid-valuation-concerns-101797777132410.html",
-     "domain": "hindustantimes.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Kia Open Bucaramanga fue elegido como el mejor Challenger 50 del mundo en 2026",
-     "url": "https://www.vanguardia.com/deportes/tenis/2026/12/20/kia-open-bucaramanga-fue-elegido-como-el-mejor-challenger-50-del-mundo-en-2026/",
-     "domain": "vanguardia.com",
-     "date": "20261220T174500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "La sanción Milwaukee Bucks que sacude la NBA : 15 millones , dos rondas del draft y su gerente general suspendido",
-     "url": "https://www.que.es/2026/12/20/sancion-milwaukee-bucks-nba/",
-     "domain": "que.es",
-     "date": "20261220T174500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Nii Lantey Vanderpuye elected NDC National chairman – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/20/nii-lantey-vanderpuye-elected-ndc-national-chairman-40/",
-     "domain": "ghanamma.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "NDC Congress : Ewura Adams Karim , Sammy Ayeh elected Deputy Communications Officers – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/20/ndc-congress-ewura-adams-karim-sammy-ayeh-elected-deputy-communications-officers-42/",
-     "domain": "ghanamma.com",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Quando partono Vinatzer e gli azzurri nello slalom dellAlta Badia 2026",
-     "url": "https://www.zazoom.it/2026-12-20/quando-partono-vinatzer-e-gli-azzurri-nello-slalom-dellalta-badia-2026-orari-n-di-pettorale-tv/20082681/",
-     "domain": "zazoom.it",
-     "date": "20261220T174500Z",
-     "lang": "Italian"
-    },
-    {
-     "title": "Senate burns the midnight oil in last gasp of 119th Congress",
-     "url": "https://www.kvnf.org/npr-news/2026-12-20/senate-burns-the-midnight-oil-in-last-gasp-of-119th-congress",
-     "domain": "kvnf.org",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Cinema Vérité 2026 : Iranian documentaries bring stories of war , resilience and humanity to light",
-     "url": "https://www.presstv.co.uk/Detail/2026/12/16/783339/cinema-verit%C3%A9-announces-winners-honoring-documentaries-on-war-identity-and-human-resilience",
-     "domain": "presstv.co.uk",
-     "date": "20261220T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "香港馬會向亞運港隊獎牌得主發放共3750萬港元獎金",
-     "url": "https://www.hkcna.hk/hk/content/s6b27a5b7e4b0a99eedc7101b.html",
-     "domain": "hkcna.hk",
-     "date": "20261220T174500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Avanza Municipio en rehabilitación del campo de fútbol americano del Polideportivo Luis H . Álvarez - Entre Líneas",
-     "url": "https://entrelineas.com.mx/avanza-municipio-en-rehabilitacion-del-campo-de-futbol-americano-del-polideportivo-luis-h-alvarez/",
-     "domain": "entrelineas.com.mx",
-     "date": "20261220T174500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Iran Amir Sarkhosh wins silver at 2026 World Snooker Championships",
-     "url": "https://www.presstv.co.uk/Detail/2026/12/20/783655/irans-amir-sarkhosh-wins-silver-at-2026-world-snooker-championships",
-     "domain": "presstv.co.uk",
-     "date": "20261220T174500Z",
-     "lang": "English"
+     "title": "Год больших проектов : новый этап развития Восточного Казахстана",
+     "url": "https://kazpravda.kz/n/god-bolshih-proektov-novyy-etap-razvitiya-vostochnogo-kazahstana/",
+     "domain": "kazpravda.kz",
+     "date": "20261222T063000Z",
+     "lang": "Russian"
     }
    ],
    "count": 30
