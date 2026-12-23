@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-23T15:52:07Z",
+ "updated_utc": "2026-12-23T21:07:50Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -873,6 +873,20 @@
    "label": "Bilim",
    "articles": [
     {
+     "title": "For News Technologists , Excitement , Optimism Come Back Into The Picture",
+     "url": "https://tvnewscheck.com/tech/article/for-news-technologists-excitement-optimism-come-back-into-the-picture/",
+     "domain": "tvnewscheck.com",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Congress confirms Sotto as vice - president - BusinessWorld Online",
+     "url": "http://bworldonline.com/the-nation/2026/12/23/803195/congress-confirms-sotto-as-vice-president/",
+     "domain": "bworldonline.com",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
      "title": "2026 : Das Jahr in Zahlen - netzpolitik . org",
      "url": "https://netzpolitik.org/2026/2026-das-jahr-in-zahlen/",
      "domain": "netzpolitik.org",
@@ -880,11 +894,172 @@
      "lang": "German"
     },
     {
+     "title": "UK GPs told to watch for MERS - CoV  camel Covid  after China outbreak",
+     "url": "https://www.walesonline.co.uk/news/uk-news/uk-gps-told-watch-mers-35096229",
+     "domain": "walesonline.co.uk",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Limburgse politie gebruikt ook Chinese drones van DJI , maar probeert cyberrisico te beperken",
+     "url": "https://www.vrt.be/vrtnws/nl/2026/12/23/limburgse-politie-over-het-gebruik-van-chinese-dji-drones/",
+     "domain": "vrt.be",
+     "date": "20261223T143000Z",
+     "lang": "Dutch"
+    },
+    {
+     "title": "Мероприятия , которые Агентство « Москва » планирует освещать 24 декабря",
+     "url": "https://www.mskagency.ru/materials/3580487",
+     "domain": "mskagency.ru",
+     "date": "20261223T143000Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "华之杰终止收购格丽明 上市公司机器人业务已取得订单",
+     "url": "https://www.stcn.com/article/detail/4393671.html",
+     "domain": "stcn.com",
+     "date": "20261223T143000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Nanopartículas de óxido de hierro frenan la replicación de los virus de la gripe y covid - Ciencia",
+     "url": "https://www.abc.com.py/ciencia/2026/12/23/nanoparticulas-de-oxido-de-hierro-frenan-la-replicacion-de-los-virus-de-la-gripe-y-covid/",
+     "domain": "abc.com.py",
+     "date": "20261223T143000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "How Pangram & other AI detectors mistake standard literacy & post - colonial English for bots",
+     "url": "https://hapakenya.com/2026/12/23/how-pangram-other-ai-detectors-mistake-standard-literacy-post-colonial-english-for-bots/",
+     "domain": "hapakenya.com",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "AI重現武俠電影大師胡金銓之聲 中原大學跨界演繹 《 大醉俠 》 經典",
+     "url": "https://n.yam.com/Article/20261223920568",
+     "domain": "n.yam.com",
+     "date": "20261223T143000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Einde carrière profvoetballer Quincy Promes : hof veroordeelt hem tot acht jaar cel",
+     "url": "https://www.crimesite.nl/einde-carriere-profvoetballer-quincy-promes-hof-veroordeelt-hem-tot-acht-jaar-cel/",
+     "domain": "crimesite.nl",
+     "date": "20261223T143000Z",
+     "lang": "Dutch"
+    },
+    {
+     "title": "Encontraron sin vida a Ricardo Degoumois , expiloto de TC Pista : qué investiga la Policía",
+     "url": "https://www.rionegro.com.ar/deportes/encontraron-sin-vida-a-ricardo-degoumois-expiloto-de-tc-pista-que-investiga-la-policia-4846354/",
+     "domain": "rionegro.com.ar",
+     "date": "20261223T143000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Son cinco pymes premiadas con productos en distintos mercados , que se acercan a los clientes confiadas en el valor que ofrecen y muestran gran capacidad de resiliencia",
+     "url": "https://www.elfinancierocr.com/emprender/son-cinco-pymes-premiadas-con-productos-en/D3FMOWVIIZE5NERRQYEWRZGDQY/story/",
+     "domain": "elfinancierocr.com",
+     "date": "20261223T143000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "新ETF怎麼選 ？ 阮慕驊揭2大投資趨勢 點名看好 「 10元新兵 」 | 財經 | 三立新聞網 SETN . COM",
+     "url": "https://www.setn.com/news/1960699",
+     "domain": "setn.com",
+     "date": "20261223T143000Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "ECDC : Μέτρια η προστασία των εμβολίων κατά της γρίπης - Το ποσοστό της αποτελεσματικότητας",
+     "url": "https://www.naftemporiki.gr/health/2207471/ecdc-metria-i-prostasia-ton-emvolion-kata-tis-gripis-sto-38-i-apotelesmatikotita/",
+     "domain": "naftemporiki.gr",
+     "date": "20261223T143000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Autonomous Vehicles Log Every Mile , But Not The Vehicle Condition",
+     "url": "https://www.forbes.com/councils/forbestechcouncil/2026/12/23/many-autonomous-vehicles-log-every-mile-but-not-the-condition-of-the-vehicle/",
+     "domain": "forbes.com",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "뉴욕증시 프리뷰 , 美 PCE 물가 앞두고 선물 소폭 상승 … 반도체주 혼조 · 희토류주 급등",
+     "url": "https://www.newspim.com/news/view/20261223001340",
+     "domain": "newspim.com",
+     "date": "20261223T143000Z",
+     "lang": "Korean"
+    },
+    {
      "title": "Bharat Cluster Ventures Invites Global Manufacturers to Join MAHA - GFC , Shaping India Next Manufacturing Revolution",
      "url": "http://www.bignewsnetwork.com/news/279520831/bharat-cluster-ventures-invites-global-manufacturers-to-join-maha-gfc-shaping-india-next-manufacturing-revolution",
      "domain": "bignewsnetwork.com",
      "date": "20261223T143000Z",
      "lang": "English"
+    },
+    {
+     "title": "México exige investigar la muerte de un migrante bajo custodia del ICE en Tennessee",
+     "url": "https://latinopinionbaltimore.com/mexico-exige-investigar-la-muerte-de-un-migrante-bajo-custodia-del-ice-en-tennessee/",
+     "domain": "latinopinionbaltimore.com",
+     "date": "20261223T143000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "US military holds drills near Guantánamo ; pushback against Cuba action grows",
+     "url": "https://www.newstribune.com/news/2026/dec/23/us-military-holds-drills-near-guantanamo-pushback/",
+     "domain": "newstribune.com",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Democrats who campaigned on affordability lay out 2027 plans on wages , childcare and housing",
+     "url": "https://www.wellandtribune.ca/news/world/united-states/democrats-who-campaigned-on-affordability-lay-out-2027-plans-on-wages-childcare-and-housing/article_d2b61b6e-8e10-5d91-874a-9f1bbbddad69.html",
+     "domain": "wellandtribune.ca",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Aguas Décima intensificó durante 2026 trabajos para prevenir infiltraciones de aguas lluvias al sistema sanitario",
+     "url": "https://www.diariofutrono.cl/noticia/actualidad/2026/12/aguas-decima-intensifico-durante-2026-trabajos-para-prevenir-infiltraciones-de-aguas-lluvias-al-sistema-sanitario",
+     "domain": "diariofutrono.cl",
+     "date": "20261223T143000Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "ՊԵԿ ․ Իրանի շուրջ իրավիճակը խաթարել է Մեղրիի նոր սահմանային անցակետի կառուցման ընթացքը",
+     "url": "https://www.pan.am/636150",
+     "domain": "pan.am",
+     "date": "20261223T143000Z",
+     "lang": "Armenian"
+    },
+    {
+     "title": "Claude di Anthropic genera centinaia di congetture biologiche",
+     "url": "https://www.tecnoandroid.it/news/claude-di-anthropic-genera-centinaia-di-congetture-biologiche-2038034/",
+     "domain": "tecnoandroid.it",
+     "date": "20261223T143000Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Εκταμιεύθηκαν από την ΕΕ τα τελευταία 11 , 32 δισ . ευρώ του Ταμείου Ανάκαμψης προς την Ελλάδα",
+     "url": "https://www.inewsgr.com/441/ektamiefthikan-apo-tin-ee-ta-teleftaia-1132-dis-evro-tou-tameiou-anakampsis-pros-tin-ellada.htm",
+     "domain": "inewsgr.com",
+     "date": "20261223T143000Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Abbott Launches Next - Generation Alinity Anti - HCV Assay to Enable Early Detection of Hepatitis C Antibodies",
+     "url": "https://www.newsx.com/brand-desk/abbott-launches-next-generation-alinity-anti-hcv-assay-to-enable-early-detection-of-hepatitis-c-antibodies-300874/",
+     "domain": "newsx.com",
+     "date": "20261223T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Muamer Džananović nagrađen za monografiju „ Zvornik : Genocid na kapiji Bosne  ",
+     "url": "https://www.oslobodjenje.ba/vijesti/sarajevo/muamer-dzananovic-nagraden-za-monografiju-zvornik-genocid-na-kapiji-bosne/",
+     "domain": "oslobodjenje.ba",
+     "date": "20261223T143000Z",
+     "lang": "Bosnian"
     },
     {
      "title": "枝叶观 · 幸福在哪里丨把黄金岸线留给老百姓 _ 齐鲁原创 _ 山东新闻 _ 新闻 _ 齐鲁网",
@@ -901,186 +1076,11 @@
      "lang": "Chinese"
     },
     {
-     "title": "Bis zu 30 Prozent Minus : Häuser verlieren massiv an Wert",
-     "url": "https://www.focus.de/immobilien/bis-zu-30-prozent-minus-haeuser-verlieren-massiv-an-wert_160283be-43bf-42f4-99d1-65d282683daa.html",
-     "domain": "focus.de",
-     "date": "20261222T181500Z",
-     "lang": "German"
-    },
-    {
-     "title": "OpenAI apagó una inteligencia artificial que debía diseñar chips , pero terminó escribiendo poemas , componiendo canciones e intercambiando mensajes afectuosos",
-     "url": "https://larepublica.pe/mundo/2026/12/22/openai-apago-una-inteligencia-artificial-que-debia-disenar-chips-pero-termino-escribiendo-poemas-componiendo-canciones-e-intercambiando-mensajes-afectuosos-537064",
-     "domain": "larepublica.pe",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "MCD declara Patrimonio Cultural Intangible a la Feria Navideña de la zona 11",
-     "url": "https://dca.gob.gt/noticias-guatemala-diario-centro-america/mcd-declara-patrimonio-cultural-intangible-a-la-feria-navidena-de-la-zona-11/",
-     "domain": "dca.gob.gt",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Top 8 Aesthetic Treatments for 2027 Per Plastic Surgeons",
-     "url": "https://www.marieclaire.com/beauty/skincare/aesthetic-treatment-trends-2027/",
-     "domain": "marieclaire.com",
-     "date": "20261222T181500Z",
+     "title": "The Most Annoying Christmas Songs , According to Science",
+     "url": "https://1075koolfm.com/most-annoying-christmas-songs-according-to-science/",
+     "domain": "1075koolfm.com",
+     "date": "20261223T143000Z",
      "lang": "English"
-    },
-    {
-     "title": "Agreement Secures Solar , Clean Trucks , Conservation Fund for California Warehouse",
-     "url": "https://biologicaldiversity.org/w/news/press-releases/agreement-secures-solar-clean-trucks-conservation-fund-for-california-warehouse-2026-12-22/",
-     "domain": "biologicaldiversity.org",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Navigating holidays with the in - laws : The secret is a room down the road , survey shows",
-     "url": "https://baxterbulletin.com/syndicated/navigating-holidays-with-the-in-laws-the-secret-is-a-room-down-the-road-survey-shows",
-     "domain": "baxterbulletin.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Giải thưởng  Việt Nam hạnh phúc – Happy Vietnam 2026 : Lan tỏa hình ảnh Việt Nam hòa bình , nhân văn , giàu bản sắc",
-     "url": "https://baomoi.com/giai-thuong-viet-nam-hanh-phuc-happy-vietnam-2026-lan-toa-hinh-anh-viet-nam-hoa-binh-nhan-van-giau-ban-sac-c56823700.epi",
-     "domain": "baomoi.com",
-     "date": "20261222T181500Z",
-     "lang": "Vietnamese"
-    },
-    {
-     "title": "Navigating holidays with the in - laws : The secret is a room down the road , survey shows",
-     "url": "https://www.star945.com/news/navigating-holidays/6M2MG6MHMMYQ3BCHXOD2FYKVEU/",
-     "domain": "star945.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Obroci će se praviti pomoću 3D štampača - Južna Koreja pokreće veliki projekat koji menja prehramben",
-     "url": "https://bizportal.rs/biz-info/srbija/101096400/obroci-ce-se-praviti-pomocu-3d-stampaca---juzna-koreja-pokrece-veliki-projekat-koji-menja-prehrambenu-industriju.html",
-     "domain": "bizportal.rs",
-     "date": "20261222T181500Z",
-     "lang": "Serbian"
-    },
-    {
-     "title": "Raclette und Teflongrippe : Wie überhitzte Beschichtungen krank machen können",
-     "url": "https://www.20min.ch/story/keine-leeren-pfaennchen-warnung-vor-teflongrippe-was-unser-raclette-damit-zu-tun-hat-103689995",
-     "domain": "20min.ch",
-     "date": "20261222T181500Z",
-     "lang": "German"
-    },
-    {
-     "title": "Alcaldía Benito Juárez presume fortalecimiento de estrategia Blindar BJ360° en 2026",
-     "url": "https://www.eluniversal.com.mx/metropoli/alcaldia-benito-juarez-presume-fortalecimiento-de-estrategia-blindar-bj360-en-2026-reporta-mas-de-un-millon-de-acciones/",
-     "domain": "eluniversal.com.mx",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "35 . 600 capturas en Bogotá y 395 bandas golpeadas",
-     "url": "https://www.minuto30.com/golpe-al-crimen-35-600-capturas-en-bogota-y-395-bandas-golpeadas-en-2026/2465918/",
-     "domain": "minuto30.com",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Researchers Crack the Physics of Waiting for a Train to Predict Where People Stand",
-     "url": "https://www.zmescience.com/science/physics/researchers-crack-the-physics-of-waiting-for-a-train-to-predict-where-people-stand/",
-     "domain": "zmescience.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Navigating holidays with the in - laws : The secret is a room down the road , survey shows",
-     "url": "https://www.theboneonline.com/news/navigating-holidays/6M2MG6MHMMYQ3BCHXOD2FYKVEU/",
-     "domain": "theboneonline.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Documenta - Chef Andreas Hoffmann : Ein Loblied auf das Ungewisse",
-     "url": "https://www.bunte.de/family/kunst-kultur/documenta-chef-andreas-hoffmann-ein-loblied-auf-das-ungewisse_b1563973-eee1-436a-9a8b-e65fa334c3c7.html",
-     "domain": "bunte.de",
-     "date": "20261222T181500Z",
-     "lang": "German"
-    },
-    {
-     "title": "Medienforscher Bernhard Pörksen über Journalismus - Zukunft",
-     "url": "https://www.rundschau-online.de:443/politik/medienforscher-bernhard-poerksen-ueber-journalismus-zukunft-1446298",
-     "domain": "rundschau-online.de",
-     "date": "20261222T181500Z",
-     "lang": "German"
-    },
-    {
-     "title": "Navigating holidays with the in - laws : The secret is a room down the road , survey shows",
-     "url": "https://www.hawaiitribune-herald.com/syndicated/navigating-holidays-with-the-in-laws-the-secret-is-a-room-down-the-road-survey-shows",
-     "domain": "hawaiitribune-herald.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Not Convinced by the S & P 500 Recent Rally ? Here a Timeless Warren Buffett Quote to Consider for Investing in 2027 . ",
-     "url": "https://www.aol.com/articles/not-convinced-p-500s-recent-174201000.html",
-     "domain": "aol.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Hazte Oír denuncia a Begoña Gómez por utilizar un almacén de obras de arte de La Moncloa como trastero particular",
-     "url": "https://www.eldiariomontanes.es/nacional/hazte-oir-denuncia-begona-gomez-utilizar-almacen-20261222151631-ntrc.html",
-     "domain": "eldiariomontanes.es",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Власти закрыли амбициозную программу развития сквозных технологий , на которую было затрачено 40 миллиардов",
-     "url": "https://telecom.cnews.ru/news/top/2026-12-22_vlasti_zakryli_ambitsioznuyu",
-     "domain": "telecom.cnews.ru",
-     "date": "20261222T181500Z",
-     "lang": "Russian"
-    },
-    {
-     "title": "Westbrook Business Recovering From This Year Immigration Crackdown",
-     "url": "https://coast931.com/news/074470-immigration-crackdown-hits-westbrook-factory/",
-     "domain": "coast931.com",
-     "date": "20261222T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "En sus primeros cien días , la rectora busca que el ISFODOSU amplíe su incidencia en el debate educativo",
-     "url": "https://elsoldesantiago.com/en-sus-primeros-cien-dias-la-rectora-busca-que-el-isfodosu-amplie-su-incidencia-en-el-debate-educativo/",
-     "domain": "elsoldesantiago.com",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "Dari PP TUNAS hingga Perlinsos Digital , pijakan menuju VID 2045",
-     "url": "https://www.antaranews.com/berita/5933651/dari-pp-tunas-hingga-perlinsos-digital-pijakan-menuju-vid-2045",
-     "domain": "antaranews.com",
-     "date": "20261222T181500Z",
-     "lang": "Indonesian"
-    },
-    {
-     "title": "Φωνή Λογικής : Οι πρώτοι 100 υποψήφιοι βουλευτές της Αφροδίτης Λατινοπούλου – Τα πρώην στελέχη της ΝΔ και οι μετακινήσεις από άλλα κόμματα",
-     "url": "https://www.enikos.gr/politics/foni-logikis-oi-protoi-100-ypopsifioi-vouleftes-tis-afroditis-latinopoulou-ta-proin-stelechi-tis-nd-kai-oi-metakiniseis-apo-alla-kommata/2696691/",
-     "domain": "enikos.gr",
-     "date": "20261222T181500Z",
-     "lang": "Greek"
-    },
-    {
-     "title": "李庚南 ： 10年期国债收益率历史性破位将改变什么 ？ ",
-     "url": "https://bank.jrj.com.cn/2026/12/22214659614622.shtml",
-     "domain": "bank.jrj.com.cn",
-     "date": "20261222T181500Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Inicio | Periódico CiudadCCS",
-     "url": "https://www.ciudadccs.info/publicacion/55373-conozca-como-va-la-consulta-de-la-reforma-de-la-justicia-penal",
-     "domain": "ciudadccs.info",
-     "date": "20261222T181500Z",
-     "lang": "Spanish"
     }
    ],
    "count": 30
