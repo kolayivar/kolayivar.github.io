@@ -52,7 +52,7 @@ def mark_fail(path, err):
     write(path, old)  # son iyi veri korunur; hiç yoksa "ulaşılamadı" durumu yazılır (sahte veri yok)
     age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old["updated"])).total_seconds() / 3600 if old.get("updated") else 1e9
     print(f"HATA: {err} (son iyi veri {age_h:.0f} saat önce)")
-    return 2 if age_h > 72 else 0
+    return 2 if old.get("updated") and age_h > 72 else 0  # hiç çalışmamış kaynak için bildirim açılmaz; sayfa durumu gösterir
 
 
 def izmir():
