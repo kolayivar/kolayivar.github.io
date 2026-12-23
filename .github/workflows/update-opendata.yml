@@ -1,0 +1,74 @@
+name: Belediye açık verileri güncelle (İzmir durakları, İBB trafik indeksi)
+
+on:
+  schedule:
+    # Günde bir kez; İzmir durakları 7 günde bir yenilenir.
+    - cron: "41 3 * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: update-opendata
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Açık verileri çek ve doğrula
+        run: python3 scripts/fetch_opendata.py all
+
+      - name: Değişiklik varsa commit et
+        run: |
+          for f in data/izmir_stops.json data/ibb_traffic.json; do [ -f "$f" ] && git add -- "$f"; done
+          if [ -n "$(git status --porcelain -- data/)" ]; then
+            git config user.name "kolayivar-opendata-bot"
+            git config user.email "actions@users.noreply.github.com"
+            git commit -m "chore: belediye açık verileri güncellendi"
+            n=0
+            until git pull --rebase origin main && git push; do
+              git rebase --abort 2>/dev/null || true
+              n=$((n+1))
+              if [ "$n" -ge 6 ]; then
+                echo "Push 6 denemeden sonra başarısız oldu, vazgeçiliyor." >&2
+                exit 1
+              fi
+              sleep $((RANDOM % 10 + 2))
+            done
+          else
+            echo "Değişiklik yok."
+          fi
+      - name: Başarısızlık durumunda issue aç
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const title = "⚠️ Belediye açık verisi güncelleme başarısız oldu";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: "open", labels: "automation"
+            });
+            const existing = issues.find(i => i.title === title);
+            const body = `Workflow çalıştırması başarısız oldu: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            if (existing) {
+              await github.rest.issues.createComment({ owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body });
+            } else {
+              await github.rest.issues.create({ owner: context.repo.owner, repo: context.repo.repo, title, body, labels: ["automation"] });
+            }
+
+      - name: Sorun düzeldiyse açık bildirimi kapat
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          N=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title Belediye açık verisi güncelleme başarısız" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ -n "$N" ]; then
+            gh issue comment "$N" --repo "$GITHUB_REPOSITORY" --body "✅ İş akışı yeniden başarıyla çalıştı ($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID); veri doğrulandı. Bildirim otomatik kapatılıyor."
+            gh issue close "$N" --repo "$GITHUB_REPOSITORY"
+          fi

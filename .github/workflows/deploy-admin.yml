@@ -1,0 +1,64 @@
+name: Yönetim panelini dağıt (Cloudflare Workers)
+
+# Tek seferlik kurulum (admin-worker/README.md): depo ayarlarında
+#   Secrets  → CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID
+#   Variables→ ADMIN_EMAILS, ACCESS_TEAM, ACCESS_AUD
+# Bu değerler yoksa iş akışı hiçbir şey yapmadan başarıyla biter.
+on:
+  push:
+    branches: [main]
+    paths: ["admin-worker/**", ".github/workflows/deploy-admin.yml"]
+  workflow_dispatch: {}
+
+permissions:
+  contents: write   # yalnızca data/admin-config.json'u güncellemek için
+
+concurrency:
+  group: deploy-admin
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Kurulum yapıldı mı?
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Cloudflare bilgileri tanımlı değil; panel dağıtımı atlandı (admin-worker/README.md)."; echo "skip=1" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/checkout@v5
+        if: steps.gate.outputs.skip != '1'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.skip != '1'
+        with: { node-version: "22" }
+      - name: D1 veritabanı ve R2 deposunu hazırla, şemayı uygula
+        if: steps.gate.outputs.skip != '1'
+        working-directory: admin-worker
+        run: |
+          W="npx -y wrangler@4"
+          ID=$($W d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));const d=l.find(x=>x.name==="kolayivar");process.stdout.write(d?d.uuid:"")')
+          if [ -z "$ID" ]; then $W d1 create kolayivar; ID=$($W d1 list --json | node -e 'const l=JSON.parse(require("fs").readFileSync(0,"utf8"));process.stdout.write(l.find(x=>x.name==="kolayivar").uuid)'); fi
+          sed -i "s/BURAYA_D1_ID/$ID/" wrangler.toml
+          $W r2 bucket list | grep -q "kolayivar-images" || $W r2 bucket create kolayivar-images
+          $W d1 execute kolayivar --remote --file schema.sql
+      - name: Worker'ı dağıt
+        if: steps.gate.outputs.skip != '1'
+        working-directory: admin-worker
+        run: |
+          npx -y wrangler@4 deploy \
+            --var ADMIN_EMAILS:"${{ vars.ADMIN_EMAILS }}" --var ACCESS_TEAM:"${{ vars.ACCESS_TEAM }}" --var ACCESS_AUD:"${{ vars.ACCESS_AUD }}" | tee deploy.log
+          URL=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' deploy.log | head -1)
+          echo "URL=$URL" >> "$GITHUB_ENV"
+      - name: Siteye panel adresini yaz (data/admin-config.json)
+        if: steps.gate.outputs.skip != '1' && env.URL != ''
+        run: |
+          printf '{"endpoint":"%s"}\n' "$URL" > data/admin-config.json
+          if [ -n "$(git status --porcelain -- data/admin-config.json)" ]; then
+            git config user.name "kolayivar-admin-bot"; git config user.email "actions@users.noreply.github.com"
+            git add data/admin-config.json; git commit -m "chore: yönetim paneli adresi güncellendi"
+            n=0; until git pull --rebase origin main && git push; do git rebase --abort 2>/dev/null || true; n=$((n+1)); [ $n -ge 6 ] && exit 1; sleep $((RANDOM % 10 + 2)); done
+          fi

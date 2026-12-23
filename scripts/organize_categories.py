@@ -3,11 +3,13 @@
 Mevcut kartların HTML'i olduğu gibi korunur; hiçbir kart silinmez (her çalıştırmada doğrulanır). Tekrar çalıştırılabilir."""
 import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, "scripts")
-from build_pro_apps import PAGES as PRO
+from build_pro_apps import PAGES as PRO0
+from build_life_apps import PAGES as LIFE
+PRO = PRO0 + LIFE
 CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
-          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life"}
+          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu"}
 NEWSET = {"/" + p["slug"] + "/" for p in PRO}
-LIVE = {"/altin-fiyatlari/", "/doviz-kuru/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/gold-prices/", "/en/exchange-rates/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
+LIVE = {"/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/altin-fiyatlari/", "/doviz-kuru/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/gold-prices/", "/en/exchange-rates/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
 # sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
 G = {
  "dosya-ve-pdf-araclari": [("PDF düzenleme ve dönüştürme", ["/pdf-birlestirme/", "/pdf-bolme/", "/pdf-dondurme/", "/pdf-sikistirma/", "/pdf-jpg-cevirme/", "/jpg-pdf-cevirme/", "/pdf-word-cevirme/", "/word-pdf-cevirme/"]),
@@ -26,6 +28,19 @@ G = {
  "gunluk-yasam-kategori": [("Mutfak ve stil", ["/tarif-olcekleme/"]), ("Etkinlik, hediye ve el işi", ["/kura-cekilis/", "/etiket-tasarimci/"])],
  "en/daily-life": [("Planning", ["/en/countdown/"]), ("Kitchen and style", ["/en/meal-planner/", "/en/recipe-scaler/", "/en/outfit-color-matcher/"]), ("Events and crafts", ["/en/random-draw/", "/en/label-maker/"]), ("Weather", ["/en/weather/"])],
 }
+
+G["finans-ve-para"] = G["finans-ve-para"] + [("Bütçe ve ödeme takibi", ["/aylik-butce-plani/", "/odeme-takvimi/", "/abonelik-takibi/", "/mesai-vardiya-takvimi/"]),
+                                             ("Alışveriş ve fiyat", ["/akilli-alisveris-listesi/", "/fiyat-takip-defteri/", "/market-firsatlari/", "/akaryakit-fiyatlari/"])]
+G["en/finance-and-money"] = G["en/finance-and-money"] + [("Budgets and payments", ["/en/envelope-budget/", "/en/payment-calendar/", "/en/subscription-tracker/", "/en/shift-tracker/"]),
+                                                         ("Shopping and prices", ["/en/shopping-list/", "/en/price-tracker/"])]
+G["gunluk-yasam-kategori"] = [("Her gün", ["/benim-gunum/", "/namaz-vakitleri/", "/bugun-ne-giysem/", "/kolay-kullanim/"]),
+                              ("Ev ve aile", ["/aile-takvimi/", "/ev-isleri-cizelgesi/", "/ev-stok-skt-takibi/", "/ilac-saatleri/", "/sayac-fatura-takibi/"]),
+                              ("Ulaşım, araç ve kargo", ["/toplu-tasima/", "/yol-trafik-durumu/", "/arac-bakim-takibi/", "/kargo-takip/"]),
+                              ("Kamu, iş ve hizmetler", ["/e-devlet-kisayollari/", "/kesinti-merkezi/", "/is-ilanlari/", "/kariyer-merkezi/", "/spor-merkezi/"])] + G["gunluk-yasam-kategori"]
+G["en/daily-life"] = [("Every day", ["/en/my-day/", "/en/what-to-wear/", "/en/easy-view/"]), ("Home and family", ["/en/family-calendar/", "/en/chore-rota/", "/en/pantry-tracker/", "/en/medication-schedule/", "/en/meter-readings/"]),
+                      ("Car and career", ["/en/car-maintenance/", "/en/career-hub/"])] + G["en/daily-life"]
+G["egitim-ve-sinav"] = [("Takvim ve fırsatlar", ["/sinav-takvimi/", "/resmi-tatiller/", "/burs-staj-firsatlari/"]), ("Takip", ["/ders-calisma-merkezi/"])]
+G["en/education-and-exams"] = G["en/education-and-exams"][:1] + [(G["en/education-and-exams"][1][0], ["/en/study-hub/"] + G["en/education-and-exams"][1][1])]
 NEWW = {"tr": "Yeni", "en": "New"}; LIVEW = {"tr": "Canlı", "en": "Live"}
 def card(p, ck):
     d = p["desc"] if len(p["desc"]) <= 120 else p["desc"][:118].rsplit(" ", 1)[0] + "…"

@@ -45,7 +45,7 @@ for f, l in [("index.html", "tr"), ("en/index.html", "en")]:
     def bandinfo(url):
         c = open("." + url + "index.html", encoding="utf-8").read()
         name = strip(re.search(r"<h1[^>]*>(.*?)</h1>", c, re.S).group(1))
-        lede = strip(re.search(r'class="cat-hero[^"]*".*?</h1>\s*(?:</div>)?\s*<p>(.*?)</p>', c, re.S).group(1))
+        lede = strip(re.search(r'class="cat-(?:hero|show)[^"]*".*?</h1>\s*(?:</div>)?\s*<p[^>]*>(.*?)</p>', c, re.S).group(1))
         lede = re.split(r"(?<=[.;])\s", lede)[0].rstrip(";.") + "."
         groups = []
         for gi, (gt, body) in enumerate(re.findall(r'<div class="subcat-block [a-z]+" id="sub-\d+"><h2[^>]*>(.*?)</h2><div class="tool-grid">(.*?)</div></div>', c, re.S)):

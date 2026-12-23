@@ -1,0 +1,24 @@
+# Kolayı Var yönetim paneli — Cloudflare Workers (ücretsiz plan yeterlidir).
+# Kurulum adımları için README.md dosyasına bakın. Bu dosyada gizli bilgi YOKTUR;
+# ACCESS_AUD ve ACCESS_TEAM değerleri kurulumda Cloudflare panelinden alınır (gizli değildir).
+name = "kolayivar-admin"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+SITE_ORIGIN = "https://kolayivar.github.io"
+ADMIN_EMAILS = ""          # virgülle ayrılmış yönetici e-postaları, ör. "ad@ornek.com"
+ACCESS_TEAM = ""           # Cloudflare Zero Trust ekip adı, ör. "kolayivar" (kolayivar.cloudflareaccess.com)
+ACCESS_AUD = ""            # Access uygulamasının "Application Audience (AUD) Tag" değeri
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kolayivar"
+database_id = "BURAYA_D1_ID"   # `wrangler d1 create kolayivar` çıktısındaki id
+
+[[r2_buckets]]
+binding = "IMAGES"
+bucket_name = "kolayivar-images"
+
+[triggers]
+crons = ["17 3 * * *"]     # her gece: 400 günden eski ham kayıtları ve eski oturumları temizle

@@ -228,12 +228,14 @@ def build(p):
     s = re.sub(r"<main>.*</main>", lambda m: main, s, count=1, flags=re.S)
     js = p["js"] if isinstance(p["js"], list) else [p["js"]]
     s = s.replace("</body>", "".join((f'<script src="{j}" defer></script>\n' if j.startswith("/") else f'<script src="/apps/{j}?v=2" defer></script>\n') for j in js) + "</body>", 1)
+    if p.get("tronly"):  # yalnızca Türkçe sayfa: karşı dil bağlantıları kaldırılır, dil düğmesi İngilizce ana sayfaya gider
+        s = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?', "", s)
     out = os.path.join(ROOT, p["slug"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(s)
     return p["slug"]
 
-for _m in ("build_daily_apps", "build_pro_apps"):
+for _m in ("build_daily_apps", "build_pro_apps", "build_life_apps"):
     try:
         PAGES += __import__(_m).PAGES
     except ImportError:
