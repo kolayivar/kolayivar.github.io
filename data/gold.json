@@ -1,54 +1,54 @@
 {
- "updated_utc": "2026-12-23T00:34:30Z",
- "rate_date": "2026-12-22 19:39:31",
+ "updated_utc": "2026-12-23T20:46:18Z",
+ "rate_date": "2026-12-23 19:19:39",
  "items": {
   "gram": {
    "label_tr": "Gram Altın",
    "label_en": "Gram Gold",
-   "buy": 5944.6,
-   "sell": 5945.51
+   "buy": 5970.44,
+   "sell": 5971.38
   },
   "kulce": {
    "label_tr": "Gram Has Altın (Külçe referansı)",
    "label_en": "Gram Fine Gold (bullion reference)",
-   "buy": 5914.87,
-   "sell": 5915.78
+   "buy": 5940.59,
+   "sell": 5941.53
   },
   "bilezik22": {
    "label_tr": "22 Ayar Bilezik",
    "label_en": "22 Carat Bracelet Gold",
-   "buy": 5466.83,
-   "sell": 5662.96
+   "buy": 5507.5,
+   "sell": 5702.12
   },
   "ceyrek": {
    "label_tr": "Çeyrek Altın",
    "label_en": "Quarter Gold Coin",
-   "buy": 9778.0,
-   "sell": 9890.0
+   "buy": 9850.0,
+   "sell": 9958.0
   },
   "yarim": {
    "label_tr": "Yarım Altın",
    "label_en": "Half Gold Coin",
-   "buy": 19381.0,
-   "sell": 19767.0
+   "buy": 19531.0,
+   "sell": 19903.0
   },
   "tam": {
    "label_tr": "Tam Altın",
    "label_en": "Full Gold Coin",
-   "buy": 38823.0,
-   "sell": 39378.0
+   "buy": 39108.0,
+   "sell": 39658.0
   },
   "ata": {
    "label_tr": "Ata Altın",
    "label_en": "Ata Gold Coin",
-   "buy": 40115.0,
-   "sell": 40436.0
+   "buy": 40413.0,
+   "sell": 40714.0
   },
   "gremse": {
    "label_tr": "Gremse Altın",
    "label_en": "Gremse Gold Coin",
-   "buy": 96756.0,
-   "sell": 98595.0
+   "buy": 97476.0,
+   "sell": 99274.0
   }
  },
  "attribution_html": "<a href=\"https://github.com/kessinc/darphane\" target=\"_blank\" rel=\"noopener\">Kaynak: Darphane (MIT lisanslı açık veri projesi)</a>",
