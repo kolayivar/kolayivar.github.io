@@ -10,7 +10,12 @@ name: Yönetim panelini dağıt (Cloudflare Workers)
 # Yetkiler ayrıdır: "deploy" işi Cloudflare anahtarını görür ama depoya yazamaz;
 # "publish-address" işi depoya yazar ama hiçbir gizli anahtarı görmez ve dışarıdan paket kurmaz.
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      adresi_siteye_yaz:
+        description: "Panel adresini ana siteye yaz (main'e commit atar)"
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -113,7 +118,7 @@ jobs:
 
   publish-address:
     needs: deploy
-    if: needs.deploy.outputs.url != ''
+    if: inputs.adresi_siteye_yaz == true && needs.deploy.outputs.url != ''
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
