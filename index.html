@@ -75,7 +75,7 @@
 <script src="/kiv-freshness.js?v=2026-12-20c"></script>
 <script src="/kiv-crypto-indicator.js?v=2026-12-20b"></script>
 <script src="/kiv-live-sources.js?v=2026-12-20c"></script>
-<!--lz--><script>(function(){var q=[],on=false,z=document.querySelector(".home-live");if(!z||!("IntersectionObserver" in window))return;function w(o,k){if(!o||!o[k])return;var f=o[k];o[k]=function(){var a=arguments,t=this;if(on)return f.apply(t,a);q.push(function(){f.apply(t,a)})}}w(window.kivFreshness,"watch");w(window.kivLive,"watchNoaa");w(window.kivCrypto,"mount");var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){on=true;io.disconnect();q.forEach(function(f){f()})}},{rootMargin:"900px 0px"});io.observe(z)})();</script><!--/lz-->
+<!--lz--><script>(function(){var q=[],on=false,z=document.querySelector(".home-live");if(!z||!("IntersectionObserver" in window))return;function w(o,k){if(!o||!o[k])return;var f=o[k];o[k]=function(){var a=arguments,t=this;if(on)return f.apply(t,a);q.push(function(){f.apply(t,a)})}}w(window.kivFreshness,"watch");w(window.kivLive,"watchNoaa");w(window.kivCrypto,"mount");function go(){if(on)return;on=true;io.disconnect();q.forEach(function(f){try{f()}catch(e){}})}var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting}))go()},{rootMargin:"900px 0px"});io.observe(z);addEventListener("scroll",function(){if(z.getBoundingClientRect().top<innerHeight+900)go()},{passive:true});addEventListener("load",function(){setTimeout(go,5000)})})();</script><!--/lz-->
 <script>if (window.kivCrypto) window.kivCrypto.mount('home-crypto-indicator', { lang: 'tr', symbols: ['USDTTRY','PAXGUSDT','XAUTUSDT'] });</script>
 <script>
 (function(){
