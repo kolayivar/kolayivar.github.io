@@ -1,0 +1,5 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Yönetim girişi · Kolayı Var</title><link rel="stylesheet" href="/admin/panel.css"></head>
+<body class="login"><main class="lg"><div class="lg-top"><span class="mark" aria-hidden="true"></span><b>Kolayı Var</b></div><div class="lg-in"><h1>Yönetim girişi</h1><!--DURUM--><!--FORM-->
+<form id="f1"><label for="em">E-posta</label><input id="em" type="email" autocomplete="username" required autofocus><button class="pri">Kod gönder</button></form>
+<form id="f2" hidden><p class="note" id="sent"></p><label for="cd">6 haneli kod</label><input id="cd" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required><button class="pri">Giriş yap</button><button type="button" class="txt" id="again">Başka adres ya da yeni kod</button></form>
+<p class="msg bad" id="err" role="alert" hidden></p><p class="note">Parola yok. Kod yalnızca yetkili adrese gider ve 10 dakika geçerlidir.</p><script src="/admin/login.js"></script><!--/FORM--></div></main></body></html>

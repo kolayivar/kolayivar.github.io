@@ -15,16 +15,18 @@
     ? { empty: function (q) { return '"' + q + '" için sonuç bulunamadı. Farklı bir kelime deneyin.'; }, recentNone: 'Henüz son kullanılan aracın yok.', recentPrefix: 'Son: ' }
     : { empty: function (q) { return 'No results for "' + q + '". Try a different word.'; }, recentNone: 'No recently used tools yet.', recentPrefix: 'Recent: ' };
 
-  function fold(s) { return (s || '').toLocaleLowerCase(LOC); }
+  /* "maas", "doviz", "ihbar tazminati" gibi Türkçe karaktersiz yazımlar da bulunur */
+  function fold(s) { return (s || '').toLocaleLowerCase(LOC).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i'); }
 
   function search(query) {
     var q = fold(query).trim();
     if (!q) return [];
-    var titleHits = [], descHits = [];
+    var titleHits = [], descHits = [], words = q.split(/\s+/);
     for (var i = 0; i < DATA.length; i++) {
-      var item = DATA[i];
-      if (fold(item.title).indexOf(q) !== -1) { titleHits.push(item); continue; }
-      if (fold(item.desc).indexOf(q) !== -1) descHits.push(item);
+      var item = DATA[i], t = fold(item.title), all = t + ' ' + fold(item.desc);
+      if (t.indexOf(q) === 0) { titleHits.unshift(item); continue; }
+      if (words.every(function (w) { return t.indexOf(w) !== -1; })) { titleHits.push(item); continue; }
+      if (words.every(function (w) { return all.indexOf(w) !== -1; })) descHits.push(item);
     }
     return titleHits.concat(descHits).slice(0, MAX_RESULTS);
   }

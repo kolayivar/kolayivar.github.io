@@ -31,7 +31,7 @@
     if (document.getElementById("kv-easy-fab")) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "kv-easy-fab"; b.className = "kv-easy-fab";
     b.setAttribute("aria-label", tx("Kolay görünüm: büyük yazı ve yüksek kontrast", "Easy view: large text and high contrast")); b.setAttribute("aria-pressed", String(root.classList.contains("kv-easy")));
-    b.title = tx("Kolay görünüm", "Easy view"); b.textContent = "🔍"; document.body.appendChild(b);
+    b.title = tx("Kolay görünüm", "Easy view"); b.textContent = "Aa"; document.body.appendChild(b);
   }
   /* favoriler: araç sayfalarında başlığın yanına */
   function favs() { return get(FAV, []); }
@@ -53,14 +53,14 @@
     fetch("/data/admin-config.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
       var ep = c && c.endpoint; if (!ep || !/^https:\/\/[a-z0-9.-]+$/i.test(ep)) return;
       fetch(ep + "/api/public/config").then(function (r) { return r.json(); }).then(function (pc) {
-        (pc.hidden || []).forEach(function (h) { document.querySelectorAll('a[href="' + h + '"]').forEach(function (a) { var card = a.closest(".tool-card, .card, li"); (card || a).hidden = true; }); });
+        (pc.hidden || []).forEach(function (h) { if (h === location.pathname) return; document.querySelectorAll('a[href="' + h + '"]').forEach(function (a) { var card = a.closest(".tool-card, .card, li"); (card || a).style.display = "none"; }); });
         if (pc.announce && pc.announce.text && !sessionStorage.getItem("kv_ann_closed")) {
           var d = document.createElement("div"); d.className = "kv-ann " + (pc.announce.tone || "info"); d.setAttribute("role", "status");
           var t = document.createElement(pc.announce.link ? "a" : "span"); t.textContent = pc.announce.text; if (pc.announce.link) t.href = pc.announce.link;
           var x = document.createElement("button"); x.type = "button"; x.setAttribute("aria-label", tx("Duyuruyu kapat", "Close")); x.textContent = "×"; x.onclick = function () { d.remove(); sessionStorage.setItem("kv_ann_closed", "1"); };
           d.appendChild(t); d.appendChild(x); var m = document.querySelector("main"); if (m) m.parentNode.insertBefore(d, m);
         }
-        var fz = document.getElementById("kv-featured"); if (fz && pc.featured && pc.featured.length) { fz.hidden = false; fz.dataset.paths = pc.featured.join(" "); document.dispatchEvent(new CustomEvent("kv-featured", { detail: pc.featured })); }
+        if (pc.featured && pc.featured.length) { document.dispatchEvent(new CustomEvent("kv-featured", { detail: pc.featured })); }
       }).catch(function () {});
       var choice = get("kv_privacy_choice_v1", null); if (!choice || !choice.analytics) return;   /* yalnızca analitik izni varsa */
       var sid = sessionStorage.getItem("kv_sid"), newSess = !sid; if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); sessionStorage.setItem("kv_sid", sid); }

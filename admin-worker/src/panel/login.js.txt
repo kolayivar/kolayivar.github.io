@@ -1,0 +1,7 @@
+(function(){"use strict";var $=function(i){return document.getElementById(i)},f1=$("f1"),f2=$("f2"),err=$("err");
+function post(u,b){err.hidden=true;return fetch(u,{method:"POST",headers:{"content-type":"application/json","x-kv-admin":"1"},body:JSON.stringify(b)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||"Beklenmeyen yanıt");return j})})}
+function fail(e){err.textContent=e.message==="Failed to fetch"?"Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.":e.message;err.hidden=false}
+function busy(f,on){f.querySelector("button").disabled=on}
+f1.addEventListener("submit",function(e){e.preventDefault();busy(f1,true);post("/admin/auth/request",{email:$("em").value}).then(function(j){$("sent").textContent=j.message;f1.hidden=true;f2.hidden=false;$("cd").value="";$("cd").focus()}).catch(fail).then(function(){busy(f1,false)})});
+f2.addEventListener("submit",function(e){e.preventDefault();busy(f2,true);post("/admin/auth/verify",{code:$("cd").value}).then(function(){location.replace("/admin")}).catch(function(e){fail(e);busy(f2,false);$("cd").select()})});
+$("again").addEventListener("click",function(){f2.hidden=true;f1.hidden=false;err.hidden=true;$("em").focus()})})();

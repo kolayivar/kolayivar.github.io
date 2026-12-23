@@ -1,0 +1,35 @@
+name: Yönetim paneli içeriğini yayınla
+
+# Panelde yayımlanan sayfa, araç, kategori ve vitrin değişikliklerini siteye işler.
+# Panel yalnızca herkese açık paketi sunar; bu görev onu çeker, yeniden doğrular ve commit eder. Panel kurulu değilse hiçbir şey yapmaz.
+on:
+  schedule:
+    - cron: "11,41 * * * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-content
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - name: İçeriği çek ve uygula
+        run: |
+          if grep -q '"endpoint": *""' data/admin-config.json; then echo "Panel kurulu değil; atlandı."; exit 0; fi
+          python3 scripts/apply_cms.py --fetch
+          python3 scripts/build_home.py
+          python3 scripts/home_showcase.py
+          python3 scripts/sync_counts.py
+      - name: Değişiklik varsa yayınla
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then echo "Değişiklik yok."; exit 0; fi
+          git config user.name "kolayivar-icerik-bot"; git config user.email "actions@users.noreply.github.com"
+          git add -A; git commit -m "içerik: yönetim panelinden yayın (sürüm $(python3 -c 'import json;print(json.load(open("data/cms.json"))["rev"])'))"
+          n=0; until git pull --rebase origin main && git push; do git rebase --abort 2>/dev/null || true; n=$((n+1)); [ $n -ge 5 ] && exit 1; sleep $((RANDOM % 8 + 2)); done

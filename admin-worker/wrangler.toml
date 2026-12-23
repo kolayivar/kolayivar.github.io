@@ -1,24 +1,32 @@
-# Kolayı Var yönetim paneli — Cloudflare Workers (ücretsiz plan yeterlidir).
-# Kurulum adımları için README.md dosyasına bakın. Bu dosyada gizli bilgi YOKTUR;
-# ACCESS_AUD ve ACCESS_TEAM değerleri kurulumda Cloudflare panelinden alınır (gizli değildir).
 name = "kolayivar-admin"
 main = "src/index.js"
-compatibility_date = "2026-11-01"
+compatibility_date = "2026-10-01"
+workers_dev = true
+preview_urls = false
 
+# Gizli bilgi YOK. ADMIN_EMAILS, RESEND_API_KEY ve isteğe bağlı GH_TOKEN dağıtım sırasında Worker "secret" olarak yazılır.
 [vars]
 SITE_ORIGIN = "https://kolayivar.github.io"
-ADMIN_EMAILS = ""          # virgülle ayrılmış yönetici e-postaları, ör. "ad@ornek.com"
-ACCESS_TEAM = ""           # Cloudflare Zero Trust ekip adı, ör. "kolayivar" (kolayivar.cloudflareaccess.com)
-ACCESS_AUD = ""            # Access uygulamasının "Application Audience (AUD) Tag" değeri
+GH_REPO = "kolayivar/kolayivar.github.io"
+ACCESS_TEAM = ""
+ACCESS_AUD = ""
+MAIL_FROM = "Kolayi Var <onboarding@resend.dev>"
+MAIL_API = "https://api.resend.com/emails"
+
+[[rules]]
+type = "Text"
+globs = ["**/*.txt", "**/*.html"]
+fallthrough = true
 
 [[d1_databases]]
 binding = "DB"
 database_name = "kolayivar"
-database_id = "BURAYA_D1_ID"   # `wrangler d1 create kolayivar` çıktısındaki id
+database_id = "BURAYA_D1_ID"
+migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "IMAGES"
-bucket_name = "kolayivar-images"
+#R2# [[r2_buckets]]
+#R2# binding = "IMAGES"
+#R2# bucket_name = "kolayivar-images"
 
 [triggers]
-crons = ["17 3 * * *"]     # her gece: 400 günden eski ham kayıtları ve eski oturumları temizle
+crons = ["*/30 * * * *"]   # kaynak denetimi; 03:00'te temizlik ve günlük yedek
