@@ -23,7 +23,7 @@ T = {"tr": ("Senin için", "Favorilerin ve öne çıkanlar. Bir aracı favoriler
 
 
 
-H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, sınav puanı, PDF, hava durumu ve ev işleri: {} ücretsiz araç tek yerde. Kayıt yok; hesapların ve notların cihazında kalır.",
+H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, sınav puanı, PDF, hava durumu ve ev işleri: {} ücretsiz araç tek yerde. Kayıt yok, ücret yok; hesapların ve notların yalnızca cihazında kalır.",
                 lab="Araç ara", ph="Örn. maaş, kdv, yks puanı", go="Ara", pop="Sık kullanılanlar",
                 popl=[("Brütten nete maaş", "/brutten-nete-maas-hesaplama/"), ("KDV", "/kdv-hesaplama/"), ("Kredi", "/kredi-hesaplama/"), ("YKS puanı", "/yks-puan-hesaplama/"), ("PDF birleştirme", "/pdf-birlestirme/"), ("Kıdem tazminatı", "/kidem-tazminati-hesaplama/")],
                 board="Günün panosu", boardp="Kaynağı ve saati üzerinde yazar. Alınamayan veri yerine sayı gösterilmez.", city="Şehir", hol="/resmi-tatiller/",
@@ -32,7 +32,7 @@ H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, s
                 rec="Son kullandıkların", recE="Kullandığın araçlar burada görünür. Liste yalnızca bu tarayıcıda tutulur.", feat="Öne çıkanlar",
                 cat="Neye ihtiyacın var?", catp="On bir kategori. Kartın üzerindeki kısayollar doğrudan aracı açar.", n="{} araç",
                 do="Bir işin mi var?", dop="Aracın adını bilmen gerekmez; yapmak istediğini seç."),
-     "en": dict(h1="What can we make easier today?", lede="Percentages, VAT, loans, grades, PDFs, weather and life at home: {} free tools in one place. No sign-up; your numbers and notes stay on your device.",
+     "en": dict(h1="What can we make easier today?", lede="Percentages, VAT, loans, grades, PDFs, weather and life at home: {} free tools in one place. No sign-up, no fees; your numbers and notes stay only on your device.",
                 lab="Search tools", ph="e.g. percentage, vat, bmi", go="Search", pop="Popular",
                 popl=[("Percentage", "/en/percentage-calculator/"), ("VAT", "/en/vat-calculator/"), ("Loan", "/en/loan-calculator/"), ("BMI", "/en/bmi-calculator/"), ("Merge PDF", "/en/merge-pdf/"), ("Age", "/en/age-calculator/")],
                 board="Today's board", boardp="Source and time are on every figure. If a source is down, no number is shown.", city="City", hol="/en/countdown/",
@@ -113,6 +113,12 @@ def mosaic(l):
     return (f'<div class="home-section hm-sec"><section class="sec-head"><div><h2>{E(t["cat"])}</h2><p>{E(t["catp"])}</p></div></section><div class="hm-grid">' + "".join(x for _, x in items) + "</div></div>")
 
 
+LAZY = ('<!--lz--><script>(function(){var q=[],on=false,z=document.querySelector(".home-live");if(!z||!("IntersectionObserver" in window))return;'
+        'function w(o,k){if(!o||!o[k])return;var f=o[k];o[k]=function(){var a=arguments,t=this;if(on)return f.apply(t,a);q.push(function(){f.apply(t,a)})}}'
+        'w(window.kivFreshness,"watch");w(window.kivLive,"watchNoaa");w(window.kivCrypto,"mount");'
+        'var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){on=true;io.disconnect();q.forEach(function(f){f()})}},{rootMargin:"900px 0px"});io.observe(z)})();</script><!--/lz-->\n')
+
+
 def promo(l):
     """Panelden yönetilen ana sayfa vitrini; kapalıysa hiç yer kaplamaz."""
     c = (CMS.get("showcase") or {}).get(l) or {}; cut = lambda v, n: re.sub(r"\s+", " ", str(v or "")).strip()[:n]
@@ -151,6 +157,11 @@ for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
     s = re.sub(r"'<p class=\"note\">[A-Za-zıİşŞ]+ · MET Norway'", "'<p class=\"note\">'+window.KVHome.city()[0]+' · MET Norway'", s)
     s = re.sub(r'<script src="/kiv-home\.js[^"]*"></script>\n?', "", s)
     s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-home.js?v=1"></script>\n<script src="/kiv-freshness.js', 1)
+    # aşağıdaki canlı kartlar, görünmeye yaklaşınca veri indirir (pano verisi hemen yüklenir)
+    s = re.sub(r"<!--lz-->.*?<!--/lz-->\n?", "", s, flags=re.S)
+    s = re.sub(r'(<script src="/kiv-live-sources\.js[^"]*"></script>\n)', lambda m: m[1] + LAZY, s, count=1)
+    if l == "tr" and "archivo-latin-ext.woff2\" as" not in s:   # Türkçe harfler ilk boyamada hazır olsun
+        s = s.replace('<link rel="preload" href="/fonts/archivo-latin.woff2"', '<link rel="preload" href="/fonts/archivo-latin-ext.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-latin.woff2"', 1)
     # menüdeki "tüm araçlar (N)" ve açıklamadaki yaklaşık sayı gerçek sayıyla eşitlenir
     k = total(l) // 10 * 10
     suf = {0: "den", 1: "dan", 2: "den", 3: "dan", 4: "tan", 5: "den", 6: "tan", 7: "ten", 8: "den", 9: "dan"}[k // 10 % 10]

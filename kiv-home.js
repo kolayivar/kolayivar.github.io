@@ -107,7 +107,8 @@
   nextDay(); you();
   var last = 0;
   function all() { last = Date.now(); gold(); fx(); weather(); quake(); }
-  all(); setInterval(function () { if (!document.hidden) all(); }, 10 * 60e3);
+  /* ilk açılışta önce küçük dosyalar; büyük deprem dosyası sayfa yüklendikten sonra */
+  last = Date.now(); gold(); fx(); weather(); if (document.readyState === "complete") quake(); else window.addEventListener("load", function () { setTimeout(quake, 0); }); setInterval(function () { if (!document.hidden) all(); }, 10 * 60e3);
   document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - last > 5 * 60e3) all(); });
   window.addEventListener("online", all);
 })();
