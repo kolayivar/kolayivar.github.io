@@ -6,7 +6,7 @@ import html
 CATS = {"life": (("Günlük Yaşam", "/gunluk-yasam-kategori/"), ("Daily Life", "/en/daily-life/")),
         "fin": (("Finans ve Para", "/finans-ve-para/"), ("Finance & Money", "/en/finance-and-money/")),
         "edu": (("Eğitim ve Sınav", "/egitim-ve-sinav/"), ("Education & Exams", "/en/education-and-exams/"))}
-V = "?v=2"
+V = "?v=3"
 ENGINE = ["/apps/life-engine.js" + V, "/apps/life-apps.js?v=3"]
 CUSTOM = ENGINE + ["/apps/life-custom.js" + V]
 H = {"tr": ("Nasıl kullanılır?", "Nasıl çalışır?", "Sınırlar ve gizlilik", "Sık sorulanlar"), "en": ("How to use it", "How it works", "Limits and privacy", "Frequently asked questions")}

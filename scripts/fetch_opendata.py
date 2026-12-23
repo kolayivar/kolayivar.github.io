@@ -13,6 +13,7 @@ dokunulmaz (son iyi veri korunur) ve durum alanı güncellenir; sahte veri üret
 import csv, io, json, sys, time, urllib.request, datetime as dt, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = {"ibb_traffic.json": "İBB Açık Veri Portalı · İstanbul Trafik İndeksi", "izmir_stops.json": "İzmir Büyükşehir Belediyesi Açık Veri Portalı"}
 UA = {"User-Agent": "kolayivar.github.io open-data fetcher (+https://kolayivar.github.io/)"}
 
 
@@ -45,11 +46,10 @@ def write(path, obj):
 
 def mark_fail(path, err):
     """Son iyi veriyi koru, yalnızca deneme bilgisini güncelle."""
-    old = load(path) or {}
+    old = load(path) or {"ok": False, "updated": None, "source": SRC.get(path.name, ""), "rows": [], "stops": []}
     old["last_attempt"] = now()
     old["last_error"] = str(err)[:200]
-    if old.get("updated"):
-        write(path, old)
+    write(path, old)  # son iyi veri korunur; hiç yoksa "ulaşılamadı" durumu yazılır (sahte veri yok)
     age_h = (dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(old["updated"])).total_seconds() / 3600 if old.get("updated") else 1e9
     print(f"HATA: {err} (son iyi veri {age_h:.0f} saat önce)")
     return 2 if age_h > 72 else 0

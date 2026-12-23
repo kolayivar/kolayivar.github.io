@@ -355,7 +355,7 @@
 
   window.KV_FEED_RENDER = window.KV_FEED_RENDER || {};
   window.KV_FEED_RENDER.traffic = function (el, j, ok) {
-    var rows = j.rows || []; if (!rows.length) { el.innerHTML = '<p class="warn">' + tx("Veri yok.", "No data.") + "</p>"; return; }
+    var rows = j.rows || []; if (!rows.length) { el.innerHTML = '<p class="warn">' + tx("İBB açık veri sunucusuna şu an ulaşılamıyor; günlük otomatik görev her gün yeniden deniyor. Veri gelene kadar sayı göstermiyoruz.", "The İBB open data server cannot be reached; a daily job keeps retrying. No numbers are shown until data arrives.") + "</p>"; return; }
     var last = rows[rows.length - 1], mx = Math.max.apply(null, rows.map(function (r) { return +r.avg || 0; }).concat([1]));
     var fd = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString(EN ? "en-GB" : "tr-TR", { day: "numeric", month: "short" }); };
     el.innerHTML = (ok ? "" : '<p class="warn">' + tx("Kaynak son 7 günde yeni veri yayımlamadı; aşağıdaki değerler ", "The source has not published new data in 7 days; values below are from ") + fd(last.d) + tx(" tarihine kadardır ve güncel değildir.", " and are not current.") + "</p>") +
@@ -368,9 +368,9 @@
     document.querySelectorAll("[data-feed]").forEach(function (el) {
       var url = el.getAttribute("data-feed"), maxAge = +(el.getAttribute("data-maxage") || 36) * 36e5, render = window.KV_FEED_RENDER && window.KV_FEED_RENDER[el.getAttribute("data-render")];
       fetch(url + "?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-        var age = Date.now() - new Date(j.updated || j.fetched_at || 0).getTime(), ok = j.ok !== false && age < maxAge;
+        var age = j.updated ? Date.now() - new Date(j.updated).getTime() : Infinity, ok = j.ok !== false && age < maxAge;
         if (render) render(el, j, ok);
-        var st = el.parentNode.querySelector(".lv-stamp"); if (st) { st.className = "lv-stamp" + (ok ? "" : " warn"); st.textContent = (ok ? tx("Son güncelleme: ", "Last updated: ") : tx("Veri güncel değil. Son başarılı güncelleme: ", "Data is not current. Last successful update: ")) + fmtTime(j.updated || j.fetched_at) + tx(" · Kaynak: ", " · Source: ") + (j.source || "") + (ok ? "" : tx(" · Otomatik görev yeniden deneyecek.", " · The scheduled job will retry.")); }
+        var st = el.parentNode.querySelector(".lv-stamp"); if (st) { st.className = "lv-stamp" + (ok ? "" : " warn"); st.textContent = (j.updated ? (ok ? tx("Son güncelleme: ", "Last updated: ") : tx("Veri güncel değil. Son başarılı güncelleme: ", "Data is not current. Last successful update: ")) + fmtTime(j.updated) : tx("Henüz başarılı güncelleme yok. Son deneme: ", "No successful update yet. Last attempt: ") + (j.last_attempt ? fmtTime(j.last_attempt) : "—")) + tx(" · Kaynak: ", " · Source: ") + (j.source || "") + (ok ? "" : tx(" · Otomatik görev yeniden deneyecek.", " · The scheduled job will retry.")); }
       }).catch(function () { var st = el.parentNode.querySelector(".lv-stamp"); if (st) { st.className = "lv-stamp warn"; st.textContent = tx("Veri dosyası okunamadı.", "The data file could not be read."); } });
     });
   }

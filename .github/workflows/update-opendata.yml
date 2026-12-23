@@ -23,7 +23,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Açık verileri çek ve doğrula
-        run: python3 scripts/fetch_opendata.py all
+        run: |
+          set +e; python3 scripts/fetch_opendata.py all; echo "RC=$?" >> "$GITHUB_ENV"
 
       - name: Değişiklik varsa commit et
         run: |
@@ -45,6 +46,9 @@ jobs:
           else
             echo "Değişiklik yok."
           fi
+      - name: Kaynak uzun süredir alınamıyorsa hata ver (bildirim için)
+        if: env.RC == '2'
+        run: exit 2
       - name: Başarısızlık durumunda issue aç
         if: failure()
         uses: actions/github-script@v7
