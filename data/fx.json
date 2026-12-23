@@ -1,23 +1,19 @@
 {
   "base": "TRY",
-  "updated_utc": "2026-12-22T19:20:07Z",
-  "rate_date": "2026-12-22",
+  "updated_utc": "2026-12-23T18:59:46Z",
+  "rate_date": "2026-12-23",
   "source_name": "Frankfurter API (ECB referans kurları)",
   "source_name_en": "Frankfurter API (ECB reference rates)",
   "source_url": "https://www.frankfurter.app/",
   "note_tr": "Bu kurlar Avrupa Merkez Bankası referans kurlarına dayanır; bankaların alış/satış fiyatı değildir.",
   "note_en": "These rates are European Central Bank reference rates; they are not bank buy/sell prices.",
   "rates": {
-    "EUR": 0.018178,
-    "GBP": 0.015198,
+    "EUR": 0.018198,
+    "GBP": 0.015226,
     "USD": 0.019432
   },
   "history": {
     "USD": [
-      {
-        "date": "2026-12-14",
-        "value": 0.019519
-      },
       {
         "date": "2026-12-15",
         "value": 0.019512
@@ -41,13 +37,13 @@
       {
         "date": "2026-12-22",
         "value": 0.019432
+      },
+      {
+        "date": "2026-12-23",
+        "value": 0.019432
       }
     ],
     "EUR": [
-      {
-        "date": "2026-12-14",
-        "value": 0.018151
-      },
       {
         "date": "2026-12-15",
         "value": 0.01818
@@ -71,13 +67,13 @@
       {
         "date": "2026-12-22",
         "value": 0.018178
+      },
+      {
+        "date": "2026-12-23",
+        "value": 0.018198
       }
     ],
     "GBP": [
-      {
-        "date": "2026-12-14",
-        "value": 0.015163
-      },
       {
         "date": "2026-12-15",
         "value": 0.015214
@@ -101,6 +97,10 @@
       {
         "date": "2026-12-22",
         "value": 0.015198
+      },
+      {
+        "date": "2026-12-23",
+        "value": 0.015226
       }
     ]
   }
