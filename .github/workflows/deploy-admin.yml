@@ -5,14 +5,14 @@ name: Yönetim panelini dağıt (Cloudflare Workers)
 #   İsteğe bağlı    : GH_DISPATCH_TOKEN (panelden anında yayın), CLOUDFLARE_ACCOUNT_ID (birden çok hesap varsa)
 #   İsteğe bağlı Variables: USE_R2=1, ACCESS_TEAM + ACCESS_AUD (e-posta kodu yerine Cloudflare Access)
 # Anahtarlar yoksa hiçbir şey yapmadan biter. Hesap kimliği, alt alan adı, veritabanı ve tablolar otomatik kurulur.
+#
+# Yalnızca elle başlatılır (Actions → Run workflow); hiçbir commit dağıtımı tetiklemez.
+# Yetkiler ayrıdır: "deploy" işi Cloudflare anahtarını görür ama depoya yazamaz;
+# "publish-address" işi depoya yazar ama hiçbir gizli anahtarı görmez ve dışarıdan paket kurmaz.
 on:
-  push:
-    branches: [main]
-    paths: ["admin-worker/**", ".github/workflows/deploy-admin.yml"]
   workflow_dispatch: {}
 
-permissions:
-  contents: write   # yalnızca data/admin-config.json'u güncellemek için
+permissions: {}
 
 concurrency:
   group: deploy-admin
@@ -20,15 +20,20 @@ concurrency:
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      url: ${{ steps.verify.outputs.url }}
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       WRANGLER_SEND_METRICS: "false"
     steps:
       - name: Kurulum yapıldı mı?
         id: gate
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           MAILS: ${{ secrets.ADMIN_EMAILS || vars.ADMIN_EMAILS }}
           RESEND: ${{ secrets.RESEND_API_KEY }}
           AUD: ${{ vars.ACCESS_AUD }}
@@ -36,14 +41,20 @@ jobs:
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then echo "::notice::CLOUDFLARE_API_TOKEN tanımlı değil; panel dağıtımı atlandı (admin-worker/README.md)."; echo "skip=1" >> "$GITHUB_OUTPUT"; exit 0; fi
           [ -n "$MAILS" ] || { echo "::error::ADMIN_EMAILS tanımlı değil (panele girecek e-posta)."; exit 1; }
           [ -n "$RESEND$AUD" ] || { echo "::error::Giriş yöntemi yok: RESEND_API_KEY ya da ACCESS_TEAM + ACCESS_AUD gerekli."; exit 1; }
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         if: steps.gate.outputs.skip != '1'
-      - uses: actions/setup-node@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         if: steps.gate.outputs.skip != '1'
-        with: { node-version: "22" }
+        with: { node-version: "22.23.5" }
+      - name: Wrangler'ı kilit dosyasından kur (kesin sürüm, kurulum betikleri kapalı)
+        if: steps.gate.outputs.skip != '1'
+        working-directory: admin-worker
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Hesap ve workers.dev alt alan adı
         if: steps.gate.outputs.skip != '1'
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           GIVEN: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           cf() { curl -sS --max-time 30 -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" -H "Content-Type: application/json" "$@"; }
@@ -64,10 +75,11 @@ jobs:
         if: steps.gate.outputs.skip != '1'
         working-directory: admin-worker
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           USE_R2: ${{ vars.USE_R2 }}
         run: |
           set -euo pipefail
-          npm i --no-save --no-audit --no-fund wrangler@4 >/dev/null; W="npx wrangler"
+          W="npx --no-install wrangler"
           id() { $W d1 list --json | node -e 'const s=require("fs").readFileSync(0,"utf8");const l=JSON.parse(s.slice(s.indexOf("[")));const d=l.find(x=>x.name==="kolayivar");process.stdout.write(d?d.uuid:"")'; }
           ID=$(id); if [ -z "$ID" ]; then $W d1 create kolayivar >/dev/null; ID=$(id); fi
           [ -n "$ID" ] || { echo "::error::D1 veritabanı oluşturulamadı; anahtarda D1 Edit izni olmalı."; exit 1; }
@@ -78,6 +90,7 @@ jobs:
         if: steps.gate.outputs.skip != '1'
         working-directory: admin-worker
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           M: ${{ secrets.ADMIN_EMAILS || vars.ADMIN_EMAILS }}
           R: ${{ secrets.RESEND_API_KEY }}
           G: ${{ secrets.GH_DISPATCH_TOKEN }}
@@ -85,22 +98,39 @@ jobs:
           AUD: ${{ vars.ACCESS_AUD }}
         run: |
           set -euo pipefail
-          npx wrangler deploy --var "ACCESS_TEAM:$TEAM" --var "ACCESS_AUD:$AUD"
+          npx --no-install wrangler deploy --var "ACCESS_TEAM:$TEAM" --var "ACCESS_AUD:$AUD"
           node -e 'const e=process.env,o={ADMIN_EMAILS:e.M};if(e.R)o.RESEND_API_KEY=e.R;if(e.G)o.GH_TOKEN=e.G;process.stdout.write(JSON.stringify(o))' > "$RUNNER_TEMP/s.json"
-          npx wrangler secret bulk "$RUNNER_TEMP/s.json" >/dev/null; rm -f "$RUNNER_TEMP/s.json"
+          npx --no-install wrangler secret bulk "$RUNNER_TEMP/s.json" >/dev/null; rm -f "$RUNNER_TEMP/s.json"
       - name: Yayını denetle
+        id: verify
         if: steps.gate.outputs.skip != '1'
         run: |
           for i in $(seq 1 12); do H=$(curl -s --max-time 15 "$URL/health" || true); echo "$H" | grep -qE '"login":"(otp|access)"' && break; sleep 10; done
           echo "$H" | grep -qE '"login":"(otp|access)"' || { echo "::error::Panel yanıt vermiyor ya da giriş yöntemi kapalı."; exit 1; }
           C=$(curl -s -o /dev/null -w '%{http_code}' --max-time 15 "$URL/admin/api/overview"); case "$C" in 401|302|403) ;; *) echo "::error::Korumalı uç beklenmeyen yanıt verdi: $C"; exit 1;; esac
           echo "### Panel hazır: $URL/admin" >> "$GITHUB_STEP_SUMMARY"
-      - name: Siteye panel adresini yaz
-        if: steps.gate.outputs.skip != '1'
+          echo "url=$URL" >> "$GITHUB_OUTPUT"
+
+  publish-address:
+    needs: deploy
+    if: needs.deploy.outputs.url != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: write   # yalnızca data/admin-config.json
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with: { ref: main }
+      - name: Siteye panel adresini yaz (yalnızca data/admin-config.json)
+        env:
+          URL: ${{ needs.deploy.outputs.url }}
         run: |
+          set -euo pipefail
+          [[ "$URL" =~ ^https://kolayivar-admin\.[a-z0-9-]+\.workers\.dev$ ]] || { echo "::error::Beklenmeyen panel adresi; depoya yazılmadı."; exit 1; }
           printf '{"endpoint":"%s"}\n' "$URL" > data/admin-config.json
-          if [ -n "$(git status --porcelain -- data/admin-config.json)" ]; then
-            git config user.name "kolayivar-admin-bot"; git config user.email "actions@users.noreply.github.com"
-            git checkout -- admin-worker; git add data/admin-config.json; git commit -m "chore: yönetim paneli adresi güncellendi"
-            n=0; until git pull --rebase origin main && git push; do git rebase --abort 2>/dev/null || true; n=$((n+1)); [ $n -ge 6 ] && exit 1; sleep $((RANDOM % 10 + 2)); done
-          fi
+          if [ -z "$(git status --porcelain)" ]; then echo "Adres zaten güncel."; exit 0; fi
+          git add data/admin-config.json
+          [ "$(git status --porcelain)" = "M  data/admin-config.json" ] || { echo "::error::Beklenmeyen dosya değişikliği; depoya yazılmadı."; git status --short; exit 1; }
+          git config user.name "kolayivar-admin-bot"; git config user.email "actions@users.noreply.github.com"
+          git commit -m "chore: yönetim paneli adresi güncellendi"
+          n=0; until git pull --rebase origin main && git push origin HEAD:main; do git rebase --abort 2>/dev/null || true; n=$((n+1)); [ $n -ge 6 ] && exit 1; sleep $((RANDOM % 10 + 2)); done

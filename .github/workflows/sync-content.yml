@@ -2,9 +2,10 @@ name: Yönetim paneli içeriğini yayınla
 
 # Panelde yayımlanan sayfa, araç, kategori ve vitrin değişikliklerini siteye işler.
 # Panel yalnızca herkese açık paketi sunar; bu görev onu çeker, yeniden doğrular ve commit eder. Panel kurulu değilse hiçbir şey yapmaz.
+#
+# ŞİMDİLİK DEVRE DIŞI: zamanlama kaldırıldı ve iş "if: false" ile kapalı; elle ya da panelden başlatılsa da çalışmaz.
+# Yeniden açmak için: aşağıdaki "if: false" satırını sil ve on: altına şunu ekle →  schedule: [{ cron: "11,41 * * * *" }]
 on:
-  schedule:
-    - cron: "11,41 * * * *"
   workflow_dispatch: {}
 
 permissions:
@@ -16,10 +17,11 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
+    if: false
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: İçeriği çek ve uygula
         run: |
           if grep -q '"endpoint": *""' data/admin-config.json; then echo "Panel kurulu değil; atlandı."; exit 0; fi
