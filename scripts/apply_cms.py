@@ -151,7 +151,7 @@ def main():
         if not calc:
             s = s.replace('"@type": "WebApplication"', '"@type": "WebPage"', 1)
             s = re.sub(r', "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any"', "", s); s = re.sub(r', "offers": \{[^}]*\}', "", s, count=1)
-        s = s.replace("</body>", '<script src="/kiv-life.js?v=3" defer></script>\n</body>', 1) if "/kiv-life.js" not in s else s
+        s = s.replace("</body>", '<script src="/kiv-life.js?v=4" defer></script>\n</body>', 1) if "/kiv-life.js" not in s else s
         f.write_text(s, encoding="utf-8")
         made.append("/" + path + "/"); cards.setdefault(cat, []).append(("/" + path + "/", line(p.get("icon"), 8) or "•", title, desc))
     LISTF.write_text(json.dumps(made) + "\n", encoding="utf-8")

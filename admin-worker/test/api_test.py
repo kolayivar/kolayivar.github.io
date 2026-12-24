@@ -108,6 +108,10 @@ V({"t": "v", "lcp": 1800, "inp": 90, "cls": 0.02, "ttfb": 120}); V({"t": "v", "l
 sy = G("system")[1]; t("sistem: oturum, giriş ve hata kayıtları", any(x["me"] for x in sy["sessions"]) and any(not x["ok"] for x in sy["logins"]) and sy["errors"][0]["msg"] == "hata <img>" and "id_h" not in json.dumps(sy), sy)
 t("sayaç kapatılınca kayıt durur", W("PUT", "system", {"hours": 4, "alerts": True, "counting": False})[0] == 200 and (hit("/kapali/"), "/kapali/" not in json.dumps(G("stats")[1]["paths"]))[1]); W("PUT", "system", {"hours": 12, "alerts": True, "counting": True})
 an = {"on": True, "text": "Eski", "from": "2020-01-01", "to": "2020-02-01"}; W("PUT", "config", {"announce": an}); t("süresi geçen duyuru yayına çıkmaz", req("GET", "/api/public/config")[1]["announce"] is None)
+lv = G("live")[1]; t("giriş kaydı: aktif ziyaretçi görünür", len(lv["visits"]) >= 2 and lv["visits"][0]["active"] and "vid" not in json.dumps(lv), lv)
+ts = json.dumps(lv); t("ziyaret kaydında IP ya da kimlik yok", not any(k in ts for k in ("ip", "sid", "email", "ua")) or not any(k in lv["visits"][0] for k in ("ip", "sid", "email", "ua", "vid")), lv["visits"][0])
+for q in ("overview", "live", "measure", "sources", "tasks", "stats", "users", "backups", "system", "report?period=day", "pages", "images"):
+    r0 = req("GET", "/admin/api/" + q); t("girişsiz kapalı: " + q, r0[0] == 401 and "Giriş" in json.dumps(r0[1], ensure_ascii=False), r0[0])
 ms = G("measure")[1]; t("ölçüm kapsamı", ms["n"] >= 1 and ms["last"] and "linked" in ms, ms); tk = G("tasks"); t("görev durumu uydurulmaz", tk[0] == 200 and (tk[1].get("err") or tk[1]["tasks"]), tk)
 t("kaynak yenileme: anahtar yoksa görev bağlantısı", (lambda r: r[0] == 409 and "update-gold.yml" in r[1]["manual"])(W("POST", "sources/refresh", {"id": "gold"}))); t("doğrudan kaynakta yenileme 400", W("POST", "sources/refresh", {"id": "met"})[0] == 400)
 # --- yetkiler ---
