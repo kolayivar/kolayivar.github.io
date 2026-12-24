@@ -1,7 +1,7 @@
 /* Kolayı Var — canlı veri kullanan ve özel davranışlı günlük araçlar.
    Kaynaklar: MET Norway (hava), AlAdhan (namaz vakitleri, Diyanet yöntemi), İzmir Büyükşehir açık veri (otobüs),
    ÖSYM 2027 takvimi ve 2429 sayılı Kanun + Diyanet takvimi (statik, sayfada kaynaklı).
-   Her canlı veri: son başarılı güncelleme zamanını gösterir, hata olursa eski veriyi "eski" diye işaretler ve
+   Her canlı veri: son başarılı güncelleme zamanını gösterir, süresi geçen veriyi göstermez ve
    artan aralıklarla yeniden dener. Kişisel tercihler yalnızca bu tarayıcıda saklanır. */
 (function () {
   "use strict";
@@ -43,7 +43,7 @@
         schedule(opt.refresh);
       }).catch(function () {
         fails++;
-        if (cache) show(cache.d, { fresh: false, t: cache.t, src: cache.src, error: true });
+        if (cache && Date.now() - cache.t < (opt.keep || opt.ttl * 2)) show(cache.d, { fresh: true, t: cache.t, src: cache.src });
         else opt.onState("error", {});
         schedule(Math.min(opt.refresh, 30000 * Math.pow(2, fails - 1)));
       });
@@ -51,7 +51,7 @@
     function schedule(ms) { clearTimeout(timer); timer = setTimeout(function () { if (document.visibilityState === "visible") run(); else schedule(60000); }, ms); }
     document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && cache && Date.now() - cache.t > opt.ttl) run(); });
     if (cache && Date.now() - cache.t < opt.ttl) { show(cache.d, { fresh: true, t: cache.t, src: cache.src, cached: true }); schedule(opt.ttl - (Date.now() - cache.t)); }
-    else { if (cache) show(cache.d, { fresh: false, t: cache.t, src: cache.src, loading: true }); run(); }
+    else { run(); }
     return { reload: function () { run(); }, setKey: function (k) { opt.key = k; cache = get(k, null); if (cache && Date.now() - cache.t < opt.ttl) show(cache.d, { fresh: true, t: cache.t, src: cache.src, cached: true }); else run(); } };
   }
   function stamp(el, meta, src) {
@@ -94,14 +94,16 @@
     box.innerHTML = Object.keys(prefs.cards).map(function (k) { return '<label><input type="checkbox" data-k="' + k + '"' + (prefs.cards[k] ? " checked" : "") + "> " + { weather: tx("Hava", "Weather"), prayer: tx("Namaz vakti", "Prayer time"), upcoming: tx("Yaklaşanlar", "Coming up"), favs: tx("Favoriler", "Favourites"), note: tx("Günün notu", "Note"), outfit: tx("Ne giysem", "What to wear") }[k] + "</label>"; }).join("");
     var apply = function () { Object.keys(prefs.cards).forEach(function (k) { var c = $('[data-card="' + k + '"]', root); if (c) c.hidden = !prefs.cards[k]; }); };
     box.addEventListener("change", function (e) { prefs.cards[e.target.dataset.k] = e.target.checked; set(PREF, prefs); apply(); }); apply();
+    /* güncel veri yoksa kart gizlenir, gelince geri açılır */
+    var gone = function (ks, off) { ks.forEach(function (k) { var c = $('[data-card="' + k + '"]', root); if (!c) return; if (off) c.style.setProperty("display", "none", "important"); else c.style.removeProperty("display"); }); };
     /* hava */
     var w = live({ key: "kv_live_wx_" + city()[0], ttl: 30 * 60e3, refresh: 30 * 60e3, fetchers: [weatherFetcher(city())],
-      onData: function (d, m) { var s = sym(d.sym); $("#md-wx").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">' + s[0] + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("Önümüzdeki 12 saat: ", "Next 12 hours: ") + Math.round(d.min) + "° / " + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>"; stamp($("#md-wx-st"), m, "MET Norway"); outfit(d, $("#md-outfit")); },
-      onState: function () { $("#md-wx").innerHTML = '<p class="warn">' + tx("Hava durumu şu an alınamıyor. Otomatik yeniden denenecek.", "Weather is unavailable right now. It will retry automatically.") + "</p>"; } });
+      onData: function (d, m) { gone(["weather", "outfit"], false); var s = sym(d.sym); $("#md-wx").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">' + s[0] + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("Önümüzdeki 12 saat: ", "Next 12 hours: ") + Math.round(d.min) + "° / " + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>"; stamp($("#md-wx-st"), m, "MET Norway"); outfit(d, $("#md-outfit")); },
+      onState: function () { gone(["weather", "outfit"], true); } });
     /* namaz */
     var p = live({ key: "kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(function () { return city(); })],
-      onData: function (d, m) { renderNext($("#md-prayer"), d); stamp($("#md-pr-st"), m, "AlAdhan · " + tx("Diyanet yöntemi", "Diyanet method")); },
-      onState: function () { $("#md-prayer").innerHTML = '<p class="warn">' + tx("Vakitler şu an alınamıyor.", "Times are unavailable right now.") + "</p>"; } });
+      onData: function (d, m) { gone(["prayer"], false); renderNext($("#md-prayer"), d); stamp($("#md-pr-st"), m, "AlAdhan · " + tx("Diyanet yöntemi", "Diyanet method")); },
+      onState: function () { gone(["prayer"], true); } });
     setInterval(function () { var c = get("kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), null); if (c) renderNext($("#md-prayer"), c.d); }, 30000);
     /* yaklaşanlar: tüm yaşam araçlarından */
     var up = [];

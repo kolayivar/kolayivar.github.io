@@ -42,7 +42,10 @@ async function loadWeather(p){
     const r=await fetch(u);
     if(!r.ok)throw Error(tx('Tahmin servisi yanıt vermedi.','The forecast service did not respond.'));
     const d=await r.json();
-    const ts=d.properties&&d.properties.timeseries;
+    const up=Date.parse(d.properties&&d.properties.meta&&d.properties.meta.updated_at);
+    if(!(Date.now()-up<9*36e5))throw Error(tx('Bu konum için güncel tahmin bulunamadı.','No current forecast is available for this location.'));
+    const ts=((d.properties&&d.properties.timeseries)||[]).filter(e=>Date.parse(e.time)>Date.now()-36e5);
+    last={p,t:Date.now()};
     if(!ts||!ts.length)throw Error(tx('Bu konum için tahmin bulunamadı.','No forecast is available for this location.'));
     // "Son kontrol" (bu tarayıcının MET Norway'den veriyi az önce ne zaman
     // aldığı) ile tahmin satırlarının kendi geçerlilik saatini (wx-time,
@@ -55,6 +58,11 @@ async function loadWeather(p){
     status.innerHTML=`<span class="wx-error">${safe(e.message||tx('Tahmin alınamadı. İnternet bağlantını kontrol edip yeniden dene.','Could not load the forecast. Check your connection and try again.'))}</span>`;
   }
 }
+
+// Açık kalan sayfa: 30 dakikayı geçen tahmin kendiliğinden yenilenir.
+let last=null;
+const renew=()=>{if(last&&!document.hidden&&Date.now()-last.t>18e5){last.t=Date.now();loadWeather(last.p)}};
+setInterval(renew,6e4);document.addEventListener('visibilitychange',renew);
 
 function render(p,ts,checkedAt){
   const now=ts[0], nd=now.data, inst=nd.instant.details;

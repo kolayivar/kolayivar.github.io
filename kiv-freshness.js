@@ -243,14 +243,31 @@
     );
   }
 
+  /* Kural (24.12.2026): güncel olmayan veri hiç gösterilmez, bu yüzden bayatlık ve
+     bağlantı uyarısı da üretilmez. İlgili kart KVSource tarafından gizlenir. */
+  var none = function () { return ""; };
+  var ecbInfo = function (d, lang) { var h = ecbStatusHtml(d, lang); return h.indexOf("kiv-stale-warn") === -1 ? h : ""; };
+  /* /data/*.json izleyicileri güncellik katmanına (kiv-source.js) bağlanır */
+  var MANAGED = { "/data/gold.json": ["gold", "#home-gold-mini,#gold-panel"], "/data/fx.json": ["fx", "#home-fx-mini,#fx-panel"], "/data/earthquakes.json": ["eq", "#home-eq-mini"], "/data/news.json": ["news", "#home-news-mini,#news-meta"], "/data/games.json": ["games", "#home-games-mini,#games-panel"] };
+  function managed(url, onData, opts) {
+    var m = MANAGED[url], S = global.KVSource;
+    if (!m || !S) return watch(url, onData, opts);
+    S.sub(m[0], function (v, at) {
+      var els = [].slice.call(document.querySelectorAll(m[1]));
+      if (v) onData(v, { changed: true, checkedAt: at });
+      else { els.forEach(function (e) { e.innerHTML = ""; }); if (opts && opts.onGone) opts.onGone(); }
+      els.forEach(function (e) { S.card(e, !!v); });
+    });
+  }
+
   global.kivFreshness = {
     fetchWithTimeout: fetchWithTimeout,
-    sourceDateWarningHtml: sourceDateWarningHtml,
-    ecbStatusHtml: ecbStatusHtml,
-    staleWarningHtml: staleWarningHtml,
+    sourceDateWarningHtml: none,
+    ecbStatusHtml: ecbInfo,
+    staleWarningHtml: none,
     hoursSince: hoursSince,
-    watch: watch,
+    watch: managed,
     checkedLabel: checkedLabel,
-    connectionErrorHtml: connectionErrorHtml,
+    connectionErrorHtml: none,
   };
 })(window);

@@ -60,16 +60,12 @@
 
   if (window.kivFreshness) {
     window.kivFreshness.watch('/data/news.json', function(d, m){
-      if (m.error) {
-        if (!DATA) meta.innerHTML = '<p class="note">Haber verisi şu anda yüklenemiyor.</p>';
-        else appendConnErr();
-        return;
-      }
+      if (!d.categories[active]) active = Object.keys(d.categories)[0];
       var firstLoad = !DATA;
       DATA = d;
       renderMeta(d, m.checkedAt);
       if (firstLoad || m.changed) { renderTabs(); renderList(); }
-    }, { intervalMs: 15 * 60 * 1000 });
+    }, { onGone: function () { DATA = null; tabs.innerHTML = ''; list.innerHTML = ''; } });
   } else {
     fetch('/data/news.json', {cache:'no-store'})
       .then(function(r){ if(!r.ok) throw new Error('http'); return r.json(); })

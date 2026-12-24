@@ -8,7 +8,7 @@ CATS = {"life": (("Günlük Yaşam", "/gunluk-yasam-kategori/"), ("Daily Life", 
         "edu": (("Eğitim ve Sınav", "/egitim-ve-sinav/"), ("Education & Exams", "/en/education-and-exams/"))}
 V = "?v=3"
 ENGINE = ["/apps/life-engine.js" + V, "/apps/life-apps.js?v=3"]
-CUSTOM = ENGINE + ["/apps/life-custom.js" + V]
+CUSTOM = ENGINE + ["/apps/life-custom.js?v=4"]
 H = {"tr": ("Nasıl kullanılır?", "Nasıl çalışır?", "Sınırlar ve gizlilik", "Sık sorulanlar"), "en": ("How to use it", "How it works", "Limits and privacy", "Frequently asked questions")}
 E = lambda s: html.escape(s, quote=True)
 
@@ -151,7 +151,7 @@ add("yol-trafik-durumu", None, "life", "🚦", CUSTOM,
                     ("İBB CepTrafik", "https://apps.apple.com/tr/app/ibb-ceptrafik/id487589397", "İstanbul'un resmî canlı trafik uygulaması (iOS; Android'de de var)."),
                     ("Otoyol, köprü ve tünel geçiş borcu (e-Devlet)", "https://www.turkiye.gov.tr/karayollari-otoyol-kopru-ve-tunel-gecis-ihlalli-gecis-ve-borc-sorgulama-plakaya-bagli-gercek-kisi", "Plakaya bağlı geçiş ve ihlal sorgulama.")])]),
       steps=["İstanbul'daysan üstteki yoğunluğa bak; değer 0–100 arasıdır ve yükseldikçe trafik yoğunlaşır. Grafik son 24 saati gösterir.", "Anlık durum için şehrinin ya da Karayolları'nın resmî canlı haritasını aç.", "Yolculuktan önce otoyol ve köprü geçiş borcunu e-Devlet'ten kontrol et."],
-      how="Yoğunluk değeri İBB Ulaşım Yönetim Merkezi'nin servisinden doğrudan tarayıcına gelir ve sayfa açıkken beş dakikada bir yenilenir. Servis yanıt vermezse ya da bir saatten eski veri gönderirse sayfa bunu açıkça yazar.",
+      how="Yoğunluk değeri İBB Ulaşım Yönetim Merkezi'nin servisinden doğrudan tarayıcına gelir ve sayfa açıkken dakikada bir denetlenir; İBB değeri beş dakikada bir ölçer. Güncel ölçüm yoksa bu bölüm gösterilmez, ölçüm gelince kendiliğinden geri döner.",
       lim="Anlık trafik verisini ücretsiz ve izinli olarak sunan ulusal bir açık servis olmadığından canlı yoğunluk haritası göstermiyoruz; resmî haritalara yönlendiriyoruz. Bağlantılar kurumların kendi sitelerine gider.",
       faq=[("Neden kendi canlı trafik haritanız yok?", "Canlı trafik verisi veren ücretsiz ve izinli bir açık servis bulamadık; harita servisleri ücretli anahtar istiyor. Sahte ya da tahmini yoğunluk göstermek yerine resmî kaynaklara bağlantı veriyoruz."),
            ("Trafik indeksi ne anlama geliyor?", "İBB'nin hesapladığı 0–100 arası bir yoğunluk ölçüsüdür. Şehir geneli, Avrupa ve Anadolu yakası için ayrı ayrı gösterilir.")]))

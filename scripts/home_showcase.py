@@ -26,7 +26,7 @@ T = {"tr": ("Senin için", "Favorilerin ve öne çıkanlar. Bir aracı favoriler
 H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, sınav puanı, PDF, hava durumu ve ev işleri: {} ücretsiz araç tek yerde. Kayıt yok, ücret yok; hesapların ve notların yalnızca cihazında kalır.",
                 lab="Araç ara", ph="Örn. maaş, kdv, yks puanı", go="Ara", pop="Sık kullanılanlar",
                 popl=[("Brütten nete maaş", "/brutten-nete-maas-hesaplama/"), ("KDV", "/kdv-hesaplama/"), ("Kredi", "/kredi-hesaplama/"), ("YKS puanı", "/yks-puan-hesaplama/"), ("PDF birleştirme", "/pdf-birlestirme/"), ("Kıdem tazminatı", "/kidem-tazminati-hesaplama/")],
-                board="Günün panosu", boardp="Kaynağı ve saati üzerinde yazar. Alınamayan veri yerine sayı gösterilmez.", city="Şehir", hol="/resmi-tatiller/",
+                board="Günün panosu", boardp="Yalnızca güncel veri görünür. Kaynağı ve saati üzerinde yazar.", city="Şehir", hol="/resmi-tatiller/",
                 cells=[("gold", "Gram altın", "/altin-fiyatlari/"), ("usd", "Dolar", "/doviz-kuru/"), ("eur", "Euro", "/doviz-kuru/"), ("wx", "Hava", "/hava-durumu/"), ("eq", "Son deprem", "/deprem-takip/")],
                 load="Yükleniyor", fav="Favorilerin", favE="Henüz favorin yok. Bir aracın sayfasındaki “☆ Favorilere ekle” düğmesine bas, burada dursun.",
                 rec="Son kullandıkların", recE="Kullandığın araçlar burada görünür. Liste yalnızca bu tarayıcıda tutulur.", feat="Öne çıkanlar",
@@ -35,7 +35,7 @@ H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, s
      "en": dict(h1="What can we make easier today?", lede="Percentages, VAT, loans, grades, PDFs, weather and life at home: {} free tools in one place. No sign-up, no fees; your numbers and notes stay only on your device.",
                 lab="Search tools", ph="e.g. percentage, vat, bmi", go="Search", pop="Popular",
                 popl=[("Percentage", "/en/percentage-calculator/"), ("VAT", "/en/vat-calculator/"), ("Loan", "/en/loan-calculator/"), ("BMI", "/en/bmi-calculator/"), ("Merge PDF", "/en/merge-pdf/"), ("Age", "/en/age-calculator/")],
-                board="Today's board", boardp="Source and time are on every figure. If a source is down, no number is shown.", city="City", hol="/en/countdown/",
+                board="Today's board", boardp="Only current data appears here, with its source and time.", city="City", hol="/en/countdown/",
                 cells=[("gold", "Gold, 1 gram", "/en/gold-prices/"), ("usd", "US dollar", "/en/exchange-rate/"), ("eur", "Euro", "/en/exchange-rate/"), ("wx", "Weather", "/en/weather/"), ("eq", "Latest earthquake", "/en/earthquake-tracker/")],
                 load="Loading", fav="Your favourites", favE="No favourites yet. Press “☆ Add to favourites” on any tool page to keep it here.",
                 rec="Recently used", recE="Tools you use appear here. The list is kept only in this browser.", feat="Featured",
@@ -157,8 +157,8 @@ for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
     # hava kartı: sabit şehir yerine kullanıcının seçtiği şehir, panoyla ortak istek
     s = re.sub(r"fetch\('https://api\.met\.no/weatherapi/locationforecast/2\.0/compact\?lat=[\d.]+&lon=[\d.]+',\{cache:'no-store'\}\)\s*\.then\(function\(r\)\{[^\n]*\n?", "window.KVHome.weather()\n", s)
     s = re.sub(r"'<p class=\"note\">[A-Za-zıİşŞ]+ · MET Norway'", "'<p class=\"note\">'+window.KVHome.city()[0]+' · MET Norway'", s)
-    s = re.sub(r'<script src="/kiv-home\.js[^"]*"></script>\n?', "", s)
-    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-home.js?v=1"></script>\n<script src="/kiv-freshness.js', 1)
+    s = re.sub(r'<script src="/(?:kiv-home|kiv-source)\.js[^"]*"></script>\n?', "", s)
+    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=1"></script>\n<script src="/kiv-home.js?v=2"></script>\n<script src="/kiv-freshness.js', 1)
     # aşağıdaki canlı kartlar, görünmeye yaklaşınca veri indirir (pano verisi hemen yüklenir)
     s = re.sub(r"<!--lz-->.*?<!--/lz-->\n?", "", s, flags=re.S)
     s = re.sub(r'(<script src="/kiv-live-sources\.js[^"]*"></script>\n)', lambda m: m[1] + LAZY, s, count=1)

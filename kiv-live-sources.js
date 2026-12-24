@@ -52,8 +52,9 @@
         .catch(function () {})
         .then(function () { busy = false; });
     }
-    function start() { tick(); timer = setInterval(tick, intervalMs); }
+    function start() { if (task.purge) task.purge(); tick(); timer = setInterval(tick, intervalMs); }
     start();
+    global.addEventListener("online", tick);
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
         if (timer) { clearInterval(timer); timer = null; }
@@ -118,12 +119,18 @@
    * Başarısız bir parça için son başarılı değer korunur (state'te kalır).
    */
   function watchNoaa(onUpdate, intervalMs) {
-    var state = { kp: null, xray: null, alerts: null };
-    poll(function () {
-      return Promise.all([settle(getJson(NOAA.kp)), settle(getJson(NOAA.xray)), settle(getJson(NOAA.alerts))]).then(function (rs) {
+    var state = { kp: null, xray: null, alerts: null }, misses = 0;
+    /* Ölçümü 20 dakikayı, uyarı listesi 30 dakikayı geçen parça silinir. */
+    function fresh() { var n = Date.now(); if (state.kp && n - state.kp.time > 12e5) state.kp = null; if (state.xray && n - state.xray.time > 12e5) state.xray = null; if (state.alerts && n - state.alerts.fetchedAt > 18e5) state.alerts = null; }
+    var round = 0, big = !!document.getElementById("sw-box");
+    var task = function () {
+      var slow = round++ % 5 === 0, keep = function (k) { return Promise.resolve({ ok: true, value: null, keep: true }); };   /* büyük dosyalar 5 turda bir */
+      return Promise.all([settle(getJson(NOAA.kp)), slow && big ? settle(getJson(NOAA.xray)) : keep(), slow ? settle(getJson(NOAA.alerts)) : keep()]).then(function (rs) {
         var now = new Date(), failed = [];
         function apply(name, r, pick) {
-          if (!r.ok) { failed.push(name); return; }
+          if (r.keep) return;
+          if (!r.ok) { failed.push(name); if (name === "kp") { if (++misses > 1) state.kp = null; } return; }
+          if (name === "kp") misses = 0;
           try {
             var v = pick(r.value);
             if (name === "alerts") v = { list: v };
@@ -134,9 +141,12 @@
         apply("kp", rs[0], pickKp);
         apply("xray", rs[1], pickXray);
         apply("alerts", rs[2], pickAlerts);
-        onUpdate(state, { checkedAt: now, failed: failed, allFailed: failed.length === 3 });
+        fresh();
+        onUpdate(state, { checkedAt: now, failed: failed, allFailed: false });
       });
-    }, intervalMs || 5 * 60 * 1000);
+    };
+    task.purge = function () { var had = state.kp; fresh(); if (had && !state.kp) onUpdate(state, { checkedAt: new Date(), failed: [], allFailed: false }); };
+    poll(task, intervalMs || 60 * 1000);
   }
 
   /**
@@ -146,8 +156,9 @@
    * Hata durumunda son başarılı state korunur ve meta.error=true gelir.
    */
   function watchUsgs(onUpdate, intervalMs) {
-    var state = null;
-    poll(function () {
+    var state = null, misses = 0;
+    var old = function () { return state && Date.now() - state.generated > 20 * 60 * 1000; };
+    var task = function () {
       return getJson(USGS_URL).then(
         function (d) {
           if (!d || !Array.isArray(d.features)) throw new Error("usgs: geçersiz yanıt");
@@ -169,14 +180,17 @@
           });
           events.sort(function (a, b) { return a.time_utc < b.time_utc ? 1 : -1; });
           var gen = d.metadata && typeof d.metadata.generated === "number" ? new Date(d.metadata.generated) : null;
-          state = { events: events, generated: gen, fetchedAt: new Date() };
-          onUpdate(state, { checkedAt: state.fetchedAt, error: false });
+          if (!gen) throw new Error("usgs: zaman yok");
+          misses = 0; state = { events: events, generated: gen, fetchedAt: new Date() }; if (old()) state = null;
+          onUpdate(state, { checkedAt: new Date(), error: false });
         },
         function () {
-          onUpdate(state, { checkedAt: new Date(), error: true });
+          throw new Error("usgs");
         }
-      );
-    }, intervalMs || 5 * 60 * 1000);
+      ).catch(function () { if (++misses > 1 || old()) state = null; onUpdate(state, { checkedAt: new Date(), error: !state }); });
+    };
+    task.purge = function () { if (old()) { state = null; onUpdate(null, { checkedAt: new Date(), error: true }); } };
+    poll(task, intervalMs || 60 * 1000);
   }
 
   global.kivLive = {

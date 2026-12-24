@@ -77,3 +77,5 @@ html.kv-easy .kb-h p,html.kv-easy .kb small{color:inherit!important}
 /* alt bilgi: kategori listesi iki sütun, "Bugün" boş kalan son sıraya oturur */
 footer .foot-grid{grid-template-columns:1.3fr 2fr 1fr .6fr!important;gap:32px!important}footer .foot-grid>div:nth-child(2),footer .foot-grid>div:nth-child(3){grid-column:2;grid-row:1}footer .foot-grid>div:nth-child(2) ul{display:grid!important;grid-template-columns:1fr 1fr;grid-template-rows:repeat(6,auto);grid-auto-flow:column;column-gap:24px}footer .foot-grid>div:nth-child(3){align-self:end;margin-left:calc(50% + 12px)}footer .foot-grid>div:nth-child(3) .h4{display:none}
 @media(max-width:900px){footer .foot-grid{grid-template-columns:1fr 1fr!important;gap:24px!important}footer .foot-grid>div:nth-child(1){grid-column:1/-1}footer .foot-grid>div:nth-child(2),footer .foot-grid>div:nth-child(3){grid-column:1/-1;grid-row:2}}
+/* gizlenen canlı veri kartının yerini kalanlar doldurur */
+.bd-row.kv-part{display:flex;flex-wrap:wrap}.bd-row.kv-part>.bd-c{flex:1 1 170px}.home-live .live-grid.kv-part,.home-live .vitrine-grid.kv-part{display:flex!important;flex-wrap:wrap}.home-live .kv-part>*{flex:1 1 300px!important}
