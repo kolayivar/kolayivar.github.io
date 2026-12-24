@@ -2,15 +2,23 @@
   'use strict';
   const KEY = 'kv_privacy_choice_v1';
   const GA_ID = 'G-SS2CQNBL83';
+  /* Ziyaret sayımının tek site anahtarı. false iken sayım için izin sorulmaz ve sayaca hiçbir istek gitmez.
+     true yapılması aydınlatma metninin onayına bağlıdır; Google Analytics'ten ve onun izninden bağımsızdır. */
+  const SAYIM_ACIK = false;
+  const SAYIM_KEY = 'kv_sayim_izni_v1', SAYIM_METIN = 1;
   const en = document.documentElement.lang === 'en';
   const copy = en ? {
-    title: 'Your privacy choices', body: 'Optional Google Analytics and our own visit counter help us understand which tools are useful. If you allow it, the counter also records your approximate city, the pages you visit and entry and exit times. If you choose “Necessary only” you are not counted at all. Advertising is currently disabled. You can change your analytics choice at any time.',
+    title: 'Your privacy choices', body: 'Optional Google Analytics helps us understand which tools are useful. If you choose “Necessary only” no measurement is made. Advertising is currently disabled. You can change your analytics choice at any time.',
     necessary: 'Necessary only', stats: 'Allow analytics', settings: 'Cookie settings', close: 'Close',
-    heading: 'Optional technologies', analytics: 'Analytics: page and feature usage measurements, approximate city, entry and exit times. Calculator inputs and files are not collected.', save: 'Save choices'
+    heading: 'Optional technologies', analytics: 'Analytics: page and feature usage measurements, approximate city. Calculator inputs and files are not collected.', save: 'Save choices',
+    countBtn: 'Allow visit counting only', countBody: ' Our own visit counter has a separate permission.',
+    count: 'Visit counting: the page you open and the time you spend are added to totals only. Your tab keeps a temporary random number and your browser keeps the day of your last visit. Location, device, name and email are not recorded. Your IP address reaches Cloudflare, which runs the counter, when you connect.'
   } : {
-    title: 'Gizlilik tercihin', body: 'İsteğe bağlı Google Analytics ve kendi ziyaret sayacımız, hangi araçların yararlı olduğunu anlamamıza yardımcı olur. İzin verirsen sayaç yaklaşık şehrini, gezdiğin sayfaları ve giriş-çıkış saatini de kaydeder. “Yalnızca gerekli” dersen hiç sayılmazsın. Reklamlar şu anda etkin değil. Analitik tercihini istediğin zaman değiştirebilirsin.',
+    title: 'Gizlilik tercihin', body: 'İsteğe bağlı Google Analytics, hangi araçların yararlı olduğunu anlamamıza yardımcı olur. “Yalnızca gerekli” dersen ölçüm yapılmaz. Reklamlar şu anda etkin değil. Analitik tercihini istediğin zaman değiştirebilirsin.',
     necessary: 'Yalnızca gerekli', stats: 'Analitiğe izin ver', settings: 'Çerez ayarları', close: 'Kapat',
-    heading: 'İsteğe bağlı teknolojiler', analytics: 'Analitik: sayfa ve özellik kullanım ölçümleri, yaklaşık şehir, giriş-çıkış saati. Hesaplama girdileri ve dosyalar toplanmaz.', save: 'Tercihleri kaydet'
+    heading: 'İsteğe bağlı teknolojiler', analytics: 'Analitik: sayfa ve özellik kullanım ölçümleri, yaklaşık şehir. Hesaplama girdileri ve dosyalar toplanmaz.', save: 'Tercihleri kaydet',
+    countBtn: 'Yalnızca ziyaret sayımına izin ver', countBody: ' Kendi ziyaret sayacımızın izni bundan ayrıdır.',
+    count: 'Ziyaret sayımı: açtığın sayfa ve sitede geçirdiğin süre yalnızca toplam sayılara eklenir. Sekmende geçici rastgele bir numara, tarayıcında son ziyaret günün tutulur. Konum, cihaz, ad ve e-posta kaydedilmez. IP adresin bağlantı sırasında sayacın çalıştığı Cloudflare’e ulaşır.'
   };
 
   window.dataLayer = window.dataLayer || [];
@@ -41,6 +49,18 @@
     if (choice && choice.analytics) window.gtag('event', name, params);
   };
 
+  /* Sayım izni ayrı anahtarda durur. Okunamıyorsa, yazılamıyorsa ya da başka bir metin sürümüne aitse izin yok sayılır. */
+  function sayimIzni() { if (!SAYIM_ACIK) return false; try { const c = JSON.parse(localStorage.getItem(SAYIM_KEY)); return !!c && c.ok === true && c.metin === SAYIM_METIN; } catch (_) { return false; } }
+  function sayimKaydet(ok) {
+    try {
+      if (ok) localStorage.setItem(SAYIM_KEY, JSON.stringify({ok:true, metin:SAYIM_METIN, savedAt:new Date().toISOString()}));
+      else if (SAYIM_ACIK) localStorage.setItem(SAYIM_KEY, JSON.stringify({ok:false, metin:SAYIM_METIN, savedAt:new Date().toISOString()}));
+      else localStorage.removeItem(SAYIM_KEY);
+    } catch (_) { try { localStorage.removeItem(SAYIM_KEY); } catch (_) {} }
+    document.dispatchEvent(new CustomEvent('kv-sayim'));
+  }
+  window.kvSayim = {izin: sayimIzni, KEY: SAYIM_KEY};
+
   function openPanel(saved) {
     let wrap = document.getElementById('kv-consent');
     if (!wrap) {
@@ -48,21 +68,23 @@
       wrap.setAttribute('role', 'dialog'); wrap.setAttribute('aria-modal', 'true'); wrap.setAttribute('aria-labelledby', 'kv-consent-title');
       document.body.appendChild(wrap);
     }
-    const panel = saved ? `<div class="kv-consent-settings"><h3>${copy.heading}</h3><label><input id="kv-analytics" type="checkbox"> ${copy.analytics}</label><button class="kv-button kv-primary" id="kv-save">${copy.save}</button></div>` : '';
-    wrap.innerHTML = `<div class="kv-consent-card"><button class="kv-close" id="kv-close" aria-label="${copy.close}">×</button><h2 id="kv-consent-title">${copy.title}</h2><p>${copy.body} <a href="${en?'/en/privacy-policy/':'/gizlilik-politikasi/'}">${en?'Privacy policy':'Gizlilik Politikası'}</a></p>${panel}<div class="kv-actions">${saved?'':`<button class="kv-button" id="kv-necessary">${copy.necessary}</button><button class="kv-button kv-primary" id="kv-stats">${copy.stats}</button>`}</div></div>`;
+    const panel = saved ? `<div class="kv-consent-settings"><h3>${copy.heading}</h3><label><input id="kv-analytics" type="checkbox"> ${copy.analytics}</label>${SAYIM_ACIK?`<label><input id="kv-count" type="checkbox"> ${copy.count}</label>`:''}<button class="kv-button kv-primary" id="kv-save">${copy.save}</button></div>` : '';
+    wrap.innerHTML = `<div class="kv-consent-card"><button class="kv-close" id="kv-close" aria-label="${copy.close}">×</button><h2 id="kv-consent-title">${copy.title}</h2><p>${copy.body}${SAYIM_ACIK&&!saved?copy.countBody+' '+copy.count:''} <a href="${en?'/en/privacy-policy/':'/gizlilik-politikasi/'}">${en?'Privacy policy':'Gizlilik Politikası'}</a></p>${panel}<div class="kv-actions">${saved?'':`<button class="kv-button" id="kv-necessary">${copy.necessary}</button>${SAYIM_ACIK?`<button class="kv-button" id="kv-count-only">${copy.countBtn}</button>`:''}<button class="kv-button kv-primary" id="kv-stats">${copy.stats}</button>`}</div></div>`;
     wrap.hidden = false;
     if (saved) {
       let current = {}; try { current = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
       wrap.querySelector('#kv-analytics').checked = !!current.analytics;
-      wrap.querySelector('#kv-save').onclick = () => save({analytics:wrap.querySelector('#kv-analytics').checked});
+      const say = wrap.querySelector('#kv-count'); if (say) say.checked = sayimIzni();
+      wrap.querySelector('#kv-save').onclick = () => { const ok = !!say && say.checked; save({analytics:wrap.querySelector('#kv-analytics').checked}); sayimKaydet(ok); };
     } else {
-      wrap.querySelector('#kv-necessary').onclick = () => save({analytics:false});
-      wrap.querySelector('#kv-stats').onclick = () => save({analytics:true});
+      wrap.querySelector('#kv-necessary').onclick = () => { save({analytics:false}); sayimKaydet(false); };
+      const only = wrap.querySelector('#kv-count-only'); if (only) only.onclick = () => { save({analytics:false}); sayimKaydet(true); };
+      wrap.querySelector('#kv-stats').onclick = () => { save({analytics:true}); sayimKaydet(false); };
     }
     wrap.querySelector('#kv-close').onclick = () => { wrap.hidden = true; };
   }
-  /* metin: kullanıcının gördüğü izin metninin sürümü. 2 = ziyaret sayacını da anlatan metin. */
-  function save(choice) { try { localStorage.setItem(KEY, JSON.stringify({...choice, metin:2, savedAt:new Date().toISOString()})); } catch (_) {} apply(choice); openTab(); document.getElementById('kv-consent').hidden = true; }
+  /* metin: kullanıcının gördüğü izin metninin sürümü. 2 = ziyaret sayacını da anlatan metin, 3 = yalnızca Google Analytics. */
+  function save(choice) { try { localStorage.setItem(KEY, JSON.stringify({...choice, metin:3, savedAt:new Date().toISOString()})); } catch (_) {} apply(choice); openTab(); document.getElementById('kv-consent').hidden = true; }
   function openTab() {
     let tab = document.getElementById('kv-consent-tab'); if (!tab) { tab = document.createElement('button'); tab.id = 'kv-consent-tab'; tab.className = 'kv-consent-tab'; tab.textContent = copy.settings; tab.onclick = () => openPanel(true); document.body.appendChild(tab); }
   }
