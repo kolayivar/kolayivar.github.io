@@ -95,7 +95,7 @@
   function emit(r) { var v = r.v; r.subs.forEach(function (f) { try { f(v, r.at); } catch (e) { if (g.console) console.error("KVSource", e); } }); }
   function load(k) { var r = R[k]; if (r.busy) return; r.busy = true; var n = ++r.seq;
     S[k][0]().then(function (x) { if (n !== r.seq) return; r.fail = 0; r.v = x.v; r.exp = x.exp; r.at = new Date(); r.next = Date.now() + S[k][1]; emit(r); })
-      .catch(function () { if (n !== r.seq) return; r.fail++; r.next = Date.now() + Math.min(5 * MIN, r.fail === 1 ? 5e3 : r.fail * 20e3); if (r.fail > 1 || !r.v) { r.v = null; if (r.fail > 1) emit(r); } })   /* ilk aksamada 5 sn sonra yeniden dener, ikincide kart kapanır */
+      .catch(function () { if (n !== r.seq) return; r.fail++; r.next = Date.now() + Math.min(5 * MIN, r.fail === 1 ? 5e3 : r.fail * 20e3); if (r.fail > 1 || !r.v) { r.v = null; emit(r); } })   /* veri hiç yoksa kart hemen, varsa ikinci aksamada kapanır */
       .finally(function () { if (n === r.seq) r.busy = false; }); }
   function tick() { Object.keys(R).forEach(function (k) { var r = R[k]; if (r.v && Date.now() >= r.exp) { r.v = null; emit(r); r.next = 0; } if (!document.hidden && Date.now() >= r.next) load(k); }); }
   setInterval(tick, 5e3); document.addEventListener("visibilitychange", tick); g.addEventListener("pageshow", tick); g.addEventListener("online", function () { Object.keys(R).forEach(function (k) { R[k].next = 0; }); tick(); });
@@ -108,6 +108,6 @@
     var p = c.closest(GROUP); if (p) { var kids = [].slice.call(p.children), live = kids.filter(function (x) { return !isOff(x); }); set(p, live.length > 0); p.classList.toggle("kv-part", live.length < kids.length); var w = p.closest(".bd-wrap"); if (w) set(w, live.length > 0); }
     var h = c.closest(".home-live"); if (h) { var any = [].some.call(h.querySelectorAll(".today-data-card,.crypto-indicator-box"), function (x) { return !isOff(x) && x.childElementCount; }); set(h, any); } }
   g.KVSource = { card: card, city: city, cities: CITIES, ecbDay: ecbDay,
-    sub: function (k, f) { var r = R[k]; if (!r) { r = R[k] = { subs: [], fail: 0, next: 0, seq: 0, v: null }; } r.subs.push(f); if (r.v) f(r.v, r.at); else if (r.fail > 1) f(null); else load(k); },
+    sub: function (k, f) { var r = R[k]; if (!r) { r = R[k] = { subs: [], fail: 0, next: 0, seq: 0, v: null }; } r.subs.push(f); if (r.v) f(r.v, r.at); else if (r.fail) f(null); else load(k); },
     reload: function (k) { var r = R[k]; if (r) { r.v = null; r.busy = false; r.fail = 0; load(k); } } };
 })(window);
