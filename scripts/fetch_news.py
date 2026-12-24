@@ -10,6 +10,7 @@ import json, os, sys, time, urllib.request, urllib.parse, urllib.error
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from kiv_io import write_json_atomic
+import gdelt_ham
 from datetime import datetime, timezone
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -105,6 +106,12 @@ def main():
     seen = lambda slug: ((old.get("categories") or {}).get(slug) or {}).get("fetched_utc", "")
     for slug, label, queries in sorted(CATS, key=lambda c: (c[0] != "turkiye", seen(c[0]))):
         arts = None
+        if slug == "turkiye":   # önce ham dosyalar: istek sınırı yok. Okunamazsa arama servisine düşülür
+            ham, _ = gdelt_ham.turkiye(yaz=summary)
+            if ham is not None:   # okundu ama yeterli haber yoksa eski başlıklar güncelmiş gibi tutulmaz; site 3 haberin altında kartı gizler
+                results[slug] = {"label": label, "articles": ham, "count": len(ham), "fetched_utc": now}
+                any_ok = any_ok or bool(ham)
+                continue
         for q in queries:
             arts = gdelt_query(q, 30)
             if arts or arts is None:   # hata aldıysa başka sorgu denemek sınırı büyütür

@@ -1,4 +1,4 @@
-const CACHE = 'kolayivar-shell-2026-12-24-v11';
+const CACHE = 'kolayivar-shell-2026-12-25-v12';
 const SHELL = ['/', '/bugun/', '/offline.html', '/style.css?v=2026-12-16', '/kiv-theme.css?v=9.0.0', '/fonts/archivo-latin.woff2', '/consent.js?v=2026-11-16', '/app.js?v=2026-11-16', '/manifest.webmanifest', '/app-icon-192.png', '/app-icon-512.png', '/app-icon.svg', '/favicon.svg', '/favicon.ico', '/brand/icon.svg', '/apps/kv-store.js?v=2'];
 
 self.addEventListener('install', event => {

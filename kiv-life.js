@@ -49,6 +49,28 @@
   }
   /* Yönetim paneli bağlantısı: duyuru, gizlenen araçlar, öne çıkanlar ve izinli, çerezsiz sayım.
      Panel kurulmadıysa (endpoint boş) hiçbir istek gönderilmez. */
+  /* Ziyaret sayımı: yalnızca consent.js'teki ayrı sayım izni açıkça verilmişse çalışır (Google Analytics izni yetmez).
+     İzin yoksa, okunamıyorsa, tarayıcı saklama yapamıyorsa ya da "beni izleme" sinyali varsa hiçbir istek gitmez. İzin her gönderimden önce yeniden okunur. */
+  function sayac(ep) {
+    var K = window.kvSayim, bos = 18e5, DUR = "kv_sayac_dur", OT = "kv_oturum", SON = "kv_son_gun"; if (!K) return;
+    var izin = function () { return K.izin() && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1"; };
+    var unut = function () { try { sessionStorage.removeItem(OT); sessionStorage.removeItem(DUR); sessionStorage.removeItem("kv_sid"); } catch (e) {} try { localStorage.removeItem(SON); localStorage.removeItem("kv_seen_v1"); } catch (e) {} };
+    var gun = function () { return new Date(Date.now() + 108e5).toISOString().slice(0, 10); };
+    var no = function () { var o = null; try { o = JSON.parse(sessionStorage.getItem(OT)); } catch (e) {}
+      if (!o || !/^[a-f0-9]{24}$/.test(o.id) || !(Date.now() - o.t < bos)) o = { id: Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("") };
+      o.t = Date.now(); sessionStorage.setItem(OT, JSON.stringify(o)); return o.id; };
+    var yolla = function (t) { if (!izin()) { unut(); return; } try {
+      if (Date.now() - (+sessionStorage.getItem(DUR) || 0) < bos) return;   /* panelde sayım kapalıysa bu sekme 30 dakika hiç istek göndermez */
+      var id = no(), g = gun(), b = { t: t, p: location.pathname, sid: id, iz: 1 };   /* saklama çalışmıyorsa no() hata verir, istek gitmez */
+      if (t === "bye" && navigator.sendBeacon) { navigator.sendBeacon(ep + "/c", JSON.stringify(b)); return; }
+      if (t === "hit") { var s = localStorage.getItem(SON), f = s ? Math.round((Date.parse(g) - Date.parse(s)) / 864e5) : 31; if (s !== g) b.u = f >= 1 && f <= 30 ? f : 31; }
+      fetch(ep + "/c", { method: "POST", body: JSON.stringify(b), headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit", referrerPolicy: "origin" }).then(function (r) { if (r.status === 202 && izin()) sessionStorage.setItem(DUR, Date.now()); if (r.status === 204 && b.u && izin()) localStorage.setItem(SON, g); }).catch(function () {});
+    } catch (e) {} };
+    var acik = false, bak = function () { var z = izin(); if (!z) unut(); if (z && !acik) yolla("hit"); acik = z; };
+    bak(); document.addEventListener("kv-sayim", bak); addEventListener("storage", function (e) { if (!e.key || e.key === K.KEY) bak(); });
+    setInterval(function () { if (acik && document.visibilityState === "visible") yolla("ping"); }, 60000);
+    addEventListener("pagehide", function () { if (acik && izin()) yolla("bye"); }); addEventListener("pageshow", function (e) { if (e.persisted) { acik = false; bak(); } });
+  }
   function admin() {
     fetch("/data/admin-config.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
       var ep = c && c.endpoint; if (!ep || !/^https:\/\/[a-z0-9.-]+$/i.test(ep)) return;
@@ -63,22 +85,7 @@
         }
         if (pc.featured && pc.featured.length) { document.dispatchEvent(new CustomEvent("kv-featured", { detail: pc.featured })); }
       }).catch(function () {});
-      /* Ziyaret sayımı. Reddeden ya da "beni izleme" sinyali gönderen hiç sayılmaz.
-         Ayrıntılı kayıt (yaklaşık şehir, oturum, kaynak): yalnızca bu sayımı anlatan izin metni yayımlandıktan SONRA izin verene.
-         Diğerleri anonim: cihaza hiçbir şey yazılmaz, konum ve gelinen yer gönderilmez; kimlik yalnızca bu açık sayfanın belleğinde durur. */
-      var choice = get("kv_privacy_choice_v1", null), forget = function () { try { sessionStorage.removeItem("kv_sid"); localStorage.removeItem("kv_seen_v1"); } catch (e) {} };
-      if (choice && !choice.analytics) { forget(); return; } if (navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
-      var full = !!choice && choice.metin >= 2;
-      var rnd = function () { return Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); }, anon = !full, sid, newSess = false, isNew = false;
-      if (anon) sid = rnd(); else { sid = sessionStorage.getItem("kv_sid"); newSess = !sid; if (!sid) { sid = rnd(); sessionStorage.setItem("kv_sid", sid); } isNew = !localStorage.getItem("kv_seen_v1"); try { localStorage.setItem("kv_seen_v1", "1"); } catch (e) {} }
-      var stop = false, refused = function () { var c = get("kv_privacy_choice_v1", null); return !!(c && !c.analytics); }, send = function (t) {
-        if (stop) return; if (refused()) { stop = true; t = "bye"; forget(); }
-        var body = JSON.stringify({ t: t, p: location.pathname, a: anon ? 1 : 0, r: t === "hit" && !anon ? document.referrer : "", n: t === "hit" && isNew ? 1 : 0, s: t === "hit" && newSess ? 1 : 0, sid: sid, l: document.documentElement.lang });
-        if (t === "bye" && navigator.sendBeacon) { try { navigator.sendBeacon(ep + "/c", body); return; } catch (e) {} }
-        try { fetch(ep + "/c", { method: "POST", body: body, headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit" }); } catch (e) {} };
-      send("hit"); isNew = false; newSess = false;
-      setInterval(function () { if (document.visibilityState === "visible") send("ping"); }, 60000);
-      addEventListener("pagehide", function () { send("bye"); }); addEventListener("pageshow", function (e) { if (e.persisted) send("ping"); });
+      sayac(ep);
     }).catch(function () {});
   }
   var go = function () { fab(); favBtn(); apply(root.classList.contains("kv-easy")); admin(); };
