@@ -251,3 +251,4 @@ https://kolayivar.github.io/araclar/
 https://kolayivar.github.io/canli-veriler/
 https://kolayivar.github.io/en/tools/
 https://kolayivar.github.io/en/live-data/
+https://kolayivar.github.io/kpss-onlisans-puan-hesaplama/

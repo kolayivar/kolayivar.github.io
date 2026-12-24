@@ -202,8 +202,24 @@
         });
     }
 
-    tick();
-    timer = setInterval(tick, intervalMs);
+    /* WebSocket: Binance'in herkese açık piyasa verisi akışı. Fiyat değiştikçe gelir; sakin saatte
+       mesaj gelmemesi fiyatın değişmediği anlamına gelir, bu yüzden 30 sn sessizlikte REST ile doğrulanır. */
+    var ws = null, wait = 2000;
+    function open() {
+      if (ws || document.hidden || !global.WebSocket) return;
+      try { ws = new WebSocket("wss://data-stream.binance.vision/stream?streams=" + symbols.map(function (s) { return s.toLowerCase() + "@bookTicker"; }).join("/")); } catch (e) { ws = null; return; }
+      ws.onmessage = function (m) {
+        try { var d = JSON.parse(m.data).data, st = state[d.s]; if (!st || !(d.b > 0) || !(d.a >= d.b)) return; st.bid = d.b; st.ask = d.a; st.lastGoodAt = new Date(); st.error = false; wait = 2000; } catch (e) {}
+      };
+      ws.onclose = function () { ws = null; if (!document.hidden) setTimeout(open, wait); wait = Math.min(wait * 2, 60000); };
+    }
+    function close() { if (ws) { var w = ws; ws = null; w.onclose = w.onmessage = null; w.close(); } }
+    var poll = function () {
+      var quiet = symbols.some(function (s) { return !state[s].lastGoodAt || Date.now() - state[s].lastGoodAt.getTime() > 28000; });
+      if (!ws || ws.readyState !== 1 || quiet) tick();
+    };
+    tick(); open();
+    timer = setInterval(poll, intervalMs);
 
     document.addEventListener("visibilitychange", function () {
       if (document.hidden) {
@@ -211,9 +227,10 @@
           clearInterval(timer);
           timer = null;
         }
+        close();
       } else if (!timer) {
-        tick();
-        timer = setInterval(tick, intervalMs);
+        renderAll(); tick(); open();
+        timer = setInterval(poll, intervalMs);
       }
     });
 
@@ -226,6 +243,7 @@
     return {
       stop: function () {
         if (timer) clearInterval(timer);
+        close();
       },
     };
   }

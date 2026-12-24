@@ -44,6 +44,138 @@ META = {
         "Enter your height and weight to get your body mass index (BMI), its category and the healthy weight range for your height, with notes on age."),
 }
 
+# 25 Aralık 2026: kategori ve hedef sayfalar
+META.update({
+ "finans-ve-para": [
+  "Finans ve Para: Maaş, KDV, Kredi, Altın ve Döviz | Kolayı Var",
+  "Net maaş, KDV, kredi, tazminat, kira artışı hesaplama; altın fiyatları, döviz kuru ve bütçe araçları tek sayfada. Ücretsiz, kayıt gerekmez."
+ ],
+ "egitim-ve-sinav": [
+  "Sınav Hesaplama Araçları: YKS, KPSS, LGS Puan ve Net | Kolayı Var",
+  "YKS, KPSS lisans ve önlisans, LGS, ALES net ve puan hesaplama, not ortalaması, sınav takvimi, çalışma planı ve kelime kartları. Kayıt gerekmez."
+ ],
+ "hesaplama-araclari": [
+  "Hesaplama Araçları: Yüzde, Yaş, Tarih, VKİ | Kolayı Var",
+  "Yüzde, yaş, iki tarih arası gün, vücut kitle indeksi, metrekare, desi ve birim çevirme hesapları. Sonucu tarayıcında anında gör, kayıt gerekmez."
+ ],
+ "dosya-ve-pdf-araclari": [
+  "PDF Araçları: Birleştir, Böl, Sıkıştır, Word’e Çevir | Kolayı Var",
+  "PDF birleştirme, bölme, sıkıştırma, Word ve JPG çevirme, belge tarama ve resimden yazıya. Dosyaların cihazından çıkmaz, yükleme yapılmaz."
+ ],
+ "gunluk-yasam-kategori": [
+  "Günlük Yaşam Araçları: Hava, Namaz Vakti, Planlama | Kolayı Var",
+  "Hava durumu, namaz vakitleri, yemek planı, geri sayım, kargo takibi, aile takvimi ve ev işleri. Notların yalnızca kendi cihazında kalır."
+ ],
+ "teknoloji-ve-metin-araclari": [
+  "QR Kod, CV, Şifre ve Metin Araçları | Kolayı Var",
+  None
+ ],
+ "oyunlar-ve-eglence": [
+  "Ücretsiz Günlük Oyunlar: Sudoku, Kelime, Bilgi | Kolayı Var",
+  "Günün sudokusu, kelime bulmacası, bilgi yarışması, hafıza ve refleks oyunları. Her gün yenilenir, tarayıcıda açılır, kayıt gerekmez."
+ ],
+ "afet-ve-deprem": [
+  "Son Depremler ve Afet Bilgisi: Türkiye ve Dünya | Kolayı Var",
+  "Türkiye’deki ve dünyadaki son depremleri büyüklük, yer ve saatiyle listele. Kaynaklar AFAD, EMSC ve USGS; her kayıtta kaynağı yazar."
+ ],
+ "dunya-gundemi-kategori": [
+  "Türkiye ve Dünya Gündemi: Güncel Haber Başlıkları | Kolayı Var",
+  "Türkiye ve dünya gündemindeki haber başlıklarını konu konu gör, kaynağına git. Başlıklar GDELT açık veri projesinden gelir."
+ ],
+ "uzay-ve-bilim": [
+  "Uzay ve Bilim: Kp İndeksi ve Kuzey Işıkları | Kolayı Var",
+  "NOAA verisiyle güncel Kp indeksini, uzay havasını ve kuzey ışığı ihtimalini gör. Ölçüm saati her değerin yanında yazar."
+ ],
+ "hava-durumu": [
+  "Hava Durumu: 81 İl İçin Bugün, Saatlik ve 5 Günlük Tahmin | Kolayı Var",
+  "İstanbul, Ankara, İzmir, Batman ve 81 ilin tamamı için saatlik ve 5 günlük hava durumu: sıcaklık, yağış, rüzgâr ve nem. Şehrine dokun, hemen gör."
+ ],
+ "doviz-kuru": [
+  "Döviz Çevirici ve Döviz Kuru: Dolar, Euro, Sterlin / TL | Kolayı Var",
+  "Dolar, euro ve sterlini Türk lirasına çevir, kur tarihini gör. Kurlar Avrupa Merkez Bankası’nın iş günlerinde yayımladığı referans değerleridir."
+ ],
+ "deprem-takip": [
+  "Son Depremler: Türkiye ve Dünya Deprem Listesi | Kolayı Var",
+  "Türkiye ve dünyadaki son depremler: büyüklük, derinlik, yer ve saat. Kayıtlar AFAD, EMSC ve USGS verisinden gelir, yinelenenler birleştirilir."
+ ],
+ "kidem-tazminati-hesaplama": [
+  None,
+  "İşe giriş ve çıkış tarihini, brüt ücretini gir; kıdem tazminatını güncel tavan ve damga vergisi kesintisiyle brüt ve net olarak gör."
+ ],
+ "ihbar-tazminati-hesaplama": [
+  None,
+  "Çalışma sürene göre ihbar süresini ve brüt ücretinden ihbar tazminatının net tutarını hesapla. Gelir ve damga vergisi kesintileri ayrı görünür."
+ ],
+ "zam-hesaplama": [
+  None,
+  "Maaşına yapılan zam oranını ya da zamlı yeni maaşını hesapla. Eski ve yeni ücreti gir, artışı tutar ve yüzde olarak anında gör."
+ ],
+ "kira-artis-hesaplama": [
+  None,
+  "Mevcut kiranı ve TÜFE 12 aylık ortalama oranını gir; yasal üst sınıra göre yeni kiranı ve aylık artış tutarını anında hesapla."
+ ],
+ "yillik-izin-hesaplama": [
+  None,
+  "İşe giriş tarihini ve yaşını gir; İş Kanunu’na göre kaç gün yıllık izin hakkın olduğunu ve bir sonraki izin tarihini öğren."
+ ],
+ "pdf-bolme": [
+  None,
+  "PDF’den istediğin sayfaları ayır ya da her sayfayı ayrı dosya olarak kaydet. İşlem tarayıcında yapılır, dosyan hiçbir sunucuya yüklenmez."
+ ],
+ "pdf-jpg-cevirme": [
+  None,
+  "PDF sayfalarını yüksek kaliteli JPG resimlere çevir, hepsini ZIP olarak indir. Dosyan cihazında işlenir, sunucuya yüklenmez."
+ ],
+ "pdf-word-cevirme": [
+  None,
+  "PDF’deki metni düzenlenebilir Word (DOCX) dosyasına çevir. Dosyan cihazında işlenir, sunucuya yüklenmez. Ücretsiz, kayıt gerekmez."
+ ],
+ "jpg-pdf-cevirme": [
+  None,
+  "JPG, PNG ve WebP fotoğraflarını tek PDF dosyasında birleştir, sırasını ve sayfa boyutunu seç. Fotoğrafların cihazından çıkmaz."
+ ],
+ "en/calculators": [
+  "Free Calculators: Percentage, Age, BMI, Dates | Kolayı Var",
+  None
+ ],
+ "en/finance-and-money": [
+  "Finance Calculators: VAT, Loan, Interest, Rates | Kolayı Var",
+  None
+ ],
+ "en/education-and-exams": [
+  "Study Tools: GPA, Flashcards, Exam Planner | Kolayı Var",
+  None
+ ],
+ "en/daily-life": [
+  "Daily Life Tools: Weather, Meals, Countdown | Kolayı Var",
+  None
+ ],
+ "en/pdf-and-file-tools": [
+  "PDF Tools: Merge, Split, Compress, Convert | Kolayı Var",
+  "Merge, split, compress, rotate and convert PDFs, scan documents and edit photos. Everything runs in your browser, so files are never uploaded."
+ ],
+ "en/tech-and-text-tools": [
+  "Text and Tech Tools: QR Code, Resume, Password | Kolayı Var",
+  None
+ ],
+ "en/games-and-entertainment": [
+  "Free PC Games and Fun Tools | Kolayı Var",
+  None
+ ],
+ "en/disaster-and-earthquake": [
+  "Latest Earthquakes: Türkiye and Worldwide | Kolayı Var",
+  "See recent earthquakes in Türkiye and worldwide with magnitude, place and time. Data comes from AFAD, EMSC and USGS, with the source on every record."
+ ],
+ "en/world-news-category": [
+  "World and Türkiye News Headlines | Kolayı Var",
+  "Browse current Türkiye and world news headlines by topic and open the original source. Headlines come from the open GDELT project."
+ ],
+ "en/space-and-science": [
+  "Space Weather: Kp Index and Aurora Forecast | Kolayı Var",
+  "Check the current Kp index, space weather and aurora chances using official NOAA data, with the measurement time shown."
+ ]
+})
+
 BLOCKS = {
     "lgs-net-hesaplama": ("lgs-dagilim", """<section class="seo-extra" id="lgs-dagilim"><h2>LGS soru dağılımı</h2>
 <p>LGS iki oturumda toplam 90 sorudan oluşur. Netler ders ders hesaplanır; her derste 3 yanlış 1 doğruyu götürür.</p>
