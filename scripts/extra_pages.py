@@ -56,8 +56,8 @@ def main():
         s = s.replace('</form><p id="weather-status"', '</form><div id="wx-il" class="wx-il"></div><p id="weather-status"', 1)
         s = s.replace("</head>", WX + "</head>", 1)
         s = s.replace("<h2>Tahmini nasıl okuyayım?</h2>", WT + "<h2>Tahmini nasıl okuyayım?</h2>", 1)
-    f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261226", s), encoding="utf-8")
-    f = R / "en/weather/index.html"; f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261226", f.read_text(encoding="utf-8")), encoding="utf-8")
+    f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261226", s).replace('role="listbox"></div>', 'role="listbox" aria-label="Şehir önerileri"></div>'), encoding="utf-8")
+    f = R / "en/weather/index.html"; f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261226", f.read_text(encoding="utf-8")).replace('role="listbox"></div>', 'role="listbox" aria-label="City suggestions"></div>'), encoding="utf-8")
     for f, en in ((R / "doviz-kuru/index.html", 0), (R / "en/exchange-rate/index.html", 1)):
         s = f.read_text(encoding="utf-8")
         if 'id="fxc"' not in s: s = s.replace('<div id="fx-panel"', FX(en) + '\n<div id="fx-panel"', 1).replace("</body>", FXJ(en) + "\n</body>", 1)
