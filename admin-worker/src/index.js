@@ -5,7 +5,7 @@ import { now, clip, dayOf, hourOf, SEC, j, all, run, audit, limitedFast, limited
 import { who, mode, requestCode, verifyCode, logout } from "./auth.js";
 import * as C from "./cms.js";
 import * as M from "./manage.js";
-import { checkAll, listSources, sourceLog, pubQuakes } from "./monitor.js";
+import { checkAll, listSources, sourceLog, pubQuakes, taskRuns, TRY_HOSTS } from "./monitor.js";
 import { searchData, searchReady } from "./gsc.js";
 import PANEL_HTML from "./panel/panel.html";
 import LOGIN_HTML from "./panel/login.html";
@@ -15,7 +15,7 @@ import LOGIN_JS from "./panel/login.js.txt";
 import CALC_JS from "./panel/calc.js.txt";
 import YONET_JS from "./panel/yonet.js.txt";
 
-const csp = (env) => `default-src 'none'; script-src 'self'; style-src 'self'; font-src ${env.SITE_ORIGIN}; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
+const csp = (env) => `default-src 'none'; script-src 'self'; style-src 'self'; font-src ${env.SITE_ORIGIN}; img-src 'self' data: blob: ${env.SITE_ORIGIN}; connect-src 'self' ${TRY_HOSTS}; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
 const page = (env, html, s = 200) => new Response(html, { status: s, headers: { ...SEC, "content-type": "text/html; charset=utf-8", "content-security-policy": csp(env), "cache-control": "no-store" } });
 const asset = (t, type) => new Response(t, { headers: { ...SEC, "content-type": type + "; charset=utf-8", "cache-control": "no-cache" } });
 /* iPhone ve Android ana ekranı için uygulama tanımı. Çevrimdışı çalışma ya da bildirim vaat edilmez: panel her zaman güncel veriyle, bağlantı varken çalışır. */
@@ -94,6 +94,8 @@ async function api(req, env, url, me) {
     if (p === "revisions") { const k = url.searchParams.get("kind") || "", rf = url.searchParams.get("ref") || ""; return j(await M.revs(env, k, rf)); }
     if (p === "search") return j(searchReady(env) ? await searchData(env) : { ready: false });
     if (p === "seo") { const [rep, ov, ck, vt, tp] = await Promise.all([siteJson(env, "seo-report.json"), all(env, "SELECT * FROM seo"), C.getConfig(env), M.vitals(env), all(env, "SELECT path k, COUNT(*) n FROM hits WHERE ts > ? AND src='Google (organik)' GROUP BY path ORDER BY n DESC LIMIT 30", now() - 28 * 864e5)]); return j({ report: rep, over: ov, check: ck.seocheck || null, vitals: vt, organic: tp }); }
+    if (p === "tasks") return j(await taskRuns(env));
+    if (p === "measure") { const [[h], sy] = await Promise.all([all(env, "SELECT COUNT(*) n, MIN(ts) a, MAX(ts) b FROM hits"), M.syncState(env)]); return j({ linked: sy.linked, n: h.n, first: h.a, last: h.b }); }
     if (p === "sources") return j({ sources: await listSources(env), log: await sourceLog(env), mail: !!env.RESEND_API_KEY });
     if (p === "images") return j(await all(env, "SELECT * FROM images ORDER BY created DESC"));
     if (p === "audit") return j(await all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 200"));

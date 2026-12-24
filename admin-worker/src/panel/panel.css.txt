@@ -69,3 +69,5 @@ button,.btn,select,input:not([type=checkbox]):not([type=radio]){min-height:46px;
 #toast{bottom:calc(92px + env(safe-area-inset-bottom))!important}
 .side button,.who button,#out{min-height:44px!important}
 }
+.tag.empty{background:var(--badbg);color:var(--red2)}.tag.blocked,.tag.timeout,.tag.limit{background:var(--warnbg);color:var(--warn)}.hist li>span:last-child{flex:1;min-width:200px}
+.msg.inf{background:#FFF7E0;color:var(--ink);border-radius:12px;margin-top:14px}

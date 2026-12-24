@@ -16,7 +16,15 @@ REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(REPO)
 UA = "kolayivar.github.io-news-bot/1.0 (+https://kolayivar.github.io/)"
 BASE = "https://api.gdeltproject.org/api/v2/doc/doc"
-MAX_ATTEMPTS = 3
+MAX_ATTEMPTS = 4
+GAP = 8            # GDELT "5 saniyede en çok 1 istek" diyor; pay bırakılır
+BUDGET = 12 * 60   # bütün çalışmanın süre sınırı (sn)
+_last = [0.0]
+_start = time.monotonic()
+
+
+def left():
+    return BUDGET - (time.monotonic() - _start)
 
 
 def summary(text):
@@ -30,11 +38,16 @@ def summary(text):
 def gdelt_query(query, maxrecords=40):
     params = {
         "query": query, "mode": "ArtList", "maxrecords": str(maxrecords),
-        "format": "json", "sort": "DateDesc",
+        "format": "json", "sort": "DateDesc", "timespan": "1d",
     }
     url = BASE + "?" + urllib.parse.urlencode(params)
     last_err = None
     for attempt in range(1, MAX_ATTEMPTS + 1):
+        if left() < 30:
+            last_err = (last_err or "") + " süre sınırı doldu"
+            break
+        time.sleep(max(0, GAP - (time.monotonic() - _last[0])))
+        _last[0] = time.monotonic()
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
             with urllib.request.urlopen(req, timeout=20) as r:
@@ -44,8 +57,10 @@ def gdelt_query(query, maxrecords=40):
                 data = json.loads(body)
                 return data.get("articles", [])
         except urllib.error.HTTPError as e:
-            if e.code == 429:
-                time.sleep(int(e.headers.get("Retry-After", "5")))
+            last_err = f"HTTP {e.code}"
+            if e.code == 429:   # istek sınırı: her denemede daha uzun bekle
+                ra = str(e.headers.get("Retry-After") or "")
+                time.sleep(min(int(ra) if ra.isdigit() else 15 * attempt, max(0, left())))
                 continue
             if 500 <= e.code < 600:
                 time.sleep(3 * attempt)
@@ -83,18 +98,20 @@ def main():
         except Exception:
             old = {}
 
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     results = {}
     any_ok = False
-    for slug, label, queries in CATS:
+    # Türkiye her zaman önce; kalanlar en uzun süredir yenilenmeyenden başlar. Sınıra takılan bölüm sonraki çalışmada öne geçer.
+    seen = lambda slug: ((old.get("categories") or {}).get(slug) or {}).get("fetched_utc", "")
+    for slug, label, queries in sorted(CATS, key=lambda c: (c[0] != "turkiye", seen(c[0]))):
         arts = None
         for q in queries:
             arts = gdelt_query(q, 30)
-            if arts:
+            if arts or arts is None:   # hata aldıysa başka sorgu denemek sınırı büyütür
                 break
-        if not arts:
+        if not arts:   # yeni veri yok: eski başlıklar kendi tarihleriyle kalır, bölümün alım saati ilerlemez
             results[slug] = old.get("categories", {}).get(slug, {"label": label, "articles": []})
-            if arts is None:
-                continue
+            continue
         any_ok = True
         seen_urls = set()
         items = []
@@ -112,22 +129,28 @@ def main():
             })
             if len(items) >= 30:
                 break
-        results[slug] = {"label": label, "articles": items, "count": len(items)}
+        results[slug] = {"label": label, "articles": items, "count": len(items), "fetched_utc": now}
 
     if not any_ok and not old:
         summary("⚠️ GDELT'ten hiç veri alınamadı ve önceki veri yok; data/news.json yazılmadı.")
         return 0
 
+    if not any_ok:   # hiçbir bölüm yenilenmedi: dosyanın saati ilerlemez, 6 saati aşınca denetim adımı gerçek arıza bildirir
+        summary("⚠️ GDELT'ten yeni veri alınamadı; mevcut dosya olduğu gibi korundu.")
+        return 0
+
     payload = {
-        "updated_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "updated_utc": now,
         "source": {"name": "GDELT Project", "url": "https://www.gdeltproject.org/"},
-        "categories": results,
+        "categories": {slug: results[slug] for slug, _, _ in CATS},
         "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
         "note_en": "Headlines and metadata come from GDELT's open data service; full article text or images are never copied. Each item links to the original publisher.",
     }
     os.makedirs("data", exist_ok=True)
     write_json_atomic("data/news.json", payload, indent=1)
     total = sum(len(v.get("articles", [])) for v in results.values())
+    fresh = [label for slug, label, _ in CATS if results[slug].get("fetched_utc") == now]
+    summary(f"Yenilenen bölümler ({len(fresh)}/{len(CATS)}): " + ", ".join(fresh))
     summary(f"✅ Haber verisi güncellendi: {total} başlık, {len(CATS)} kategori, {payload['updated_utc']}")
     return 0
 

@@ -97,7 +97,7 @@
   function space() { return json("https://services.swpc.noaa.gov/json/planetary_k_index_1m.json").then(function (d) { var x = d[d.length - 1], v = parseFloat(x.estimated_kp != null ? x.estimated_kp : x.kp_index); must(v >= 0 && v <= 9, "kp"); var t = ms(x.time_tag); return { exp: until(t, 20 * MIN), v: { kp: v, at: new Date(t).toISOString() } }; }); }
 
   /* [okuyucu, denetleme aralığı]: aralık bizim sorma sıklığımızdır; kaynağın yayın sıklığını değiştirmez */
-  var S = { gold: [gold, 10 * MIN], fx: [fx, 15 * MIN], wx: [wx, 10 * MIN], eq: [eq, MIN], news: [news, 5 * MIN], games: [games, 30 * MIN], tr: [tr, MIN], space: [space, MIN] }, R = {};
+  var S = { gold: [gold, 10 * MIN], fx: [fx, 15 * MIN], wx: [wx, 10 * MIN], eq: [eq, MIN], news: [news, 5 * MIN], games: [games, 30 * MIN], tr: [tr, 3 * MIN], space: [space, MIN] }, R = {};
   function emit(r) { var v = r.v; r.subs.forEach(function (f) { try { f(v, r.at); } catch (e) { if (g.console) console.error("KVSource", e); } }); }
   function load(k) { var r = R[k]; if (r.busy) return; r.busy = true; var n = ++r.seq;
     S[k][0]().then(function (x) { if (n !== r.seq) return; r.fail = 0; r.v = x.v; r.exp = x.exp; r.at = new Date(); r.next = Date.now() + S[k][1]; emit(r); })
