@@ -124,7 +124,7 @@ def main():
         s = f.read_text(encoding="utf-8")
         if "<!--cms:" in s:
             f.write_text(clean(s), encoding="utf-8")
-    cats = {"/" + str(f.parent.relative_to(ROOT)) + "/" for f in files if 'class="cat-show ' in f.read_text(encoding="utf-8")}
+    cats = {"/" + str(f.parent.relative_to(ROOT)) + "/" for f in files if re.search(r'class="cat-show (?!all)', f.read_text(encoding="utf-8"))}
     # 3) yeni sayfalar
     from build_new_apps import build
     made, cards, skipped = [], {}, []
@@ -152,32 +152,10 @@ def main():
         f.write_text(s, encoding="utf-8")
         made.append("/" + path + "/"); cards.setdefault(cat, []).append(("/" + path + "/", line(p.get("icon"), 8) or "•", title, desc))
     LISTF.write_text(json.dumps(made) + "\n", encoding="utf-8")
-    # 4) araç kartı ve kategori düzenlemeleri, yayından kaldırma
-    tools = {t["path"]: t for t in d["tools"] if isinstance(t, dict) and PATH.match(str(t.get("path", "")))}
-    cov = {c["path"]: c for c in d["categories"] if isinstance(c, dict) and c.get("path") in cats}
+    # 4) yayından kaldırılan araçlar (kart, kategori, menü, arama ve ana sayfa düzenlemelerini ui.py işler)
+    tools = {t["path"]: t for t in d["tools"] if isinstance(t, dict) and PATH.match(str(t.get("path")))}
+    cov = {c["path"]: c for c in d["categories"] if isinstance(c, dict) and PATH.match(str(c.get("path")))}
     hidden = {u for u, t in tools.items() if t.get("hidden")}
-    for u in cats:
-        f = ROOT / u.strip("/") / "index.html"; s = f.read_text(encoding="utf-8"); o = s
-
-        def card(m):
-            t = tools.get(m[1])
-            if not t: return m[0]
-            if t.get("hidden"): return swap(m[0], "")
-            c = m[0]
-            if line(t.get("title"), 70): c = re.sub(r"<b>.*?(\s*<span class=\"tc-badge.*?</span>)?</b>", lambda x: "<b>" + E(line(t["title"], 70)) + (x[1] or "") + "</b>", c, count=1, flags=re.S)
-            if line(t.get("descr"), 200): c = re.sub(r"<p>.*?</p>", lambda x: "<p>" + E(line(t["descr"], 200)) + "</p>", c, count=1, flags=re.S)
-            if t.get("badge") in ("new", "none"):
-                c = re.sub(r'\s*<span class="tc-badge new">.*?</span>', "", c)
-                if t["badge"] == "new": c = c.replace("</b>", f' <span class="tc-badge new">{"New" if u.startswith("/en/") else "Yeni"}</span></b>', 1)
-            return swap(m[0], c) if c != m[0] else m[0]
-        s = re.sub(r'<a class="tool-card" href="([^"]+)">.*?</a>', card, s, flags=re.S)
-        if cards.get(u):
-            k = re.search(r'class="cat-show ([a-z]+)"', s)[1]
-            s = re.sub(r'(<div class="subcat-block [a-z]+" id="sub-0">.*?<div class="tool-grid">)', lambda m: m[1] + "<!--cms:x-->" + "".join(f'<a class="tool-card" href="{h}"><div class="tc-ic {k}">{E(i)}</div><b>{E(t)} <span class="tc-badge new">{"New" if u.startswith("/en/") else "Yeni"}</span></b><p>{E(ds)}</p></a>' for h, i, t, ds in cards[u]) + "<!--/cms:x-->", s, count=1, flags=re.S)
-        c = cov.get(u, {})
-        if line(c.get("name"), 50): s = re.sub(r"(<!--cat-hero-orig:.*?-->.*?)<h1>(.*?)</h1>", lambda m: m[1] + "<h1>" + swap(m[2], E(line(c["name"], 50))) + "</h1>", s, count=1, flags=re.S)
-        if line(c.get("lede"), 240): s = re.sub(r'<p class="cs-lede">(.*?)</p>', lambda m: '<p class="cs-lede">' + swap(m[1], E(line(c["lede"], 240))) + "</p>", s, count=1, flags=re.S)
-        if s != o: f.write_text(s, encoding="utf-8")
     for u in hidden:
         f = ROOT / u.strip("/") / "index.html"
         if not f.exists(): continue
@@ -185,15 +163,24 @@ def main():
         s = s.replace("</head>", '<!--cms:x--><meta name="robots" content="noindex"><!--/cms:x--></head>', 1)
         s = re.sub(r"<main[^>]*>", lambda m: m[0] + f'<!--cms:x--><div class="wrap"><p class="cms-off">{"This tool is not available at the moment." if en else "Bu araç şu an yayında değil."} <a href="{"/en/" if en else "/"}">{"All tools" if en else "Tüm araçlar"}</a></p></div><!--/cms:x-->', s, count=1)
         f.write_text(s, encoding="utf-8")
-    # 5) arama verisi (elle yazılmış liste bozulmaz; ekler ayrı satırda)
-    for l in ("tr", "en"):
-        f = ROOT / f"kiv-tools-data.{l}.js"; s = re.sub(r"\n?/\*cms\*/.*?/\*/cms\*/", "", f.read_text(encoding="utf-8"), flags=re.S)
-        add = [{"href": h, "title": t, "desc": ds} for c in cards.values() for h, i, t, ds in c if h.startswith("/en/") == (l == "en")]
-        ren = {u: line(t.get("title"), 70) for u, t in tools.items() if line(t.get("title"), 70) and u.startswith("/en/") == (l == "en")}; hid = sorted(u for u in hidden if u.startswith("/en/") == (l == "en"))
-        if add or ren or hid:
-            J = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c"); v = "window.KIV_TOOLS_" + l.upper()
-            s += f"\n/*cms*/{v}={J(add)}.concat({v}).filter(function(t){{return {J(hid)}.indexOf(t.href)<0}}).map(function(t){{var n={J(ren)}[t.href];return n?{{href:t.href,title:n,desc:t.desc}}:t}});/*/cms*/"
-        f.write_text(s, encoding="utf-8")
+    # 5) arama sonucu başlığı ve açıklaması: özgün değerler data/cms-seo.json'da saklanır, panelden silinince geri gelir
+    seof = ROOT / "data" / "cms-seo.json"; orig = load(seof, {})
+    def setm(u, t, ds):
+        f = ROOT / u.strip("/") / "index.html" if u != "/" else ROOT / "index.html"
+        if not f.exists(): return None
+        s = f.read_text(encoding="utf-8"); o = (html.unescape(re.search(r"<title>([^<]*)", s)[1]), html.unescape(re.search(r'<meta name="description" content="([^"]*)', s)[1]))
+        for pat, v in ((r"(<title>)[^<]*", t), (r'(<meta name="description" content=")[^"]*', ds), (r'(property="og:title" content=")[^"]*', t), (r'(property="og:description" content=")[^"]*', ds), (r'(name="twitter:title" content=")[^"]*', t), (r'(name="twitter:description" content=")[^"]*', ds)):
+            if v: s = re.sub(pat, lambda m: m[1] + E(v), s, count=1)
+        f.write_text(s, encoding="utf-8"); return list(o)
+    for u, o in orig.items():
+        if PATH.match(u) or u == "/": setm(u, line(o[0], 200), line(o[1], 400))
+    orig = {}
+    for x in (d.get("seo") or [])[:600]:
+        u = str(x.get("path")) if isinstance(x, dict) else ""
+        if (PATH.match(u) or u == "/") and u not in made:
+            o = setm(u, line(x.get("title"), 70), line(x.get("descr"), 170))
+            if o: orig[u] = o
+    seof.write_text(json.dumps(orig, ensure_ascii=False) + "\n", encoding="utf-8")
     # 6) site haritası
     offf = ROOT / "data" / "cms-sitemap-off.json"; off = load(offf, [])
     sm, tx = (ROOT / "sitemap.xml").read_text(encoding="utf-8"), (ROOT / "sitemap.txt").read_text(encoding="utf-8")

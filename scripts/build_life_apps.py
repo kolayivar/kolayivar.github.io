@@ -143,18 +143,18 @@ add("akaryakit-fiyatlari", None, "fin", "⛽", ENGINE,
 # --- 3) Yol ve trafik
 add("yol-trafik-durumu", None, "life", "🚦", CUSTOM,
  dict(title="Yol ve Trafik Durumu: Resmî Canlı Haritalar ve İstanbul Trafik İndeksi | Kolayı Var", h1="Yol ve Trafik Durumu",
-      desc="Büyükşehirlerin ve Karayolları'nın resmî canlı trafik ve yol durumu sayfaları; İBB açık verisinden günlük İstanbul trafik indeksi. Veri otomatik çekilir, güncel değilse açıkça belirtilir.",
-      lede="Canlı trafik için resmî haritalara tek yerden ulaş; İstanbul'un günlük trafik indeksini İBB açık verisinden gör.",
-      main='<section class="box"><h2>İstanbul günlük trafik indeksi</h2><div data-feed="/data/ibb_traffic.json" data-maxage="192" data-render="traffic"><p class="note">Yükleniyor…</p></div><p class="lv-stamp"></p></section>'
+      desc="Büyükşehirlerin ve Karayolları'nın resmî canlı trafik ve yol durumu sayfaları; İstanbul'un anlık trafik yoğunluğu. Veri otomatik yenilenir, güncel değilse açıkça belirtilir.",
+      lede="İstanbul'un anlık trafik yoğunluğunu ve son 24 saatin seyrini gör; diğer yollar için resmî haritalara tek yerden ulaş.",
+      main='<section class="box"><h2>İstanbul trafiği şu an</h2><div data-kv-traffic></div></section>'
            + links([("Canlı trafik ve yol durumu (resmî)", [("Karayolları Genel Müdürlüğü", "https://www.kgm.gov.tr/", "Şehirlerarası yol durumu, yol çalışmaları ve kapalı yollar."),
                     ("Emniyet Genel Müdürlüğü Trafik", "https://www.trafik.gov.tr/", "Trafik duyuruları ve uyarılar."), ("İBB Ulaşım Yönetim Merkezi", "https://uym.ibb.gov.tr/", "İstanbul canlı trafik yoğunluk haritası ve kameralar."),
                     ("İBB CepTrafik", "https://apps.apple.com/tr/app/ibb-ceptrafik/id487589397", "İstanbul'un resmî canlı trafik uygulaması (iOS; Android'de de var)."),
                     ("Otoyol, köprü ve tünel geçiş borcu (e-Devlet)", "https://www.turkiye.gov.tr/karayollari-otoyol-kopru-ve-tunel-gecis-ihlalli-gecis-ve-borc-sorgulama-plakaya-bagli-gercek-kisi", "Plakaya bağlı geçiş ve ihlal sorgulama.")])]),
-      steps=["İstanbul'daysan günlük trafik indeksine bak; indeks 0–100 arasıdır ve yükseldikçe trafik yoğunlaşır.", "Anlık durum için şehrinin ya da Karayolları'nın resmî canlı haritasını aç.", "Yolculuktan önce otoyol ve köprü geçiş borcunu e-Devlet'ten kontrol et."],
-      how="İstanbul trafik indeksi, İBB Açık Veri Portalı'ndaki “İstanbul Trafik İndeksi” veri setinden her gün otomatik bir görevle çekilir ve doğrulanır. İndeks günlük ortalamadır, canlı değildir. Kaynak bir haftadan uzun süre yeni veri yayımlamazsa sayfa veriyi güncel saymaz ve tarihini açıkça gösterir.",
+      steps=["İstanbul'daysan üstteki yoğunluğa bak; değer 0–100 arasıdır ve yükseldikçe trafik yoğunlaşır. Grafik son 24 saati gösterir.", "Anlık durum için şehrinin ya da Karayolları'nın resmî canlı haritasını aç.", "Yolculuktan önce otoyol ve köprü geçiş borcunu e-Devlet'ten kontrol et."],
+      how="Yoğunluk değeri İBB Ulaşım Yönetim Merkezi'nin servisinden doğrudan tarayıcına gelir ve sayfa açıkken beş dakikada bir yenilenir. Servis yanıt vermezse ya da bir saatten eski veri gönderirse sayfa bunu açıkça yazar.",
       lim="Anlık trafik verisini ücretsiz ve izinli olarak sunan ulusal bir açık servis olmadığından canlı yoğunluk haritası göstermiyoruz; resmî haritalara yönlendiriyoruz. Bağlantılar kurumların kendi sitelerine gider.",
       faq=[("Neden kendi canlı trafik haritanız yok?", "Canlı trafik verisi veren ücretsiz ve izinli bir açık servis bulamadık; harita servisleri ücretli anahtar istiyor. Sahte ya da tahmini yoğunluk göstermek yerine resmî kaynaklara bağlantı veriyoruz."),
-           ("Trafik indeksi ne anlama geliyor?", "İBB'nin hesapladığı 0–100 arası bir yoğunluk ölçüsüdür. Burada günlük ortalama, en düşük ve en yüksek değerler gösterilir.")]))
+           ("Trafik indeksi ne anlama geliyor?", "İBB'nin hesapladığı 0–100 arası bir yoğunluk ölçüsüdür. Şehir geneli, Avrupa ve Anadolu yakası için ayrı ayrı gösterilir.")]))
 
 # --- 4) Toplu taşıma
 def izbus():
@@ -619,7 +619,7 @@ FIX = {
  "mesai-vardiya-takvimi": ("Mesai ve Vardiya Takvimi | Kolayı Var", "Çalışma günlerini, giriş–çıkış saatlerini, fazla mesaiyi, gece vardiyasını ve izinleri takvimde tut; aylık toplam saatleri otomatik gör."),
  "fiyat-takip-defteri": ("Ürün Fiyat Takip Defteri | Kolayı Var", "Takip ettiğin ürünlerin fiyatını mağaza ve tarihle kaydet; en düşük ve en yüksek fiyatı, değişimi ve grafiği yalnızca kendi kayıtlarından gör."),
  "ev-isleri-cizelgesi": ("Ev İşleri Paylaşım Çizelgesi | Kolayı Var", "Ev işlerini aile ya da ev arkadaşlarıyla adil paylaş; sıra her gün, hafta ya da ayda kendiliğinden döner, kimde ne olduğu tek bakışta görünür."),
- "yol-trafik-durumu": ("Yol ve Trafik Durumu: Resmî Canlı Haritalar | Kolayı Var", "Karayolları ve büyükşehirlerin resmî canlı trafik sayfaları ile İBB açık verisinden günlük İstanbul trafik indeksi. Veri otomatik güncellenir."),
+ "yol-trafik-durumu": ("Yol ve Trafik Durumu: Resmî Canlı Haritalar | Kolayı Var", "Karayolları ve büyükşehirlerin resmî canlı trafik sayfaları ve İstanbul'un anlık trafik yoğunluğu. Veri otomatik yenilenir."),
  "aile-takvimi": ("Aile Takvimi: Doğum Günleri ve Randevular | Kolayı Var", "Doğum günlerini, yıl dönümlerini, okul ve doktor randevularını tek takvimde tut; kaç yaşına gireceğini gör, telefon takvimine aktar."),
  "kesinti-merkezi": ("Elektrik, Su ve Doğalgaz Kesintisi | Kolayı Var", "İlindeki elektrik dağıtım şirketini ve su–doğalgaz kuruluşlarını bul, planlı kesinti sayfalarına git. Arıza: 185 su, 186 elektrik, 187 doğalgaz."),
  "arac-bakim-takibi": ("Araç Bakım Takibi: Muayene, Sigorta, Yağ | Kolayı Var", "Muayene, sigorta, kasko, MTV, yağ ve lastik değişimi ile masraflarını kaydet; tarih ve kilometreye göre yaklaşanları gör. Plaka sunucuya gitmez."),

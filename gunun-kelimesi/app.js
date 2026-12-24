@@ -16,7 +16,7 @@
   const saved=states[today];
   if(saved){guesses=saved.guesses||[];done=!!saved.done;}
   document.querySelector('#today-date').textContent=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long'}).format(new Date());
-  document.querySelector('#year').textContent=new Date().getFullYear();
+  
 
   function renderBoard(){
     board.replaceChildren();
@@ -62,7 +62,7 @@
   }
   function shareText(){const symbols={correct:'🟩',present:'🟨',absent:'⬜'};const grid=guesses.map(g=>score(g).map(s=>symbols[s]).join('')).join('\n');return `Günün Kelimesi ${today}\n${guesses.length}/${MAX}\n\n${grid}\n\ngunun-kelimesi`}
   document.querySelector('#share-button').addEventListener('click',async()=>{const text=shareText();try{if(navigator.share)await navigator.share({text});else{await navigator.clipboard.writeText(text);document.querySelector('#share-note').textContent='Sonuç panoya kopyalandı!';}}catch(e){if(e.name!=='AbortError')document.querySelector('#share-note').textContent='Paylaşım açılamadı.';}});
-  document.querySelector('#help-button').addEventListener('click',()=>document.querySelector('#nasil-oynanir').scrollIntoView({behavior:'smooth'}));
+  document.querySelector('#help-button')?.addEventListener('click',()=>document.querySelector('#nasil-oynanir').scrollIntoView({behavior:'smooth'}));
   renderBoard();renderKeyboard();updateStats();
   if(saved?.done){document.querySelector('#share-button').disabled=false;message.textContent=guesses.includes(answer)?'Bugünkü kelimeyi buldun. Yarın görüşürüz!':`Bugünün kelimesi: ${answer.toLocaleUpperCase('tr-TR')}`;}
   else if(saved?.guesses?.length){message.textContent='Kaldığın yerden devam et.';}

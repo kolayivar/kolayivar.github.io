@@ -13,13 +13,13 @@
   var speaking = false;
   function readAloud(btn) {
     if (!("speechSynthesis" in window)) { alert(tx("Tarayıcın sesli okumayı desteklemiyor.", "Your browser does not support reading aloud.")); return; }
-    if (speaking) { speechSynthesis.cancel(); speaking = false; if (btn) btn.textContent = "🔊 " + btn.dataset.read; return; }
+    if (speaking) { speechSynthesis.cancel(); speaking = false; if (btn) btn.textContent = btn.dataset.read; return; }
     var main = document.querySelector("main") || document.body, parts = [];
     main.querySelectorAll("h1, h2, h3, p, li, td, th, summary, .md-big, .pr-next").forEach(function (el) { if (el.closest("script, style, [hidden], nav, .ez-ctl") || !el.offsetParent) return; var t = el.innerText.trim(); if (t && parts.indexOf(t) < 0) parts.push(t); });
     var text = parts.join(". ").slice(0, 12000); if (!text) return;
     var chunks = text.match(/[^.!?]{1,220}[.!?]?/g) || [text], voices = speechSynthesis.getVoices(), lang = EN ? "en" : "tr", v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
-    speechSynthesis.cancel(); speaking = true; if (btn) btn.textContent = "⏹ " + btn.dataset.stop;
-    chunks.forEach(function (c, i) { var u = new SpeechSynthesisUtterance(c.trim()); u.lang = EN ? "en-GB" : "tr-TR"; if (v) u.voice = v; u.rate = 0.95; if (i === chunks.length - 1) u.onend = function () { speaking = false; if (btn) btn.textContent = "🔊 " + btn.dataset.read; }; speechSynthesis.speak(u); });
+    speechSynthesis.cancel(); speaking = true; if (btn) btn.textContent = btn.dataset.stop;
+    chunks.forEach(function (c, i) { var u = new SpeechSynthesisUtterance(c.trim()); u.lang = EN ? "en-GB" : "tr-TR"; if (v) u.voice = v; u.rate = 0.95; if (i === chunks.length - 1) u.onend = function () { speaking = false; if (btn) btn.textContent = btn.dataset.read; }; speechSynthesis.speak(u); });
   }
   document.addEventListener("click", function (e) {
     var t = e.target.closest(".ez-toggle, #kv-easy-fab"); if (t) { toggle(); return; }
@@ -40,7 +40,7 @@
     if (i > -1) list.splice(i, 1); else list.unshift({ u: u, t: (document.querySelector("h1") || {}).textContent || document.title });
     set(FAV, list.slice(0, 30)); paintFav(btn);
   }
-  function paintFav(btn) { var on = favs().some(function (x) { return x.u === location.pathname; }); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? tx("★ Favorilerde", "★ In favourites") : tx("☆ Favorilere ekle", "☆ Add to favourites"); }
+  function paintFav(btn) { var on = favs().some(function (x) { return x.u === location.pathname; }); btn.setAttribute("aria-pressed", String(on)); btn.innerHTML = '<svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#' + (on ? "star-filled" : "star") + '"/></svg>' + (on ? tx("Favorilerde", "In favourites") : tx("Favorilere ekle", "Add to favourites")); }
   function favBtn() {
     var row = document.querySelector(".thead .row, .cat-hero h1, .hero-tool h1"); if (!row || document.querySelector(".kv-fav-btn")) return;
     if (/^\/(en\/)?$/.test(location.pathname)) return;

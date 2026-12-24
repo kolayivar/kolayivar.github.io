@@ -3,8 +3,8 @@
 
   izmir   : İzmir Büyükşehir Belediyesi açık veri portalından ESHOT durak listesi
             -> data/izmir_stops.json  (en çok 7 günde bir yenilenir)
-  traffic : İBB Açık Veri Portalı "İstanbul Trafik İndeksi" veri seti (günlük ortalama)
-            -> data/ibb_traffic.json
+  İstanbul trafiği burada çekilmez: eski İBB veri seti (ba47eacb-…) 18 Ekim 2024'te güncellenmeyi bıraktı ve
+  portal GitHub sunucularına yanıt vermiyor. Sayfa, İBB'nin canlı servisini ziyaretçinin tarayıcısından okur.
 
 Kurallar: kaynak hata verirse ya da veri doğrulamadan geçmezse mevcut dosyaya
 dokunulmaz (son iyi veri korunur) ve durum alanı güncellenir; sahte veri üretilmez.
@@ -13,7 +13,7 @@ dokunulmaz (son iyi veri korunur) ve durum alanı güncellenir; sahte veri üret
 import csv, io, json, sys, time, urllib.request, datetime as dt, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SRC = {"ibb_traffic.json": "İBB Açık Veri Portalı · İstanbul Trafik İndeksi", "izmir_stops.json": "İzmir Büyükşehir Belediyesi Açık Veri Portalı"}
+SRC = {"izmir_stops.json": "İzmir Büyükşehir Belediyesi Açık Veri Portalı"}
 UA = {"User-Agent": "kolayivar.github.io open-data fetcher (+https://kolayivar.github.io/)"}
 
 
@@ -99,37 +99,9 @@ def izmir():
         return mark_fail(path, e)
 
 
-def traffic():
-    path = ROOT / "data" / "ibb_traffic.json"
-    rid = "ba47eacb-a4e1-441c-ae51-0e622d4a18e2"
-    url = f"https://data.ibb.gov.tr/api/3/action/datastore_search?resource_id={rid}&limit=60&sort=trafficindexdate%20desc"
-    try:
-        j = json.loads(get(url))
-        recs = j["result"]["records"]
-        rows = []
-        for r in recs:
-            d = str(r.get("trafficindexdate", ""))[:10]
-            dt.date.fromisoformat(d)
-            mn, mx, av = r.get("minimum_traffic_index"), r.get("maximum_traffic_index"), r.get("average_traffic_index")
-            if av is None or not (0 <= float(av) <= 100):
-                continue
-            rows.append({"d": d, "min": mn, "max": mx, "avg": round(float(av), 1)})
-        if len(rows) < 5:
-            raise ValueError("kayıt yok")
-        rows.sort(key=lambda r: r["d"])
-        latest = dt.date.fromisoformat(rows[-1]["d"])
-        fresh = (dt.date.today() - latest).days <= 7
-        write(path, {"ok": fresh, "updated": now(), "data_date": rows[-1]["d"], "source": "İBB Açık Veri Portalı · İstanbul Trafik İndeksi", "source_url": "https://data.ibb.gov.tr/dataset/istanbul-trafik-indeksi", "license": "İBB Açık Veri Lisansı", "note": "Günlük ortalama indeks (0–100); canlı değildir." , "rows": rows[-30:]})
-        print(f"traffic: {len(rows)} gün, son tarih {latest} ({'güncel' if fresh else 'ESKİ'})"); return 0
-    except Exception as e:
-        return mark_fail(path, e)
-
-
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     codes = []
     if which in ("izmir", "all"):
         codes.append(izmir())
-    if which in ("traffic", "all"):
-        codes.append(traffic())
     sys.exit(max(codes or [0]))
