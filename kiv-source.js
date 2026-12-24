@@ -66,18 +66,19 @@
     var last = 0, l = d.features.map(function (f) { return f.properties; }).filter(function (p) { last = Math.max(last, ms(p.lastupdate) || 0); return p.evtype === "ke" && /TURKEY|TURKIYE|TÜRKIYE/.test(p.flynn_region) && typeof p.mag === "number" && ms(p.time) < Date.now() + 5 * MIN; })
       .map(function (p) { var c = near(p.lat, p.lon); return { id: p.unid, src: "EMSC", time_utc: p.time, lat: p.lat, lon: p.lon, depth_km: p.depth, mag: p.mag, province: c[0], place: EN ? Math.round(c[1]) + " km from " + c[0] : c[0] + ", il merkezine " + Math.round(c[1]) + " km" }; });
     must(l.length, "boş"); until(last, 6 * HOUR); return { l: l, at: last, capped: d.features.length >= cap }; }); }
-  /* Yönetim sunucusu dağıtılıp onaylanınca AFAD'ı dakikalık verir (/pub/eq). Boşken yalnızca dosya ve EMSC kullanılır. */
-  var API = "";
+  /* Sıra: AFAD (kendi aktarıcımız, 60 sn önbellek) + EMSC birlikte; AFAD yoksa EMSC; ikisi de yoksa GitHub dosyası, o da eskiyse yalnızca deprem sayfasında açık uyarıyla son liste. */
+  var API = "https://kolayivar-admin.mrhmtsz24.workers.dev";
   function eq() { var wide = !!document.getElementById("eq-list"), h = wide ? 168 : 24, cap = wide ? 1500 : 400, no = function () { return null; };
-    return Promise.all([API ? json(API + "/pub/eq").then(afad).catch(no) : null, json("/data/earthquakes.json").then(afad).catch(no), emsc(h, cap).catch(no)]).then(function (r) {
-      var f = r[0] || r[1], e = r[2], t = f ? ms(f.updated_utc) : 0, fresh = t > Date.now() - 30 * MIN && t < Date.now() + 10 * MIN; must(fresh || e, "güncel kaynak yok");   /* olmuş deprem kaydı eskimez; listenin güncelliğini ise taze kaynak sağlar */
+    return Promise.all([json(API + "/pub/eq").then(afad).catch(no), emsc(h, cap).catch(no)]).then(function (r) { return r[0] ? r : json("/data/earthquakes.json").then(afad).catch(no).then(function (d) { return [d, r[1]]; }); }).then(function (r) {
+      var f = r[0], e = r[1], t = f ? ms(f.updated_utc) : 0, fresh = t > Date.now() - 30 * MIN && t < Date.now() + 10 * MIN; if (!fresh && !e && wide && f && t > Date.now() - 48 * HOUR && t < Date.now() + 10 * MIN) return { exp: Date.now() + 10 * MIN, v: { stale: true, turkiye: merge(f.turkiye, []), summary_tr_24h: null, summary_tr_7d: null, updated_utc: new Date(t).toISOString(), src: "AFAD", src_url: "https://deprem.afad.gov.tr/", capped: false } };
+      must(fresh || e, "güncel kaynak yok");   /* olmuş deprem kaydı eskimez; listenin güncelliğini ise taze kaynak sağlar */
       var l = merge(f ? f.turkiye : [], e ? e.l : []).filter(function (q) { return ms(q.time_utc) > Date.now() - h * HOUR; }), at = Math.max(fresh ? t : 0, e ? e.at : 0); must(l.length, "boş");
-      return { exp: e ? Date.now() + 10 * MIN : t + 30 * MIN, v: { turkiye: l, summary_tr_24h: sum(l, 24), summary_tr_7d: wide ? sum(l, 168) : null, updated_utc: new Date(at).toISOString(), src: e ? "EMSC" : "AFAD", src_url: e ? "https://www.seismicportal.eu/" : "https://deprem.afad.gov.tr/", capped: !!(e && e.capped) || !!(!e && f.turkiye.length >= 300) } }; }); }
+      return { exp: e ? Date.now() + 10 * MIN : t + 30 * MIN, v: { turkiye: l, summary_tr_24h: sum(l, 24), summary_tr_7d: wide ? sum(l, 168) : null, updated_utc: new Date(at).toISOString(), src: fresh ? "AFAD" : "EMSC", src2: fresh && e ? "EMSC" : null, src_url: fresh ? "https://deprem.afad.gov.tr/" : "https://www.seismicportal.eu/", capped: !!(e && e.capped) || !!(!e && f.turkiye.length >= 300) } }; }); }
 
   /* ---- gündem: dosyanın değil, her başlığın kendi saati denetlenir ---- */
   var nt = function (s) { var m = String(s).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z?$/); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) : ms(s); };
   function news() { return json("/data/news.json").then(function (d) { var max = 6 * HOUR, exp = until(ms(d.updated_utc), max), c = {}, oldest = exp;
-    Object.keys(d.categories).forEach(function (k) { var a = (d.categories[k].articles || []).filter(function (x) { var t = nt(x.date); return web(x.url) && t > Date.now() - max && t < Date.now() + 30 * MIN; }).map(function (x) { oldest = Math.min(oldest, nt(x.date) + max); return { title: clean(x.title), url: web(x.url), domain: clean(x.domain), date: x.date, lang: x.lang }; }); if (a.length) c[k] = { label: d.categories[k].label, articles: a, count: a.length }; });
+    Object.keys(d.categories).forEach(function (k) { var a = (d.categories[k].articles || []).filter(function (x) { var t = nt(x.date); return web(x.url) && t > Date.now() - max && t < Date.now() + 30 * MIN; }).map(function (x) { oldest = Math.min(oldest, nt(x.date) + max); return { title: clean(x.title), url: web(x.url), domain: clean(x.domain), date: x.date, lang: x.lang }; }); if (a.length >= (k === "turkiye" ? 3 : 1)) c[k] = { label: d.categories[k].label, articles: a, count: a.length }; });
     must(c.turkiye || c.dunya, "boş"); d.categories = c; return { exp: oldest, v: d }; }); }
 
   /* ---- ücretsiz oyunlar: kampanya hâlâ sürüyor mu diye CheapShark'a doğrudan sorulur ---- */
