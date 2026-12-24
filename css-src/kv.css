@@ -183,3 +183,5 @@ html.kv-easy .b-v small,html.kv-easy .b-n{font-size:16px!important;line-height:1
 .eyebrow,.sec-eyebrow,.section-kicker,.kicker{text-transform:none!important;letter-spacing:0!important;color:var(--k)!important}
 .quiz-meta span,.math-meta span{border-radius:4px!important}
 th{position:relative}#tool+#result:empty{min-height:206px}@media(max-width:700px){#tool+#result:empty{min-height:196px}}
+.lp .dt thead th:not(:first-child){text-align:right}
+.box [data-kv-traffic] .dt{border:0!important;background:none!important;box-shadow:none!important}.box [data-kv-traffic] .dt th,.box [data-kv-traffic] .dt td{border:0!important;border-bottom:1px solid var(--t-rule)!important;background:none!important;padding:8px 0!important}.box [data-kv-traffic] .dt th{text-align:left;font-weight:500}.box [data-kv-traffic] .dt td{text-align:right;font-weight:600}.box [data-kv-traffic] .dt td:last-child{width:4em}.box [data-kv-traffic] .dt meter{width:100%;height:10px}
