@@ -14,6 +14,7 @@ python3 scripts/apply_cms.py                     # yönetim panelinde yayımlana
 python3 scripts/build_home.py                     # ana sayfa keşfet + kategori kartları
 python3 scripts/home_showcase.py                  # ana sayfa: senin için, yeni, kitle vitrinleri
 python3 scripts/sync_counts.py                   # menü sayıları, dosya sürümleri, araç dizini
+python3 scripts/home_bands.py                    # dikey kategori bölümleri, bölüm sırası
 python3 scripts/live_pages.py                    # tüm araçlar dizini ve canlı veriler
 python3 scripts/seo_report.py                    # panelin okuduğu arama raporu
 npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-theme.css -o kiv-theme.css
