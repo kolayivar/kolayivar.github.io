@@ -47,6 +47,7 @@ td .tag+.tag{margin-left:4px}td select{width:auto;min-height:42px}td .btn,td but
 .mt{margin-top:28px}
 @media(max-width:760px){.cats .row b{flex-basis:100%}}
 .src.down{background:#fff;color:var(--ink)!important}
+.mark,.login .mark{width:32px;height:32px;border-radius:0;box-shadow:none;background:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJLb2xhecSxIFZhciI+PHRpdGxlPktvbGF5xLEgVmFyPC90aXRsZT48cmVjdCB3aWR0aD0iNjQiIGhlaWdodD0iNjQiIHJ4PSIxNCIgZmlsbD0iI0QyMjMyQSIvPjxwYXRoIGQ9Ik0wIDE0QTE0IDE0IDAgMCAxIDE0IDBoMzZhMTQgMTQgMCAwIDEgMTQgMTR2NkgweiIgZmlsbD0iIzFCMjQzMCIvPjxjaXJjbGUgY3g9IjIxIiBjeT0iMTAiIHI9IjMuMiIgZmlsbD0iI2ZmZiIvPjxjaXJjbGUgY3g9IjQzIiBjeT0iMTAiIHI9IjMuMiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0xOCA0MGw5LjUgOS41TDQ3IDMwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iNyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9zdmc+Cg==) center/contain no-repeat}
 /* sade ve ferah katman: siteyle aynı tasarım dili */
 h1,h2,h3,.state b,.nums b,.hprev b{font-stretch:100%!important;letter-spacing:-.025em}h1{font-weight:750}.sheet,.nums,.quick a,.cats>li,.state,.src{border-radius:16px}.sheet{border-color:var(--rule)}button,.btn,input,select,textarea{border-radius:11px}#nav a{border-radius:11px}#nav a[aria-current]{background:var(--ink)}#more,#a2hs{display:none}
 .nums b{font-variant-numeric:tabular-nums}
