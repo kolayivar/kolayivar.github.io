@@ -90,7 +90,7 @@ for f, l in [("index.html", "tr"), ("en/index.html", "en")]:
               f'<nav class="cx-jump" aria-label="{TX["jump"]}">{"".join(jump)}</nav></div>'
               f'<div class="cx-wrap">{"".join(rows)}</div>'
               '<script>(function(){if(!matchMedia("(max-width:700px)").matches)return;var d=document.querySelectorAll(".cx-fold");for(var i=0;i<d.length;i++)d[i].open=false;})();</script></div>\n')
-    m = re.search(r'<div class="home-section home-categories">.*?(?=<div class="daily-wrap">|<div class="home-section|</main>|<footer)', s, re.S)
+    m = re.search(r'<div class="home-section home-categories"[^>]*>.*?(?=<div class="daily-wrap">|<div class="home-section|</main>|<footer)', s, re.S)
     s = s[:m.start()] + catsec + s[m.end():]
     # 3) Sıra: Keşfet canlı verilerden önce kalsın (zaten öyle)
     open(f, "w", encoding="utf-8").write(s)

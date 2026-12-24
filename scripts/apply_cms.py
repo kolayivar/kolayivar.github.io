@@ -107,6 +107,9 @@ def swap(old, new):
     return f"<!--cms:o:{base64.b64encode(old.encode()).decode()}-->{new}<!--/cms:o-->"
 
 
+COLORS = {"yesil": ("#0B7250", "#E4F3EC"), "petrol": ("#0B7383", "#E2F2F4"), "mavi": ("#1E5BB8", "#E6EEFA"), "gece": ("#3A47B0", "#E9EBF8"), "mor": ("#6B3CC0", "#EFE9FA"), "pembe": ("#A8246F", "#F9E7F1"), "kirmizi": ("#B3232A", "#FAE8E8"), "turuncu": ("#A84B0C", "#FBEEE2")}
+
+
 def main():
     if "--fetch" in sys.argv and not fetch():
         return 0
@@ -177,6 +180,8 @@ def main():
         c = cov.get(u, {})
         if line(c.get("name"), 50): s = re.sub(r"(<!--cat-hero-orig:.*?-->.*?)<h1>(.*?)</h1>", lambda m: m[1] + "<h1>" + swap(m[2], E(line(c["name"], 50))) + "</h1>", s, count=1, flags=re.S)
         if line(c.get("lede"), 240): s = re.sub(r'<p class="cs-lede">(.*?)</p>', lambda m: '<p class="cs-lede">' + swap(m[1], E(line(c["lede"], 240))) + "</p>", s, count=1, flags=re.S)
+        if c.get("color") in COLORS:   # renk panelden seçilir; hepsi beyaz yazıyla okunaklı
+            a, b = COLORS[c["color"]]; s = s.replace("</head>", f"<!--cms:x--><style>.cat-show,.subcat-block,.tc-ic{{--cat:{a}!important;--cat-tint:{b}!important}}</style><!--/cms:x--></head>", 1)
         if s != o: f.write_text(s, encoding="utf-8")
     for u in hidden:
         f = ROOT / u.strip("/") / "index.html"
@@ -194,6 +199,24 @@ def main():
             J = lambda x: json.dumps(x, ensure_ascii=False).replace("<", "\\u003c"); v = "window.KIV_TOOLS_" + l.upper()
             s += f"\n/*cms*/{v}={J(add)}.concat({v}).filter(function(t){{return {J(hid)}.indexOf(t.href)<0}}).map(function(t){{var n={J(ren)}[t.href];return n?{{href:t.href,title:n,desc:t.desc}}:t}});/*/cms*/"
         f.write_text(s, encoding="utf-8")
+    # 5b) arama sonucu başlığı ve açıklaması: özgün değerler data/cms-seo.json'da saklanır, panelden silinince geri gelir
+    seof = ROOT / "data" / "cms-seo.json"; orig = load(seof, {})
+    def setm(u, t, ds):
+        f = ROOT / u.strip("/") / "index.html" if u != "/" else ROOT / "index.html"
+        if not f.exists(): return None
+        s = f.read_text(encoding="utf-8"); o = (html.unescape(re.search(r"<title>([^<]*)", s)[1]), html.unescape(re.search(r'<meta name="description" content="([^"]*)', s)[1]))
+        for pat, v in ((r"(<title>)[^<]*", t), (r'(<meta name="description" content=")[^"]*', ds), (r'(property="og:title" content=")[^"]*', t), (r'(property="og:description" content=")[^"]*', ds), (r'(name="twitter:title" content=")[^"]*', t), (r'(name="twitter:description" content=")[^"]*', ds)):
+            if v: s = re.sub(pat, lambda m: m[1] + E(v), s, count=1)
+        f.write_text(s, encoding="utf-8"); return list(o)
+    for u, o in orig.items():
+        if PATH.match(u) or u == "/": setm(u, line(o[0], 200), line(o[1], 400))
+    orig = {}
+    for x in (d.get("seo") or [])[:600]:
+        u = str(x.get("path")) if isinstance(x, dict) else ""
+        if (PATH.match(u) or u == "/") and u not in made:
+            o = setm(u, line(x.get("title"), 70), line(x.get("descr"), 170))
+            if o: orig[u] = o
+    seof.write_text(json.dumps(orig, ensure_ascii=False) + "\n", encoding="utf-8")
     # 6) site haritası
     offf = ROOT / "data" / "cms-sitemap-off.json"; off = load(offf, [])
     sm, tx = (ROOT / "sitemap.xml").read_text(encoding="utf-8"), (ROOT / "sitemap.txt").read_text(encoding="utf-8")
