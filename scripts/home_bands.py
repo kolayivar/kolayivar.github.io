@@ -2,7 +2,8 @@
 """Ana sayfada kategoriler: yukarıdan aşağıya akan, her biri kendi rengi, zemini, ikon biçimi ve kart düzeni olan bölümler.
 Eski kategori mozaiği ile alttaki uzun katalog aynı bilgiyi iki kez veriyordu; ikisi burada birleşir, hiçbir araç bağlantısı eksilmez.
 Ayrıca iki ayrı "Yeni eklenenler" listesini tek listede toplar ve bölümleri sıraya koyar. Tekrar çalıştırılabilir."""
-import html, json, pathlib, re
+import html, json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 R = pathlib.Path(__file__).resolve().parent.parent; E = lambda s: html.escape(s, quote=True)
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8"))
 _s = (R / "scripts/category_showcase.py").read_text(encoding="utf-8"); _n = {}; exec(_s[_s.index("ART = {"):_s.index("SPOT = {")], _n); ART = _n["ART"]
@@ -12,6 +13,8 @@ OV = {c["path"]: c for c in CMS.get("categories", []) if isinstance(c, dict) and
 ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{n}"/></svg>'
 slug = lambda u: u.strip("/").split("/")[-1]
 strip = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
+from apply_cms import COLORS
+ORDER = ["you", "cats", "todo", "live", "per", "explore"]
 C = [("fin", "/finans-ve-para/", "/en/finance-and-money/", "coins"), ("edu", "/egitim-ve-sinav/", "/en/education-and-exams/", "school"), ("life", "/gunluk-yasam-kategori/", "/en/daily-life/", "home"),
      ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/", "file-text"), ("calc", "/hesaplama-araclari/", "/en/calculators/", "calculator"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/", "device-laptop"), ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/", "puzzle")]
 HUB = [("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"), ("air", "/cevre-ve-hava-kalitesi/", "/en/environment-and-air-quality/"), ("news", "/dunya-gundemi-kategori/", "/en/world-news-category/"), ("space", "/uzay-ve-bilim/", "/en/space-and-science/")]
@@ -51,8 +54,9 @@ def bands(l):
         else: f = "".join(card(t, k != "calc") for t in pick(F[l][k]))
         more = "".join(f'<section><h4>{E(gt if gt not in ("Tüm Araçlar", "All Tools") else name)}</h4><ul>' + "".join(f'<li><a href="{t[0]}">{E(t[1])}</a>{tg(t)}</li>' for t in ts) + "</ul></section>" for gt, ts in gs)
         extra = f'<a class="kb-all kb-alt" href="{w["pu"]}">{w["play"]}{ico("arrow-right")}</a>' if k == "game" and w["play"] else ""
-        jump.append((ov.get("ord") or 100 + i, f'<a class="hc-{k}" href="#kat-{k}">{ico(ic)}{E(name)}</a>'))
-        out.append((ov.get("ord") or 100 + i, f'<section class="kb kb-{k} hc-{k}" id="kat-{k}" aria-labelledby="kb-{k}"><div class="kb-h">{art(k)}<h3 id="kb-{k}"><a href="{u}">{E(name)}</a></h3><p>{E(lede)}</p><a class="kb-all" href="{u}">{w["all"].format(n)}{ico("arrow-right")}</a>{extra}</div><div class="kb-f">{f}</div>'
+        jump.append((ov.get("ord") or (i + 1) * 10, f'<a class="hc-{k}" href="#kat-{k}">{ico(ic)}{E(name)}</a>'))
+        tone = COLORS.get(ov.get("color")); st = f' style="--cat:{tone[0]};--cat-tint:{tone[1]}"' if tone else ""
+        out.append((ov.get("ord") or (i + 1) * 10, f'<section class="kb kb-{k} hc-{k}{" kb-tone" if tone else ""}"{st} id="kat-{k}" aria-labelledby="kb-{k}"><div class="kb-h">{art(k)}<h3 id="kb-{k}"><a href="{u}">{E(name)}</a></h3><p>{E(lede)}</p><a class="kb-all" href="{u}">{w["all"].format(n)}{ico("arrow-right")}</a>{extra}</div><div class="kb-f">{f}</div>'
                     f'<details class="kb-more"><summary>{w["fold"].format(n)}{ico("chevron-down")}</summary><div class="kb-g">{more}</div></details></section>'))
     hubs = ""
     for k, a, b in HUB:
@@ -79,13 +83,25 @@ def cut(s, cls):
 def main():
     for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
         f = R / rel; s = f.read_text(encoding="utf-8"); B = {}
-        for k in ("hm-sec", "home-categories", "hs-new", "hd-sec", "hs-per", "home-live", "home-explore", "daily-wrap"): s, B[k] = cut(s, k)
+        for k in ("hm-sec", "home-categories", "hs-new", "hd-sec", "hs-per", "home-live", "home-explore", "daily-wrap"):
+            s, B[k] = cut(s, k)   # ilk kopya günceldir; önceki kurulumdan kalan kopyalar atılır
+            while (x := cut(s, k))[1]: s = x[0]
         ex = B["home-explore"]; have = set(re.findall(r'href="([^"]+)"', ex)); add = [x for x in re.findall(r'<a class="hs-n" href="([^"]+)"><span aria-hidden="true">(.*?)</span>(.*?)</a>', B["hs-new"]) if x[0] not in have]
         if add:   # iki ayrı "yeni" listesi tek listede; ilk 6'sı açık, kalanı açılır
             li = lambda x: f'<li><a class="ex-item" href="{x[0]}"><span class="hc-ic" aria-hidden="true">{x[1]}</span><span><b>{x[2]}</b></span></a></li>'
             ex = re.sub(r'<ul class="ex-new">.*?</ul>', "", ex, flags=re.S); i = ex.rindex("</div></div>"); ex = ex[:i] + f'</div><ul class="ex-new" aria-label="{W[l]["new"]}">{"".join(li(x) for x in add)}</ul></div>' + ex[i + 12:]
-        s = s.replace("<!--/hs-->", "<!--/hs-->\n" + bands(l) + B["hd-sec"] + "\n" + B["home-live"] + "\n" + B["hs-per"] + "\n" + ex + "\n", 1)
-        if l == "en": s = s.replace("<!--/bands-->", "")
+        s, B["you"] = cut(s, "hs-you")
+        while (x := cut(s, "hs-you"))[1]: s = x[0]
+        c = (CMS.get("home") or {}).get(l) or {}; blk = dict(you=B["you"], cats=bands(l), todo=B["hd-sec"], live=B["home-live"], per=B["hs-per"], explore=ex)
+        order = [k for k in c.get("order") or [] if k in ORDER]; order += [k for k in ORDER if k not in order]; off = set(c.get("hidden") or [])
+        # gizlenen bölüm silinmez, yalnızca görünmez: sonraki kurulum ve sayfa betikleri onu bulabilsin
+        hid = lambda x: re.sub(r'^(\s*<div class="[^"]*")', r"\1 hidden", x, count=1)
+        s = s.replace("<!--/hs-->", "\n".join(hid(blk[k]) if k in off else blk[k] for k in order if k == "you") + "<!--/hs-->\n" + "\n".join(re.sub(r'^(\s*<div class="[^"]*"[^>]*?) hidden>', r"\1>", blk[k], count=1) if k not in off else hid(re.sub(r'^(\s*<div class="[^"]*"[^>]*?) hidden>', r"\1>", blk[k], count=1)) for k in order if k != "you") + "\n", 1)
+        clean = lambda v, n: re.sub(r"\s+", " ", str(v or "")).strip()[:n]
+        if clean(c.get("h1"), 80): s = re.sub(r'(<h1 class="cal-title">)[^<]*', lambda m: m[1] + E(clean(c["h1"], 80)), s, count=1)
+        if clean(c.get("lede"), 240): s = re.sub(r'(<p class="cal-lede">)[^<]*', lambda m: m[1] + E(clean(c["lede"], 240)), s, count=1)
+        pop = [u for u in c.get("popular") or [] if re.fullmatch(r"/([a-z0-9-]+/)+", str(u)) and (R / u.strip("/") / "index.html").exists()][:5]
+        if pop: s = re.sub(r'(<nav class="cal-popular"[^>]*><span>[^<]*</span>).*?</nav>', lambda m: m[1] + "".join(f'<a href="{u}">{E(re.sub(r" *[(].*", "", strip(re.search(r"<h1[^>]*>(.*?)</h1>", (R / u.strip("/") / "index.html").read_text(encoding="utf-8"), re.S)[1])))}</a>' for u in pop) + "</nav>", s, count=1, flags=re.S)
         s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=1">\n</head>', 1)
         s = re.sub(r"\n{3,}", "\n\n", s); s = re.sub(r"\n+<!--hs-->", "\n<!--hs-->", s)
         f.write_text(s, encoding="utf-8"); print(rel, {k: len(v) for k, v in B.items()})
