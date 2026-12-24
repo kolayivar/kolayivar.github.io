@@ -28,7 +28,42 @@
       if (words.every(function (w) { return t.indexOf(w) !== -1; })) { titleHits.push(item); continue; }
       if (words.every(function (w) { return all.indexOf(w) !== -1; })) descHits.push(item);
     }
+    if (!titleHits.length && !descHits.length && words.length > 1) {   /* hiçbiri tam uymuyorsa en çok kelimesi tutanlar */
+      var best = DATA.map(function (it) { var t = fold(it.title), d = fold(it.desc), n = 0; words.forEach(function (w) { if (w.length > 1) n += t.indexOf(w) !== -1 ? 2 : d.indexOf(w) !== -1 ? 1 : 0; }); return [n, it]; }).filter(function (x) { return x[0]; }).sort(function (a, b) { return b[0] - a[0]; });
+      return best.filter(function (x) { return x[0] === best[0][0]; }).map(function (x) { return x[1]; }).slice(0, MAX_RESULTS);
+    }
     return titleHits.concat(descHits).slice(0, MAX_RESULTS);
+  }
+
+  /* ---- anında cevap: "1500 kdv", "240'ın %15'i", "100 dolar", "12*45" ---- */
+  var EN = L === 'en', U = EN ? '/en/' : '/';
+  function numOf(t) { t = String(t).replace(/\s/g, ''); if (EN) t = t.replace(/,/g, ''); else if (/,/.test(t)) t = t.replace(/\./g, '').replace(',', '.'); else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, ''); return parseFloat(t); }
+  function fmt(n, d) { return n.toLocaleString(LOC, { minimumFractionDigits: d == null ? 0 : d, maximumFractionDigits: d == null ? 6 : d }); }
+  function calc(x) {   /* yalnızca sayı ve dört işlem; eval kullanılmaz */
+    var t = x.match(/\d+(?:[.,]\d+)*|[-+*\/()]/g) || [], i = 0;
+    if (t.join('') !== x.replace(/\s/g, '')) return NaN;
+    function f() { var k = t[i++]; if (k === '(') { var v = e(); if (t[i++] !== ')') return NaN; return v; } if (k === '-') return -f(); return /^\d/.test(k || '') ? numOf(k) : NaN; }
+    function m() { var v = f(); while (t[i] === '*' || t[i] === '/') { var o = t[i++], w = f(); v = o === '*' ? v * w : v / w; } return v; }
+    function e() { var v = m(); while (t[i] === '+' || t[i] === '-') { var o = t[i++], w = m(); v = o === '+' ? v + w : v - w; } return v; }
+    var r = e(); return i === t.length ? r : NaN;
+  }
+  var N = '(\\d[\\d.,]*)';
+  function answer(query, cb) {
+    var q = fold(query).trim().replace(/[’']/g, "'").replace(/×|x(?=\s*\d)/g, '*').replace(/÷/g, '/'), m, a, r;
+    if ((m = q.match(new RegExp('^' + N + "\\s*(?:tl)?\\s*(?:'\\S+)?\\s*(?:%\\s*(\\d+)|(\\d+)\\s*%)?\\s*(?:kdv|vat)\\S*(?:\\s*%?\\s*(\\d+)%?)?$")))) {
+      a = numOf(m[1]); r = +(m[2] || m[3] || m[4] || 20); if (!(a >= 0) || r > 100) return cb(null);
+      return cb({ big: fmt(a * (1 + r / 100), 2) + (EN ? '' : ' TL'), sub: EN ? fmt(a, 2) + ' + ' + r + '% VAT (' + fmt(a * r / 100, 2) + ')' : fmt(a, 2) + ' TL + %' + r + ' KDV (' + fmt(a * r / 100, 2) + ' TL)', href: U + (EN ? 'vat-calculator/' : 'kdv-hesaplama/') });
+    }
+    if ((m = q.match(new RegExp('^' + N + "\\s*(?:tl)?\\s*'?(?:n?[iu]n)?\\s*(?:yuzde\\s*|%\\s*)" + N + "\\s*('?\\s*\\S{1,3})?$"))) || (r = q.match(new RegExp('^(?:%\\s*|yuzde\\s*)?' + N + '\\s*(?:%|percent)?\\s*(?:of|/)\\s*' + N + '$')) && /%|yuzde|percent/.test(q) && q.match(new RegExp('^(?:%\\s*|yuzde\\s*)?' + N + '\\s*(?:%|percent)?\\s*(?:of|/)\\s*' + N + '$')))) {
+      if (m) { a = numOf(m[1]); r = numOf(m[2]); } else { a = numOf(r[2]); r = numOf(r[1]); }
+      return cb({ big: fmt(a * r / 100), sub: EN ? r + '% of ' + fmt(a) : fmt(a) + ' sayısının %' + fmt(r) + "'i", href: U + (EN ? 'percentage-calculator/' : 'yuzde-hesaplama/') });
+    }
+    if ((m = q.match(new RegExp('^' + N + '\\s*(dolar|usd|\\$|euro|avro|eur|€|sterlin|gbp|£|pounds?|dollars?|euros?)(?:\\s*(?:kac|to|in)?\\s*(?:tl|try|lira)?)?$')))) {
+      var S = window.KVSource; if (!S) return cb(null); var k = /dol|usd|\$/.test(m[2]) ? 'USD' : /eur|avro|€/.test(m[2]) ? 'EUR' : 'GBP'; a = numOf(m[1]);
+      return S.sub('fx', function (d) { cb(d ? { big: fmt(a / d.rates[k], 2) + ' TL', sub: fmt(a) + ' ' + k + ' · ' + (EN ? 'ECB daily reference rate, ' : 'Avrupa Merkez Bankası günlük kuru, ') + new Date(d.rate_date + 'T12:00:00Z').toLocaleDateString(LOC, { day: 'numeric', month: 'long' }), href: U + (EN ? 'exchange-rate/' : 'doviz-kuru/') } : null); });
+    }
+    if (/^[\d\s.,()+*\/-]+$/.test(q) && /\d\s*[+*\/-]\s*[\d(]/.test(q)) { r = calc(q.replace(/\s/g, '')); if (isFinite(r)) return cb({ big: fmt(r), sub: query.trim() + ' =' }); }
+    cb(null);
   }
 
   function getRecent() {
@@ -98,17 +133,27 @@
     var recentRow = host && host.parentNode ? host.parentNode.querySelector('.recent-row') : null;
     if (recentRow) renderRecentChips(recentRow);
 
-    var timer;
+    var timer, turn = 0;
     function doSearch() {
       var q = input.value;
-      var items = search(q);
+      var items = search(q), mine = ++turn;
       renderResults(results, items, q);
+      answer(q, function (r) {
+        if (mine !== turn) return; var old = results.querySelector('.sr-ans'); if (old) old.remove(); if (!r) return;
+        var a = document.createElement(r.href ? 'a' : 'div'); a.className = 'sr-ans'; if (r.href) a.href = r.href; a.setAttribute('role', 'status');
+        a.innerHTML = '<b>' + esc(r.big) + '</b><small>' + esc(r.sub) + '</small>';
+        var none = results.querySelector('.sr-empty'); if (none) none.remove(); results.insertBefore(a, results.firstChild);
+      });
       if (recentRow) recentRow.style.display = q.trim() ? 'none' : '';
     }
     input.addEventListener('input', function () {
       clearTimeout(timer);
       timer = setTimeout(doSearch, 80);
     });
+    if (host && host.classList.contains('search-row')) {
+      document.addEventListener('pointerdown', function (e) { if (!results.contains(e.target) && !host.contains(e.target)) results.classList.remove('show'); });
+      input.addEventListener('focus', function () { if (input.value.trim() && results.childElementCount) results.classList.add('show'); });
+    }
     input.addEventListener('keydown', function (e) {
       var items = results.querySelectorAll('.sr-item');
       if (!items.length) return;
@@ -149,7 +194,12 @@
     });
   }
 
+  function wireTry() {   /* örnek düğmeleri aramayı doldurur */
+    document.querySelectorAll('[data-try]').forEach(function (b) { b.addEventListener('click', function () { var i = document.getElementById('home-q'); i.value = b.getAttribute('data-try'); i.focus(); i.dispatchEvent(new Event('input')); }); });
+  }
+
   function init() {
+    wireTry();
     document.querySelectorAll('.search-row input, .search-box input, .mobile-search input').forEach(wireSearchField);
     document.querySelectorAll('.search-go').forEach(wireGoButton);
     var overlay = document.getElementById('searchOverlay');

@@ -23,8 +23,8 @@ T = {"tr": ("Senin için", "Favorilerin ve öne çıkanlar. Bir aracı favoriler
 
 
 
-H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, sınav puanı, PDF, hava durumu ve ev işleri: {} ücretsiz araç tek yerde. Kayıt yok, ücret yok; hesapların ve notların yalnızca cihazında kalır.",
-                lab="Araç ara", ph="Örn. maaş, kdv, yks puanı", go="Ara", pop="Sık kullanılanlar",
+H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaştan sınav puanına, PDF'ten hava durumuna {} ücretsiz araç. Kayıt yok; hesapların ve notların yalnızca cihazında kalır.",
+                lab="Araç ara", ph="Araç ara ya da hesabını yaz", go="Ara", pop="Sık kullanılanlar", trl="Yazınca cevabı hemen gör:", tr=[("1500 kdv", "1500 kdv"), ("240'ın %15'i", "240'ın %15'i"), ("100 dolar", "100 dolar")],
                 popl=[("Brütten nete maaş", "/brutten-nete-maas-hesaplama/"), ("KDV", "/kdv-hesaplama/"), ("Kredi", "/kredi-hesaplama/"), ("YKS puanı", "/yks-puan-hesaplama/"), ("PDF birleştirme", "/pdf-birlestirme/"), ("Kıdem tazminatı", "/kidem-tazminati-hesaplama/")],
                 board="Günün panosu", boardp="Yalnızca güncel veri görünür. Kaynağı ve saati üzerinde yazar.", city="Şehir", hol="/resmi-tatiller/",
                 cells=[("gold", "Gram altın", "/altin-fiyatlari/"), ("usd", "Dolar", "/doviz-kuru/"), ("eur", "Euro", "/doviz-kuru/"), ("wx", "Hava", "/hava-durumu/"), ("eq", "Son deprem", "/deprem-takip/")],
@@ -32,8 +32,8 @@ H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaş, KDV, kredi, s
                 rec="Son kullandıkların", recE="Kullandığın araçlar burada görünür. Liste yalnızca bu tarayıcıda tutulur.", feat="Öne çıkanlar",
                 cat="Neye ihtiyacın var?", catp="On bir kategori. Kartın üzerindeki kısayollar doğrudan aracı açar.", n="{} araç",
                 do="Bir işin mi var?", dop="Aracın adını bilmen gerekmez; yapmak istediğini seç."),
-     "en": dict(h1="What can we make easier today?", lede="Percentages, VAT, loans, grades, PDFs, weather and life at home: {} free tools in one place. No sign-up, no fees; your numbers and notes stay only on your device.",
-                lab="Search tools", ph="e.g. percentage, vat, bmi", go="Search", pop="Popular",
+     "en": dict(h1="What can we make easier today?", lede="{} free tools, from VAT and loans to PDFs and the weather. No sign-up; your numbers and notes stay on your device.",
+                lab="Search tools", ph="Search a tool or type a sum", go="Search", pop="Popular", trl="Type and get the answer:", tr=[("1500 vat", "1500 vat"), ("15% of 240", "15% of 240"), ("100 usd", "100 usd")],
                 popl=[("Percentage", "/en/percentage-calculator/"), ("VAT", "/en/vat-calculator/"), ("Loan", "/en/loan-calculator/"), ("BMI", "/en/bmi-calculator/"), ("Merge PDF", "/en/merge-pdf/"), ("Age", "/en/age-calculator/")],
                 board="Today's board", boardp="Only current data appears here, with its source and time.", city="City", hol="/en/countdown/",
                 cells=[("gold", "Gold, 1 gram", "/en/gold-prices/"), ("usd", "US dollar", "/en/exchange-rate/"), ("eur", "Euro", "/en/exchange-rate/"), ("wx", "Weather", "/en/weather/"), ("eq", "Latest earthquake", "/en/earthquake-tracker/")],
@@ -84,14 +84,13 @@ def hero(l):
     t = H[l]; n = total(l)
     cells = "".join(f'<div class="bd-c" id="bd-{k}" data-state="load"><a href="{u}"><span class="bd-n">{E(nm)}</span><b class="bd-v">—</b><span class="bd-s">{t["load"]}</span><span class="bd-t">&nbsp;</span></a>'
                     + (f'<label class="bd-cl"><span class="sr-only">{t["city"]}</span><select id="bd-city"></select></label>' if k == "wx" else "") + "</div>" for k, nm, u in t["cells"])
-    leaf = ("<script>(function(){var d=new Date(),L='" + ("tr-TR" if l == "tr" else "en-GB") + "';function set(k,v){var e=document.querySelector('[data-cal=\"'+k+'\"]');if(e)e.textContent=v;}"
-            "set('month',d.toLocaleDateString(L,{month:'long'}));set('day',d.getDate());set('weekday',d.toLocaleDateString(L,{weekday:'long'}));"
-            "var g=document.querySelector('.cal-grid');if(g){var y=d.getFullYear(),m=d.getMonth(),o=(new Date(y,m,1).getDay()+6)%7,n=new Date(y,m+1,0).getDate(),h='';for(var i=0;i<o;i++)h+='<i></i>';for(i=1;i<=n;i++)h+=i===d.getDate()?'<i class=\"on\">'+i+'</i>':'<i>'+i+'</i>';g.innerHTML=h;}})();</script>")
-    return (f'<!--hero--><section class="cal-hero kx"><div class="wrap cal-hero-in"><div class="cal-main"><h1 class="cal-title">{E(t["h1"])}</h1><p class="cal-lede">{E(t["lede"].format(n))}</p>'
-            f'<div class="search-row" role="search"><label class="sr-only" for="home-q">{t["lab"]}</label><input id="home-q" type="text" placeholder="{E(t["ph"])}" autocomplete="off"><button class="search-go">{t["go"]}</button></div>'
-            f'<nav class="cal-popular" aria-label="{t["pop"]}"><span>{t["pop"]}</span>' + "".join(f'<a href="{u}">{E(x)}</a>' for x, u in t["popl"]) + "</nav></div>"
-            f'<div class="cal-pad"><div class="cal-sheet" aria-hidden="true"><div class="cal-grid"></div></div><a class="cal-leaf" href="{t["hol"]}"><span class="cal-month" data-cal="month">&nbsp;</span><span class="cal-day" data-cal="day">&nbsp;</span><span class="cal-wd" data-cal="weekday">&nbsp;</span><span class="cal-next" id="cal-next">&nbsp;</span></a></div></div></section>{leaf}'
-            f'<div class="wrap bd-wrap"><section class="bd" aria-labelledby="bd-h"><div class="bd-head"><h2 id="bd-h">{E(t["board"])}</h2><p>{E(t["boardp"])}</p></div><div class="bd-row">{cells}</div></section></div><!--/hero-->')
+    IC = json.loads((ROOT / "scripts/icons-map.json").read_text(encoding="utf-8")); ico = lambda x: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{x}"/></svg>'
+    leaf = ("<script>(function(){var d=new Date(),e=document.getElementById('bd-day');if(e)e.textContent=d.toLocaleDateString('" + ("tr-TR" if l == "tr" else "en-GB") + "',{weekday:'long',day:'numeric',month:'long'});})();</script>")
+    return (f'<!--hero--><section class="cal-hero kh"><div class="wrap kh-in"><h1 class="cal-title">{E(t["h1"])}</h1><p class="cal-lede">{E(t["lede"].format(n))}</p>'
+            f'<div class="kh-s"><div class="search-row" role="search">{ico("search")}<label class="sr-only" for="home-q">{t["lab"]}</label><input id="home-q" type="text" placeholder="{E(t["ph"])}" autocomplete="off" enterkeyhint="search"><button class="search-go">{t["go"]}</button></div></div>'
+            f'<p class="kh-try"><span>{t["trl"]}</span>' + "".join(f'<button type="button" data-try="{E(v)}">{E(x)}</button>' for x, v in t["tr"]) + "</p>"
+            f'<nav class="cal-popular" aria-label="{t["pop"]}"><span>{t["pop"]}</span>' + "".join(f'<a href="{u}">{E(x)}</a>' for x, u in t["popl"]) + "</nav></div></section>"
+            f'<div class="wrap bd-wrap"><section class="bd" aria-labelledby="bd-h"><div class="bd-head"><h2 id="bd-h">{E(t["board"])}</h2><p><span id="bd-day"></span><a href="{t["hol"]}" id="cal-next" hidden></a></p></div><div class="bd-row">{cells}</div></section></div>{leaf}<!--/hero-->')
 
 
 def mosaic(l):
@@ -158,7 +157,7 @@ for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
     s = re.sub(r"fetch\('https://api\.met\.no/weatherapi/locationforecast/2\.0/compact\?lat=[\d.]+&lon=[\d.]+',\{cache:'no-store'\}\)\s*\.then\(function\(r\)\{[^\n]*\n?", "window.KVHome.weather()\n", s)
     s = re.sub(r"'<p class=\"note\">[A-Za-zıİşŞ]+ · MET Norway'", "'<p class=\"note\">'+window.KVHome.city()[0]+' · MET Norway'", s)
     s = re.sub(r'<script src="/(?:kiv-home|kiv-source)\.js[^"]*"></script>\n?', "", s)
-    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=2"></script>\n<script src="/kiv-home.js?v=2"></script>\n<script src="/kiv-freshness.js', 1)
+    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=2"></script>\n<script src="/kiv-home.js?v=3"></script>\n<script src="/kiv-freshness.js', 1)
     # aşağıdaki canlı kartlar, görünmeye yaklaşınca veri indirir (pano verisi hemen yüklenir)
     s = re.sub(r"<!--lz-->.*?<!--/lz-->\n?", "", s, flags=re.S)
     s = re.sub(r'(<script src="/kiv-live-sources\.js[^"]*"></script>\n)', lambda m: m[1] + LAZY, s, count=1)

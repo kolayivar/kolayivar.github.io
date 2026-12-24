@@ -1,22 +1,23 @@
 // Kolayı Var — Aşama 1 nav prototipi (mega menü, mobil panel, arama overlay)
 document.addEventListener('DOMContentLoaded', function () {
-  // Desktop mega menu toggle
-  document.querySelectorAll('.nav-item').forEach(function (item) {
-    var btn = item.querySelector('.nav-btn');
-    var mega = item.querySelector('.mega');
-    if (!btn || !mega) return;
-    btn.addEventListener('click', function (e) {
-      e.stopPropagation();
-      var isOpen = mega.classList.contains('show');
-      document.querySelectorAll('.mega.show').forEach(function (m) { m.classList.remove('show'); });
-      document.querySelectorAll('.nav-btn.open').forEach(function (b) { b.classList.remove('open'); });
-      if (!isOpen) { mega.classList.add('show'); btn.classList.add('open'); }
+  // Masaüstü menü: tek "Kategoriler" düğmesi; solda kategoriler, sağda seçili kategorinin araçları
+  var all = document.querySelector('.nav-all'), nav = document.getElementById('kvNav');
+  if (all && nav) {
+    var items = [].slice.call(nav.querySelectorAll('.nav-item')), timer;
+    var pick = function (it) { items.forEach(function (x) { var on = x === it; x.classList.toggle('on', on); x.querySelector('.nav-btn').setAttribute('aria-expanded', on); }); };
+    var open = function (on) { nav.classList.toggle('show', on); all.setAttribute('aria-expanded', on); };
+    items.forEach(function (it) {
+      var b = it.querySelector('.nav-btn'); b.type = 'button';
+      b.addEventListener('click', function () { pick(it); });
+      b.addEventListener('focus', function () { pick(it); });
+      b.addEventListener('mouseenter', function () { clearTimeout(timer); timer = setTimeout(function () { pick(it); }, 90); });
     });
-  });
-  document.addEventListener('click', function () {
-    document.querySelectorAll('.mega.show').forEach(function (m) { m.classList.remove('show'); });
-    document.querySelectorAll('.nav-btn.open').forEach(function (b) { b.classList.remove('open'); });
-  });
+    if (items[0]) pick(items[0]);
+    all.addEventListener('click', function () { open(!nav.classList.contains('show')); });
+    document.addEventListener('click', function (e) { if (!nav.contains(e.target) && !all.contains(e.target)) open(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('show')) { open(false); all.focus(); } });
+    nav.addEventListener('focusout', function (e) { if (e.relatedTarget && !nav.contains(e.relatedTarget) && e.relatedTarget !== all) open(false); });
+  }
 
   // Search overlay
   var searchBtns = document.querySelectorAll('[data-open-search]');
@@ -36,6 +37,12 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && searchOverlay) searchOverlay.classList.remove('show');
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== '/' || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+    var h = document.getElementById('home-q'); e.preventDefault();
+    if (h && scrollY < 600) h.focus(); else if (searchBtns[0]) searchBtns[0].click();
   });
 
   // Mobile panel

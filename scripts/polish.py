@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+"""Ortak tasarım katmanı: bütün sayfalara kv-ui.css'i bağlar, üst menüyü tek "Kategoriler" panelinde toplar,
+araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
+--reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
+import html, json, pathlib, re, subprocess, sys
+R = pathlib.Path(__file__).resolve().parent.parent; V = "1"
+IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
+slug = lambda u: u.strip("/").split("/")[-1]
+ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{n}"/></svg>'
+CARD = r'<a class="(?:tool-card|card|cs-card)" href="([^"]+)">'
+def reset(s, home=False):
+    s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)
+    m = re.search(r'<!--live-->(.+?)<!--/live-->', s, re.S)   # ana sayfanın canlı kartları kategori içinden eski yerine
+    if m and home: s = s.replace(m[0], '', 1); i = s.index('<div class="home-section hd-sec'); s = s[:i] + m[1] + '\n' + s[i:]
+    s = re.sub(r"<!--ui-->.*?<!--/ui-->", "", s, flags=re.S)
+    s = re.sub(r'(<(?:div|span) class="(?:tc-ic [a-z]+|ic|cs-ic)"(?: aria-hidden="true")?) data-e="([^"]*)">.*?</svg>', lambda m: f"{m[1]}>{html.unescape(m[2])}", s, flags=re.S)
+    return s.replace('<a class="nav-today" href="/bugun/">Bugün</a>', '<a class="nav-today" href="/bugun/">🎁 Bugün</a>')
+def icon(m, name): return f'{m[1]} data-e="{html.escape(m[2], quote=True)}">{ico(name)}'
+def card(m):
+    u, b = m[1], m[0]; n = IC.get(slug(u))
+    if n: b = re.sub(r'(<(?:div|span) class="(?:tc-ic [a-z]+|ic|cs-ic)"(?: aria-hidden="true")?)>([^<]+)(?=</)', lambda x: icon(x, n), b, count=1)
+    if u in DESC: b = re.sub(r"(<(p|small|span)>)[^<]*…(</\2>)", lambda x: x[1] + html.escape(DESC[u], quote=False) + x[3], b, count=1)
+    return b
+def apply(s, u):
+    en = u.startswith("/en/"); l = lambda a, b: b if en else a
+    s = re.sub(CARD + r".*?</a>", card, s, flags=re.S)
+    if IC.get(slug(u)): s = re.sub(r'(<div class="row"><span class="ic")>([^<]+)(?=</span><h1)', lambda x: icon(x, IC[slug(u)]), s, count=1)
+    s = s.replace('<a class="nav-today" href="/bugun/">🎁 Bugün</a>', '<a class="nav-today" href="/bugun/">Bugün</a>')
+    a = f'<!--ui--><button class="nav-all" type="button" aria-expanded="false" aria-controls="kvNav">{l("Kategoriler", "Categories")}{ico("chevron-down")}</button><!--/ui-->'
+    b = f'<!--ui--><a class="nav-top" href="{l("/canli-veriler/", "/en/live-data/")}">{l("Canlı veriler", "Live data")}</a><a class="nav-top" href="{l("/araclar/", "/en/tools/")}">{l("Tüm araçlar", "All tools")}</a><!--/ui-->'
+    s = s.replace('in ↓</a>', 'in</a>').replace('tools ↓</a>', 'tools</a>')
+    if '<nav class="main-nav">' in s:
+        i = s.index('<nav class="main-nav">'); j = s.index("</nav>", i) + 6
+        s = s[:i] + a + s[i:j].replace('<nav class="main-nav">', '<nav class="main-nav" id="kvNav">', 1) + b + s[j:]
+    s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
+    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=4", s)
+    return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
+def main():
+    rs = "--reset" in sys.argv; n = 0
+    for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.html"], cwd=R, capture_output=True, text=True).stdout.split():
+        if f.startswith(("admin-worker", "scripts")) or "google" in f: continue
+        p = R / f
+        if not p.exists(): continue
+        o = p.read_text(encoding="utf-8")
+        if "kiv-theme.css" not in o: continue
+        s = reset(o, rs).replace('<nav class="main-nav" id="kvNav">', '<nav class="main-nav">')
+        if not rs: s = apply(s, "/" + f.replace("index.html", ""))
+        if s != o: p.write_text(s, encoding="utf-8"); n += 1
+    for l in ("tr", "en"):   # arama sonuçlarındaki kesik açıklamalar
+        p = R / f"kiv-tools-data.{l}.js"; o = p.read_text(encoding="utf-8")
+        s = re.sub(r'("href": "([^"]+)", "title": "[^"]*", "desc": ")((?:[^"\\]|\\.)*…)"', lambda m: m[1] + json.dumps(DESC[m[2]], ensure_ascii=False)[1:-1] + '"' if m[2] in DESC else m[0], o)
+        if s != o: p.write_text(s, encoding="utf-8")
+    print("polish:", "geri alındı" if rs else "uygulandı", n, "sayfa")
+if __name__ == "__main__": main()

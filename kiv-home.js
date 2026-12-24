@@ -53,6 +53,21 @@
     links(z, (e.detail || []).filter(ok).map(function (u) { var a = document.querySelector('.home-categories a[href="' + u + '"], a[href="' + u + '"]'); return { u: u, t: a ? a.textContent.trim() : u.replace(/^\/(en\/)?|\/$/g, "").replace(/-/g, " ") }; }));
     z.parentNode.hidden = !z.children.length;
   });
+  /* ---- kategori önizlemeleri: çalışan KDV hesabı ve sıradaki ÖSYM sınavları ---- */
+  function kdv() {
+    var f = $("#kb-kdv"); if (!f) return;
+    var go = function () { var t = $("#kb-a").value.replace(/\s/g, ""), a = parseFloat(EN ? t.replace(/,/g, "") : t.replace(/\./g, "").replace(",", ".")), r = +f.querySelector("input[name=kb-r]:checked").value, ok = a >= 0 && isFinite(a), c = EN ? "" : " TL";
+      $("#kb-o").textContent = ok ? num(a * (1 + r / 100), 2) + c : "–"; $("#kb-t").textContent = ok ? $("#kb-t").dataset.l + ": " + num(a * r / 100, 2) + c : ""; };
+    f.addEventListener("input", go); go();
+  }
+  var EX = [["MSÜ", "2027-03-20"], ["ALES/1", "2027-04-18"], ["YKS", "2027-06-19"], ["DGS", "2027-07-18"], ["KPSS Lisans", "2027-09-12"], ["ALES/3", "2027-11-28"]];   /* ÖSYM 2027 takvimi; tamamı /sinav-takvimi/ sayfasında */
+  function exams() {
+    var z = $("#kb-ex"); if (!z) return; var t = new Date(); t.setHours(0, 0, 0, 0);
+    EX.map(function (x) { return [x[0], x[1], Math.round((new Date(x[1] + "T00:00:00") - t) / 864e5)]; }).filter(function (x) { return x[2] >= 0; }).slice(0, 4).forEach(function (x) {
+      var a = document.createElement("a"), b = document.createElement("b"), n = document.createElement("span"), d = document.createElement("small"); a.href = "/sinav-takvimi/"; b.textContent = x[0]; n.textContent = x[2] === 0 ? "bugün" : x[2] + " gün"; d.textContent = new Date(x[1] + "T12:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }); a.appendChild(b); a.appendChild(n); a.appendChild(d); z.appendChild(a); });
+    z.hidden = !z.children.length;
+  }
+  kdv(); exams();
   /* ---- başlat ve yenile ---- */
   var sel = $("#bd-city");
   if (sel) { CITIES.forEach(function (c) { var o = document.createElement("option"); o.textContent = c[0]; sel.appendChild(o); }); sel.value = city()[0];
