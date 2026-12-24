@@ -24,6 +24,8 @@ const SIG = { "image/png": [0x89, 0x50, 0x4e, 0x47], "image/jpeg": [0xff, 0xd8, 
 const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/avif": "avif" };
 const MAX_D1 = 600 * 1024, MAX_R2 = 2 * 1024 * 1024;
 const CORS = (env, req) => (req.headers.get("origin") === env.SITE_ORIGIN ? { "access-control-allow-origin": env.SITE_ORIGIN, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "origin" } : {});
+/* Kötüye kullanım sınırı: adres yalnızca bellekte, en çok bir dakika durur; hiçbir yere yazılmaz. */
+let CW = 0; const CM = new Map(); const tooMany = (ip) => { const w = Math.floor(now() / 60e3); if (w !== CW) { CM.clear(); CW = w; } const n = (CM.get(ip) || 0) + 1; CM.set(ip, n); return n > 120; };
 function device(ua) { ua = ua || ""; if (/iPad|Tablet|Nexus 7|Nexus 10|SM-T|Kindle/i.test(ua)) return "Tablet"; if (/Mobi|Android|iPhone|iPod/i.test(ua)) return "Mobil"; return "Masaüstü"; }
 function browser(ua) { ua = ua || ""; if (/Edg\//.test(ua)) return "Edge"; if (/OPR\/|Opera/.test(ua)) return "Opera"; if (/SamsungBrowser/.test(ua)) return "Samsung Internet"; if (/YaBrowser/.test(ua)) return "Yandex"; if (/Firefox\//.test(ua)) return "Firefox"; if (/Chrome\//.test(ua)) return "Chrome"; if (/Safari\//.test(ua)) return "Safari"; return "Diğer"; }
 function source(ref, site) {
@@ -162,20 +164,21 @@ export default {
     try {
       if (path === "/c") {
         const h = CORS(env, req); if (m === "OPTIONS") return new Response(null, { status: 204, headers: h }); if (m !== "POST") return new Response(null, { status: 405 }); if (req.headers.get("origin") !== env.SITE_ORIGIN) return new Response(null, { status: 403 });
-        if (limitedFast("c:" + (req.headers.get("cf-connecting-ip") || ""), 120, 60)) return new Response(null, { status: 429, headers: h });
+        if (tooMany(req.headers.get("cf-connecting-ip") || "")) return new Response(null, { status: 429, headers: h });
         const t = await req.text(); if (t.length > 2000) return new Response(null, { status: 413, headers: h }); let b; try { b = JSON.parse(t); } catch { return new Response(null, { status: 400, headers: h }); }
+        if (req.headers.get("sec-gpc") === "1") return new Response(null, { status: 204, headers: h });
         const p = C.cleanPath(b.p), sid = /^[a-z0-9]{8,24}$/.test(b.sid || "") ? b.sid : null; if (!p || !sid) return new Response(null, { status: 400, headers: h });
         const ua = req.headers.get("user-agent") || "", cf = req.cf || {}, ts = now(); if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) return new Response(null, { status: 204, headers: h });
-        const an = b.a ? 1 : 0, st = [], from = clip(source(b.r, env.SITE_ORIGIN), 80);
+        const an = b.a ? 1 : 0, st = [], from = an ? "" : clip(source(b.r, env.SITE_ORIGIN), 80), ulke = an ? "" : clip(cf.country, 2);   // anonim: konum ve kaynak hiç okunup yazılmaz
         if (!(await M.sys(env)).counting) return new Response(null, { status: 204, headers: h });
         const nn = (x, mx) => (Number.isFinite(+x) && x !== null && +x >= 0 && +x <= mx ? +x : null);
         if (b.t === "v") { st.push(env.DB.prepare("INSERT INTO vitals (ts, path, device, lcp, inp, cls, ttfb) VALUES (?,?,?,?,?,?,?)").bind(ts, p, device(ua), nn(b.lcp, 60000), nn(b.inp, 60000), nn(b.cls, 20), nn(b.ttfb, 60000))); }
         if (b.t === "e") { if (!limitedFast("e:" + p, 5, 3600)) st.push(env.DB.prepare("INSERT INTO errors (ts, kind, path, msg) VALUES (?,?,?,?)").bind(ts, "site", p, clip(b.m, 300))); }
         if (b.t === "hit" || b.t === "ping") st.push(env.DB.prepare("INSERT INTO live (sid, path, ts) VALUES (?,?,?) ON CONFLICT(sid) DO UPDATE SET path=excluded.path, ts=excluded.ts").bind(sid, p, ts));
-        if (b.t === "hit") st.push(env.DB.prepare("INSERT INTO visits (vid, anon, path, start, last, src, country, city, device) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(vid) DO UPDATE SET path=excluded.path, last=excluded.last, pages=visits.pages+1, ended=NULL").bind(sid, an, p, ts, ts, from, clip(cf.country, 2), an ? null : clip(cf.city, 60), device(ua)));
+        if (b.t === "hit") st.push(env.DB.prepare("INSERT INTO visits (vid, anon, path, start, last, src, country, city, device) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(vid) DO UPDATE SET path=excluded.path, last=excluded.last, pages=visits.pages+1, ended=NULL").bind(sid, an, p, ts, ts, from, ulke, an ? null : clip(cf.city, 60), device(ua)));
         if (b.t === "ping") st.push(env.DB.prepare("UPDATE visits SET last=?, ended=NULL WHERE vid=?").bind(ts, sid));
         if (b.t === "bye") st.push(env.DB.prepare("UPDATE visits SET last=?, ended=? WHERE vid=?").bind(ts, ts, sid), env.DB.prepare("DELETE FROM live WHERE sid=?").bind(sid));
-        if (b.t === "hit") { let ref = ""; try { ref = new URL(b.r).hostname; } catch {} st.push(env.DB.prepare("INSERT INTO hits (ts, day, hour, path, ref, src, country, city, device, browser, lang, is_new, sess, anon) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(ts, dayOf(ts), hourOf(ts), p, an ? "" : clip(ref, 80), from, clip(cf.country, 2), an ? "" : clip(cf.city, 60), device(ua), an ? "" : browser(ua), clip(b.l, 5), !an && b.n ? 1 : 0, !an && b.s ? 1 : 0, an)); }
+        if (b.t === "hit") { let ref = ""; try { ref = new URL(b.r).hostname; } catch {} st.push(env.DB.prepare("INSERT INTO hits (ts, day, hour, path, ref, src, country, city, device, browser, lang, is_new, sess, anon) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(ts, dayOf(ts), hourOf(ts), p, an ? "" : clip(ref, 80), from, ulke, an ? "" : clip(cf.city, 60), device(ua), an ? "" : browser(ua), clip(b.l, 5), !an && b.n ? 1 : 0, !an && b.s ? 1 : 0, an)); }
         if (st.length) await env.DB.batch(st); return new Response(null, { status: 204, headers: h });
       }
       if (path === "/pub/eq" && m === "GET") { const h = CORS(env, req); try { const r = new Response((await pubQuakes(env)).body, { headers: { ...h, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", vary: "origin" } }); return r; } catch { return j({ error: "Kaynak yanıt vermiyor." }, 502, { ...h, "cache-control": "no-store", vary: "origin" }); } }

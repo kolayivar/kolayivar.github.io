@@ -4,13 +4,13 @@
   const GA_ID = 'G-SS2CQNBL83';
   const en = document.documentElement.lang === 'en';
   const copy = en ? {
-    title: 'Your privacy choices', body: 'Optional Google Analytics helps us understand which tools are useful. Advertising is currently disabled. You can change your analytics choice at any time.',
+    title: 'Your privacy choices', body: 'Optional Google Analytics and our own visit counter help us understand which tools are useful. If you allow it, the counter also records your approximate city, the pages you visit and entry and exit times. If you choose “Necessary only” you are not counted at all. Advertising is currently disabled. You can change your analytics choice at any time.',
     necessary: 'Necessary only', stats: 'Allow analytics', settings: 'Cookie settings', close: 'Close',
-    heading: 'Optional technologies', analytics: 'Analytics: page and feature usage measurements. Calculator inputs and files are not collected.', save: 'Save choices'
+    heading: 'Optional technologies', analytics: 'Analytics: page and feature usage measurements, approximate city, entry and exit times. Calculator inputs and files are not collected.', save: 'Save choices'
   } : {
-    title: 'Gizlilik tercihin', body: 'İsteğe bağlı Google Analytics, hangi araçların yararlı olduğunu anlamamıza yardımcı olur. Reklamlar şu anda etkin değil. Analitik tercihini istediğin zaman değiştirebilirsin.',
+    title: 'Gizlilik tercihin', body: 'İsteğe bağlı Google Analytics ve kendi ziyaret sayacımız, hangi araçların yararlı olduğunu anlamamıza yardımcı olur. İzin verirsen sayaç yaklaşık şehrini, gezdiğin sayfaları ve giriş-çıkış saatini de kaydeder. “Yalnızca gerekli” dersen hiç sayılmazsın. Reklamlar şu anda etkin değil. Analitik tercihini istediğin zaman değiştirebilirsin.',
     necessary: 'Yalnızca gerekli', stats: 'Analitiğe izin ver', settings: 'Çerez ayarları', close: 'Kapat',
-    heading: 'İsteğe bağlı teknolojiler', analytics: 'Analitik: sayfa ve özellik kullanım ölçümleri. Hesaplama girdileri ve dosyalar toplanmaz.', save: 'Tercihleri kaydet'
+    heading: 'İsteğe bağlı teknolojiler', analytics: 'Analitik: sayfa ve özellik kullanım ölçümleri, yaklaşık şehir, giriş-çıkış saati. Hesaplama girdileri ve dosyalar toplanmaz.', save: 'Tercihleri kaydet'
   };
 
   window.dataLayer = window.dataLayer || [];
@@ -61,7 +61,8 @@
     }
     wrap.querySelector('#kv-close').onclick = () => { wrap.hidden = true; };
   }
-  function save(choice) { try { localStorage.setItem(KEY, JSON.stringify({...choice, savedAt:new Date().toISOString()})); } catch (_) {} apply(choice); openTab(); document.getElementById('kv-consent').hidden = true; }
+  /* metin: kullanıcının gördüğü izin metninin sürümü. 2 = ziyaret sayacını da anlatan metin. */
+  function save(choice) { try { localStorage.setItem(KEY, JSON.stringify({...choice, metin:2, savedAt:new Date().toISOString()})); } catch (_) {} apply(choice); openTab(); document.getElementById('kv-consent').hidden = true; }
   function openTab() {
     let tab = document.getElementById('kv-consent-tab'); if (!tab) { tab = document.createElement('button'); tab.id = 'kv-consent-tab'; tab.className = 'kv-consent-tab'; tab.textContent = copy.settings; tab.onclick = () => openPanel(true); document.body.appendChild(tab); }
   }
