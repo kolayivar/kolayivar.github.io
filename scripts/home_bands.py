@@ -7,6 +7,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 R = pathlib.Path(__file__).resolve().parent.parent; E = lambda s: html.escape(s, quote=True)
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8"))
 _s = (R / "scripts/category_showcase.py").read_text(encoding="utf-8"); _n = {}; exec(_s[_s.index("ART = {"):_s.index("SPOT = {")], _n); ART = _n["ART"]
+DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))   # kısaltılmamış, tek cümlelik açıklamalar
 try: CMS = json.loads((R / "data/cms.json").read_text(encoding="utf-8"))
 except (OSError, ValueError): CMS = {}
 OV = {c["path"]: c for c in CMS.get("categories", []) if isinstance(c, dict) and "path" in c}
@@ -42,14 +43,14 @@ def bands(l):
     w = W[l]; out = []; jump = []; T = {}
     tg = lambda t: f' <em>{"Yeni" if l == "tr" else "New"}</em>' if t[3] else f' <em class="lv">{"Canlı" if l == "tr" else "Live"}</em>' if t[4] else ""
     short = lambda n: re.sub(r"\s*\(.*", "", n)
-    first = lambda d: re.split(r"(?<=[.!?;])\s", d)[0].rstrip(";…") if len(re.split(r"(?<=[.!?;])\s", d)[0]) < 95 else d[:88].rsplit(" ", 1)[0].rstrip(",;") + "…"
+    first = lambda d: re.split(r"(?<=[.!?;])\s", d)[0].rstrip(";…") if len(re.split(r"(?<=[.!?;])\s", d)[0]) < 135 else d[:88].rsplit(" ", 1)[0].rstrip(",;") + "…"
     art = lambda k: f'<svg class="kb-art cs-art" viewBox="0 0 320 220" aria-hidden="true" focusable="false">{ART[k]}</svg>'
     for i, (k, a, b, ic) in enumerate(C):
         u = a if l == "tr" else b; ov = OV.get(u, {})
         if ov.get("hidden") or not (R / u.strip("/") / "index.html").exists(): continue
-        name, lede, gs = info(u); T = {slug(t[0]): t for _, ts in gs for t in ts}; n = len(T)
+        name, lede, gs = info(u); T = {slug(t[0]): t for _, ts in gs for t in ts}; n = len(T); TO = {x["path"] for x in CMS.get("tools", []) if isinstance(x, dict) and x.get("descr")}
         pick = lambda q: [T[x] for x in q.split() if x in T]
-        card = lambda t, d=True: f'<a class="kb-c" href="{t[0]}"><span class="kb-i">{ico(IC.get(slug(t[0]), ic))}</span><span class="kb-t"><b>{E(short(t[1]))}{tg(t)}</b>{f"<small>{E(first(t[2]))}</small>" if d else ""}</span></a>'
+        card = lambda t, d=True: f'<a class="kb-c" href="{t[0]}"><span class="kb-i">{ico(IC.get(slug(t[0]), ic))}</span><span class="kb-t"><b>{E(short(t[1]))}{tg(t)}</b>{f"<small>{E(first(t[2] if t[0] in TO or t[0] not in DESC else DESC[t[0]]))}</small>" if d else ""}</span></a>'
         if k == "life": f = "".join(f'<section class="kb-part"><h4>{ico(pi)}{E(pn)}</h4>{"".join(card(t) for t in pick(q))}</section>' for pn, pi, q in F[l][k])
         else: f = "".join(card(t, k != "calc") for t in pick(F[l][k]))
         more = "".join(f'<section><h4>{E(gt if gt not in ("Tüm Araçlar", "All Tools") else name)}</h4><ul>' + "".join(f'<li><a href="{t[0]}">{E(t[1])}</a>{tg(t)}</li>' for t in ts) + "</ul></section>" for gt, ts in gs)
@@ -80,6 +81,15 @@ def cut(s, cls):
         if not d: e = m.start() + x.end() + 1; return s[:m.start()] + s[e:].lstrip("\n"), s[m.start():e]
 
 
+LIVE = {"gold": "coin", "fx": "currency-dollar", "weather": "cloud", "games": "device-gamepad-2", "eq": "activity-heartbeat", "news": "news", "space": "planet"}
+WHO = {"ogrenci": "school", "calisan": "briefcase", "aile": "home", "ileri": "accessible"}
+def icons(s):
+    """Ana sayfanın alt bölümlerindeki emoji simgeleri kategorilerle aynı çizgi ikon setine geçirir."""
+    s = re.sub(r'(<a class="ex-item[^"]*" href="([^"]+)"><span class="hc-ic" aria-hidden="true">)[^<]+(</span>)', lambda m: m[1] + ico(IC.get(slug(m[2]), "star")) + m[3], s)
+    s = re.sub(r'(<section class="hs-p p-(\w+)"><span class="hs-p-ic" aria-hidden="true">)[^<]+(</span>)', lambda m: m[1] + ico(WHO[m[2]]) + m[3], s)
+    return re.sub(r'(class="today-data-card (\w+)".*?<span class="tdc-ic">)[^<]+(</span>)', lambda m: m[1] + ico(LIVE[m[2]]) + m[3], s, flags=re.S)
+
+
 def main():
     for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
         f = R / rel; s = f.read_text(encoding="utf-8"); B = {}
@@ -89,7 +99,7 @@ def main():
         ex = B["home-explore"]; have = set(re.findall(r'href="([^"]+)"', ex)); add = [x for x in re.findall(r'<a class="hs-n" href="([^"]+)"><span aria-hidden="true">(.*?)</span>(.*?)</a>', B["hs-new"]) if x[0] not in have]
         if add:   # iki ayrı "yeni" listesi tek listede; ilk 6'sı açık, kalanı açılır
             li = lambda x: f'<li><a class="ex-item" href="{x[0]}"><span class="hc-ic" aria-hidden="true">{x[1]}</span><span><b>{x[2]}</b></span></a></li>'
-            ex = re.sub(r'<ul class="ex-new">.*?</ul>', "", ex, flags=re.S); i = ex.rindex("</div></div>"); ex = ex[:i] + f'</div><ul class="ex-new" aria-label="{W[l]["new"]}">{"".join(li(x) for x in add)}</ul></div>' + ex[i + 12:]
+            ex = re.sub(r'(?:<h3 class="ex-h">.*?</h3>)?<ul class="ex-new"[^>]*>.*?</ul>', "", ex, flags=re.S); i = ex.rindex("</div></div>"); ex = ex[:i] + f'</div><h3 class="ex-h">{"Yeni: her gün için" if l == "tr" else "New: for every day"}</h3><ul class="ex-new">{"".join(li(x) for x in add)}</ul></div>' + ex[i + 12:]
         s, B["you"] = cut(s, "hs-you")
         while (x := cut(s, "hs-you"))[1]: s = x[0]
         c = (CMS.get("home") or {}).get(l) or {}; blk = dict(you=B["you"], cats=bands(l), todo=B["hd-sec"], live=B["home-live"], per=B["hs-per"], explore=ex)
@@ -103,6 +113,6 @@ def main():
         pop = [u for u in c.get("popular") or [] if re.fullmatch(r"/([a-z0-9-]+/)+", str(u)) and (R / u.strip("/") / "index.html").exists()][:5]
         if pop: s = re.sub(r'(<nav class="cal-popular"[^>]*><span>[^<]*</span>).*?</nav>', lambda m: m[1] + "".join(f'<a href="{u}">{E(re.sub(r" *[(].*", "", strip(re.search(r"<h1[^>]*>(.*?)</h1>", (R / u.strip("/") / "index.html").read_text(encoding="utf-8"), re.S)[1])))}</a>' for u in pop) + "</nav>", s, count=1, flags=re.S)
         s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=1">\n</head>', 1)
-        s = re.sub(r"\n{3,}", "\n\n", s); s = re.sub(r"\n+<!--hs-->", "\n<!--hs-->", s)
+        s = icons(s); s = re.sub(r"\n{3,}", "\n\n", s); s = re.sub(r"\n+<!--hs-->", "\n<!--hs-->", s)
         f.write_text(s, encoding="utf-8"); print(rel, {k: len(v) for k, v in B.items()})
 if __name__ == "__main__": main()
