@@ -52,18 +52,19 @@
   /* Ziyaret sayımı: yalnızca consent.js'teki ayrı sayım izni açıkça verilmişse çalışır (Google Analytics izni yetmez).
      İzin yoksa, okunamıyorsa, tarayıcı saklama yapamıyorsa ya da "beni izleme" sinyali varsa hiçbir istek gitmez. İzin her gönderimden önce yeniden okunur. */
   function sayac(ep) {
-    var K = window.kvSayim, bos = 18e5, OT = "kv_oturum", SON = "kv_son_gun"; if (!K) return;
+    var K = window.kvSayim, bos = 18e5, DUR = "kv_sayac_dur", OT = "kv_oturum", SON = "kv_son_gun"; if (!K) return;
     var izin = function () { return K.izin() && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1"; };
-    var unut = function () { try { sessionStorage.removeItem(OT); sessionStorage.removeItem("kv_sid"); } catch (e) {} try { localStorage.removeItem(SON); localStorage.removeItem("kv_seen_v1"); } catch (e) {} };
+    var unut = function () { try { sessionStorage.removeItem(OT); sessionStorage.removeItem(DUR); sessionStorage.removeItem("kv_sid"); } catch (e) {} try { localStorage.removeItem(SON); localStorage.removeItem("kv_seen_v1"); } catch (e) {} };
     var gun = function () { return new Date(Date.now() + 108e5).toISOString().slice(0, 10); };
     var no = function () { var o = null; try { o = JSON.parse(sessionStorage.getItem(OT)); } catch (e) {}
       if (!o || !/^[a-f0-9]{24}$/.test(o.id) || !(Date.now() - o.t < bos)) o = { id: Array.prototype.map.call(crypto.getRandomValues(new Uint8Array(12)), function (x) { return ("0" + x.toString(16)).slice(-2); }).join("") };
       o.t = Date.now(); sessionStorage.setItem(OT, JSON.stringify(o)); return o.id; };
     var yolla = function (t) { if (!izin()) { unut(); return; } try {
+      if (Date.now() - (+sessionStorage.getItem(DUR) || 0) < bos) return;   /* panelde sayım kapalıysa bu sekme 30 dakika hiç istek göndermez */
       var id = no(), g = gun(), b = { t: t, p: location.pathname, sid: id, iz: 1 };   /* saklama çalışmıyorsa no() hata verir, istek gitmez */
       if (t === "bye" && navigator.sendBeacon) { navigator.sendBeacon(ep + "/c", JSON.stringify(b)); return; }
       if (t === "hit") { var s = localStorage.getItem(SON), f = s ? Math.round((Date.parse(g) - Date.parse(s)) / 864e5) : 31; if (s !== g) b.u = f >= 1 && f <= 30 ? f : 31; }
-      fetch(ep + "/c", { method: "POST", body: JSON.stringify(b), headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit", referrerPolicy: "origin" }).then(function (r) { if (r.status === 204 && b.u && izin()) localStorage.setItem(SON, g); }).catch(function () {});
+      fetch(ep + "/c", { method: "POST", body: JSON.stringify(b), headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit", referrerPolicy: "origin" }).then(function (r) { if (r.status === 202 && izin()) sessionStorage.setItem(DUR, Date.now()); if (r.status === 204 && b.u && izin()) localStorage.setItem(SON, g); }).catch(function () {});
     } catch (e) {} };
     var acik = false, bak = function () { var z = izin(); if (!z) unut(); if (z && !acik) yolla("hit"); acik = z; };
     bak(); document.addEventListener("kv-sayim", bak); addEventListener("storage", function (e) { if (!e.key || e.key === K.KEY) bak(); });

@@ -2,9 +2,9 @@
   'use strict';
   const KEY = 'kv_privacy_choice_v1';
   const GA_ID = 'G-SS2CQNBL83';
-  /* Ziyaret sayımının tek site anahtarı. false iken sayım için izin sorulmaz ve sayaca hiçbir istek gitmez.
-     true yapılması aydınlatma metninin onayına bağlıdır; Google Analytics'ten ve onun izninden bağımsızdır. */
-  const SAYIM_ACIK = false;
+  /* true: ziyaret sayımı için ayrı izin sorulur. Kaydı yönetim panelindeki "Ziyaret sayacı açık" ayarı açıp kapatır; ayar kapalıyken sunucu hiçbir şey yazmaz.
+     false yapılırsa izin hiç sorulmaz ve sayaca istek gitmez. Google Analytics'ten ve onun izninden bağımsızdır. */
+  const SAYIM_ACIK = true;
   const SAYIM_KEY = 'kv_sayim_izni_v1', SAYIM_METIN = 1;
   const en = document.documentElement.lang === 'en';
   const copy = en ? {
