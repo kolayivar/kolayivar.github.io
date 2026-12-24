@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T01:29:22Z",
+ "updated_utc": "2026-12-24T08:03:18Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -225,213 +225,213 @@
    "label": "Dünya",
    "articles": [
     {
-     "title": "PM Modi hugs Mohammed Shami at Hapur event ; pacer remains tight - lipped on joining RLD",
-     "url": "http://www.bignewsnetwork.com/news/279520824/pm-modi-hugs-mohammed-shami-at-hapur-event-pacer-remains-tight-lipped-on-joining-rld",
+     "title": "Gilead wins FDA nod for myeloma therapy , challenging J & J Carvykti",
+     "url": "http://www.albuquerqueexpress.com/news/279519331/gilead-wins-fda-nod-for-myeloma-therapy-challenging-j-j-s-carvykti",
+     "domain": "albuquerqueexpress.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Packed facilities , cash crunch complicates N . L . Health Services maintenance planning",
+     "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/nlhs-maintenance-planning-9.7473586",
+     "domain": "cbc.ca",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Melissa Gorga Gives Updates on Kids Antonia & Gino Relationships",
+     "url": "https://www.bravotv.com/the-daily-dish/melissa-gorga-kids-relationships-dating-updates-december-2026",
+     "domain": "bravotv.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "First Alert Weather : Yellow Alert - Isolated gusty winds Wednesday night ; Tricky travel late Thursday through Christmas",
+     "url": "https://www.whec.com/top-news/first-alert-weather-tracking-mild-weather-thursday-and-timing-some-rain-for-friday-12/",
+     "domain": "whec.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Amanda Bynes denies using nitrous oxide after photos appear to show her with canister",
+     "url": "https://wwmt.com/news/entertainment/amanda-bynes-denies-using-nitrous-oxide-after-photos-appear-to-show-her-with-canister",
+     "domain": "wwmt.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "The Fed Raised Rates Twice in 2026 - The National Average Savings Rate Barely Moved",
+     "url": "https://wwmt.com/money/banking/fed-raised-rates-twice-national-average-savings",
+     "domain": "wwmt.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Jet ski hoons put on notice as riders rip through surf",
+     "url": "https://www.armidaleexpress.com.au/story/9413894/jet-ski-hoons-put-on-notice-as-riders-rip-through-surf/",
+     "domain": "armidaleexpress.com.au",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Tilray ending Pelham cannabis operations within weeks",
+     "url": "https://www.stcatharinesstandard.ca/business/niagara-region/pelham-tilray-cannabis-facility-closing/article_38e19d00-dd56-57ec-b9b8-3cb97927838d.html",
+     "domain": "stcatharinesstandard.ca",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Winter Storm Watch sparks travel anxiety for passengers at GRR",
+     "url": "https://wwmt.com/news/local/winter-storm-watch-sparks-travel-anxiety-passengers-grand-rapids-airport-consumers-energy-outage-christmas-eve-wwmt",
+     "domain": "wwmt.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Paige Kitchen : festive dark chocolate peppermint bark recipe",
+     "url": "https://www.wcjb.com/2026/12/23/paiges-kitchen-festive-dark-chocolate-peppermint-bark-recipe/",
+     "domain": "wcjb.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Kyiv , Zaporizhzhia hit by deadly Russian attacks",
+     "url": "http://www.philippinetimes.com/news/279521123/kyiv-zaporizhzhia-hit-by-deadly-russian-attacks",
+     "domain": "philippinetimes.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump says U . S . & China extend trade truce for 6 months",
+     "url": "https://wpde.com/news/nation-world/trump-says-us-china-extend-trade-truce-for-6-months-busan-agreement-chinese-leader-xi-jinping-tariffs-exports-politics-president-donald-trump",
+     "domain": "wpde.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "U . S . stocks extend rally Wednesday , shrugging off disappointing inflation data",
+     "url": "http://www.philippinetimes.com/news/279521471/u-s-stocks-extend-rally-wednesday-shrugging-off-disappointing-inflation-data",
+     "domain": "philippinetimes.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Apple AirTag helps Greece police with stolen car arrest on Milford Street",
+     "url": "https://www.whec.com/top-news/apple-airtag-helps-greece-police-with-stolen-car-arrest-on-milford-street/",
+     "domain": "whec.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "NAED Opens Online University Program to Train the Engineers Who Will Power the Next Generation of Satellites on Its PV - 1 and PV - 2 Tandem Space Cell Lines",
+     "url": "https://www.standard-freeholder.com/press-releases/globe-newswire/naed-opens-online-university-program-to-train-the-engineers-who-will-power-the-next-generation-of-satellites-on-its-pv-1-and-pv-2-tandem-space-cell-lines/",
+     "domain": "standard-freeholder.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Gilead wins FDA nod for myeloma therapy , challenging J & J Carvykti",
+     "url": "http://www.srilankasource.com/news/279519331/gilead-wins-fda-nod-for-myeloma-therapy-challenging-j-j-s-carvykti",
+     "domain": "srilankasource.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Did your holiday flight get delayed or canceled ? Here what to do first",
+     "url": "https://www.wypr.org/2026-12-23/did-your-holiday-flight-get-delayed-or-canceled-heres-what-to-do-first",
+     "domain": "wypr.org",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Report : FBS Schools Owe Fired Coaches Over $148 Million",
+     "url": "https://knst.iheart.com/content/2026-12-23-report-fbs-schools-owe-fired-coaches-over-148-million/",
+     "domain": "knst.iheart.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Missouri SOS Mistakenly Certifies House Members For 4 - Year Terms",
+     "url": "https://crooksandliars.com/2026/12/missouri-sos-mistakenly-certifies-house",
+     "domain": "crooksandliars.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Victory Lap with Jessica Lapachinski : The right way",
+     "url": "https://amherstbulletin.com/2026/12/23/victory-lap-with-jessica-lapachinski-the-right-way/",
+     "domain": "amherstbulletin.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump signs farm bill into law",
+     "url": "http://www.bignewsnetwork.com/news/279521685/trump-signs-farm-bill-into-law",
      "domain": "bignewsnetwork.com",
-     "date": "20261223T143000Z",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "For News Technologists , Excitement , Optimism Come Back Into The Picture",
-     "url": "https://tvnewscheck.com/tech/article/for-news-technologists-excitement-optimism-come-back-into-the-picture/",
-     "domain": "tvnewscheck.com",
-     "date": "20261223T143000Z",
+     "title": "Jet ski hoons put on notice as riders rip through surf",
+     "url": "https://www.illawarramercury.com.au/story/9413894/jet-ski-hoons-put-on-notice-as-riders-rip-through-surf/",
+     "domain": "illawarramercury.com.au",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Futures Suggest Wall Street To Open Mostly Up",
-     "url": "https://www.rttnews.com/story.aspx?Id=3725248",
-     "domain": "rttnews.com",
-     "date": "20261223T143000Z",
+     "title": "South Dakota State an Underdog ? FCS Championship Odds Revealed",
+     "url": "https://hot1047.com/ixp/535/p/sdsu-jackrabbits-montana-state-spread/",
+     "domain": "hot1047.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Police : Mifflinburg woman makes repeated 911 calls in attempt to get husband arrested",
-     "url": "https://www.northcentralpa.com/news/police-mifflinburg-woman-makes-repeated-911-calls-in-attempt-to-get-husband-arrested/article_9d107346-30c8-49d0-be55-1c3ff0cb9b6b.html",
-     "domain": "northcentralpa.com",
-     "date": "20261223T143000Z",
+     "title": "Kingston Historical Society , mayor rededicate plaque",
+     "url": "https://theweekender.com/features/44476/kingston-historical-society-mayor-rededicate-plaque",
+     "domain": "theweekender.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Congress confirms Sotto as vice - president - BusinessWorld Online",
-     "url": "http://bworldonline.com/the-nation/2026/12/23/803195/congress-confirms-sotto-as-vice-president/",
-     "domain": "bworldonline.com",
-     "date": "20261223T143000Z",
+     "title": "Olivia Rodrigo Reveals BTS Secrets About  Dissolving Dres On  Unraveled Tour  ",
+     "url": "https://www.americantop40.com/content/2026-12-23-olivia-rodrigo-reveals-bts-secrets-about-dissolving-dress-on-unraveled-tour/",
+     "domain": "americantop40.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "COALITION TENSIONS : UTJ Yaakov Tessler To Receive Deputy Minister Position After Promised Committee Given To Arab Party – The Yeshiva World",
-     "url": "https://www.theyeshivaworld.com/news/israel-news/2640626/coalition-tensions-utjs-yaakov-tessler-to-receive-deputy-minister-position-after-promised-committee-given-to-arab-party.html",
-     "domain": "theyeshivaworld.com",
-     "date": "20261223T143000Z",
+     "title": "Air traffic controllers are in short supply . Are holiday flights at risk ? ",
+     "url": "https://globegazette.com/life-entertainment/nation-world/travel/article_3cb86c94-d481-54d3-a438-86a39d0365ef.html",
+     "domain": "globegazette.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "India railway network expands by over 36 , 000 km in decade : Minister Ashwini Vaishnaw",
-     "url": "http://www.europesun.com/news/279520482/india-railway-network-expands-by-over-36000-km-in-decade-minister-ashwini-vaishnaw",
-     "domain": "europesun.com",
-     "date": "20261223T143000Z",
+     "title": "Germany Pushes TikTok to Enter European Ownership Talks",
+     "url": "https://www.theepochtimes.com/world/germany-pushes-tiktok-to-enter-european-ownership-talks-6140777",
+     "domain": "theepochtimes.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "DC Edit | Goodbye , America Last Cowboy",
-     "url": "https://www.deccanchronicle.com/opinion/dc-comment/dc-edit-goodbye-americas-last-cowboy-2016800",
-     "domain": "deccanchronicle.com",
-     "date": "20261223T143000Z",
+     "title": "Bishop apologises over child protection failures - The Budapest Times",
+     "url": "https://www.budapesttimes.hu/hungary/bishop-apologises-over-child-protection-failures/",
+     "domain": "budapesttimes.hu",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Three festive drink recipes to make your party merry and bright | Jefferson City News Tribune",
-     "url": "https://www.newstribune.com/news/2026/dec/23/three-festive-drink-recipes-to-make-your-party/",
-     "domain": "newstribune.com",
-     "date": "20261223T143000Z",
+     "title": "Kajelo residents give Fulani settlers seven days to leave community over insecurity – Ghanamma . com",
+     "url": "https://www.ghanamma.com/2026/12/24/kajelo-residents-give-fulani-settlers-seven-days-to-leave-community-over-insecurity-21/",
+     "domain": "ghanamma.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Easy chili mac makes holidays less stressful | Jefferson City News Tribune",
-     "url": "https://www.newstribune.com/news/2026/dec/23/easy-chili-mac-makes-holidays-less-stressful/",
-     "domain": "newstribune.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "SantaBanta  Comedy is so much fun to perform - say Hiba Nawa",
-     "url": "https://santabanta.com/cinema/bollywood/titbits/comedy-is-so-much-fun-to-perform-say-hiba-nawab-as-she-and-adhik-take-viewers-behind-the-scenes-of-sony-sab-s-lo-chudail-chali-sasural-172841/",
-     "domain": "santabanta.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "UK GPs told to watch for MERS - CoV  camel Covid  after China outbreak",
-     "url": "https://www.walesonline.co.uk/news/uk-news/uk-gps-told-watch-mers-35096229",
-     "domain": "walesonline.co.uk",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Bangladesh ex - minister books flight home despite death sentence",
-     "url": "https://dunyanews.tv/en/World/989828-bangladesh-exminister-books-flight-home-despite-death-sentence",
-     "domain": "dunyanews.tv",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Oxfordshire care home takes legal advice after damning inspection",
-     "url": "https://www.witneygazette.co.uk/news/26842689.oxfordshire-care-home-takes-legal-advice-damning-inspection/",
-     "domain": "witneygazette.co.uk",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Orihuela Costa Hosts Free Christmas Concert",
-     "url": "https://theleader.info/2026/12/23/orihuela-costa-christmas-concert-2026/",
-     "domain": "theleader.info",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Fire at nail salon on Belfort Road damages neighboring Casa Maria and Broadway deli",
-     "url": "https://www.news4jax.com/news/local/2026/12/23/fire-reported-at-mexican-restaurant-on-jacksonvilles-southside/",
-     "domain": "news4jax.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Letter : We deserve access to plug - in solar power",
-     "url": "https://www.dl-online.com/opinion/letters/letter-we-deserve-access-to-plug-in-solar-power",
-     "domain": "dl-online.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trial postponed until September 2027 in Frederick attempted murder case",
-     "url": "https://www.fredericknewspost.com/news/crime_and_justice/cops_and_crime/trial-postponed-until-september-2027-in-frederick-attempted-murder-case/article_80d1f7ee-e9b7-5e53-b8c8-765d2d9ff5b3.html",
-     "domain": "fredericknewspost.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "What Executives Should Know About Online Content Removal",
-     "url": "https://www.forbes.com/councils/forbesbusinesscouncil/2026/12/23/what-executives-should-know-about-online-content-removal/",
-     "domain": "forbes.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Blizzard warning for portions of SW Iowa through Wednesday night , early Thursday morning",
-     "url": "https://www.kmaland.com/news/breaking_weather/blizzard-warning-for-portions-of-sw-iowa-through-wednesday-night-early-thursday-morning/article_31a4997c-b5b4-458e-9ffa-bcef934cdbee.html",
-     "domain": "kmaland.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "For the Third Time : Bank Hapoalim Distributes Its Own Shares to Hundreds of Thousands of Customers",
-     "url": "https://www.prnewswire.com/news-releases/for-the-third-time-bank-hapoalim-distributes-its-own-shares-to-hundreds-of-thousands-of-customers-302974326.html",
-     "domain": "prnewswire.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Soho , Dean Street : LFB check for hazardous substances",
-     "url": "https://www.london-now.co.uk/news/26843357.soho-dean-street-lfb-check-hazardous-substances/",
-     "domain": "london-now.co.uk",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "PCE Report Shows Core Inflation At 3 - Year High | News Talk 99 . 5 WRNO",
-     "url": "https://wrno.iheart.com/content/2026-12-23-pce-report-shows-core-inflation-at-3-year-high/",
-     "domain": "wrno.iheart.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Third - Quarter U . S . GDP Grew at 4 . 3 % in Third Estimate",
-     "url": "https://www.morningstar.com/news/dow-jones/202612232962/third-quarter-us-gdp-grew-at-43-in-third-estimate",
-     "domain": "morningstar.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Rain , wind and storms today",
-     "url": "https://www.waff.com/2026/12/23/rain-wind-storms-today/",
-     "domain": "waff.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Canfor announces agreement to sell forest tenure to Carrier Lumber",
-     "url": "https://www.recorder.ca/press-releases/globe-newswire/canfor-announces-agreement-to-sell-forest-tenure-to-carrier-lumber/",
-     "domain": "recorder.ca",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Francis Jia (@ FrancisJiaJia ) ",
-     "url": "https://digg.com/u/x/francisjiajia",
-     "domain": "digg.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "No timeline for restoration of full power for ABC 22 / FOX 45",
-     "url": "https://www.daytondailynews.com/local/no-timeline-for-restoration-of-full-power-for-abc-22-fox-45/article_6f081ba0-3f5b-5bb6-8f23-68ea0a263eda.html",
-     "domain": "daytondailynews.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "How Pangram & other AI detectors mistake standard literacy & post - colonial English for bots",
-     "url": "https://hapakenya.com/2026/12/23/how-pangram-other-ai-detectors-mistake-standard-literacy-post-colonial-english-for-bots/",
-     "domain": "hapakenya.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Blue Santa : Bringing joy to San Marcos children since 1972",
-     "url": "https://www.sanmarcosrecord.com/features/blue-santa-bringing-joy-to-san-marcos-children-since-1972/article_951f0639-7a64-490f-bd8c-f4e0751f0561.html",
-     "domain": "sanmarcosrecord.com",
-     "date": "20261223T143000Z",
+     "title": "Pew : Just 31 % of Americans say they follow the news closely , down from 51 % a decade ago",
+     "url": "https://krcgtv.com/news/nation-world/pew-just-31-of-americans-say-they-follow-the-news-closely-down-from-51-a-decade-ago",
+     "domain": "krcgtv.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     }
    ],
@@ -1521,213 +1521,213 @@
    "label": "Spor",
    "articles": [
     {
-     "title": "Racing Club presentó a Guillermo Barros Schelotto como nuevo entrenador",
-     "url": "https://www.tiemposur.com.ar/deporte/racing-club-presento-a-guillermo-barros-schelotto-como-nuevo-entrenador-de-la-institucion",
-     "domain": "tiemposur.com.ar",
-     "date": "20261223T211500Z",
+     "title": "Report : FBS Schools Owe Fired Coaches Over $148 Million",
+     "url": "https://knst.iheart.com/content/2026-12-23-report-fbs-schools-owe-fired-coaches-over-148-million/",
+     "domain": "knst.iheart.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Victory Lap with Jessica Lapachinski : The right way",
+     "url": "https://amherstbulletin.com/2026/12/23/victory-lap-with-jessica-lapachinski-the-right-way/",
+     "domain": "amherstbulletin.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Inicio | Periódico CiudadCCS",
+     "url": "https://ciudadccs.info/index.php/publicacion/55495-ministro-cardillo-exalta-al-personal-ministerial-por-citas-juveniles",
+     "domain": "ciudadccs.info",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": " ¡ David Ospina vuelve a Atlético Nacional ! Tendrá nuevo cargo en el cuadro antioqueño",
-     "url": "https://www.noticiasrcn.com/deportes/david-ospina-nuevo-cargo-atletico-nacional-1094490",
-     "domain": "noticiasrcn.com",
-     "date": "20261223T211500Z",
+     "title": "Clint Eastwood : Critic Appreciation of the Late Actor - Director",
+     "url": "https://www.hollywoodreporter.com/movies/movie-news/clint-eastwood-critics-appreciation-actor-director-1236783528/",
+     "domain": "hollywoodreporter.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "在这个冬天 ， 济南高新区校园里成长课接连开讲",
+     "url": "https://baijiahao.baidu.com/s?id=1885416042563823968",
+     "domain": "baijiahao.baidu.com",
+     "date": "20261224T011500Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Morir en La Habana y sobrevivir a Trump en México",
+     "url": "https://www.proceso.com.mx/reportajes/2026/1/31/morir-en-la-habana-sobrevivir-trump-en-mexico-365537.html",
+     "domain": "proceso.com.mx",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": "Toño Astiazarán destaca obras concluidas en convivencia navideña en Hermosillo",
-     "url": "https://tribuna.com.mx/sonora/2026/12/23/tono-astiazaran-destaca-obras-concluidas-durante-convivencia-con-vecinos-de-hermosillo_739247/",
-     "domain": "tribuna.com.mx",
-     "date": "20261223T211500Z",
+     "title": "Report : FBS Schools Owe Fired Coaches Over $148 Million",
+     "url": "https://969thegame.iheart.com/content/2026-12-23-report-fbs-schools-owe-fired-coaches-over-148-million/",
+     "domain": "969thegame.iheart.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Bryan Carabalí cambia Barcelona SC por Independiente del Valle",
+     "url": "https://www.extra.ec/noticia/deportes/bryan-carabali-cambia-barcelona-sc-independiente-valle-ligapro-171791.html",
+     "domain": "extra.ec",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": "Suspeito de planejar ataques em Brasília é preso com fuzil e explosivo",
-     "url": "https://www.correio24horas.com.br/brasil/suspeito-de-planejar-ataques-em-brasilia-e-preso-com-fuzil-e-explosivo-1226",
-     "domain": "correio24horas.com.br",
-     "date": "20261223T211500Z",
-     "lang": "Portuguese"
-    },
-    {
-     "title": "Hapur Sankalp Rally : PM Modi highlights farmer welfare , fertiliser subsidy , trade deals ; targets Congress - SP over supply rumours",
-     "url": "http://www.bangladeshsun.com/news/279521247/hapur-sankalp-rally-pm-modi-highlights-farmer-welfare-fertiliser-subsidy-trade-deals-targets-congress-sp-over-supply-rumours",
-     "domain": "bangladeshsun.com",
-     "date": "20261223T211500Z",
+     "title": "Report : FBS Schools Owe Fired Coaches Over $148 Million",
+     "url": "https://kxno.iheart.com/content/2026-12-23-report-fbs-schools-owe-fired-coaches-over-148-million/",
+     "domain": "kxno.iheart.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "2026 / 12 / 24 【 三山春秋 】 南米沖で海面水温が高くなる 「 エルニーニョ現象 」… | 上毛新聞電子版｜群馬県のニュース ・ スポーツ情報",
-     "url": "https://www.jomo-news.co.jp/articles/-/1093740",
-     "domain": "jomo-news.co.jp",
-     "date": "20261223T211500Z",
-     "lang": "Japanese"
-    },
-    {
-     "title": "مواطنون : العزم .. إرث وطن صنعه الآباء ويواصل الأبناء مسيرته",
-     "url": "https://www.albayan.ae/news/uae/1573954",
-     "domain": "albayan.ae",
-     "date": "20261223T211500Z",
-     "lang": "Arabic"
-    },
-    {
-     "title": "Funding freeze could delay Brown stadium opening",
-     "url": "https://www.thescore1260.com/2026/12/23/funding-freeze-could-delay-browns-stadium-opening/",
-     "domain": "thescore1260.com",
-     "date": "20261223T211500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Former UFC Champ Dustin Poirier Reveals Brain Damage",
-     "url": "https://foxsports1070.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
-     "domain": "foxsports1070.iheart.com",
-     "date": "20261223T211500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Los Lagos celebra 135 años y distingue a vecinos e instituciones destacadas",
-     "url": "https://www.diariolaguino.cl/noticia/actualidad/2026/12/los-lagos-celebra-135-anos-y-distingue-a-vecinos-e-instituciones-destacadas",
-     "domain": "diariolaguino.cl",
-     "date": "20261223T211500Z",
+     "title": "Rebasados , los servicios de inteligencia en medio de las tensiones con EU por el narco",
+     "url": "https://www.proceso.com.mx/reportajes/2026/5/2/rebasados-los-servicios-de-inteligencia-en-medio-de-las-tensiones-con-eu-por-el-narco-372166.html",
+     "domain": "proceso.com.mx",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": "SONDALO , UN NATALE RICCO DI EVENTI , TRADIZIONI E MOMENTI DA CONDIVIDERE",
-     "url": "https://www.altarezianews.it/2026/12/sondalo-un-natale-ricco-di-eventi-tradizioni-e-momenti-da-condividere",
-     "domain": "altarezianews.it",
-     "date": "20261223T211500Z",
-     "lang": "Italian"
-    },
-    {
-     "title": "  Nuestras refinerías pueden competir , asevera Rodrigo Paz – eju . tv",
-     "url": "https://eju.tv/2026/12/nuestras-refinerias-pueden-competir-asevera-rodrigo-paz/",
-     "domain": "eju.tv",
-     "date": "20261223T211500Z",
+     "title": "Organizadores del Mérida Open operaron el torneo ilegalmente durante tres años",
+     "url": "https://www.proceso.com.mx/deportes/2026/3/31/organizadores-del-merida-open-operaron-el-torneo-ilegalmente-durante-tres-anos-369124.html",
+     "domain": "proceso.com.mx",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": "Former UFC Champ Dustin Poirier Reveals Brain Damage",
-     "url": "https://wlac.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
-     "domain": "wlac.iheart.com",
-     "date": "20261223T211500Z",
+     "title": "Hattiesburg to be represented at Rose Parade in California",
+     "url": "https://www.wdam.com/2026/12/24/hattiesburg-be-represented-rose-parade-california/",
+     "domain": "wdam.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Fatih Çardak :  renecek çok þeyimiz var  ",
-     "url": "https://www.sporx.com/www.sporx.com/fatih-cardak-ogrenecek-cok-seyimiz-var-SXHBQ1187930SXQ",
-     "domain": "sporx.com",
-     "date": "20261223T211500Z",
-     "lang": "Turkish"
+     "title": "  El romance se está calentando : revelaron los detalles de la relación entre el tenista Carlos Alcaraz y una famosa actriz",
+     "url": "https://www.infobae.com/deportes/2026/12/23/el-romance-se-esta-calentando-revelaron-los-detalles-de-la-relacion-entre-el-tenista-carlos-alcaraz-y-una-famosa-actriz/",
+     "domain": "infobae.com",
+     "date": "20261224T011500Z",
+     "lang": "Spanish"
     },
     {
-     "title": "  Grateful for your warmth and kind words : Mohammed Shami on meeting PM Modi in Hapur",
-     "url": "http://www.bangladeshsun.com/news/279521241/grateful-for-your-warmth-and-kind-words-mohammed-shami-on-meeting-pm-modi-in-hapur",
-     "domain": "bangladeshsun.com",
-     "date": "20261223T211500Z",
-     "lang": "English"
+     "title": "清华园中 ， 人文日新  走过百年 -- 教育 -- 人民网",
+     "url": "http://edu.people.com.cn/n1/2026/1224/c1006-40856985.html",
+     "domain": "edu.people.com.cn",
+     "date": "20261224T011500Z",
+     "lang": "Chinese"
     },
     {
-     "title": "Former UFC Champ Dustin Poirier Reveals Brain Damage",
-     "url": "https://realradio.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
-     "domain": "realradio.iheart.com",
-     "date": "20261223T211500Z",
-     "lang": "English"
+     "title": "Kiến tạo đô thị sông - biển : Tầm nhìn phát triển mới của TP Cần Thơ",
+     "url": "https://baocantho.com.vn/kien-tao-do-thi-song-bien-tam-nhin-phat-trien-moi-cua-tp-can-tho-a225207.html",
+     "domain": "baocantho.com.vn",
+     "date": "20261224T011500Z",
+     "lang": "Vietnamese"
     },
     {
-     "title": "Antoinette Rijpma - de Jong :  Nu denk ik over die pesters : mooi , ik heb dat goud misschien wel mede door jullie behaald  ",
-     "url": "https://www.nrc.nl/nieuws/2026/12/23/antoinette-rijpma-de-jong-nu-denk-ik-over-die-pesters-mooi-ik-heb-dat-goud-misschien-wel-mede-door-jullie-behaald-a4943330",
-     "domain": "nrc.nl",
-     "date": "20261223T211500Z",
-     "lang": "Dutch"
-    },
-    {
-     "title": "Con foco social y protocolo de acuerdo , Los Ríos valida su presupuesto 2027",
-     "url": "https://www.diariopaillaco.cl/noticia/actualidad/2026/12/con-foco-social-y-protocolo-de-acuerdo-los-rios-valida-su-presupuesto-2027",
-     "domain": "diariopaillaco.cl",
-     "date": "20261223T211500Z",
+     "title": "Cómo pesa la altitud en las apuestas en vivo del fútbol ecuatoriano",
+     "url": "https://www.extra.ec/noticia/deportes/pesa-altitud-apuestas-vivo-futbol-ecuatoriano-171799.html",
+     "domain": "extra.ec",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
      "title": "Former UFC Champ Dustin Poirier Reveals Brain Damage",
-     "url": "https://991wqik.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
-     "domain": "991wqik.iheart.com",
-     "date": "20261223T211500Z",
+     "url": "https://kxno.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
+     "domain": "kxno.iheart.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Independiente del Valle sorprende al mercado y se ficha a Bryan Carabalí",
-     "url": "https://futbolizados.com/108795/independiente-del-valle-sorprende-al-mercado-y-se-ficha-a-bryan-carabali/",
-     "domain": "futbolizados.com",
-     "date": "20261223T211500Z",
+     "title": "Trump says Eisenkot and Netanyahu are  like twin on Iran despite differences over military action",
+     "url": "https://www.hindustantimes.com/world-news/us-news/trump-says-eisenkot-and-netanyahu-are-like-twins-on-iran-despite-differences-over-military-action-101798066717024.html",
+     "domain": "hindustantimes.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Report : FBS Schools Owe Fired Coaches Over $148 Million",
+     "url": "https://powertalk1360.iheart.com/content/2026-12-23-report-fbs-schools-owe-fired-coaches-over-148-million/",
+     "domain": "powertalk1360.iheart.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Phim Hàn 3 tuần liên tiếp top 1 cả nước , rating tăng vọt 95 %, nguyên tác bùng nổ doanh thu gấp 27 lần",
+     "url": "https://vietgiaitri.com/phim-han-3-tuan-lien-tiep-top-1-ca-nuoc-rating-tang-vot-95-nguyen-tac-bung-no-doanh-thu-gap-27-lan-20261224i7841611/",
+     "domain": "vietgiaitri.com",
+     "date": "20261224T011500Z",
+     "lang": "Vietnamese"
+    },
+    {
+     "title": "Frank Martin speaks out after parting ways with UMass",
+     "url": "https://amherstbulletin.com/2026/12/23/frank-martin-speaks-out-after-parting-ways-with-umass/",
+     "domain": "amherstbulletin.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Healey says yes to federal scholarship tax credit , but not until 2028",
+     "url": "https://www.wcvb.com/article/healey-says-yes-to-federal-scholarship-tax-credit-but-not-until-2028/74785257",
+     "domain": "wcvb.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Report : FBS Schools Owe Fired Coaches Over $148 Million",
+     "url": "https://wccfradio.iheart.com/content/2026-12-23-report-fbs-schools-owe-fired-coaches-over-148-million/",
+     "domain": "wccfradio.iheart.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "LSU Hiring NCAA Baggage King Jeremy Pruitt As DC Is  Far - Fetched , Says National Writer On Tiger Rag Radio",
+     "url": "https://www.tigerrag.com/lsu-hiring-ncaa-baggage-king-jeremy-pruitt-as-dc-is-far-fetched-says-national-writer-on-tiger-rag-radio/",
+     "domain": "tigerrag.com",
+     "date": "20261224T011500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Julio Scherer García , el periodista del siglo XX mexicano",
+     "url": "https://www.proceso.com.mx/reportajes/2026/4/4/julio-scherer-garcia-el-periodista-del-siglo-xx-mexicano-369457.html",
+     "domain": "proceso.com.mx",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": "Former UFC Champ Dustin Poirier Reveals Brain Damage",
-     "url": "https://960weli.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
-     "domain": "960weli.iheart.com",
-     "date": "20261223T211500Z",
+     "title": "Former UFC Champ Dustin Poirier Reveals Brain Damage | NewsRadio 1450 / 1370 WKIP",
+     "url": "https://1450wkip.iheart.com/content/2026-12-23-former-ufc-champ-dustin-poirier-reveals-brain-damage/",
+     "domain": "1450wkip.iheart.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Mauricio Pochettino changes two rules as Man Utd stars forced into brutal new schedule",
-     "url": "https://www.aol.co.uk/articles/mauricio-pochettino-changes-two-rules-194500000.html",
-     "domain": "aol.co.uk",
-     "date": "20261223T211500Z",
+     "title": "74 Higher Institutions to Participate in Niger Inter - Collegiate Games – THISDAYLIVE",
+     "url": "https://www.thisdaylive.com/2026/12/24/74-higher-institutions-to-participate-in-niger-inter-collegiate-games/",
+     "domain": "thisdaylive.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Maite Porflidtt se corona doble campeona y pequeños talentos locales brillan en cierre del mountain bike",
-     "url": "https://www.diariopaillaco.cl/noticia/deportes/2026/12/publicada-maite-porflidtt-se-corona-doble-campeona-y-pequenos-talentos-locales-brillan-en-el-cierre-del-mountain-bike-2",
-     "domain": "diariopaillaco.cl",
-     "date": "20261223T211500Z",
+     "title": "Inicio | Periódico CiudadCCS",
+     "url": "https://ciudadccs.info/index.php/publicacion/55497-revisan-avances-para-juegos-bolivarianos-juveniles-2027-en-caracas",
+     "domain": "ciudadccs.info",
+     "date": "20261224T011500Z",
      "lang": "Spanish"
     },
     {
-     "title": "A Bormio tutto è pronto per accogliere la Coppa del Mondo di sci alpino maschile e non solo",
-     "url": "https://www.mi-lorenteggio.com/2026/12/23/a-bormio-tutto-e-pronto-per-accogliere-la-coppa-del-mondo-di-sci-alpino-maschile-e-non-solo/",
-     "domain": "mi-lorenteggio.com",
-     "date": "20261223T211500Z",
-     "lang": "Italian"
-    },
-    {
-     "title": "طلب إحاطة برلماني بشأن استمرار إغلاق حمام سباحة نادي غزل المحلة بعد وفاة الطفل إياد .. وأحمد بلال يطالب بكشف أسباب عدم إعادة تشغيله",
-     "url": "https://alahalygate.com/archives/376810",
-     "domain": "alahalygate.com",
-     "date": "20261223T211500Z",
-     "lang": "Arabic"
-    },
-    {
-     "title": "B . C . athlete breaks own Canadian record to win Hyrox Vancouver pro women title",
-     "url": "https://theprogress.com/2026/12/23/b-c-athlete-breaks-own-canadian-record-to-win-hyrox-vancouver-pro-title/",
-     "domain": "theprogress.com",
-     "date": "20261223T211500Z",
+     "title": "Len Blavatnik DAZN weighs sale to a rival , Reuters reports",
+     "url": "https://www.inquisitr.com/dazn-sale-len-blavatnik/",
+     "domain": "inquisitr.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     },
     {
-     "title": "Ada Yüzgeç ve Berat Luþ  tan gelecek mesajý ! ",
-     "url": "https://www.sporx.com/www.sporx.com/ada-yuzgec-ve-berat-lus-tan-gelecek-mesaji-SXHBQ1187924SXQ",
-     "domain": "sporx.com",
-     "date": "20261223T211500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Former Superintendent Steven McNeal passes away",
-     "url": "http://www.beloitdailynews.com/no_meter/former-superintendent-steven-mcneal-passes-away/article_64c055cf-8916-4e75-acac-ce0d8b8ca118.html",
-     "domain": "beloitdailynews.com",
-     "date": "20261223T211500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Hapur Sankalp Rally : PM Modi highlights farmer welfare , fertiliser subsidy , trade deals ; targets Congress - SP over supply rumours",
-     "url": "http://www.jamaicantimes.com/news/279521247/hapur-sankalp-rally-pm-modi-highlights-farmer-welfare-fertiliser-subsidy-trade-deals-targets-congress-sp-over-supply-rumours",
-     "domain": "jamaicantimes.com",
-     "date": "20261223T211500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Celebrities who died in 2026 : See the full list - ABC7 San Francisco",
-     "url": "https://abc7news.com/post/celebrities-died-2026-see-full-list/18669120/",
-     "domain": "abc7news.com",
-     "date": "20261223T211500Z",
+     "title": "David Ellison , Ynon Kreiz Send End of Year Memo to Skydance Staff",
+     "url": "https://www.hollywoodreporter.com/business/business-news/skydance-ceos-end-of-year-note-1236783492/",
+     "domain": "hollywoodreporter.com",
+     "date": "20261224T011500Z",
      "lang": "English"
     }
    ],
