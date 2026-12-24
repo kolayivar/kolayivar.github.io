@@ -5,7 +5,8 @@ import { now, clip, dayOf, hourOf, SEC, j, all, run, audit, limitedFast, limited
 import { who, mode, requestCode, verifyCode, logout } from "./auth.js";
 import * as C from "./cms.js";
 import * as M from "./manage.js";
-import { checkAll, listSources, sourceLog } from "./monitor.js";
+import { checkAll, listSources, sourceLog, pubQuakes } from "./monitor.js";
+import { searchData, searchReady } from "./gsc.js";
 import PANEL_HTML from "./panel/panel.html";
 import LOGIN_HTML from "./panel/login.html";
 import PANEL_CSS from "./panel/panel.css.txt";
@@ -14,9 +15,11 @@ import LOGIN_JS from "./panel/login.js.txt";
 import CALC_JS from "./panel/calc.js.txt";
 import YONET_JS from "./panel/yonet.js.txt";
 
-const csp = (env) => `default-src 'none'; script-src 'self'; style-src 'self'; font-src ${env.SITE_ORIGIN}; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
+const csp = (env) => `default-src 'none'; script-src 'self'; style-src 'self'; font-src ${env.SITE_ORIGIN}; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
 const page = (env, html, s = 200) => new Response(html, { status: s, headers: { ...SEC, "content-type": "text/html; charset=utf-8", "content-security-policy": csp(env), "cache-control": "no-store" } });
 const asset = (t, type) => new Response(t, { headers: { ...SEC, "content-type": type + "; charset=utf-8", "cache-control": "no-cache" } });
+/* iPhone ve Android ana ekranı için uygulama tanımı. Çevrimdışı çalışma ya da bildirim vaat edilmez: panel her zaman güncel veriyle, bağlantı varken çalışır. */
+const MANIFEST = (env) => JSON.stringify({ id: "/admin", name: "Kolayı Var Yönetim", short_name: "KV Yönetim", lang: "tr", start_url: "/admin", scope: "/admin", display: "standalone", background_color: "#F7F8FA", theme_color: "#F7F8FA", icons: [192, 512].map((n) => ({ src: env.SITE_ORIGIN + "/app-icon-" + n + ".png", sizes: n + "x" + n, type: "image/png" })) });
 const SIG = { "image/png": [0x89, 0x50, 0x4e, 0x47], "image/jpeg": [0xff, 0xd8, 0xff], "image/webp": [0x52, 0x49, 0x46, 0x46], "image/avif": null };
 const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/avif": "avif" };
 const MAX_D1 = 600 * 1024, MAX_R2 = 2 * 1024 * 1024;
@@ -89,6 +92,7 @@ async function api(req, env, url, me) {
     if (p === "users") return j(await M.listUsers(env));
     if (p === "system") return j(await M.system(env, me.sid));
     if (p === "revisions") { const k = url.searchParams.get("kind") || "", rf = url.searchParams.get("ref") || ""; return j(await M.revs(env, k, rf)); }
+    if (p === "search") return j(searchReady(env) ? await searchData(env) : { ready: false });
     if (p === "seo") { const [rep, ov, ck, vt, tp] = await Promise.all([siteJson(env, "seo-report.json"), all(env, "SELECT * FROM seo"), C.getConfig(env), M.vitals(env), all(env, "SELECT path k, COUNT(*) n FROM hits WHERE ts > ? AND src='Google (organik)' GROUP BY path ORDER BY n DESC LIMIT 30", now() - 28 * 864e5)]); return j({ report: rep, over: ov, check: ck.seocheck || null, vitals: vt, organic: tp }); }
     if (p === "sources") return j({ sources: await listSources(env), log: await sourceLog(env), mail: !!env.RESEND_API_KEY });
     if (p === "images") return j(await all(env, "SELECT * FROM images ORDER BY created DESC"));
@@ -168,6 +172,7 @@ export default {
         if (b.t === "hit") { let ref = ""; try { ref = new URL(b.r).hostname; } catch {} st.push(env.DB.prepare("INSERT INTO hits (ts, day, hour, path, ref, src, country, city, device, browser, lang, is_new, sess) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(ts, dayOf(ts), hourOf(ts), p, clip(ref, 80), clip(source(b.r, env.SITE_ORIGIN), 80), clip(cf.country, 2), clip(cf.city, 60), device(ua), browser(ua), clip(b.l, 5), b.n ? 1 : 0, b.s ? 1 : 0)); }
         await env.DB.batch(st); return new Response(null, { status: 204, headers: h });
       }
+      if (path === "/pub/eq" && m === "GET") { const h = CORS(env, req); try { const r = new Response((await pubQuakes(env)).body, { headers: { ...h, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", vary: "origin" } }); return r; } catch { return j({ error: "Kaynak yanıt vermiyor." }, 502, { ...h, "cache-control": "no-store", vary: "origin" }); } }
       if (path === "/api/public/config" && m === "GET") { const c = await C.getConfig(env), hid = await all(env, "SELECT path FROM tools WHERE hidden=1"); return j({ announce: C.annOn(c.announce, dayOf(now())) ? c.announce : null, featured: c.featured, hidden: hid.map((x) => x.path) }, 200, { ...CORS(env, req), "cache-control": "public, max-age=300", vary: "origin" }); }
       if (path === "/api/public/site.json" && m === "GET") return j(await C.bundle(env), 200, { "cache-control": "no-cache" });
       if (path.startsWith("/img/") && m === "GET") {
@@ -176,7 +181,7 @@ export default {
         const [r] = await all(env, "SELECT type, b64 FROM blobs WHERE key=?", key); return r ? new Response(Uint8Array.from(atob(r.b64), (c) => c.charCodeAt(0)), { headers: h(r.type) }) : nf();
       }
       if (path === "/admin" || path.startsWith("/admin/")) {
-        if (path === "/admin/panel.css") return asset(PANEL_CSS, "text/css"); if (path === "/admin/login.js") return asset(LOGIN_JS, "text/javascript");
+        if (path === "/admin/app.webmanifest") return asset(MANIFEST(env), "application/manifest+json"); if (path === "/admin/panel.css") return asset(PANEL_CSS, "text/css"); if (path === "/admin/login.js") return asset(LOGIN_JS, "text/javascript");
         /* yazma isteklerinde CSRF koruması: aynı köken + özel başlık (CORS izni hiç verilmez) */
         if (m !== "GET" && m !== "HEAD" && (req.headers.get("origin") !== url.origin || req.headers.get("x-kv-admin") !== "1")) return j({ error: "İstek reddedildi (köken)." }, 403);
         if (path.startsWith("/admin/auth/") && m === "POST") {
@@ -204,7 +209,7 @@ export default {
     }
   },
   async scheduled(evt, env) {
-    await checkAll(env).catch(async (e) => { await M.logErr(env, "zamanlanmış görev", "kaynak denetimi", String(e && e.message || e)); }); const d = new Date(evt.scheduledTime || now()); if (d.getUTCHours() !== 0 || d.getUTCMinutes() >= 30) return;   // 03:00 (TR): günlük bakım
+    await checkAll(env).catch(async (e) => { await M.logErr(env, "zamanlanmış görev", "kaynak denetimi", String(e && e.message || e)); }); const d = new Date(evt.scheduledTime || now()); if (d.getUTCHours() !== 0 || d.getUTCMinutes() >= 10) return;   // 03:00 (TR): günlük bakım
     const t = now(); await env.DB.batch([["live", "ts", t - 3600e3], ["hits", "ts", t - 400 * 864e5], ["audit", "ts", t - 730 * 864e5], ["source_log", "ts", t - 180 * 864e5], ["logins", "ts", t - 180 * 864e5], ["errors", "ts", t - 60 * 864e5], ["vitals", "ts", t - 60 * 864e5], ["otp", "exp", t], ["sessions", "exp", t], ["ratelimit", "win", t]].map(([a, b, c]) => env.DB.prepare(`DELETE FROM ${a} WHERE ${b} < ?`).bind(c)));
     await run(env, "DELETE FROM revisions WHERE id NOT IN (SELECT id FROM revisions ORDER BY id DESC LIMIT 1000)");
     await C.takeBackup(env, "sistem", "Günlük otomatik");

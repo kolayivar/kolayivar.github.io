@@ -4,7 +4,7 @@ export const cleanPath = (p) => { p = clip(p, 200); return /^\/([a-z0-9-]+\/)*$/
 const link = (l) => (/^(\/([a-z0-9-]+\/)*|https:\/\/[^\s"'<>\\]{3,300})$/.test(l || "") ? l : "");
 const line = (s, n) => clip(s, n * 2).replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim().slice(0, n);
 const imgKey = (k) => (/^[a-z0-9-]+\.(png|jpg|webp|avif)$/.test(k || "") ? k : "");
-export const SECS = ["quick", "today", "live", "cats", "picks", "who", "trust"];
+export const SECS = ["you", "cats", "todo", "live", "per", "explore"];
 const HOME = () => ({ h1: "", lede: "", popular: [], order: [...SECS], hidden: [] }), isDay = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "");
 export const DEF = { home: { tr: HOME(), en: HOME() }, announce: { on: false, text: "", link: "", tone: "info", from: "", to: "" }, featured: [], showcase: { tr: { on: false, title: "", text: "", link: "", button: "", image: "" }, en: { on: false, title: "", text: "", link: "", button: "", image: "" } } };
 
@@ -44,7 +44,8 @@ export function vPage(b, cats) {
   return { page: p };
 }
 export const vTool = (b) => ({ path: cleanPath(b.path), title: line(b.title, 70), descr: line(b.descr, 200), badge: ["", "new", "none"].includes(b.badge) ? b.badge : "", hidden: b.hidden ? 1 : 0 });
-export const vCat = (b) => ({ path: cleanPath(b.path), name: line(b.name, 50), lede: line(b.lede, 240), ord: Number.isInteger(+b.ord) && +b.ord > 0 && +b.ord < 100 ? +b.ord : null, hidden: b.hidden ? 1 : 0 });
+export const COLORS = ["yesil", "petrol", "mavi", "gece", "mor", "pembe", "kirmizi", "turuncu"];
+export const vCat = (b) => ({ path: cleanPath(b.path), name: line(b.name, 50), lede: line(b.lede, 240), ord: Number.isInteger(+b.ord) && +b.ord > 0 && +b.ord < 100 ? +b.ord : null, color: COLORS.includes(b.color) ? b.color : "", hidden: b.hidden ? 1 : 0 });
 
 export const vSeo = (b) => ({ path: b.path === "/" ? "/" : cleanPath(b.path), title: line(b.title, 70), descr: line(b.descr, 170) });
 /* Duyuru yalnızca açıkken ve seçilen tarih aralığında görünür (Türkiye günü) */
@@ -58,11 +59,11 @@ export const setS = (env, k, v) => env.DB.prepare("INSERT INTO settings (k, v, u
 export const bump = (env) => env.DB.prepare("INSERT INTO settings (k, v, updated) VALUES ('rev','1',?) ON CONFLICT(k) DO UPDATE SET v=CAST(CAST(v AS INTEGER)+1 AS TEXT), updated=excluded.updated").bind(now());
 export const pageRow = (r) => ({ ...r, calc: r.calc ? JSON.parse(r.calc) : null });
 export const upTool = (env, t) => env.DB.prepare("INSERT INTO tools (path,title,descr,badge,hidden,updated) VALUES (?,?,?,?,?,?) ON CONFLICT(path) DO UPDATE SET title=excluded.title, descr=excluded.descr, badge=excluded.badge, hidden=excluded.hidden, updated=excluded.updated").bind(t.path, t.title, t.descr, t.badge, t.hidden, now());
-export const upCat = (env, c) => env.DB.prepare("INSERT INTO categories (path,name,lede,ord,hidden,updated) VALUES (?,?,?,?,?,?) ON CONFLICT(path) DO UPDATE SET name=excluded.name, lede=excluded.lede, ord=excluded.ord, hidden=excluded.hidden, updated=excluded.updated").bind(c.path, c.name, c.lede, c.ord, c.hidden, now());
+export const upCat = (env, c) => env.DB.prepare("INSERT INTO categories (path,name,lede,ord,color,hidden,updated) VALUES (?,?,?,?,?,?,?) ON CONFLICT(path) DO UPDATE SET name=excluded.name, lede=excluded.lede, ord=excluded.ord, color=excluded.color, hidden=excluded.hidden, updated=excluded.updated").bind(c.path, c.name, c.lede, c.ord, c.color, c.hidden, now());
 export const upSeo = (env, s) => env.DB.prepare("INSERT INTO seo (path,title,descr,updated) VALUES (?,?,?,?) ON CONFLICT(path) DO UPDATE SET title=excluded.title, descr=excluded.descr, updated=excluded.updated").bind(s.path, s.title, s.descr, now());
 /* tüm alanlar boşsa kayıt silinir: özgün metin geri gelir */
 export const putTool = (env, t) => (t.title || t.descr || t.badge || t.hidden ? upTool(env, t) : env.DB.prepare("DELETE FROM tools WHERE path=?").bind(t.path));
-export const putCat = (env, c) => (c.name || c.lede || c.ord || c.hidden ? upCat(env, c) : env.DB.prepare("DELETE FROM categories WHERE path=?").bind(c.path));
+export const putCat = (env, c) => (c.name || c.lede || c.ord || c.color || c.hidden ? upCat(env, c) : env.DB.prepare("DELETE FROM categories WHERE path=?").bind(c.path));
 export const putSeo = (env, s) => (s.title || s.descr ? upSeo(env, s) : env.DB.prepare("DELETE FROM seo WHERE path=?").bind(s.path));
 export const insPage = (env, p, id) => env.DB.prepare("INSERT INTO pages (id,lang,slug,kind,cat,icon,title,descr,body,calc,status,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id ?? null, p.lang, p.slug, p.kind, p.cat, p.icon, p.title, p.descr, p.body, p.calc ? JSON.stringify(p.calc) : null, p.status, p.created || now(), now());
 export async function savePage(env, p, id) {
