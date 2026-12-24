@@ -153,8 +153,7 @@ ui_home.__dict__.update({k: v for k, v in globals().items() if k in ("S", "W", "
 
 def main():
     pages = [p for p in glob.glob("**/index.html", root_dir=ROOT, recursive=True) if not p.startswith(("node_modules", "admin-worker", "scripts"))] + ["404.html"]
-    for u in [c[i] for c in K.CATS for i in (1, 2)] + list(K.SUB):
-        if exists(u): TITLES[u] = html.unescape(re.sub(r"<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", rd(u.strip("/") + "/index.html"), re.S)[1])).strip()
+    TITLES.update(json.loads(rd("scripts/catalog-titles.json")))   # kategori sayfalarının özgün başlıkları
     catu = {(c[1] if l == "tr" else c[2]): (c[0], l) for c in K.CATS for l in ("tr", "en")}
     made = {"/araclar/": ("tr", directory), "/en/tools/": ("en", directory), "/canli-veriler/": ("tr", livehub), "/en/live-data/": ("en", livehub)}
     pair = {"/araclar/": "/en/tools/", "/canli-veriler/": "/en/live-data/"}; tpl = {"tr": "kdv-hesaplama", "en": "en/vat-calculator"}

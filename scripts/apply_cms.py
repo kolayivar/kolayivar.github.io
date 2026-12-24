@@ -141,7 +141,7 @@ def main():
         build(dict(lang=lang, slug=path, alt=path, tronly=True, icon=E(line(p.get("icon"), 8) or "•"), cat=(cat_name(cat), cat), title=title if len(title) > 52 else title + " | Kolayı Var", h1=title, desc=desc, lede=desc,
                    main=main_html, art=md(p["body"][:40000]), faq=("", []), js=["/apps/cms-calc.js?v=1"] if calc else []))
         f = ROOT / path / "index.html"; s = f.read_text(encoding="utf-8")
-        s = s.replace('<section class="faq"><h2></h2></section>', "").replace("<body>", "<body>" + MARK, 1)
+        s = s.replace('<section class="faq"><h2></h2></section>', ""); s = re.sub(r"<body[^>]*>", lambda m: m[0] + MARK, s, count=1)
         s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.org", "@type": "FAQPage".*?</script>', "", s, flags=re.S)
         other = "/" if lang == "en" else "/en/"
         s = re.sub(r'(<a[^>]*href=")/' + re.escape(path) + r'/("[^>]*>(?:English|Türkçe|🌐 English|🌐 Türkçe)</a>)', rf"\g<1>{other}\2", s)

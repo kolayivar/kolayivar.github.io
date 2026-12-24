@@ -9,3 +9,4 @@ python3 scripts/seo_enrich.py                     # Search Console verisine daya
 python3 scripts/apply_cms.py                      # yönetim panelinde yayımlanan içerik
 python3 scripts/ui.py                             # menü, ana sayfa, kategoriler, dizin, canlı veri merkezi, ilgili araçlar, arama dizini
 python3 scripts/build_css.py                      # css-src → kv.css
+python3 scripts/seo_report.py                     # yönetim panelinin okuduğu arama ve sağlık raporu

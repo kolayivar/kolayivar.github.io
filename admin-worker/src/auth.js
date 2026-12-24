@@ -3,9 +3,13 @@
  *     Kod ve oturum anahtarı veritabanında karma olarak durur; 5 yanlış denemede kod yanar.
  *  B) Cloudflare Access: ACCESS_TEAM ve ACCESS_AUD tanımlıysa yalnızca Access'in imzalı kimliği kabul edilir.
  * Hiçbiri yapılandırılmadıysa panel kapalıdır. */
+import { sys } from "./manage.js";
 import { now, sha, rand, same, all, run, limited, sendMail, audit, clip } from "./util.js";
 const OTP_MIN = 10, SES_H = 12, COOKIE = "__Host-kv_s", RID = "__Host-kv_r";
 export const admins = (env) => (env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
+/* Sahipler ADMIN_EMAILS'ten gelir; panelden eklenen hesaplar "editor" ya da "viewer" olur. */
+export async function roleOf(env, email) { if (admins(env).includes(email)) return "owner"; const [u] = await all(env, "SELECT role FROM users WHERE email=? AND active=1", email); return u && ["editor", "viewer"].includes(u.role) ? u.role : null; }
+const logIn = (req, env, email, ok, why) => run(env, "INSERT INTO logins (ts,email,ok,why,place,ua) VALUES (?,?,?,?,?,?)", now(), clip(email, 200), ok ? 1 : 0, why, clip([req.cf && req.cf.city, req.cf && req.cf.country].filter(Boolean).join(", "), 80), clip(req.headers.get("user-agent"), 160)).catch(() => {});
 export function mode(env) { if (!admins(env).length) return "none"; if (env.ACCESS_TEAM && env.ACCESS_AUD) return "access"; if (env.RESEND_API_KEY) return "otp"; return "none"; }
 const cookie = (req, n) => { const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + n + "=([a-f0-9]{16,128})(?:;|$)")); return m ? m[1] : ""; };
 const setC = (n, v, sec) => `${n}=${v}; Path=/; Max-Age=${sec}; HttpOnly; Secure; SameSite=Strict`;
@@ -17,8 +21,8 @@ export async function who(req, env) {
   const t = cookie(req, COOKIE); if (!t) return { ok: false, why: "Giriş gerekli." };
   const [s] = await all(env, "SELECT email, exp FROM sessions WHERE id_h = ?", await sha(t));
   if (!s || s.exp < now()) return { ok: false, why: "Oturum süresi doldu." };
-  if (!admins(env).includes(s.email)) return { ok: false, why: "Bu hesap yönetici değil." };
-  return { ok: true, email: s.email };
+  const role = await roleOf(env, s.email); if (!role) return { ok: false, why: "Bu hesap yönetici değil." };
+  return { ok: true, email: s.email, role, sid: await sha(t) };
 }
 export async function requestCode(req, env, body) {
   const ip = req.headers.get("cf-connecting-ip") || "", email = clip(body.email, 200).trim().toLowerCase();
@@ -27,7 +31,7 @@ export async function requestCode(req, env, body) {
   const rid = rand(24), headers = { "set-cookie": setC(RID, rid, OTP_MIN * 60) };
   /* Adres yönetici değilse de aynı yanıt verilir; hangi adresin yetkili olduğu sızmaz. */
   const generic = { status: 200, headers, body: { ok: true, message: "Adres yetkiliyse kod gönderildi. 10 dakika geçerli." } };
-  if (!admins(env).includes(email)) return generic;
+  if (!await roleOf(env, email)) { await logIn(req, env, email, false, "Yetkisiz adres kod istedi"); return generic; }
   if (await limited(env, "otp-mail:" + email, 6, 900)) return generic;
   const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0"), salt = rand(12);
   await run(env, "INSERT INTO otp (rid, email, salt, code_h, exp, created) VALUES (?,?,?,?,?,?)", await sha(rid), email, salt, await sha(salt + code), now() + OTP_MIN * 60e3, now());
@@ -42,12 +46,12 @@ export async function verifyCode(req, env, body) {
   if (!rid || code.length !== 6) return bad;
   const id = await sha(rid);   // önce deneme sayılır, sonra karşılaştırılır: eşzamanlı denemeler sınırı aşamaz
   const [o] = await all(env, "UPDATE otp SET tries = tries + 1 WHERE rid = ? AND exp > ? AND tries < 5 RETURNING email, salt, code_h", id, now());
-  if (!o || !same(await sha(o.salt + code), o.code_h) || !admins(env).includes(o.email)) return bad;
+  if (!o || !same(await sha(o.salt + code), o.code_h) || !await roleOf(env, o.email)) { await logIn(req, env, o ? o.email : "", false, o ? "Yanlış kod" : "Süresi dolmuş ya da kilitlenmiş kod"); return bad; }
   const used = await all(env, "DELETE FROM otp WHERE rid = ? RETURNING rid", id); if (!used.length) return bad;   // tek kullanımlık
-  const tok = rand(32);
-  await run(env, "INSERT INTO sessions (id_h, email, created, exp, ua) VALUES (?,?,?,?,?)", await sha(tok), o.email, now(), now() + SES_H * 3600e3, clip(req.headers.get("user-agent"), 120));
-  await audit(env, o.email, "giriş", "E-posta koduyla");
-  return { status: 200, headers: { "set-cookie": setC(COOKIE, tok, SES_H * 3600) }, body: { ok: true } };
+  const tok = rand(32), H = (await sys(env)).hours || SES_H;
+  await run(env, "INSERT INTO sessions (id_h, email, created, exp, ua) VALUES (?,?,?,?,?)", await sha(tok), o.email, now(), now() + H * 3600e3, clip(req.headers.get("user-agent"), 120));
+  await audit(env, o.email, "giriş", "E-posta koduyla"); await logIn(req, env, o.email, true, "E-posta koduyla");
+  return { status: 200, headers: { "set-cookie": setC(COOKIE, tok, H * 3600) }, body: { ok: true } };
 }
 export async function logout(req, env, everywhere, email) {
   if (everywhere) await run(env, "DELETE FROM sessions WHERE email = ?", email); else await run(env, "DELETE FROM sessions WHERE id_h = ?", await sha(cookie(req, COOKIE)));
@@ -70,7 +74,7 @@ async function verifyAccess(req, env) {
     if (!(Array.isArray(body.aud) ? body.aud : [body.aud]).includes(env.ACCESS_AUD)) return no("Hedef kitle uyuşmuyor.");
     if (!(body.exp * 1000 > now())) return no("Oturum süresi doldu.");
     if (body.iss !== `https://${env.ACCESS_TEAM}.cloudflareaccess.com`) return no("Yayımlayıcı uyuşmuyor.");
-    const email = String(body.email || "").toLowerCase(); if (!admins(env).includes(email)) return no("Bu hesap yönetici değil.");
-    return { ok: true, email };
+    const email = String(body.email || "").toLowerCase(); const role = await roleOf(env, email); if (!role) return no("Bu hesap yönetici değil.");
+    return { ok: true, email, role };
   } catch { return no("Kimlik doğrulanamadı."); }
 }
