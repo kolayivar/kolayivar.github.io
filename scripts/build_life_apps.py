@@ -160,7 +160,7 @@ add("yol-trafik-durumu", None, "life", "🚦", CUSTOM,
 def izbus():
     return ('<section id="izbus" class="box iz"><h2>İzmir: durağa yaklaşan otobüsler (canlı)</h2>'
             '<form id="iz-form" class="iz-form" role="search"><label for="iz-q">Durak adı ya da numarası</label><input id="iz-q" autocomplete="off" placeholder="ör. Konak ya da 10086"><button class="btn">Göster</button></form>'
-            '<ul id="iz-res" class="iz-res"></ul><h3 id="iz-title" class="iz-title"></h3><div id="iz-out" aria-live="polite"></div><p id="iz-stamp" class="lv-stamp"></p><p id="iz-stops-meta" class="note"></p></section>')
+            '<ul id="iz-res" class="iz-res"></ul><p id="iz-title" class="iz-title"></p><div id="iz-out" aria-live="polite"></div><p id="iz-stamp" class="lv-stamp"></p><p id="iz-stops-meta" class="note"></p></section>')
 add("toplu-tasima", None, "life", "🚌", CUSTOM,
  dict(title="Toplu Taşıma: İzmir Canlı Otobüs ve Şehirlerin Resmî Sefer Bilgileri | Kolayı Var", h1="Toplu Taşıma Merkezi",
       desc="İzmir'de durağa yaklaşan ESHOT otobüslerini canlı gör; İstanbul, Ankara, İzmir, Bursa ve diğer şehirlerin metro, otobüs, vapur ve tren seferleri için resmî kaynaklar tek yerde.",

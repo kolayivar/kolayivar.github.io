@@ -1349,7 +1349,7 @@ html.kv-easy{font-size:125%}
 html.kv-easy body{font-size:1.18rem!important;line-height:1.75!important;background:#fff!important;color:#000!important;letter-spacing:.01em}
 html.kv-easy p,html.kv-easy li,html.kv-easy td,html.kv-easy label,html.kv-easy small,html.kv-easy .lf-sub,html.kv-easy .note{color:#000!important;font-size:max(1em,17px)!important}
 html.kv-easy a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
-html.kv-easy a:not(.btn):not(.ez-tile):not(.tool-card){color:#0033A0!important}
+html.kv-easy main a:not(.btn):not(.ez-tile):not(.tool-card):not(.he a):not(.cat-show a):not(.pk a:first-child){color:#0033A0!important}
 html.kv-easy button,html.kv-easy .btn,html.kv-easy input,html.kv-easy select,html.kv-easy textarea{min-height:52px!important;font-size:18px!important}
 html.kv-easy :focus-visible{outline:4px solid #000!important;outline-offset:3px!important;box-shadow:0 0 0 7px #FFE14D!important}
 html.kv-easy .box,html.kv-easy .md-card,html.kv-easy .hub-list li,html.kv-easy .lf-kpi,html.kv-easy .tool-card{border:2px solid #000!important;background:#fff!important;box-shadow:none!important}

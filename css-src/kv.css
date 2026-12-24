@@ -172,3 +172,14 @@ p a,li a,.note a,td a,.faq a,article a{text-decoration-color:color-mix(in srgb,v
 @media(max-width:1079px){.pg-tool:not(.wide) main>*:not(.thead):not(.related-tools):not(.wrap):not([class^=cat-]):not(script){margin-left:var(--gut)!important;margin-right:var(--gut)!important}}
 header.site{display:block!important;max-width:none!important;height:auto!important;padding:0!important;margin:0!important}header.site nav{margin:0;gap:0!important;font-size:inherit}
 header.site nav.main-nav a{color:var(--t-ink)}
+.lp table.dt,.st{border:0!important;background:none!important;box-shadow:none!important}.lp .dt th,.lp .dt td,.st th,.st td{border-left:0!important;border-right:0!important;border-top:0!important;border-bottom:1px solid var(--t-rule)!important;background:none!important}.st th,.st td{padding:10px 14px 10px 0!important}.st thead th{border-bottom:2px solid var(--t-ink)!important}
+meter{appearance:none;-webkit-appearance:none;border:0;border-radius:2px;background:var(--soft)}meter::-webkit-meter-inner-element{display:block}meter::-webkit-meter-bar{height:8px;border:0;border-radius:2px;background:var(--soft)}meter::-webkit-meter-optimum-value{background:var(--k);border-radius:2px}meter::-moz-meter-bar{background:var(--k)!important}
+.kv-consent-card button{border-radius:4px!important}
+html.kv-easy .main-nav{display:none}html.kv-easy .hd-m{display:grid}html.kv-easy .hero,html.kv-easy .cat-show{background-image:none!important}
+html.kv-easy .hero .he a,html.kv-easy .cat-show a,html.kv-easy .cat-show .ch-n,html.kv-easy .dd p,html.kv-easy .kf a,html.kv-easy .kf button{color:#fff!important}html.kv-easy .dd .btn{color:#000!important}html.kv-easy .pk a:first-child *{color:#fff!important}html.kv-easy .pk a:first-child .ti *{color:var(--k)!important}
+html.kv-easy .b-v small,html.kv-easy .b-n{font-size:16px!important;line-height:1.25!important}html.kv-easy .bd a,html.kv-easy .logo{text-decoration:none!important}
+.rgroup h2{color:#fff!important}.iz-title{font-size:18px;font-weight:650}
+.fresh-panel,.fresh-info,.fresh-card,.life-card,.how-card,.step-card{border-top:1px solid var(--t-rule)!important;border-radius:4px!important}#tool-panel{border-top:3px solid var(--k)!important}
+.eyebrow,.sec-eyebrow,.section-kicker,.kicker{text-transform:none!important;letter-spacing:0!important;color:var(--k)!important}
+.quiz-meta span,.math-meta span{border-radius:4px!important}
+th{position:relative}#tool+#result:empty{min-height:206px}@media(max-width:700px){#tool+#result:empty{min-height:196px}}

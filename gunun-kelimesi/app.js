@@ -21,7 +21,7 @@
   function renderBoard(){
     board.replaceChildren();
     for(let r=0;r<MAX;r++)for(let c=0;c<SIZE;c++){
-      const cell=document.createElement('div');cell.className='tile';cell.setAttribute('role','gridcell');
+      const cell=document.createElement('div');cell.className='tile';
       if(guesses[r]){const ch=Array.from(guesses[r])[c]||'';cell.textContent=ch;cell.classList.add('filled',score(guesses[r])[c]);}
       else if(!done&&r===guesses.length&&Array.from(current)[c]){cell.textContent=Array.from(current)[c];cell.classList.add('filled');}
       board.append(cell);

@@ -28,7 +28,7 @@
     var KEY = "kv_basket_v1", st = K.load(KEY, null) || { stores: EN ? ["Store 1", "Store 2"] : ["Market 1", "Market 2"], items: [{ n: EN ? "Milk 1 L" : "Süt 1 L", q: 2, p: ["", ""] }, { n: EN ? "Bread" : "Ekmek", q: 1, p: ["", ""] }] };
     function render() {
       var S = st.stores.length;
-      var h = "<thead><tr><th scope=\"col\">" + (EN ? "Item" : "Ürün") + '</th><th scope="col">' + (EN ? "Qty" : "Adet") + "</th>" + st.stores.map(function (s, j) { return '<th scope="col"><input data-store="' + j + '" value="' + K.esc(s) + '" aria-label="' + (EN ? "Store name" : "Market adı") + '"></th>'; }).join("") + "<th></th></tr></thead><tbody>";
+      var h = "<thead><tr><th scope=\"col\">" + (EN ? "Item" : "Ürün") + '</th><th scope="col">' + (EN ? "Qty" : "Adet") + "</th>" + st.stores.map(function (s, j) { return '<th scope="col"><input data-store="' + j + '" value="' + K.esc(s) + '" aria-label="' + (EN ? "Store name" : "Market adı") + '"></th>'; }).join("") + "<th><span class=\"sr-only\">" + (EN ? "Action" : "İşlem") + "</span></th></tr></thead><tbody>";
       st.items.forEach(function (it, i) {
         h += '<tr><td><input data-i="' + i + '" data-f="n" value="' + K.esc(it.n) + '" aria-label="' + (EN ? "Item" : "Ürün") + '"></td><td><input data-i="' + i + '" data-f="q" inputmode="decimal" value="' + it.q + '" aria-label="' + (EN ? "Quantity" : "Adet") + '"></td>' +
           st.stores.map(function (s, j) { return '<td><input data-i="' + i + '" data-j="' + j + '" inputmode="decimal" value="' + (it.p[j] || "") + '" aria-label="' + K.esc(it.n + " – " + s) + '"></td>'; }).join("") + '<td><button type="button" class="btn ghost sm" data-del="' + i + '" aria-label="' + (EN ? "Remove" : "Sil") + '">×</button></td></tr>';

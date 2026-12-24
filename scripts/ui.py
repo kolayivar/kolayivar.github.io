@@ -82,8 +82,8 @@ def top(l, alt, cur):
         nav += f'<div class="nav-item"><button class="nav-btn" type="button" aria-expanded="false"{act}>{E(c["n"])}{I("chevron-down")}</button><div class="mega"><div class="mg-h"><img src="/brand/tiles/{c["k"]}.svg" width="72" height="72" alt="" loading="lazy"><div><b>{E(c["n"])}</b><span>{E(c["d"])}</span><a href="{c["u"]}">{E(w["relall"].format(c["n"]))}{I("arrow-right")}</a></div></div><div class="mg-g">{cols}</div></div></div>'
         mob += f'<a href="{c["u"]}"{act}>{I(c["i"])}<span>{E(c["n"])}</span><small>{len(s.of(c["k"])) if c["k"] != "live" else ""}</small></a>'
     return (f'<!--ui:top--><a class="skip" href="#icerik">{w["skip"]}</a><header class="site"><div class="header-inner"><a class="logo" href="{w["home"]}" aria-label="Kolayı Var, {w["hn"].lower()}"><img src="/brand/icon.svg" width="34" height="34" alt=""><span>Kolayı Var</span></a>'
-            f'<nav class="main-nav" aria-label="{w["fc"]}">{nav}</nav><div class="header-actions"><button class="hd-s" type="button" data-open-search>{I("search")}<span>{w["phs"]}</span><kbd>/</kbd></button>'
-            f'<button class="hd-i" type="button" id="kv-easy-fab" aria-pressed="false" aria-label="{w["easy"]}" title="{w["easy"].split(":")[0]}">{I("accessible")}</button><a class="hd-l" href="{alt}" lang="{"en" if l == "tr" else "tr"}" aria-label="{w["lang"]}">{w["langs"]}</a>'
+            f'<nav class="main-nav" aria-label="{w["fc"]}">{nav}</nav><div class="header-actions"><button class="hd-s" type="button" data-open-search aria-label="{w["phs"]}">{I("search")}<span>{w["phs"]}</span><kbd>/</kbd></button>'
+            f'<button class="hd-i" type="button" id="kv-easy-fab" aria-pressed="false" aria-label="{w["easy"]}" title="{w["easy"].split(":")[0]}">{I("accessible")}</button><a class="hd-l" href="{alt}" lang="{"en" if l == "tr" else "tr"}" aria-label="{w["langs"]}, {w["lang"]}">{w["langs"]}</a>'
             f'<button class="hd-i hd-m" type="button" data-open-mobile aria-label="{w["menu"]}" aria-expanded="false">{I("menu-2")}</button></div></div></header>'
             f'<div class="kv-so" id="searchOverlay" hidden><div class="kv-sd" role="dialog" aria-modal="true" aria-label="{w["search"]}"><div class="kv-sf">{I("search")}<input type="search" placeholder="{w["ph"]}" aria-label="{w["search"]}" autocomplete="off" data-kv-search><button type="button" data-close-search aria-label="{w["close"]}">{I("x")}</button></div><div class="kv-sr" data-kv-results></div></div></div>'
             f'<div class="kv-mo" id="mobilePanel" hidden><div class="kv-mp" role="dialog" aria-modal="true" aria-label="{w["menu"]}"><div class="kv-mh"><b>{w["menu"]}</b><button type="button" class="hd-i" data-close-mobile aria-label="{w["close"]}">{I("x")}</button></div><nav aria-label="{w["menu"]}">{mob}<a class="all" href="{w["allu"]}">{I("list-details")}<span>{w["all"]}</span><small>{s.count}</small></a>'
@@ -164,7 +164,10 @@ def main():
     ch = 0
     for p in pages:
         s = rd(p); u = "/" + p[:-10] if p != "404.html" else "/404/"; l = "en" if u.startswith("/en/") else "tr"; o = s; t = S[l].t.get(u)
-        am = re.search(r"<!--ui:alt ([^ ]*)-->", s) or re.search(r'<a class="(?:pill-btn|hd-l)" href="([^"]+)"', s); alt = am[1] if am else ("/en/" if l == "tr" else "/")
+        am = re.search(r"<!--ui:alt ([^ ]*)-->", s) or re.search(r'<a class="(?:pill-btn|hd-l)" href="([^"]+)"', s); alt = am[1] if am else ""
+        hl = re.search(r'hreflang="%s" href="%s([^"]*)"' % ("en" if l == "tr" else "tr", re.escape(BASE)), s)
+        if hl and exists(hl[1]): alt = hl[1]
+        if alt.startswith("/en/") == (l == "en") or not alt: alt = "/en/" if l == "tr" else "/"
         cur = catu[u][0] if u in catu else "live" if u in K.SUB else t["cat"] if t else ""
         if u in ("/", "/en/"): s = home(l, s)
         elif u in catu and u not in made: s = sync_main(s, catpage(u, catu[u][0], l)) if "<main" in s else re.sub(r'(<!--/ui:top-->|<a class="m-today-link" style="[^"]*"[^>]*>.*?</a>\s*</div>).*?(?=<footer)', lambda m: m[1] + catpage(u, catu[u][0], l), s, count=1, flags=re.S)
@@ -279,6 +282,7 @@ def tool(s, u, l, t):
     s = re.sub(r'(<section class="thead">.*?)<span class="ic">.*?</span>(?=\s*<h1)', lambda m: m[1] + f'<span class="ic">{I(t["icon"])}</span>', s, count=1, flags=re.S)
     if "</main>" not in s: s = re.sub(r"(<!--/ui:top-->)(.*?)(?=<footer)", lambda m: m[1] + ("" if "<main>" in m[2] else "<main>") + m[2] + "</main>\n", s, count=1, flags=re.S)
     s = re.sub(r'(<section class="thead[^>]*>.*?<div class="row">)<div>\s*<div class="pill">.*?</div>\s*(<h1.*?</h1>)(.*?)</div></div>', lambda m: m[1] + f'<span class="ic">{I(t["icon"])}</span>' + m[2] + "</div>" + m[3], s, count=1, flags=re.S)
+    s = s.replace("<th></th>", '<th><span class="sr-only">%s</span></th>' % ("İşlem" if l == "tr" else "Action")).replace('id="suggestions" class="wx-suggestions" role="listbox">', 'id="suggestions" class="wx-suggestions" role="listbox" aria-label="%s">' % ("Şehir önerileri" if l == "tr" else "City suggestions")).replace('id="pixel-grid" role="grid"', 'id="pixel-grid" role="group"')
     r = related(u, l)
     return s.replace("</main>", "\n" + r + "\n</main>", 1) if "</main>" in s else s
 
