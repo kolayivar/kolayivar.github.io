@@ -62,13 +62,19 @@
         }
         if (pc.featured && pc.featured.length) { document.dispatchEvent(new CustomEvent("kv-featured", { detail: pc.featured })); }
       }).catch(function () {});
-      var choice = get("kv_privacy_choice_v1", null); if (!choice || !choice.analytics) return;   /* yalnızca analitik izni varsa */
-      var sid = sessionStorage.getItem("kv_sid"), newSess = !sid; if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); sessionStorage.setItem("kv_sid", sid); }
-      var isNew = !localStorage.getItem("kv_seen_v1"); try { localStorage.setItem("kv_seen_v1", "1"); } catch (e) {}
-      var send = function (t) { var body = JSON.stringify({ t: t, p: location.pathname, r: t === "hit" ? document.referrer : "", n: t === "hit" && isNew ? 1 : 0, s: t === "hit" && newSess ? 1 : 0, sid: sid, l: document.documentElement.lang });
+      /* İzni reddeden ya da "beni izleme" sinyali gönderen hiç sayılmaz. İzin veren ayrıntılı, henüz seçim yapmayan ise anonim sayılır:
+         anonim sayımda cihaza hiçbir şey yazılmaz, kimlik yalnızca bu açık sayfanın belleğinde durur ve sayfa kapanınca yok olur. */
+      var choice = get("kv_privacy_choice_v1", null); if ((choice && !choice.analytics) || navigator.globalPrivacyControl || navigator.doNotTrack === "1") return;
+      var rnd = function () { return Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); }, anon = !choice, sid, newSess = false, isNew = false;
+      if (anon) sid = rnd(); else { sid = sessionStorage.getItem("kv_sid"); newSess = !sid; if (!sid) { sid = rnd(); sessionStorage.setItem("kv_sid", sid); } isNew = !localStorage.getItem("kv_seen_v1"); try { localStorage.setItem("kv_seen_v1", "1"); } catch (e) {} }
+      var stop = false, refused = function () { var c = get("kv_privacy_choice_v1", null); return !!(c && !c.analytics); }, send = function (t) {
+        if (stop) return; if (refused()) { stop = true; t = "bye"; }
+        var body = JSON.stringify({ t: t, p: location.pathname, a: anon ? 1 : 0, r: t === "hit" ? document.referrer : "", n: t === "hit" && isNew ? 1 : 0, s: t === "hit" && newSess ? 1 : 0, sid: sid, l: document.documentElement.lang });
+        if (t === "bye" && navigator.sendBeacon) { try { navigator.sendBeacon(ep + "/c", body); return; } catch (e) {} }
         try { fetch(ep + "/c", { method: "POST", body: body, headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit" }); } catch (e) {} };
       send("hit"); isNew = false; newSess = false;
       setInterval(function () { if (document.visibilityState === "visible") send("ping"); }, 60000);
+      addEventListener("pagehide", function () { send("bye"); }); addEventListener("pageshow", function (e) { if (e.persisted) send("ping"); });
     }).catch(function () {});
   }
   var go = function () { fab(); favBtn(); apply(root.classList.contains("kv-easy")); admin(); };

@@ -2,7 +2,7 @@
 """Site geneli betiği (Kolay görünüm, sesli okuma, favoriler) tüm sayfalara ekler; tekrar çalıştırılabilir."""
 import glob, re, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TAG = '<script src="/kiv-life.js?v=3" defer></script>'
+TAG = '<script src="/kiv-life.js?v=4" defer></script>'
 n = 0
 for f in glob.glob(str(ROOT / "**/index.html"), recursive=True):
     if "/node_modules/" in f or "/scripts/" in f:
