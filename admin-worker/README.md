@@ -40,7 +40,7 @@ Panel → D1 → `/api/public/site.json` (yalnızca yayımlanan içerik) → `sy
 Duyuru, öne çıkanlar ve gizlenen araçlar doğrudan da okunur (en geç 5 dakika). Panel ya da Cloudflare çalışmazsa site etkilenmez.
 
 ## Ne toplanır?
-Yalnızca analitik izni verenler: zaman, sayfa, yönlendiren alan adı, yaklaşık ülke/şehir, cihaz türü, tarayıcı ailesi, dil, yeni/geri dönen işareti.
+Yalnızca ziyaret sayımına ayrıca izin verenler (Google Analytics izni yetmez), yalnızca toplam sayı olarak: gün/saat, sayfa, günlük tekil, oturum süresi. IP, konum, cihaz, tarayıcı, dil ve gelinen adres yazılmaz. İki anahtar birlikte açık olmalı: `consent.js` içindeki `SAYIM_ACIK` ve panel ayarı.
 IP adresi, kalıcı kimlik ve form içeriği saklanmaz. Ham kayıtlar 400 gün sonra silinir.
 
 ## Sınırlar (ücretsiz plan)

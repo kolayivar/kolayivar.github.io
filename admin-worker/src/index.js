@@ -1,12 +1,14 @@
 /* Kolayı Var — yönetim paneli, ziyaretçi sayacı ve veri kaynağı izleyici (Cloudflare Worker).
  * Güvenlik: auth.js (tek kullanımlık e-posta kodu ya da Cloudflare Access), her yazma isteğinde köken + özel başlık (CSRF),
- * girdi doğrulama (cms.js), sıkı CSP, işlem geçmişi. Sayaç izni reddeden için hiç çağrılmaz, seçim yapmayanı anonim sayar; IP saklanmaz. */
-import { now, clip, dayOf, hourOf, SEC, j, all, run, audit, limitedFast, limited } from "./util.js";
+ * girdi doğrulama (cms.js), sıkı CSP, işlem geçmişi. Sayaç yalnızca sayım için ayrıca izin vermiş ziyaretçiden istek alır (olcum.js); kişi başına kayıt ve IP saklanmaz. */
+import { now, clip, dayOf, SEC, j, all, run, audit, limited } from "./util.js";
 import { who, mode, requestCode, verifyCode, logout } from "./auth.js";
 import * as C from "./cms.js";
 import * as M from "./manage.js";
 import { checkAll, listSources, sourceLog, pubQuakes, taskRuns, TRY_HOSTS } from "./monitor.js";
 import { searchData, searchReady } from "./gsc.js";
+import * as O from "./olcum.js";
+import { bakim, durum } from "./bakim.js";
 import PANEL_HTML from "./panel/panel.html";
 import LOGIN_HTML from "./panel/login.html";
 import PANEL_CSS from "./panel/panel.css.txt";
@@ -25,53 +27,14 @@ const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "im
 const MAX_D1 = 600 * 1024, MAX_R2 = 2 * 1024 * 1024;
 const CORS = (env, req) => (req.headers.get("origin") === env.SITE_ORIGIN ? { "access-control-allow-origin": env.SITE_ORIGIN, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "origin" } : {});
 /* Kötüye kullanım sınırı: adres yalnızca bellekte, kısa süre durur (her dakika başında silinir); hiçbir yere yazılmaz. */
-let CW = 0; const CM = new Map(); const tooMany = (ip) => { const w = Math.floor(now() / 60e3); if (w !== CW) { CM.clear(); CW = w; } const n = (CM.get(ip) || 0) + 1; CM.set(ip, n); return n > 120; };
-function device(ua) { ua = ua || ""; if (/iPad|Tablet|Nexus 7|Nexus 10|SM-T|Kindle/i.test(ua)) return "Tablet"; if (/Mobi|Android|iPhone|iPod/i.test(ua)) return "Mobil"; return "Masaüstü"; }
-function browser(ua) { ua = ua || ""; if (/Edg\//.test(ua)) return "Edge"; if (/OPR\/|Opera/.test(ua)) return "Opera"; if (/SamsungBrowser/.test(ua)) return "Samsung Internet"; if (/YaBrowser/.test(ua)) return "Yandex"; if (/Firefox\//.test(ua)) return "Firefox"; if (/Chrome\//.test(ua)) return "Chrome"; if (/Safari\//.test(ua)) return "Safari"; return "Diğer"; }
-function source(ref, site) {
-  if (!ref) return "Doğrudan";
-  let h; try { h = new URL(ref).hostname.replace(/^www\./, ""); } catch { return "Doğrudan"; }
-  if (h === new URL(site).hostname) return "Site içi";
-  if (/(^|\.)google\./.test(h)) return "Google (organik)"; if (/bing\.com$/.test(h)) return "Bing"; if (/yandex\./.test(h)) return "Yandex"; if (/duckduckgo\.com$/.test(h)) return "DuckDuckGo";
-  if (/chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google/.test(h)) return "Yapay zekâ asistanları";
-  if (/facebook\.|instagram\.|t\.co$|twitter\.|x\.com$|whatsapp\.|tiktok\.|linkedin\.|reddit\./.test(h)) return "Sosyal medya";
-  return h;
-}
-const CATS = [["Finans", /kdv|kredi|faiz|maas|maaş|doviz|altin|zam|tazminat|butce|odeme|abonelik|fiyat|akaryakit|market|teklif|kar-maliyet|finance|vat|loan|salary|budget|payment|subscription|price|exchange|gold/],
-  ["Eğitim", /net-hes|puan|yks|kpss|lgs|ales|obp|ortalama|ders|sinav|soru|deneme|kelime-kart|burs|tatil|education|gpa|grade|study|flashcard|exam/],
-  ["Dosya ve PDF", /pdf|jpg|word|gorsel|fotograf|ocr|tarayici|arka-plan|ses-kesme|image|photo|scanner|audio/],
-  ["Canlı veriler", /deprem|hava|gundem|uzay|namaz|toplu-tasima|trafik|earthquake|weather|news|space/],
-  ["Günlük yaşam", /gunluk|benim|aile|stok|ilac|sayac|arac|kargo|ev-isleri|giysem|yemek|tarif|kolay|e-devlet|kesinti|is-ilan|kariyer|mesai|daily|family|pantry|medication|meter|car|chore|wear|career|shift|my-day/]];
-const catOf = (p) => (CATS.find((c) => c[1].test(p)) || ["Diğer"])[0];
-
-/* ---------------- istatistik ---------------- */
-const isDay = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d || "");
-const addDay = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
-async function sum(env, a, b) { const [r] = await all(env, "SELECT COUNT(*) pv, COALESCE(SUM(sess),0) sessions, COALESCE(SUM(is_new),0) fresh, COALESCE(SUM(anon),0) anon FROM hits WHERE day BETWEEN ? AND ?", a, b); return r; }
-async function stats(env, from, to) {
-  const top = (col, lim) => all(env, `SELECT ${col} k, COUNT(*) n FROM hits WHERE day BETWEEN ? AND ? GROUP BY ${col} ORDER BY n DESC LIMIT ${lim}`, from, to);
-  const span = Math.round((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
-  const [tot, prev, days, paths, sources, countries, cities, devices, browsers, hours] = await Promise.all([sum(env, from, to), sum(env, addDay(from, -span), addDay(from, -1)),
-    all(env, "SELECT day, COUNT(*) pv, SUM(sess) s FROM hits WHERE day BETWEEN ? AND ? GROUP BY day ORDER BY day", from, to), top("path", 400), top("src", 15), top("country", 15), top("city", 15), top("device", 5), top("browser", 8),
-    all(env, "SELECT hour k, COUNT(*) n FROM hits WHERE day BETWEEN ? AND ? GROUP BY hour", from, to)]);
-  const m = {}; paths.forEach((r) => { const c = catOf(r.k); m[c] = (m[c] || 0) + r.n; });
-  const map = Object.fromEntries(days.map((d) => [d.day, d])), full = []; for (let d = from, i = 0; d <= to && i < 400; d = addDay(d, 1), i++) full.push(map[d] || { day: d, pv: 0, s: 0 });
-  return { from, to, ...tot, prev, days: full, paths, sources, countries, cities, devices, browsers, hours, categories: Object.entries(m).map(([k, n]) => ({ k, n })).sort((a, b) => b.n - a.n) };
-}
-/* Günlük / haftalık (pazartesi başlar) / aylık rapor */
-async function report(env, period) {
-  const today = dayOf(now()), back = { day: 29, week: 7 * 12, month: 366 }[period]; if (back === undefined) return null;
-  const rows = await all(env, "SELECT day, COUNT(*) pv, SUM(sess) s, SUM(is_new) f FROM hits WHERE day >= ? GROUP BY day ORDER BY day", addDay(today, -back)), g = new Map();
-  const key = (d) => (period === "day" ? d : period === "month" ? d.slice(0, 7) : addDay(d, -((new Date(d + "T00:00:00Z").getUTCDay() + 6) % 7)));
-  for (const r of rows) { const k = key(r.day), x = g.get(k) || { k, pv: 0, s: 0, f: 0 }; x.pv += r.pv; x.s += r.s || 0; x.f += r.f || 0; g.set(k, x); }
-  return { period, current: key(today), rows: [...g.values()].reverse() };
-}
-const live = async (env) => { const s = now() - 120e3, [byPath, recent, visits] = await Promise.all([all(env, "SELECT path k, COUNT(*) n FROM live WHERE ts > ? GROUP BY path ORDER BY n DESC LIMIT 100", s), all(env, "SELECT ts, path, src, country, city, device FROM hits ORDER BY ts DESC LIMIT 40"), all(env, "SELECT anon, path, pages, start, last, ended, src, country, city, device FROM visits WHERE last > ? ORDER BY CASE WHEN ended IS NULL AND last > ? THEN 0 ELSE 1 END, last DESC LIMIT 100", now() - 864e5, s)]); return { active: byPath.reduce((a, r) => a + r.n, 0), byPath, recent, visits: visits.map((v) => ({ ...v, active: !v.ended && v.last > s })), at: now() }; };
+let CW = 0; const CM = new Map(); const tooMany = (ip) => { const w = Math.floor(now() / 60e3); if (w !== CW) { CM.clear(); CW = w; } const n = (CM.get(ip) || 0) + 1; CM.set(ip, n); return n > 40; };
+/* Yalnızca sitede gerçekten bulunan sayfalar ayrı sayılır; uydurma adresler tek satırda toplanır. */
+let YL = null, YT = 0;
+async function yolBul(env, p) { if (!YL || now() - YT > 3600e3) { const d = await siteJson(env, "seo-report.json"); if (d && d.pages) { YL = new Set(d.pages.map((x) => x.p)); YT = now(); } } return YL && YL.has(p) ? p : "(diğer)"; }
 async function siteJson(env, name) { try { const r = await fetch(env.SITE_ORIGIN + "/data/" + name + "?p=" + Math.floor(now() / 60e3), { signal: AbortSignal.timeout(8000) }); return r.ok ? await r.json() : null; } catch { return null; } }
 async function overview(env) {
-  const t = dayOf(now()), [d0, d1, w0, w1, lv, src, first, pg, au, cfg, pub, bk, sy, mo] = await Promise.all([sum(env, t, t), sum(env, addDay(t, -1), addDay(t, -1)), sum(env, addDay(t, -6), t), sum(env, addDay(t, -13), addDay(t, -7)), live(env), listSources(env),
-    all(env, "SELECT MIN(ts) t FROM hits"), all(env, "SELECT status, COUNT(*) n FROM pages GROUP BY status"), all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 6"), C.getConfig(env), siteJson(env, "cms.json"), all(env, "SELECT ts FROM backups ORDER BY id DESC LIMIT 1"), M.syncState(env), stats(env, addDay(t, -27), t)]);
-  return { month: { pv: mo.pv, sessions: mo.sessions, prev: mo.prev, days: mo.days, paths: mo.paths.slice(0, 10), sources: mo.sources.slice(0, 6), devices: mo.devices }, today: d0, yesterday: d1, week: w0, prevWeek: w1, active: lv.active, sources: src, since: first[0].t, pages: Object.fromEntries(pg.map((x) => [x.status, x.n])), audit: au, rev: cfg.rev, siteRev: pub ? pub.rev : null, ...sy, backup: bk[0] ? bk[0].ts : null, dispatch: !!env.GH_TOKEN, repo: env.GH_REPO };
+  const [ol, src, pg, au, cfg, pub, bk, sy, st, bd] = await Promise.all([O.ozet(env, 7), listSources(env), all(env, "SELECT status, COUNT(*) n FROM pages GROUP BY status"), all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 6"), C.getConfig(env), siteJson(env, "cms.json"), all(env, "SELECT ts FROM backups ORDER BY id DESC LIMIT 1"), M.syncState(env), M.sys(env), durum(env)]);
+  return { olcum: ol, counting: st.counting, sources: src, pages: Object.fromEntries(pg.map((x) => [x.status, x.n])), audit: au, rev: cfg.rev, siteRev: pub ? pub.rev : null, ...sy, backup: bk[0] ? bk[0].ts : null, bakim: bd.hata, dispatch: !!env.GH_TOKEN, repo: env.GH_REPO };
 }
 
 /* ---------------- yönetim API'si ---------------- */
@@ -84,20 +47,18 @@ async function api(req, env, url, me) {
   if (m === "GET") {
     if (p === "me") return j({ email: me.email, role: me.role, mode: mode(env), max: env.IMAGES ? MAX_R2 : MAX_D1, repo: env.GH_REPO });
     if (p === "overview") return j(await overview(env));
-    if (p === "live") return j(await live(env));
-    if (p === "stats") { const to = isDay(url.searchParams.get("to")) ? url.searchParams.get("to") : dayOf(now()); let from = isDay(url.searchParams.get("from")) ? url.searchParams.get("from") : addDay(to, -27); if (from > to) from = to; if (addDay(from, 366) < to) from = addDay(to, -366); return j(await stats(env, from, to)); }
-    if (p === "report") { const r = await report(env, url.searchParams.get("period")); return r ? j(r) : j({ error: "Geçersiz dönem." }, 400); }
+    if (p === "olcum") { const [o, y, t] = await Promise.all([O.ozet(env, +url.searchParams.get("gun")), M.sys(env), M.syncState(env)]); return j({ ...o, counting: y.counting, sayac: t.sayac, linked: t.linked }); }
+    if (p === "olcum/aktif") return j({ aktif: await O.aktif(env), at: now() });
     if (p === "config") return j(await C.getConfig(env));
     if (p === "index") { const [i, t, c] = await Promise.all([siteJson(env, "site-index.json"), all(env, "SELECT * FROM tools"), all(env, "SELECT * FROM categories")]); return i ? j({ ...i, over: { tools: t, categories: c } }) : j({ error: "Sitenin araç dizinine ulaşılamadı." }, 502); }
     if (p === "pages") return j(await all(env, "SELECT id, lang, slug, kind, cat, icon, title, status, updated FROM pages ORDER BY updated DESC"));
     if (seg[0] === "pages" && /^\d+$/.test(seg[1])) { const [r] = await all(env, "SELECT * FROM pages WHERE id=?", +seg[1]); return r ? j(C.pageRow(r)) : j({ error: "Sayfa bulunamadı." }, 404); }
     if (p === "users") return j(await M.listUsers(env));
-    if (p === "system") return j(await M.system(env, me.sid));
+    if (p === "system") return j({ ...(await M.system(env, me.sid)), bakim: await durum(env) });
     if (p === "revisions") { const k = url.searchParams.get("kind") || "", rf = url.searchParams.get("ref") || ""; return j(await M.revs(env, k, rf)); }
     if (p === "search") return j(searchReady(env) ? await searchData(env) : { ready: false });
-    if (p === "seo") { const [rep, ov, ck, vt, tp] = await Promise.all([siteJson(env, "seo-report.json"), all(env, "SELECT * FROM seo"), C.getConfig(env), M.vitals(env), all(env, "SELECT path k, COUNT(*) n FROM hits WHERE ts > ? AND src='Google (organik)' GROUP BY path ORDER BY n DESC LIMIT 30", now() - 28 * 864e5)]); return j({ report: rep, over: ov, check: ck.seocheck || null, vitals: vt, organic: tp }); }
+    if (p === "seo") { const [rep, ov, ck, vt] = await Promise.all([siteJson(env, "seo-report.json"), all(env, "SELECT * FROM seo"), C.getConfig(env), M.vitals(env)]); return j({ report: rep, over: ov, check: ck.seocheck || null, vitals: vt }); }
     if (p === "tasks") return j(await taskRuns(env));
-    if (p === "measure") { const [[h], sy] = await Promise.all([all(env, "SELECT COUNT(*) n, MIN(ts) a, MAX(ts) b FROM hits"), M.syncState(env)]); return j({ linked: sy.linked, n: h.n, first: h.a, last: h.b }); }
     if (p === "sources") return j({ sources: await listSources(env), log: await sourceLog(env), mail: !!env.RESEND_API_KEY });
     if (p === "images") return j(await all(env, "SELECT * FROM images ORDER BY created DESC"));
     if (p === "audit") return j(await all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 200"));
@@ -167,19 +128,11 @@ export default {
         if (tooMany(req.headers.get("cf-connecting-ip") || "")) return new Response(null, { status: 429, headers: h });
         const t = await req.text(); if (t.length > 2000) return new Response(null, { status: 413, headers: h }); let b; try { b = JSON.parse(t); } catch { return new Response(null, { status: 400, headers: h }); }
         if (req.headers.get("sec-gpc") === "1") return new Response(null, { status: 204, headers: h });
-        const p = C.cleanPath(b.p), sid = /^[a-z0-9]{8,24}$/.test(b.sid || "") ? b.sid : null; if (!p || !sid) return new Response(null, { status: 400, headers: h });
-        const ua = req.headers.get("user-agent") || "", cf = req.cf || {}, ts = now(); if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) return new Response(null, { status: 204, headers: h });
-        const an = b.a ? 1 : 0, st = [], from = an ? "" : clip(source(b.r, env.SITE_ORIGIN), 80), ulke = an ? "" : clip(cf.country, 2);   // anonim: konum ve kaynak hiç okunup yazılmaz
-        if (!(await M.sys(env)).counting) return new Response(null, { status: 204, headers: h });
-        const nn = (x, mx) => (Number.isFinite(+x) && x !== null && +x >= 0 && +x <= mx ? +x : null);
-        if (b.t === "v") { st.push(env.DB.prepare("INSERT INTO vitals (ts, path, device, lcp, inp, cls, ttfb) VALUES (?,?,?,?,?,?,?)").bind(ts, p, device(ua), nn(b.lcp, 60000), nn(b.inp, 60000), nn(b.cls, 20), nn(b.ttfb, 60000))); }
-        if (b.t === "e") { if (!limitedFast("e:" + p, 5, 3600)) st.push(env.DB.prepare("INSERT INTO errors (ts, kind, path, msg) VALUES (?,?,?,?)").bind(ts, "site", p, clip(b.m, 300))); }
-        if (b.t === "hit" || b.t === "ping") st.push(env.DB.prepare("INSERT INTO live (sid, path, ts) VALUES (?,?,?) ON CONFLICT(sid) DO UPDATE SET path=excluded.path, ts=excluded.ts").bind(sid, p, ts));
-        if (b.t === "hit") st.push(env.DB.prepare("INSERT INTO visits (vid, anon, path, start, last, src, country, city, device) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(vid) DO UPDATE SET path=excluded.path, last=excluded.last, pages=visits.pages+1, ended=NULL").bind(sid, an, p, ts, ts, from, ulke, an ? null : clip(cf.city, 60), device(ua)));
-        if (b.t === "ping") st.push(env.DB.prepare("UPDATE visits SET last=?, ended=NULL WHERE vid=?").bind(ts, sid));
-        if (b.t === "bye") st.push(env.DB.prepare("UPDATE visits SET last=?, ended=? WHERE vid=?").bind(ts, ts, sid), env.DB.prepare("DELETE FROM live WHERE sid=?").bind(sid));
-        if (b.t === "hit") { let ref = ""; try { ref = new URL(b.r).hostname; } catch {} st.push(env.DB.prepare("INSERT INTO hits (ts, day, hour, path, ref, src, country, city, device, browser, lang, is_new, sess, anon) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(ts, dayOf(ts), hourOf(ts), p, an ? "" : clip(ref, 80), from, ulke, an ? "" : clip(cf.city, 60), device(ua), an ? "" : browser(ua), clip(b.l, 5), !an && b.n ? 1 : 0, !an && b.s ? 1 : 0, an)); }
-        if (st.length) await env.DB.batch(st); return new Response(null, { status: 204, headers: h });
+        if (b.iz !== 1) return new Response(null, { status: 403, headers: h });   // sayım izni bildirilmemiş istek (eski sürüm sayfalar dahil) kaydedilmez
+        const p = C.cleanPath(b.p); if (!p || !/^[a-f0-9]{24}$/.test(b.sid || "") || !["hit", "ping", "bye"].includes(b.t)) return new Response(null, { status: 400, headers: h });
+        if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(req.headers.get("user-agent") || "")) return new Response(null, { status: 202, headers: h });
+        if (!(await M.sys(env)).counting) return new Response(null, { status: 202, headers: h });
+        const r = await O.kaydet(env, b, b.t === "hit" ? await yolBul(env, p) : ""); return new Response(null, { status: r === "ok" ? 204 : 202, headers: h });   // 204: yazıldı, 202: yazılmadı
       }
       if (path === "/pub/eq" && m === "GET") { const h = CORS(env, req); try { const r = new Response((await pubQuakes(env)).body, { headers: { ...h, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", vary: "origin" } }); return r; } catch { return j({ error: "Kaynak yanıt vermiyor." }, 502, { ...h, "cache-control": "no-store", vary: "origin" }); } }
       if (path === "/api/public/config" && m === "GET") { const c = await C.getConfig(env), hid = await all(env, "SELECT path FROM tools WHERE hidden=1"); return j({ announce: C.annOn(c.announce, dayOf(now())) ? c.announce : null, featured: c.featured, hidden: hid.map((x) => x.path) }, 200, { ...CORS(env, req), "cache-control": "public, max-age=300", vary: "origin" }); }
@@ -218,9 +171,6 @@ export default {
     }
   },
   async scheduled(evt, env) {
-    await checkAll(env).catch(async (e) => { await M.logErr(env, "zamanlanmış görev", "kaynak denetimi", String(e && e.message || e)); }); const d = new Date(evt.scheduledTime || now()); if (d.getUTCHours() !== 0 || d.getUTCMinutes() >= 10) return;   // 03:00 (TR): günlük bakım
-    const t = now(); await env.DB.batch([["live", "ts", t - 3600e3], ["visits", "last", t - 30 * 864e5], ["hits", "ts", t - 400 * 864e5], ["audit", "ts", t - 730 * 864e5], ["source_log", "ts", t - 180 * 864e5], ["logins", "ts", t - 180 * 864e5], ["errors", "ts", t - 60 * 864e5], ["vitals", "ts", t - 60 * 864e5], ["otp", "exp", t], ["sessions", "exp", t], ["ratelimit", "win", t]].map(([a, b, c]) => env.DB.prepare(`DELETE FROM ${a} WHERE ${b} < ?`).bind(c)));
-    await run(env, "DELETE FROM revisions WHERE id NOT IN (SELECT id FROM revisions ORDER BY id DESC LIMIT 1000)");
-    await C.takeBackup(env, "sistem", "Günlük otomatik");
+    await checkAll(env).catch(async (e) => { await M.logErr(env, "zamanlanmış görev", "kaynak denetimi", String(e && e.message || e)); }); await bakim(env, evt.scheduledTime || now()).catch((e) => M.logErr(env, "zamanlanmış görev", "bakım", String(e && e.message || e)));
   }
 };

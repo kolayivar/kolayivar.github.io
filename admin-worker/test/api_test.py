@@ -49,14 +49,20 @@ s, d, h = req("GET", "/admin", jar=jar); t("panel sayfası + CSP", s == 200 and 
 t("CSRF: başlıksız yazma 403", W("PUT", "config", {"featured": []}, {"origin": A["origin"]})[0] == 403)
 t("CSRF: yabancı köken 403", W("PUT", "config", {"featured": []}, {**A, "origin": "https://kotu.example"})[0] == 403)
 # --- boş durum ---
-o = G("overview")[1]; t("veri yokken istatistik sıfır, başlangıç yok", o["today"]["pv"] == 0 and o["since"] is None and o["active"] == 0)
+o = G("overview")[1]["olcum"]; t("veri yokken istatistik sıfır, süre uydurulmaz", o["goruntuleme"]["hepsi"] == 0 and o["ilk"] is None and o["sure"] is None)
 # --- sayaç ---
-S = "http://localhost:8971"; hit = lambda p, ref="", ua="Mozilla/5.0 (Windows NT 10.0) Chrome/140.0 Safari/537", sid="abcdef123456", o=S, n=1: req("POST", "/c", {"t": "hit", "p": p, "r": ref, "n": n, "s": 1, "sid": sid, "l": "tr"}, {"origin": o, "user-agent": ua})[0]
-t("sayaç: site kökeni 204", hit("/kdv-hesaplama/", "https://www.google.com/") == 204); hit("/benim-gunum/", ua="Mozilla/5.0 (iPhone) Mobile Safari/604.1", sid="zzzzzz123456", n=0)
-t("sayaç: yabancı köken 403", hit("/x/", o="https://kotu.example") == 403); t("sayaç: geçersiz yol 400", hit("javascript:alert(1)") == 400); hit("/bot/", ua="Googlebot/2.1", sid="botbotbot1")
-st = G("stats")[1]; t("istatistik: 2 görüntüleme, 1 yeni, bot yok", st["pv"] == 2 and st["fresh"] == 1 and {x["k"] for x in st["sources"]} == {"Google (organik)", "Doğrudan"} and len(st["days"]) == 28)
-for p in ("day", "week", "month"): r = G("report?period=" + p)[1]; t("rapor: " + p, r["rows"][0]["pv"] == 2 and r["rows"][0]["k"] == r["current"])
-t("rapor: geçersiz dönem 400", G("report?period=yil")[0] == 400); t("canlı: 2 aktif", G("live")[1]["active"] == 2)
+S = "http://localhost:8971"; UA = "Mozilla/5.0 (Windows NT 10.0) Chrome/140.0 Safari/537"; SID = lambda n: format(n, "024x")
+def hit(p, n=1, ty="hit", u=None, ua=UA, o=S, iz=1, sid=None, ip=None): b = {"t": ty, "p": p, "sid": sid or SID(n), "iz": iz, **({"u": u} if u is not None else {})}; return req("POST", "/c", b, {"origin": o, "user-agent": ua, **({"cf-connecting-ip": ip} if ip else {})})[0]
+O = lambda g=7: G("olcum?gun=%d" % g)[1]
+t("sayım ilk kurulumda kapalı: kayıt oluşmaz", hit("/kdv-hesaplama/", u=31) == 202 and O()["goruntuleme"]["hepsi"] == 0 and O()["aktif"] == 0 and O()["counting"] is False)
+W("PUT", "system", {"hours": 12, "alerts": True, "counting": True})
+t("izinsiz istek 403", hit("/kdv-hesaplama/", iz=0) == 403 and req("POST", "/c", {"t": "hit", "p": "/kdv-hesaplama/", "sid": "abcdef123456", "a": 1}, {"origin": S, "user-agent": UA})[0] == 403 and O()["goruntuleme"]["hepsi"] == 0)
+t("izinli kayıt", hit("/kdv-hesaplama/", 1, u=31) == 204); hit("/kdv-hesaplama/", 1, u=31); hit("/benim-gunum/", 1); hit("/kdv-hesaplama/", 2, u=5); hit("/", 3, u=30); hit("/uydurma-sayfa/", 3)
+t("yabancı köken 403", hit("/x/", o="https://kotu.example") == 403); t("geçersiz yol 400", hit("javascript:alert(1)") == 400); t("geçersiz numara 400", hit("/", sid="abc") == 400); hit("/kdv-hesaplama/", 9, u=31, ua="Googlebot/2.1")
+o = O(1); t("tekil: 3 kişi, aynı oturum bir kez, bot yok", o["tekil"]["1"] == 3 and o["aktif"] == 3 and o["goruntuleme"]["1"] == 6, o); t("5 gün önce de gelen 7 günde, 30 gün önce gelen 30 günde sayılır", o["tekil"]["7"] == 2 and o["tekil"]["30"] == 2, o["tekil"])
+t("sayfa sıralaması, uydurma adres ayrı satır açmaz", o["sayfalar"][0] == {"k": "/kdv-hesaplama/", "n": 3} and {"k": "(diğer)", "n": 1} in o["sayfalar"] and "uydurma" not in json.dumps(o), o["sayfalar"]); t("saat ve gün grafikleri", sum(o["saatler"]) == 6 and len(o["gunler"]) == 30 and o["gunler"][-1]["pv"] == 6 and o["gunler"][-1]["tekil"] == 3)
+t("yanıtta numara, IP, konum, cihaz yok", not re.search(r'"(sid|ip|city|country|device|browser|ua|lang|ref|src)"', json.dumps(o)) and SID(1) not in json.dumps(o)); hit("/", 1, "bye"); hit("/", 77, "bye"); t("çıkış yeni oturum açmaz", O()["aktif"] == 3)
+t("eski uçlar kaldırıldı", all(G(x)[0] == 404 for x in ("live", "stats", "report?period=day", "measure")))
 # --- içerik ---
 BODY = "## Nasıl çalışır?\n\nBu araç **yakıt payını** hesaplar. [KDV aracı](/kdv-hesaplama/) da işine yarayabilir.\n\n- Bir\n- İki\n\n<script>alert(1)</script> " + "Açıklama metni burada devam ediyor. " * 10
 P = dict(kind="tool", lang="tr", cat="/finans-ve-para/", title="Yol Paylaşım Hesabı", slug="yol-paylasim-hesabi", icon="🚗", descr="Yolculuk masrafını kişi sayısına böl; yakıt, köprü ve otoyol ücretini tek seferde paylaştır.", body=BODY, status="published",
@@ -93,7 +99,7 @@ print("     durumlar:", {k: v["state"] for k, v in src.items()})
 s, _, _ = req("GET", "/__scheduled?cron=*/30+*+*+*+*"); s, _, _ = req("GET", "/__scheduled?cron=*/30+*+*+*+*"); al = [m for m in mail() if "kaynağı sorunu" in m["subject"]]; t("iki başarısız ölçümde tek uyarı e-postası", len(al) == 1, len(al))
 t("işlem geçmişi", {"giriş", "sayfa ekleme", "yedekten geri yükleme", "görsel yükleme"} <= {x["action"] for x in G("audit")[1]}); t("bozuk JSON 400", req("PUT", "/admin/api/config", "{", A, jar, True)[0] == 400); t("bilinmeyen uç 404", G("yok")[0] == 404)
 # --- yönetim merkezi ---
-t("genel bakış: 28 gün ve bağlantı durumu", len(G("overview")[1]["month"]["days"]) == 28 and "sync" in G("overview")[1])
+t("genel bakış", G("overview")[1]["olcum"]["tekil"]["1"] == 3 and "sync" in G("overview")[1] and "sayac" in G("overview")[1])
 HM = {"tr": {"h1": "Yeni <b>başlık</b>", "lede": "Kısa tanıtım", "popular": ["/kdv-hesaplama/", "javascript:x"], "order": ["per", "live", "yok"], "hidden": ["todo", "x"]}}
 s, d, _ = W("PUT", "config", {"home": HM}); h = d["config"]["home"]["tr"]; t("ana sayfa düzeni doğrulanır", s == 200 and h["popular"] == ["/kdv-hesaplama/"] and h["order"][:2] == ["per", "live"] and len(h["order"]) == 6 and h["hidden"] == ["todo"], h)
 t("yayın paketinde ana sayfa var, sistem ayarı yok", (lambda b: b["home"]["tr"]["order"][0] == "per" and "sys" not in b and "seocheck" not in b)(req("GET", "/api/public/site.json")[1]))
@@ -103,16 +109,14 @@ W("PUT", "config", {"home": HM})
 rv = G(f"revisions?kind=page&ref={pid}")[1]; W("DELETE", f"pages/{pid}"); dl = [x for x in G("revisions")[1] if "silindi" in x["label"]][0]; t("silinen sayfa geçmişten geri gelir", W("POST", "revisions/restore", {"id": dl["id"]})[0] == 200 and G(f"pages/{pid}")[0] == 200); t("olmayan sürüm 404", W("POST", "revisions/restore", {"id": 99999})[0] == 404)
 t("arama başlığı kaydı", W("PUT", "seo", {"path": "/kdv-hesaplama/", "title": "KDV Hesaplama: Dahil ve Hariç Tutar", "descr": "Kısa"})[0] == 200 and req("GET", "/api/public/site.json")[1]["seo"][0]["path"] == "/kdv-hesaplama/"); t("bilinmeyen sayfaya arama başlığı 400", W("PUT", "seo", {"path": "/yok/", "title": "x"})[0] == 400)
 sq = G("seo")[1]; t("arama raporu okunur", sq["report"]["total"] > 200); s, d, _ = W("POST", "seo/check", {}); t("canlı arama denetimi", s == 200 and {x["name"] for x in d["check"]["items"]} == {"Site haritası", "robots.txt", "ads.txt", "Sayfa örneklemi"} and all(x["state"] == "ok" for x in d["check"]["items"]), d)
-V = lambda b: req("POST", "/c", {"p": "/kdv-hesaplama/", "sid": "abcdef123456", **b}, {"origin": S, "user-agent": "Mozilla/5.0 Chrome/140.0"})[0]
-V({"t": "v", "lcp": 1800, "inp": 90, "cls": 0.02, "ttfb": 120}); V({"t": "v", "lcp": "x", "cls": -3}); V({"t": "e", "m": "hata <img>"}); vt = G("seo")[1]["vitals"]; t("hız ölçümü %75 değeri", vt["total"]["lcp"] == 1800 and vt["pages"][0]["n"] == 2, vt)
-sy = G("system")[1]; t("sistem: oturum, giriş ve hata kayıtları", any(x["me"] for x in sy["sessions"]) and any(not x["ok"] for x in sy["logins"]) and sy["errors"][0]["msg"] == "hata <img>" and "id_h" not in json.dumps(sy), sy)
-t("sayaç kapatılınca kayıt durur", W("PUT", "system", {"hours": 4, "alerts": True, "counting": False})[0] == 200 and (hit("/kapali/"), "/kapali/" not in json.dumps(G("stats")[1]["paths"]))[1]); W("PUT", "system", {"hours": 12, "alerts": True, "counting": True})
+V = lambda b: req("POST", "/c", {"p": "/kdv-hesaplama/", "sid": SID(1), "iz": 1, **b}, {"origin": S, "user-agent": UA})[0]
+t("hız ve hata türü artık kabul edilmez", V({"t": "v", "lcp": 1800}) == 400 and V({"t": "e", "m": "x"}) == 400)
+sy = G("system")[1]; t("sistem: oturum, giriş ve bakım kayıtları", any(x["me"] for x in sy["sessions"]) and any(not x["ok"] for x in sy["logins"]) and "id_h" not in json.dumps(sy) and sy["bakim"]["son"].get("visits") and not sy["bakim"]["hata"], sy["bakim"])
+n0 = O()["goruntuleme"]["hepsi"]; W("PUT", "system", {"hours": 12, "alerts": True, "counting": False}); [hit("/", 50, x, u=31) for x in ("hit", "ping", "bye")]; t("sayaç kapatılınca kayıt durur", O()["goruntuleme"]["hepsi"] == n0 and O()["aktif"] <= 3 and O()["counting"] is False); W("PUT", "system", {"hours": 12, "alerts": True, "counting": True})
 an = {"on": True, "text": "Eski", "from": "2020-01-01", "to": "2020-02-01"}; W("PUT", "config", {"announce": an}); t("süresi geçen duyuru yayına çıkmaz", req("GET", "/api/public/config")[1]["announce"] is None)
-lv = G("live")[1]; t("giriş kaydı: aktif ziyaretçi görünür", len(lv["visits"]) >= 2 and lv["visits"][0]["active"] and "vid" not in json.dumps(lv), lv)
-ts = json.dumps(lv); t("ziyaret kaydında IP ya da kimlik yok", not any(k in ts for k in ("ip", "sid", "email", "ua")) or not any(k in lv["visits"][0] for k in ("ip", "sid", "email", "ua", "vid")), lv["visits"][0])
-for q in ("overview", "live", "measure", "sources", "tasks", "stats", "users", "backups", "system", "report?period=day", "pages", "images"):
+for q in ("overview", "olcum", "olcum/aktif", "sources", "tasks", "users", "backups", "system", "audit", "config", "seo", "revisions", "pages", "images"):
     r0 = req("GET", "/admin/api/" + q); t("girişsiz kapalı: " + q, r0[0] == 401 and "Giriş" in json.dumps(r0[1], ensure_ascii=False), r0[0])
-ms = G("measure")[1]; t("ölçüm kapsamı", ms["n"] >= 1 and ms["last"] and "linked" in ms, ms); tk = G("tasks"); t("görev durumu uydurulmaz", tk[0] == 200 and (tk[1].get("err") or tk[1]["tasks"]), tk)
+tk = G("tasks"); t("görev durumu uydurulmaz", tk[0] == 200 and (tk[1].get("err") or tk[1]["tasks"]), tk)
 t("kaynak yenileme: anahtar yoksa görev bağlantısı", (lambda r: r[0] == 409 and "update-gold.yml" in r[1]["manual"])(W("POST", "sources/refresh", {"id": "gold"}))); t("doğrudan kaynakta yenileme 400", W("POST", "sources/refresh", {"id": "met"})[0] == 400)
 # --- yetkiler ---
 t("hesap ekleme", W("PUT", "users", {"email": "Editor@ornek.com", "role": "editor"})[0] == 200 and W("PUT", "users", {"email": "izle@ornek.com", "role": "viewer"})[0] == 200); t("sahip hesabı değiştirilemez", W("PUT", "users", {"email": "yonetici@ornek.com", "role": "viewer"})[0] == 400); t("geçersiz yetki 400", W("PUT", "users", {"email": "a@b.co", "role": "owner"})[0] == 400)
@@ -124,5 +128,6 @@ W("PUT", "users", {"email": "editor@ornek.com", "role": "editor", "active": Fals
 t("yedek yeni alanları taşır", (W("POST", "backups", {}), (lambda b: b["seo"] and b["config"]["home"]["tr"]["order"][0] == "per")(G("backups/" + str(G("backups")[1][0]["id"]))[1]))[1])
 json.dump(req("GET", "/api/public/site.json")[1], open("/tmp/bundle.json", "w"))
 if "--keep" not in sys.argv: t("çıkış oturumu kapatır", W("POST", "logout", {})[0] == 200 and req("GET", "/admin/api/me", jar={"__Host-kv_s": jar.get("__Host-kv_s") or "a" * 64})[0] == 401)
+t("dakikada 40 istekten sonrası reddedilir", 429 in [hit("/", 60, "ping", ip="203.0.113.9") for _ in range(45)])
 lim = [req("POST", "/admin/auth/request", {"email": "baskasi@ornek.com"}, A)[0] for _ in range(10)]; t("kod isteği hız sınırı 429", 429 in lim)
 print(f"\n{OK} başarılı, {BAD} başarısız"); sys.exit(1 if BAD else 0)
