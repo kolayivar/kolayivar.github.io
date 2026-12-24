@@ -1531,3 +1531,4 @@ html[lang=en] .hs-n::after{content:"New"}
 @media(max-width:760px){.pv.pv-img{grid-template-columns:1fr}.pv img{order:-1;height:180px}.pv>div{padding:22px 18px}}
 .cms-form{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}.cms-out{margin:16px 0 28px;border-top:3px solid var(--t-ink)}.cms-out>div{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--t-rule)}.cms-out b{font-size:30px;font-stretch:76%;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.cms-form{grid-template-columns:1fr}}.cms-img{max-width:100%;height:auto;border-radius:6px}.cms-off{background:var(--t-warn-bg);color:var(--t-warn-ink);padding:14px 18px;font-weight:650;margin:16px 0}
+footer p.copy{box-sizing:border-box;max-width:1208px!important;padding-left:24px!important;padding-right:24px!important}@media(max-width:640px){footer p.copy{padding-left:16px!important;padding-right:16px!important}}
