@@ -45,4 +45,10 @@ def main():
             if B + u + "<" not in s: s = s.replace("</urlset>", f"<url><loc>{B}{u}</loc></url>\n</urlset>")
             if B + u not in q: q.append(B + u)
     x.write_text(s, encoding="utf-8"); y.write_text("\n".join(q) + "\n", encoding="utf-8")
-if __name__ == "__main__": main()
+def traffic():
+    """Uygulama üreticisi trafik sayfasını baştan yazar; canlı İstanbul trafiği için gereken stil ve betik burada geri eklenir."""
+    f = R / "yol-trafik-durumu/index.html"; s = f.read_text(encoding="utf-8").replace("&#x27;", "'")
+    if "/kv-live.css" not in s: s = s.replace("</head>", '<link rel="stylesheet" href="/kv-live.css?v=1">\n</head>', 1)
+    if "/kv-home.js" not in s: s = s.replace("</body>", '<script src="/kv-home.js?v=11" defer></script>\n</body>', 1)
+    f.write_text(s, encoding="utf-8")
+if __name__ == "__main__": main(); traffic()
