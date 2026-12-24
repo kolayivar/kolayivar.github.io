@@ -56,6 +56,8 @@
 <p>Dolar, euro ve sterlinin TL karşılığını Avrupa Merkez Bankası referans kurlarına göre görün. Bu bir banka kuru değil, piyasa seviyesini gösteren bir referans kurudur.</p></div></section>
 <div class="wrap">
 <div class="box">
+<div id="fxc" class="fxc" hidden><style>.fxc{margin-bottom:24px}.fxc[hidden]{display:none}.fxc-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.fxc label{font-weight:650}.fxc input,.fxc select{display:block;width:100%;min-height:52px;margin-top:6px;font-size:17px}.fxc output{display:block;margin-top:18px;font-size:34px;font-weight:750;letter-spacing:-.02em;overflow-wrap:anywhere}.fxc small{color:#566070}@media(max-width:700px){.fxc-g{grid-template-columns:1fr 1fr}.fxc-g label:first-child{grid-column:1/-1}}</style>
+<h2>Döviz çevirici</h2><div class="fxc-g"><label>Tutar<input id="fxa" type="text" inputmode="decimal" value="100"></label><label>Bundan<select id="fxf"><option value="USD">ABD doları</option><option value="EUR">Euro</option><option value="GBP">İngiliz sterlini</option><option value="TRY">Türk lirası</option></select></label><label>Buna<select id="fxt"><option value="USD">ABD doları</option><option value="EUR">Euro</option><option value="GBP">İngiliz sterlini</option><option value="TRY">Türk lirası</option></select></label></div><output id="fxo" for="fxa fxf fxt"></output><small id="fxs"></small></div>
 <div id="fx-panel" aria-live="polite"><p class="note">Kurlar yükleniyor…</p></div>
 </div>
 <div id="crypto-indicator" class="crypto-indicator-box"></div>
@@ -130,6 +132,9 @@
   }
 })();
 </script>
+<script data-fxc>(function(){var $=function(i){return document.getElementById(i)},R=null,T="tr-TR",f=function(x,n){return x.toLocaleString(T,{minimumFractionDigits:2,maximumFractionDigits:n||2})};$("fxt").value="TRY";
+function go(){if(!R)return;var s=$("fxa").value.replace(/\s/g,"");s=T==="tr-TR"?s.replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."):s.replace(/,/g,"");var a=parseFloat(s),x=$("fxf").value,y=$("fxt").value,k=function(c){return c==="TRY"?1:1/R.rates[c]};if(!(a>=0)){$("fxo").textContent="—";return}var r=k(x)/k(y);$("fxo").textContent=f(a*r)+" "+y;$("fxs").textContent="1 "+x+" = "+f(r,4)+" "+y+". Avrupa Merkez Bankası referans kuru, tarih: "+R.rate_date.split("-").reverse().join(".")+""}
+["fxa","fxf","fxt"].forEach(function(i){$(i).addEventListener("input",go)});window.KVSource&&KVSource.sub("fx",function(d){R=d&&d.rates?d:null;$("fxc").hidden=!R;go()})})()</script>
 <script src="/kiv-life.js?v=3" defer></script>
 </body>
 </html>

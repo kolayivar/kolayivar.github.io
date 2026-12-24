@@ -56,6 +56,8 @@
 <p>See the Turkish lira value of the US dollar, euro and pound sterling using European Central Bank reference rates. This is not a bank rate — it's a market-level reference.</p></div></section>
 <div class="wrap">
 <div class="box">
+<div id="fxc" class="fxc" hidden><style>.fxc{margin-bottom:24px}.fxc[hidden]{display:none}.fxc-g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}.fxc label{font-weight:650}.fxc input,.fxc select{display:block;width:100%;min-height:52px;margin-top:6px;font-size:17px}.fxc output{display:block;margin-top:18px;font-size:34px;font-weight:750;letter-spacing:-.02em;overflow-wrap:anywhere}.fxc small{color:#566070}@media(max-width:700px){.fxc-g{grid-template-columns:1fr 1fr}.fxc-g label:first-child{grid-column:1/-1}}</style>
+<h2>Currency converter</h2><div class="fxc-g"><label>Amount<input id="fxa" type="text" inputmode="decimal" value="100"></label><label>From<select id="fxf"><option value="USD">US dollar</option><option value="EUR">Euro</option><option value="GBP">British pound</option><option value="TRY">Turkish lira</option></select></label><label>To<select id="fxt"><option value="USD">US dollar</option><option value="EUR">Euro</option><option value="GBP">British pound</option><option value="TRY">Turkish lira</option></select></label></div><output id="fxo" for="fxa fxf fxt"></output><small id="fxs"></small></div>
 <div id="fx-panel" aria-live="polite"><p class="note">Loading rates…</p></div>
 </div>
 <div id="crypto-indicator" class="crypto-indicator-box"></div>
@@ -131,6 +133,9 @@
   }
 })();
 </script>
+<script data-fxc>(function(){var $=function(i){return document.getElementById(i)},R=null,T="en-GB",f=function(x,n){return x.toLocaleString(T,{minimumFractionDigits:2,maximumFractionDigits:n||2})};$("fxt").value="TRY";
+function go(){if(!R)return;var s=$("fxa").value.replace(/\s/g,"");s=T==="tr-TR"?s.replace(/\.(?=\d{3}(\D|$))/g,"").replace(",","."):s.replace(/,/g,"");var a=parseFloat(s),x=$("fxf").value,y=$("fxt").value,k=function(c){return c==="TRY"?1:1/R.rates[c]};if(!(a>=0)){$("fxo").textContent="—";return}var r=k(x)/k(y);$("fxo").textContent=f(a*r)+" "+y;$("fxs").textContent="1 "+x+" = "+f(r,4)+" "+y+". European Central Bank reference rate, date: "+(T==="tr-TR"?R.rate_date.split("-").reverse().join("."):R.rate_date)+""}
+["fxa","fxf","fxt"].forEach(function(i){$(i).addEventListener("input",go)});window.KVSource&&KVSource.sub("fx",function(d){R=d&&d.rates?d:null;$("fxc").hidden=!R;go()})})()</script>
 <script src="/kiv-life.js?v=3" defer></script>
 </body>
 </html>
