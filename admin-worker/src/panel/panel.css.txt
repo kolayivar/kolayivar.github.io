@@ -71,3 +71,4 @@ button,.btn,select,input:not([type=checkbox]):not([type=radio]){min-height:46px;
 }
 .tag.empty{background:var(--badbg);color:var(--red2)}.tag.blocked,.tag.timeout,.tag.limit{background:var(--warnbg);color:var(--warn)}.hist li>span:last-child{flex:1;min-width:200px}
 .msg.inf{background:#FFF7E0;color:var(--ink);border-radius:12px;margin-top:14px}
+@media(max-width:700px){.sheet .chart{width:100%;min-width:0;height:auto;overflow:visible;margin-top:8px}.sheet:has(>.chart){overflow:visible}.sheet .chart text{font-size:26px}.sheet .chart text:nth-of-type(even){display:none}.nums:has(>.hot){grid-template-columns:1fr 1fr}.nums>.hot{grid-column:auto}}
