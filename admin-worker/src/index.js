@@ -24,7 +24,7 @@ const SIG = { "image/png": [0x89, 0x50, 0x4e, 0x47], "image/jpeg": [0xff, 0xd8, 
 const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/avif": "avif" };
 const MAX_D1 = 600 * 1024, MAX_R2 = 2 * 1024 * 1024;
 const CORS = (env, req) => (req.headers.get("origin") === env.SITE_ORIGIN ? { "access-control-allow-origin": env.SITE_ORIGIN, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "origin" } : {});
-/* Kötüye kullanım sınırı: adres yalnızca bellekte, en çok bir dakika durur; hiçbir yere yazılmaz. */
+/* Kötüye kullanım sınırı: adres yalnızca bellekte, kısa süre durur (her dakika başında silinir); hiçbir yere yazılmaz. */
 let CW = 0; const CM = new Map(); const tooMany = (ip) => { const w = Math.floor(now() / 60e3); if (w !== CW) { CM.clear(); CW = w; } const n = (CM.get(ip) || 0) + 1; CM.set(ip, n); return n > 120; };
 function device(ua) { ua = ua || ""; if (/iPad|Tablet|Nexus 7|Nexus 10|SM-T|Kindle/i.test(ua)) return "Tablet"; if (/Mobi|Android|iPhone|iPod/i.test(ua)) return "Mobil"; return "Masaüstü"; }
 function browser(ua) { ua = ua || ""; if (/Edg\//.test(ua)) return "Edge"; if (/OPR\/|Opera/.test(ua)) return "Opera"; if (/SamsungBrowser/.test(ua)) return "Samsung Internet"; if (/YaBrowser/.test(ua)) return "Yandex"; if (/Firefox\//.test(ua)) return "Firefox"; if (/Chrome\//.test(ua)) return "Chrome"; if (/Safari\//.test(ua)) return "Safari"; return "Diğer"; }
