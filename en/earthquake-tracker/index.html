@@ -6,7 +6,9 @@
 <title>Earthquake Tracker – Recent Earthquakes in Türkiye and Worldwide</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="See recent, measured earthquakes in Türkiye and worldwide from official AFAD and USGS data — magnitude, depth, location and time.">
@@ -17,7 +19,7 @@
 <link rel="stylesheet" href="/style.css?v=2026-12-16">
 <link rel="stylesheet" href="/kiv-system.css?v=2026-12-21"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/kiv-theme.css?v=9.0.0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kolayivar.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Earthquake Tracker", "item": "https://kolayivar.github.io/en/earthquake-tracker/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Earthquake Tracker", "url": "https://kolayivar.github.io/en/earthquake-tracker/", "description": "Track recent earthquakes with AFAD and USGS data.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How current is this earthquake data?", "acceptedAnswer": {"@type": "Answer", "text": "Türkiye data comes from AFAD, or directly from EMSC (which collects AFAD and KOERI measurements) when our AFAD file is older than 30 minutes; world data comes from USGS. While the page is open, sources are checked every minute. It can take minutes for a measurement to be published after an earthquake."}}, {"@type": "Question", "name": "Does this page predict earthquakes?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page only shows measured, already-occurred earthquakes; it does not predict earthquakes or provide scientific hazard assessments."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Earthquake Tracker", "url": "https://kolayivar.github.io/en/earthquake-tracker/", "description": "Track recent earthquakes with AFAD and USGS data.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How current is this earthquake data?", "acceptedAnswer": {"@type": "Answer", "text": "The Türkiye list combines AFAD records with EMSC, which collects AFAD and KOERI measurements; world data comes from USGS. While the page is open, sources are checked every minute. If both sources report the same earthquake, it is shown once. It can take half an hour or more for a measurement to be published."}}, {"@type": "Question", "name": "Does this page predict earthquakes?", "acceptedAnswer": {"@type": "Answer", "text": "No. This page only shows measured, already-occurred earthquakes; it does not predict earthquakes or provide scientific hazard assessments."}}]}</script>
 <meta property="og:image" content="https://kolayivar.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -63,9 +65,9 @@
 <div id="eq-map" style="height:360px;border-radius:14px;overflow:hidden;margin-bottom:14px"></div>
 <div id="eq-list"><p class="note">Loading earthquakes…</p></div>
 </div>
-<article><h2>Where does this data come from?</h2><p>Earthquakes in Türkiye come from <b>AFAD</b> (Turkish Disaster and Emergency Management Presidency)'s official service; worldwide earthquakes come from the <b>USGS Earthquake Hazards Program</b> (U.S. Geological Survey, public-domain data). Türkiye data comes from AFAD, or directly from EMSC (which collects AFAD and KOERI measurements) when our AFAD file is older than 30 minutes; world data comes from USGS. While the page is open, sources are checked every minute. It can take minutes for a measurement to be published after an earthquake.</p>
+<article><h2>Where does this data come from?</h2><p>Earthquakes in Türkiye come from <b>AFAD</b> (Turkish Disaster and Emergency Management Presidency)'s official service; worldwide earthquakes come from the <b>USGS Earthquake Hazards Program</b> (U.S. Geological Survey, public-domain data). The Türkiye list combines AFAD records with EMSC, which collects AFAD and KOERI measurements; world data comes from USGS. While the page is open, sources are checked every minute. If both sources report the same earthquake, it is shown once. It can take half an hour or more for a measurement to be published.</p>
 <p class="note">This page only shows measured, already-occurred earthquakes. It does not predict earthquakes or provide scientific hazard assessments.</p></article>
-<section class="faq"><h2>Frequently Asked Questions</h2><details><summary>How current is this earthquake data?</summary><p>Türkiye data comes from AFAD, or directly from EMSC (which collects AFAD and KOERI measurements) when our AFAD file is older than 30 minutes; world data comes from USGS. While the page is open, sources are checked every minute. It can take minutes for a measurement to be published after an earthquake.</p></details><details><summary>Does this page predict earthquakes?</summary><p>No. It only shows measured, already-occurred earthquakes.</p></details></section>
+<section class="faq"><h2>Frequently Asked Questions</h2><details><summary>How current is this earthquake data?</summary><p>The Türkiye list combines AFAD records with EMSC, which collects AFAD and KOERI measurements; world data comes from USGS. While the page is open, sources are checked every minute. If both sources report the same earthquake, it is shown once. It can take half an hour or more for a measurement to be published.</p></details><details><summary>Does this page predict earthquakes?</summary><p>No. It only shows measured, already-occurred earthquakes.</p></details></section>
 </div>
 <footer><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Free calculators and everyday tools. No sign-up, no cost.</p></div>
@@ -76,12 +78,12 @@
 </div><p class="copy">© 2026 Kolayı Var</p></footer>
 <script src="/kiv-nav.js?v=4" defer></script>
 <script src="/kiv-search.js?v=5" defer></script>
-<script src="/kiv-source.js?v=2"></script>
+<script src="/kiv-source.js?v=3"></script>
 <script src="/kiv-freshness.js?v=3"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="/kiv-live-sources.js?v=3"></script>
-<script src="/deprem-takip/app.en.js?v=20261224"></script>
+<script src="/deprem-takip/app.en.js?v=20261225"></script>
 <script src="/kiv-life.js?v=3" defer></script>
 </body>
 </html>

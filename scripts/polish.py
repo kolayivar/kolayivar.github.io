@@ -8,8 +8,10 @@ IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DES
 slug = lambda u: u.strip("/").split("/")[-1]
 ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{n}"/></svg>'
 CARD = r'<a class="(?:tool-card|card|cs-card)" href="([^"]+)">'
+PNG = '\n<link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">'
 def reset(s, home=False):
     s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)
+    s = s.replace(PNG, "").replace("/apple-touch-icon.png?v=2", "/apple-touch-icon.png")
     m = re.search(r'<!--live-->(.+?)<!--/live-->', s, re.S)   # ana sayfanın canlı kartları kategori içinden eski yerine
     if m and home: s = s.replace(m[0], '', 1); i = s.index('<div class="home-section hd-sec'); s = s[:i] + m[1] + '\n' + s[i:]
     s = re.sub(r"<!--ui-->.*?<!--/ui-->", "", s, flags=re.S)
@@ -22,6 +24,7 @@ def card(m):
     if u in DESC: b = re.sub(r"(<(p|small|span)>)[^<]*…(</\2>)", lambda x: x[1] + html.escape(DESC[u], quote=False) + x[3], b, count=1)
     return b
 def apply(s, u):
+    s = s.replace('<link rel="icon" href="/favicon.svg" type="image/svg+xml">', '<link rel="icon" href="/favicon.svg" type="image/svg+xml">' + PNG, 1).replace('href="/apple-touch-icon.png"', 'href="/apple-touch-icon.png?v=2"')
     en = u.startswith("/en/"); l = lambda a, b: b if en else a
     s = re.sub(CARD + r".*?</a>", card, s, flags=re.S)
     if IC.get(slug(u)): s = re.sub(r'(<div class="row"><span class="ic")>([^<]+)(?=</span><h1)', lambda x: icon(x, IC[slug(u)]), s, count=1)

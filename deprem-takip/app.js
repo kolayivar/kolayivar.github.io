@@ -80,7 +80,7 @@
     if (!AFAD && !USGS) { if (afadErr && usgsErr) el.list.innerHTML = ''; return; }
     var minmag = parseFloat(el.minmag.value || '0');
     var q = el.search.value.trim();
-    var all = ((AFAD && AFAD.turkiye) || []).map(function(e){ var c = Object.assign({}, e); c._src = AFAD.src; return c; })
+    var all = ((AFAD && AFAD.turkiye) || []).map(function(e){ var c = Object.assign({}, e); c._src = e.src || AFAD.src; return c; })
       .concat(((USGS && USGS.events) || []).map(function(e){ var c = Object.assign({}, e); c._src = 'USGS'; return c; }));
     all.sort(function(a, b){ var x = toDate(a.time_utc), y = toDate(b.time_utc); return (y ? y.getTime() : 0) - (x ? x.getTime() : 0); });
     var filtered = all.filter(function(ev){ return matches(ev, minmag, q); }).slice(0, 150);

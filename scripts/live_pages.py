@@ -37,7 +37,7 @@ def main():
             s = re.sub(r'(?:<script type="application/ld\+json">.*?</script>\s*)+', lambda m: f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n', s, count=1, flags=re.S)
             s = re.sub(r'(<a class="pill-btn" href=")[^"]*', lambda m: m[1] + alt, s); s = re.sub(r'(<a class="m-today-link" style="[^"]*" href=")[^"]*', lambda m: m[1] + alt, s); s = re.sub(r'(<li><a href=")[^"]*(">(?:English|Türkçe)</a>)', lambda m: m[1] + alt + m[2], s)
             s = s.replace("</head>", '<link rel="stylesheet" href="/kv-live.css?v=1">\n</head>', 1)
-            if i: s = s.replace("</body>", '<script src="/kiv-source.js?v=2" defer></script>\n<script src="/kv-home.js?v=12" defer></script>\n</body>', 1)
+            if i: s = s.replace("</body>", '<script src="/kiv-source.js?v=3" defer></script>\n<script src="/kv-home.js?v=12" defer></script>\n</body>', 1)
             f = R / u.strip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(s, encoding="utf-8")
     x = R / "sitemap.xml"; s = x.read_text(encoding="utf-8"); y = R / "sitemap.txt"; q = y.read_text(encoding="utf-8").strip().split("\n")
     for l in PG:
@@ -49,6 +49,6 @@ def traffic():
     """Uygulama üreticisi trafik sayfasını baştan yazar; canlı İstanbul trafiği için gereken stil ve betik burada geri eklenir."""
     f = R / "yol-trafik-durumu/index.html"; s = f.read_text(encoding="utf-8").replace("&#x27;", "'")
     if "/kv-live.css" not in s: s = s.replace("</head>", '<link rel="stylesheet" href="/kv-live.css?v=1">\n</head>', 1)
-    if "/kv-home.js" not in s: s = s.replace("</body>", '<script src="/kiv-source.js?v=2" defer></script>\n<script src="/kv-home.js?v=12" defer></script>\n</body>', 1)
+    if "/kv-home.js" not in s: s = s.replace("</body>", '<script src="/kiv-source.js?v=3" defer></script>\n<script src="/kv-home.js?v=12" defer></script>\n</body>', 1)
     f.write_text(s, encoding="utf-8")
 if __name__ == "__main__": main(); traffic()

@@ -6,7 +6,9 @@
 <title>Kolayı Var – Free Online Calculators &amp; Tools</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/manifest.webmanifest">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="description" content="More than 80 free online tools: percentage, VAT, loan, BMI, grade and PDF tools, plus weather and earthquake tracking. No sign-up; everything runs in your browser.">
@@ -69,10 +71,10 @@
 <a class="today-data-card news" href="/en/world-news/"><div class="tdc-head"><span class="tdc-ic"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#news"/></svg></span><b>World News</b></div><div id="home-news-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">All headlines</span></a>
 <a class="today-data-card space" href="/en/space-weather/"><div class="tdc-head"><span class="tdc-ic"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#planet"/></svg></span><b>Space Weather</b></div><div id="home-sw-mini" class="tdc-body"><p class="note">Loading…</p></div><span class="tdc-link">Space weather details</span></a>
 </div>
-<script src="/kiv-source.js?v=2"></script>
+<script src="/kiv-source.js?v=3"></script>
 <script src="/kiv-home.js?v=3"></script>
 <script src="/kiv-freshness.js?v=3"></script>
-<script src="/kiv-crypto-indicator.js?v=3"></script>
+<script src="/kiv-crypto-indicator.js?v=4"></script>
 <script src="/kiv-live-sources.js?v=3"></script>
 <!--lz--><script>(function(){var q=[],on=false,z=document.querySelector(".home-live");if(!z||!("IntersectionObserver" in window))return;function w(o,k){if(!o||!o[k])return;var f=o[k];o[k]=function(){var a=arguments,t=this;if(on)return f.apply(t,a);q.push(function(){f.apply(t,a)})}}w(window.kivFreshness,"watch");w(window.kivLive,"watchNoaa");w(window.kivCrypto,"mount");function go(){if(on)return;on=true;io.disconnect();q.forEach(function(f){try{f()}catch(e){}})}var io=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting}))go()},{rootMargin:"900px 0px"});io.observe(z);addEventListener("scroll",function(){if(z.getBoundingClientRect().top<innerHeight+900)go()},{passive:true});addEventListener("load",function(){setTimeout(go,5000)})})();</script><!--/lz-->
 <script>if (window.kivCrypto) window.kivCrypto.mount('home-crypto-indicator', { lang: 'en', symbols: ['USDTTRY','PAXGUSDT','XAUTUSDT'] });</script>

@@ -3,6 +3,7 @@
 import glob, json, os, re
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 NEW=[  # (anchor href, new href, title, desc, lang)
+ ("/kpss-puan-hesaplama/","/kpss-onlisans-puan-hesaplama/","KPSS Önlisans Puan Hesaplama (P93)","KPSS önlisans doğru ve yanlış sayılarını gir; netini ve tahmini P93 puan aralığını gör.","tr"),
  ("/deneme-takip/","/sinav-calisma-planlayici/","Sınav Çalışma Planlayıcısı","Sınav tarihine göre gün gün, aralıklı tekrarlı çalışma planı oluştur.","tr"),
  ("/kelime-sayaci/","/cv-hazirlama/","CV Hazırlama","Canlı önizlemeli, ATS uyumlu CV hazırla ve PDF olarak kaydet.","tr"),
  ("/bugun-ne-yesem/","/kiyafet-renk-uyumu/","Kıyafet Renk Uyumu","Ana parçanın rengine uyan kombin renklerini renk çemberiyle bul.","tr"),
@@ -34,7 +35,7 @@ for _p in _PRO:
     NEW.append((_last[_k], _h, _p["h1"], _p["desc"][:110].rsplit(" ",1)[0] + "…" if len(_p["desc"]) > 110 else _p["desc"], _p["lang"]))
     _last[_k] = _h
 PAIRS = [("/" + p["slug"] + "/", "/" + p["alt"] + "/") for p in _PRO if p["lang"] == "tr" and not p.get("tronly")]
-TRONLY = ["/" + p["slug"] + "/" for p in _PRO if p.get("tronly")]
+TRONLY = ["/" + p["slug"] + "/" for p in _PRO if p.get("tronly")] + ["/kpss-onlisans-puan-hesaplama/"]
 
 def regions(s):
     r=[]

@@ -98,13 +98,14 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           M: ${{ secrets.ADMIN_EMAILS || vars.ADMIN_EMAILS }}
           R: ${{ secrets.RESEND_API_KEY }}
+          K: ${{ secrets.GSC_KEY }}
           G: ${{ secrets.GH_DISPATCH_TOKEN }}
           TEAM: ${{ vars.ACCESS_TEAM }}
           AUD: ${{ vars.ACCESS_AUD }}
         run: |
           set -euo pipefail
           npx --no-install wrangler deploy --var "ACCESS_TEAM:$TEAM" --var "ACCESS_AUD:$AUD"
-          node -e 'const e=process.env,o={ADMIN_EMAILS:e.M};if(e.R)o.RESEND_API_KEY=e.R;if(e.G)o.GH_TOKEN=e.G;process.stdout.write(JSON.stringify(o))' > "$RUNNER_TEMP/s.json"
+          node -e 'const e=process.env,o={ADMIN_EMAILS:e.M};if(e.R)o.RESEND_API_KEY=e.R;if(e.G)o.GH_TOKEN=e.G;if(e.K)o.GSC_KEY=e.K;process.stdout.write(JSON.stringify(o))' > "$RUNNER_TEMP/s.json"
           npx --no-install wrangler secret bulk "$RUNNER_TEMP/s.json" >/dev/null; rm -f "$RUNNER_TEMP/s.json"
       - name: Yayını denetle
         id: verify

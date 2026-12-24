@@ -29,4 +29,4 @@ migrations_dir = "migrations"
 #R2# bucket_name = "kolayivar-images"
 
 [triggers]
-crons = ["*/30 * * * *"]   # kaynak denetimi; 03:00'te temizlik ve günlük yedek
+crons = ["*/10 * * * *"]   # kaynak denetimi; 03:00'te temizlik ve günlük yedek

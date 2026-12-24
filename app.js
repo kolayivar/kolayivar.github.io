@@ -171,6 +171,11 @@
         if (gy < 1 || gk < 1) return ['KPSS puanının hesaplanması için Genel Yetenek ve Genel Kültür testlerinin her ikisinden de en az 1 net gerekir.'].join('');
         const lo = Math.min(100, 49.30 + .4225 * tn), hi = Math.min(100, 54 + .40 * tn);
         sp.push(['Tahmini KPSS P3 puanı', `${n(Math.min(lo, hi), 1)} – ${n(Math.max(lo, hi), 1)}`], ['Toplam net', n(tn, 2)]);
+      } else if (sc === 'kpss93') {   // Önlisans: ÖSYM'nin yayımladığı son test istatistikleri (2018) ve resmî puan formülü
+        const gy = g['Genel Yetenek'] || 0, gk = g['Genel Kültür'] || 0;
+        if (gy < 1 || gk < 1) return 'KPSS puanının hesaplanması için Genel Yetenek ve Genel Kültür testlerinin her ikisinden de en az 1 net gerekir.';
+        const asp = 50 + 5 * ((gy - 15.692) / 8.236 + (gk - 17.111) / 9.979), S = 9, B = 98.4, p93 = Math.max(40, Math.min(100, 70 + 30 * (2 * (asp - 50) - S) / (2 * (B - 50) - S)));
+        sp.push(['Tahmini KPSS P93 puanı', `${n(Math.max(40, p93 - 1.5), 1)} – ${n(Math.min(100, p93 + 1.5), 1)}`], ['Toplam net', n(gy + gk, 2)]);
       } else if (sc === 'lgs') {
         const L = k => g2('LGS|' + k);
         const ms = 178.05 + 4.53 * L('Türkçe') + 4.65 * L('Matematik') + 4.12 * L('Fen Bilimleri') + 1.94 * L('T.C. İnkılap Tarihi') + 1.99 * L('Din Kültürü') + 1.69 * L('Yabancı Dil');

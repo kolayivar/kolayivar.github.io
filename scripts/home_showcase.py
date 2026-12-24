@@ -157,7 +157,7 @@ for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
     s = re.sub(r"fetch\('https://api\.met\.no/weatherapi/locationforecast/2\.0/compact\?lat=[\d.]+&lon=[\d.]+',\{cache:'no-store'\}\)\s*\.then\(function\(r\)\{[^\n]*\n?", "window.KVHome.weather()\n", s)
     s = re.sub(r"'<p class=\"note\">[A-Za-zıİşŞ]+ · MET Norway'", "'<p class=\"note\">'+window.KVHome.city()[0]+' · MET Norway'", s)
     s = re.sub(r'<script src="/(?:kiv-home|kiv-source)\.js[^"]*"></script>\n?', "", s)
-    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=2"></script>\n<script src="/kiv-home.js?v=3"></script>\n<script src="/kiv-freshness.js', 1)
+    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=3"></script>\n<script src="/kiv-home.js?v=3"></script>\n<script src="/kiv-freshness.js', 1)
     # aşağıdaki canlı kartlar, görünmeye yaklaşınca veri indirir (pano verisi hemen yüklenir)
     s = re.sub(r"<!--lz-->.*?<!--/lz-->\n?", "", s, flags=re.S)
     s = re.sub(r'(<script src="/kiv-live-sources\.js[^"]*"></script>\n)', lambda m: m[1] + LAZY, s, count=1)

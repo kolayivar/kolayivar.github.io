@@ -59,14 +59,20 @@
   /* ---- deprem: AFAD dosyası gerçekten tazeyse o; değilse AFAD ve Kandilli ölçümlerini toplayan EMSC doğrudan ---- */
   function near(lat, lon) { var b = null; CITIES.forEach(function (c) { var y = (lat - c[1]) * 111.2, x = (lon - c[2]) * 111.2 * Math.cos(lat * Math.PI / 180), k = Math.sqrt(x * x + y * y); if (!b || k < b[1]) b = [c[0], k]; }); return b; }
   function sum(l, h) { var n = 0, m = null; l.forEach(function (q) { if (ms(q.time_utc) > Date.now() - h * HOUR) { n++; if (m == null || q.mag > m) m = q.mag; } }); return { count: n, max_mag: m == null ? 0 : m }; }
-  function eq() { var wide = !!document.getElementById("eq-list"), cap = wide ? 1500 : 400; return first([
-    function () { return json("/data/earthquakes.json").then(function (d) { var exp = until(ms(d.updated_utc), 30 * MIN); must(d.turkiye.length && d.summary_tr_24h, "boş"); d.src = "AFAD"; d.src_url = "https://deprem.afad.gov.tr/"; d.capped = d.summary_tr_7d.count >= 500; return { exp: exp, v: d }; }); },
-    function () { return json("https://www.seismicportal.eu/fdsnws/event/1/query?format=json&orderby=time&minlat=35.5&maxlat=42.5&minlon=25.5&maxlon=45&limit=" + cap + "&start=" + new Date(Date.now() - (wide ? 168 : 24) * HOUR).toISOString().slice(0, 19)).then(function (d) {
-      var last = 0, l = d.features.map(function (f) { return f.properties; }).filter(function (p) { last = Math.max(last, ms(p.lastupdate) || 0); return p.evtype === "ke" && /TURKEY|TURKIYE|TÜRKIYE/.test(p.flynn_region) && typeof p.mag === "number" && ms(p.time) < Date.now() + 5 * MIN; })
-        .map(function (p) { var c = near(p.lat, p.lon); return { id: p.unid, time_utc: p.time, lat: p.lat, lon: p.lon, depth_km: p.depth, mag: p.mag, province: c[0], place: EN ? Math.round(c[1]) + " km from " + c[0] : c[0] + ", il merkezine " + Math.round(c[1]) + " km" }; })
-        .sort(function (a, b) { return ms(b.time_utc) - ms(a.time_utc); });
-      must(l.length, "boş"); until(last, 6 * HOUR);
-      return { exp: Date.now() + 10 * MIN, v: { turkiye: l, summary_tr_24h: sum(l, 24), summary_tr_7d: wide ? sum(l, 168) : null, updated_utc: new Date(last).toISOString(), src: "EMSC", src_url: "https://www.seismicportal.eu/", capped: d.features.length >= cap } }; }); }]); }
+  /* Aynı deprem iki kaynakta da olabilir: 60 saniye, 60 km ve 1 büyüklük içindeki kayıtlar tek sayılır; öndeki liste (AFAD) kazanır. */
+  function merge(a, b) { var out = a.slice(); b.forEach(function (q) { var t = ms(q.time_utc); if (!a.some(function (p) { var y = (p.lat - q.lat) * 111.2, x = (p.lon - q.lon) * 111.2 * Math.cos(q.lat * Math.PI / 180); return Math.abs(ms(p.time_utc) - t) < MIN && x * x + y * y < 3600 && Math.abs(p.mag - q.mag) < 1; })) out.push(q); }); return out.sort(function (p, q) { return ms(q.time_utc) - ms(p.time_utc); }); }
+  function afad(d) { d.turkiye = d.turkiye.filter(function (q) { return typeof q.mag === "number" && ms(q.time_utc) < Date.now() + 5 * MIN; }).map(function (q) { q.src = "AFAD"; return q; }); must(d.turkiye.length, "boş"); return d; }
+  function emsc(h, cap) { return json("https://www.seismicportal.eu/fdsnws/event/1/query?format=json&orderby=time&minlat=35.5&maxlat=42.5&minlon=25.5&maxlon=45&limit=" + cap + "&start=" + new Date(Date.now() - h * HOUR).toISOString().slice(0, 19)).then(function (d) {
+    var last = 0, l = d.features.map(function (f) { return f.properties; }).filter(function (p) { last = Math.max(last, ms(p.lastupdate) || 0); return p.evtype === "ke" && /TURKEY|TURKIYE|TÜRKIYE/.test(p.flynn_region) && typeof p.mag === "number" && ms(p.time) < Date.now() + 5 * MIN; })
+      .map(function (p) { var c = near(p.lat, p.lon); return { id: p.unid, src: "EMSC", time_utc: p.time, lat: p.lat, lon: p.lon, depth_km: p.depth, mag: p.mag, province: c[0], place: EN ? Math.round(c[1]) + " km from " + c[0] : c[0] + ", il merkezine " + Math.round(c[1]) + " km" }; });
+    must(l.length, "boş"); until(last, 6 * HOUR); return { l: l, at: last, capped: d.features.length >= cap }; }); }
+  /* Yönetim sunucusu dağıtılıp onaylanınca AFAD'ı dakikalık verir (/pub/eq). Boşken yalnızca dosya ve EMSC kullanılır. */
+  var API = "";
+  function eq() { var wide = !!document.getElementById("eq-list"), h = wide ? 168 : 24, cap = wide ? 1500 : 400, no = function () { return null; };
+    return Promise.all([API ? json(API + "/pub/eq").then(afad).catch(no) : null, json("/data/earthquakes.json").then(afad).catch(no), emsc(h, cap).catch(no)]).then(function (r) {
+      var f = r[0] || r[1], e = r[2], t = f ? ms(f.updated_utc) : 0, fresh = t > Date.now() - 30 * MIN && t < Date.now() + 10 * MIN; must(fresh || e, "güncel kaynak yok");   /* olmuş deprem kaydı eskimez; listenin güncelliğini ise taze kaynak sağlar */
+      var l = merge(f ? f.turkiye : [], e ? e.l : []).filter(function (q) { return ms(q.time_utc) > Date.now() - h * HOUR; }), at = Math.max(fresh ? t : 0, e ? e.at : 0); must(l.length, "boş");
+      return { exp: e ? Date.now() + 10 * MIN : t + 30 * MIN, v: { turkiye: l, summary_tr_24h: sum(l, 24), summary_tr_7d: wide ? sum(l, 168) : null, updated_utc: new Date(at).toISOString(), src: e ? "EMSC" : "AFAD", src_url: e ? "https://www.seismicportal.eu/" : "https://deprem.afad.gov.tr/", capped: !!(e && e.capped) || !!(!e && f.turkiye.length >= 300) } }; }); }
 
   /* ---- gündem: dosyanın değil, her başlığın kendi saati denetlenir ---- */
   var nt = function (s) { var m = String(s).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z?$/); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) : ms(s); };
