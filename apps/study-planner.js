@@ -134,7 +134,7 @@
     var total = 0, done = 0, todayIso = iso(new Date());
     var html = '<div class="sp-head"><h2>' + esc(plan.cfg.exam || (EN ? "Your plan" : "Çalışma planın")) + '</h2>' +
       '<p class="note">' + T.summary(plan.stats.learn, plan.stats.topics, plan.stats.rev, plan.stats.avg) + '</p>' +
-      (plan.stats.tight ? '<p class="note kiv-stale-warn">⚠️ ' + T.tight(Math.round(plan.stats.avg / 1.5)) + '</p>' : "") +
+      (plan.stats.tight ? '<p class="note kiv-stale-warn">' + T.tight(Math.round(plan.stats.avg / 1.5)) + '</p>' : "") +
       '<p class="sp-progress" id="sp-progress"></p></div><ol class="sp-days">';
     plan.days.forEach(function (day, di) {
       var d = parse(day.date);
@@ -183,7 +183,7 @@
     try {
       var plan = build(readForm()); save(plan); render(plan); msg.textContent = T.saved;
       out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
-    } catch (err) { msg.innerHTML = '<span class="kiv-stale-warn" role="alert">⚠️ ' + esc(err.message) + "</span>"; }
+    } catch (err) { msg.innerHTML = '<span class="kiv-stale-warn" role="alert">' + esc(err.message) + "</span>"; }
   });
   var saved = null;
   try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}

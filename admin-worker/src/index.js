@@ -4,6 +4,7 @@
 import { now, clip, dayOf, hourOf, SEC, j, all, run, audit, limitedFast, limited } from "./util.js";
 import { who, mode, requestCode, verifyCode, logout } from "./auth.js";
 import * as C from "./cms.js";
+import * as M from "./manage.js";
 import { checkAll, listSources, sourceLog } from "./monitor.js";
 import PANEL_HTML from "./panel/panel.html";
 import LOGIN_HTML from "./panel/login.html";
@@ -11,6 +12,7 @@ import PANEL_CSS from "./panel/panel.css.txt";
 import PANEL_JS from "./panel/panel.js.txt";
 import LOGIN_JS from "./panel/login.js.txt";
 import CALC_JS from "./panel/calc.js.txt";
+import YONET_JS from "./panel/yonet.js.txt";
 
 const csp = (env) => `default-src 'none'; script-src 'self'; style-src 'self'; font-src ${env.SITE_ORIGIN}; img-src 'self' data: blob:; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'`;
 const page = (env, html, s = 200) => new Response(html, { status: s, headers: { ...SEC, "content-type": "text/html; charset=utf-8", "content-security-policy": csp(env), "cache-control": "no-store" } });
@@ -62,9 +64,9 @@ async function report(env, period) {
 const live = async (env) => { const s = now() - 120e3, [byPath, recent] = await Promise.all([all(env, "SELECT path k, COUNT(*) n FROM live WHERE ts > ? GROUP BY path ORDER BY n DESC LIMIT 100", s), all(env, "SELECT ts, path, src, country, city, device FROM hits ORDER BY ts DESC LIMIT 40")]); return { active: byPath.reduce((a, r) => a + r.n, 0), byPath, recent, at: now() }; };
 async function siteJson(env, name) { try { const r = await fetch(env.SITE_ORIGIN + "/data/" + name + "?p=" + Math.floor(now() / 60e3), { signal: AbortSignal.timeout(8000) }); return r.ok ? await r.json() : null; } catch { return null; } }
 async function overview(env) {
-  const t = dayOf(now()), [d0, d1, w0, w1, lv, src, first, pg, au, cfg, pub, bk] = await Promise.all([sum(env, t, t), sum(env, addDay(t, -1), addDay(t, -1)), sum(env, addDay(t, -6), t), sum(env, addDay(t, -13), addDay(t, -7)), live(env), listSources(env),
-    all(env, "SELECT MIN(ts) t FROM hits"), all(env, "SELECT status, COUNT(*) n FROM pages GROUP BY status"), all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 6"), C.getConfig(env), siteJson(env, "cms.json"), all(env, "SELECT ts FROM backups ORDER BY id DESC LIMIT 1")]);
-  return { today: d0, yesterday: d1, week: w0, prevWeek: w1, active: lv.active, sources: src, since: first[0].t, pages: Object.fromEntries(pg.map((x) => [x.status, x.n])), audit: au, rev: cfg.rev, siteRev: pub ? pub.rev : null, backup: bk[0] ? bk[0].ts : null, dispatch: !!env.GH_TOKEN, repo: env.GH_REPO };
+  const t = dayOf(now()), [d0, d1, w0, w1, lv, src, first, pg, au, cfg, pub, bk, sy, mo] = await Promise.all([sum(env, t, t), sum(env, addDay(t, -1), addDay(t, -1)), sum(env, addDay(t, -6), t), sum(env, addDay(t, -13), addDay(t, -7)), live(env), listSources(env),
+    all(env, "SELECT MIN(ts) t FROM hits"), all(env, "SELECT status, COUNT(*) n FROM pages GROUP BY status"), all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 6"), C.getConfig(env), siteJson(env, "cms.json"), all(env, "SELECT ts FROM backups ORDER BY id DESC LIMIT 1"), M.syncState(env), stats(env, addDay(t, -27), t)]);
+  return { month: { pv: mo.pv, sessions: mo.sessions, prev: mo.prev, days: mo.days, paths: mo.paths.slice(0, 10), sources: mo.sources.slice(0, 6), devices: mo.devices }, today: d0, yesterday: d1, week: w0, prevWeek: w1, active: lv.active, sources: src, since: first[0].t, pages: Object.fromEntries(pg.map((x) => [x.status, x.n])), audit: au, rev: cfg.rev, siteRev: pub ? pub.rev : null, ...sy, backup: bk[0] ? bk[0].ts : null, dispatch: !!env.GH_TOKEN, repo: env.GH_REPO };
 }
 
 /* ---------------- yönetim API'si ---------------- */
@@ -73,8 +75,9 @@ async function api(req, env, url, me) {
   const body = async () => { const t = await req.text(); if (t.length > 1900000) throw { status: 413, msg: "İstek çok büyük." }; try { return JSON.parse(t || "{}"); } catch { throw { status: 400, msg: "Geçersiz JSON." }; } };
   const cats = async () => ((await siteJson(env, "site-index.json")) || { categories: [] }).categories.map((c) => c.path);
   const ok = async (action, detail, extra = {}) => { await audit(env, me.email, action, detail); return j({ ok: true, ...extra }); };
+  if (!M.may(me.role, m, p)) return j({ error: "Bu işlem için yetkin yok. Sahip hesabından yetki iste." }, 403);
   if (m === "GET") {
-    if (p === "me") return j({ email: me.email, mode: mode(env), max: env.IMAGES ? MAX_R2 : MAX_D1, repo: env.GH_REPO });
+    if (p === "me") return j({ email: me.email, role: me.role, mode: mode(env), max: env.IMAGES ? MAX_R2 : MAX_D1, repo: env.GH_REPO });
     if (p === "overview") return j(await overview(env));
     if (p === "live") return j(await live(env));
     if (p === "stats") { const to = isDay(url.searchParams.get("to")) ? url.searchParams.get("to") : dayOf(now()); let from = isDay(url.searchParams.get("from")) ? url.searchParams.get("from") : addDay(to, -27); if (from > to) from = to; if (addDay(from, 366) < to) from = addDay(to, -366); return j(await stats(env, from, to)); }
@@ -83,6 +86,10 @@ async function api(req, env, url, me) {
     if (p === "index") { const [i, t, c] = await Promise.all([siteJson(env, "site-index.json"), all(env, "SELECT * FROM tools"), all(env, "SELECT * FROM categories")]); return i ? j({ ...i, over: { tools: t, categories: c } }) : j({ error: "Sitenin araç dizinine ulaşılamadı." }, 502); }
     if (p === "pages") return j(await all(env, "SELECT id, lang, slug, kind, cat, icon, title, status, updated FROM pages ORDER BY updated DESC"));
     if (seg[0] === "pages" && /^\d+$/.test(seg[1])) { const [r] = await all(env, "SELECT * FROM pages WHERE id=?", +seg[1]); return r ? j(C.pageRow(r)) : j({ error: "Sayfa bulunamadı." }, 404); }
+    if (p === "users") return j(await M.listUsers(env));
+    if (p === "system") return j(await M.system(env, me.sid));
+    if (p === "revisions") { const k = url.searchParams.get("kind") || "", rf = url.searchParams.get("ref") || ""; return j(await M.revs(env, k, rf)); }
+    if (p === "seo") { const [rep, ov, ck, vt, tp] = await Promise.all([siteJson(env, "seo-report.json"), all(env, "SELECT * FROM seo"), C.getConfig(env), M.vitals(env), all(env, "SELECT path k, COUNT(*) n FROM hits WHERE ts > ? AND src='Google (organik)' GROUP BY path ORDER BY n DESC LIMIT 30", now() - 28 * 864e5)]); return j({ report: rep, over: ov, check: ck.seocheck || null, vitals: vt, organic: tp }); }
     if (p === "sources") return j({ sources: await listSources(env), log: await sourceLog(env), mail: !!env.RESEND_API_KEY });
     if (p === "images") return j(await all(env, "SELECT * FROM images ORDER BY created DESC"));
     if (p === "audit") return j(await all(env, "SELECT * FROM audit ORDER BY ts DESC LIMIT 200"));
@@ -91,22 +98,31 @@ async function api(req, env, url, me) {
     return j({ error: "Bulunamadı." }, 404);
   }
   if (p === "logout" && m === "POST") { const b = await body(); const h = await logout(req, env, !!b.all, me.email); await audit(env, me.email, "çıkış", b.all ? "Tüm cihazlar" : ""); return j({ ok: true }, 200, h); }
-  if (p === "config" && m === "PUT") { const v = C.vConfig(await body()), ks = Object.keys(v); if (!ks.length) return j({ error: "Kaydedilecek alan yok." }, 400); await env.DB.batch([...ks.map((k) => C.setS(env, k, v[k])), C.bump(env)]); return ok("vitrin ve duyuru", ks.join(", "), { config: await C.getConfig(env) }); }
+  if (p === "config" && m === "PUT") { const v = C.vConfig(await body()), ks = Object.keys(v); if (!ks.length) return j({ error: "Kaydedilecek alan yok." }, 400); const o = await C.getConfig(env), sub = (x) => Object.fromEntries(ks.map((k) => [k, x[k]])); await env.DB.batch([...ks.map((k) => C.setS(env, k, v[k])), C.bump(env)]); for (const k of ks) await M.rev(env, me.email, "config", k, { announce: "Duyuru", featured: "Öne çıkan araçlar", showcase: "Kampanya alanı", home: "Ana sayfa düzeni" }[k], { [k]: v[k] }, { [k]: sub(o)[k] }); return ok("ana sayfa ve duyuru", ks.join(", "), { config: await C.getConfig(env) }); }
   if (p === "pages" && m === "POST" || seg[0] === "pages" && /^\d+$/.test(seg[1]) && m === "PUT") {
     const id = m === "PUT" ? +seg[1] : 0, b = await body(), ix = await siteJson(env, "site-index.json"); if (!ix) return j({ error: "Sitenin kategori listesine ulaşılamadı; biraz sonra yeniden dene." }, 502);
     const v = C.vPage(b, ix.categories.filter((c) => c.lang === (b.lang === "en" ? "en" : "tr")).map((c) => c.path)); if (v.error) return j({ error: v.error }, 400);
     const path = (v.page.lang === "en" ? "/en/" : "/") + v.page.slug + "/"; let o = null;
-    if (id) { [o] = await all(env, "SELECT lang, slug FROM pages WHERE id=?", id); if (!o) return j({ error: "Sayfa bulunamadı." }, 404); }
+    if (id) { [o] = await all(env, "SELECT * FROM pages WHERE id=?", id); if (!o) return j({ error: "Sayfa bulunamadı." }, 404); }
     if (!(o && o.slug === v.page.slug && o.lang === v.page.lang)) { const r = await fetch(env.SITE_ORIGIN + path, { method: "HEAD", signal: AbortSignal.timeout(8000) }).catch(() => null); if (r && r.ok) return j({ error: "Sitede bu adreste zaten bir sayfa var: " + path }, 409); }
-    try { const r = await C.savePage(env, v.page, id); await C.bump(env).run(); return ok(id ? "sayfa düzenleme" : "sayfa ekleme", path + " · " + (v.page.status === "published" ? "yayında" : "taslak"), { id: id || r.meta.last_row_id }); }
+    try { const r = await C.savePage(env, v.page, id); await C.bump(env).run(); await M.rev(env, me.email, "page", id || r.meta.last_row_id, v.page.title + (v.page.status === "published" ? " · yayında" : " · taslak"), v.page, o ? C.pageRow(o) : undefined); return ok(id ? "sayfa düzenleme" : "sayfa ekleme", path + " · " + (v.page.status === "published" ? "yayında" : "taslak"), { id: id || r.meta.last_row_id }); }
     catch (e) { if (/UNIQUE/.test(String(e))) return j({ error: "Bu adresi kullanan başka bir sayfa var." }, 409); throw e; }
   }
-  if (seg[0] === "pages" && /^\d+$/.test(seg[1]) && m === "DELETE") { const [r] = await all(env, "DELETE FROM pages WHERE id=? RETURNING slug, lang", +seg[1]); if (!r) return j({ error: "Sayfa bulunamadı." }, 404); await C.bump(env).run(); return ok("sayfa silme", r.lang + "/" + r.slug); }
-  if (p === "tools" && m === "PUT") { const t = C.vTool(await body()); if (!t.path) return j({ error: "Geçersiz araç adresi." }, 400); await env.DB.batch([t.title || t.descr || t.badge || t.hidden ? C.upTool(env, t) : env.DB.prepare("DELETE FROM tools WHERE path=?").bind(t.path), C.bump(env)]); return ok(t.hidden ? "aracı yayından kaldırma" : "araç düzenleme", t.path); }
-  if (p === "categories" && m === "PUT") { const c = C.vCat(await body()); if (!c.path || !(await cats()).includes(c.path)) return j({ error: "Geçersiz kategori." }, 400); await env.DB.batch([c.name || c.lede || c.ord || c.hidden ? C.upCat(env, c) : env.DB.prepare("DELETE FROM categories WHERE path=?").bind(c.path), C.bump(env)]); return ok("kategori düzenleme", c.path); }
+  if (seg[0] === "pages" && /^\d+$/.test(seg[1]) && m === "DELETE") { const [r] = await all(env, "DELETE FROM pages WHERE id=? RETURNING *", +seg[1]); if (!r) return j({ error: "Sayfa bulunamadı." }, 404); await M.rev(env, me.email, "page", seg[1], r.title + " · silindi", C.pageRow(r)); await C.bump(env).run(); return ok("sayfa silme", r.lang + "/" + r.slug); }
+  if (p === "tools" && m === "PUT") { const t = C.vTool(await body()); if (!t.path) return j({ error: "Geçersiz araç adresi." }, 400); const [o] = await all(env, "SELECT * FROM tools WHERE path=?", t.path); await env.DB.batch([C.putTool(env, t), C.bump(env)]); await M.rev(env, me.email, "tool", t.path, t.path, t, o || { path: t.path }); return ok(t.hidden ? "aracı yayından kaldırma" : "araç düzenleme", t.path); }
+  if (p === "categories" && m === "PUT") { const c = C.vCat(await body()); if (!c.path || !(await cats()).includes(c.path)) return j({ error: "Geçersiz kategori." }, 400); const [o] = await all(env, "SELECT * FROM categories WHERE path=?", c.path); await env.DB.batch([C.putCat(env, c), C.bump(env)]); await M.rev(env, me.email, "category", c.path, c.path, c, o || { path: c.path }); return ok("kategori düzenleme", c.path); }
+  if (p === "seo" && m === "PUT") { const s = C.vSeo(await body()), rp = await siteJson(env, "seo-report.json"); if (!s.path || !rp || !rp.pages.some((x) => x.p === s.path)) return j({ error: "Sayfa bulunamadı." }, 400); const [o] = await all(env, "SELECT * FROM seo WHERE path=?", s.path); await env.DB.batch([C.putSeo(env, s), C.bump(env)]); await M.rev(env, me.email, "seo", s.path, s.path, s, o || { path: s.path }); return ok("arama başlığı", s.path); }
+  if (p === "seo/check" && m === "POST") { if (await limited(env, "seo", 6, 600)) return j({ error: "Az önce denetlendi; birkaç dakika bekle." }, 429); const r = await M.seoCheck(env); return ok("arama denetimi", "Elle", { check: r }); }
+  if (p === "revisions/restore" && m === "POST") { const b = await body(), r = await M.revert(env, me.email, +b.id); return r.error ? j({ error: r.error }, r.status) : ok("sürüme dönüş", r.kind + " " + r.ref); }
+  if (p === "sources/refresh" && m === "POST") { const b = await body(), r = await M.refresh(env, b.id); return r.error ? j({ error: r.error, manual: r.manual }, r.status) : ok("kaynak yenileme", b.id); }
+  if (p === "system" && m === "PUT") { const v = M.vSys(await body()); await C.setS(env, "sys", v).run(); return ok("sistem ayarı", JSON.stringify(v)); }
+  if (p === "users" && m === "PUT") { const v = M.vUser(env, await body()); if (v.error) return j({ error: v.error }, 400); const u = v.user; await run(env, "INSERT INTO users (email,role,active,added,by_who) VALUES (?,?,?,?,?) ON CONFLICT(email) DO UPDATE SET role=excluded.role, active=excluded.active", u.email, u.role, u.active, now(), me.email); if (!u.active) await run(env, "DELETE FROM sessions WHERE email=?", u.email); return ok("yetki", u.email + " · " + u.role + (u.active ? "" : " · kapalı")); }
+  if (p === "users" && m === "DELETE") { const b = await body(), e = clip(b.email, 200).toLowerCase(), r = await all(env, "DELETE FROM users WHERE email=? RETURNING email", e); if (!r.length) return j({ error: "Hesap bulunamadı." }, 404); await run(env, "DELETE FROM sessions WHERE email=?", e); return ok("hesap silme", e); }
+  if (p === "sessions" && m === "DELETE") { const b = await body(), id = /^[a-f0-9]{16}$/.test(b.id || "") ? b.id : ""; if (!id) return j({ error: "Oturum bulunamadı." }, 404); const r = await all(env, "DELETE FROM sessions WHERE substr(id_h,1,16)=? RETURNING email", id); return r.length ? ok("oturum kapatma", r[0].email) : j({ error: "Oturum bulunamadı." }, 404); }
   if (p === "sources/check" && m === "POST") { if (await limited(env, "chk", 6, 600)) return j({ error: "Kaynaklar az önce denetlendi; birkaç dakika bekle." }, 429); await checkAll(env); return ok("kaynak denetimi", "Elle", { sources: await listSources(env), log: await sourceLog(env) }); }
   if (p === "publish" && m === "POST") {
-    if (!env.GH_TOKEN) return j({ error: "Anında yayın anahtarı tanımlı değil. İçerik zamanlanmış görevle yayınlanır; hemen yayınlamak için GitHub'daki görevi elle çalıştır.", manual: `https://github.com/${env.GH_REPO}/actions/workflows/sync-content.yml` }, 409);
+    if ((await M.syncState(env)).sync === "off") return j({ error: "Siteye yayın görevi (sync-content) GitHub'da kapalı tutuluyor. Değişikliklerin panelde kayıtlı; görev açılınca siteye işlenir." }, 409);
+    if (!env.GH_TOKEN) return j({ error: "Panelde GitHub anahtarı tanımlı değil. Yayın görevini GitHub'daki sayfasından elle başlatabilirsin.", manual: `https://github.com/${env.GH_REPO}/actions/workflows/sync-content.yml` }, 409);
     const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/sync-content.yml/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_TOKEN, accept: "application/vnd.github+json", "user-agent": "kolayivar-admin", "content-type": "application/json" }, body: '{"ref":"main"}', signal: AbortSignal.timeout(10000) }).catch(() => null);
     if (!r || !r.ok) return j({ error: "GitHub yayını başlatmadı (" + (r ? r.status : "bağlantı yok") + "). Anahtarın süresi dolmuş olabilir." }, 502); return ok("yayın başlatma", "sync-content.yml");
   }
@@ -145,10 +161,14 @@ export default {
         const p = C.cleanPath(b.p), sid = /^[a-z0-9]{8,24}$/.test(b.sid || "") ? b.sid : null; if (!p || !sid) return new Response(null, { status: 400, headers: h });
         const ua = req.headers.get("user-agent") || "", cf = req.cf || {}, ts = now(); if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(ua)) return new Response(null, { status: 204, headers: h });
         const st = [env.DB.prepare("INSERT INTO live (sid, path, ts) VALUES (?,?,?) ON CONFLICT(sid) DO UPDATE SET path=excluded.path, ts=excluded.ts").bind(sid, p, ts)];
+        if (!(await M.sys(env)).counting) return new Response(null, { status: 204, headers: h });
+        const nn = (x, mx) => (Number.isFinite(+x) && x !== null && +x >= 0 && +x <= mx ? +x : null);
+        if (b.t === "v") { st.push(env.DB.prepare("INSERT INTO vitals (ts, path, device, lcp, inp, cls, ttfb) VALUES (?,?,?,?,?,?,?)").bind(ts, p, device(ua), nn(b.lcp, 60000), nn(b.inp, 60000), nn(b.cls, 20), nn(b.ttfb, 60000))); }
+        if (b.t === "e") { if (!limitedFast("e:" + p, 5, 3600)) st.push(env.DB.prepare("INSERT INTO errors (ts, kind, path, msg) VALUES (?,?,?,?)").bind(ts, "site", p, clip(b.m, 300))); }
         if (b.t === "hit") { let ref = ""; try { ref = new URL(b.r).hostname; } catch {} st.push(env.DB.prepare("INSERT INTO hits (ts, day, hour, path, ref, src, country, city, device, browser, lang, is_new, sess) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(ts, dayOf(ts), hourOf(ts), p, clip(ref, 80), clip(source(b.r, env.SITE_ORIGIN), 80), clip(cf.country, 2), clip(cf.city, 60), device(ua), browser(ua), clip(b.l, 5), b.n ? 1 : 0, b.s ? 1 : 0)); }
         await env.DB.batch(st); return new Response(null, { status: 204, headers: h });
       }
-      if (path === "/api/public/config" && m === "GET") { const c = await C.getConfig(env), hid = await all(env, "SELECT path FROM tools WHERE hidden=1"); return j({ announce: c.announce.on ? c.announce : null, featured: c.featured, hidden: hid.map((x) => x.path) }, 200, { ...CORS(env, req), "cache-control": "public, max-age=300", vary: "origin" }); }
+      if (path === "/api/public/config" && m === "GET") { const c = await C.getConfig(env), hid = await all(env, "SELECT path FROM tools WHERE hidden=1"); return j({ announce: C.annOn(c.announce, dayOf(now())) ? c.announce : null, featured: c.featured, hidden: hid.map((x) => x.path) }, 200, { ...CORS(env, req), "cache-control": "public, max-age=300", vary: "origin" }); }
       if (path === "/api/public/site.json" && m === "GET") return j(await C.bundle(env), 200, { "cache-control": "no-cache" });
       if (path.startsWith("/img/") && m === "GET") {
         const key = path.slice(5), nf = () => new Response("Bulunamadı", { status: 404, headers: SEC }); if (!/^[a-z0-9-]+\.(png|jpg|webp|avif)$/.test(key)) return nf(); const h = (t) => ({ ...SEC, "content-type": t, "cache-control": "public, max-age=31536000, immutable" });
@@ -172,20 +192,21 @@ export default {
         if (path.startsWith("/admin/api/")) return await api(req, env, url, me);
         if (path === "/admin/login") return new Response(null, { status: 302, headers: { ...SEC, location: "/admin" } });
         if (path === "/admin" || path === "/admin/") return page(env, PANEL_HTML);
-        if (path === "/admin/panel.js") return asset(PANEL_JS, "text/javascript"); if (path === "/admin/calc.js") return asset(CALC_JS, "text/javascript");
+        if (path === "/admin/panel.js") return asset(PANEL_JS, "text/javascript"); if (path === "/admin/calc.js") return asset(CALC_JS, "text/javascript"); if (path === "/admin/yonet.js") return asset(YONET_JS, "text/javascript");
         return new Response("Bulunamadı", { status: 404, headers: SEC });
       }
       if (path === "/health") return j({ ok: true, service: "kolayivar-admin", login: mode(env) });
       if (path === "/") return new Response(null, { status: 302, headers: { ...SEC, location: "/admin" } });
       return new Response("Bulunamadı", { status: 404, headers: SEC });
     } catch (e) {
-      if (e && e.status && e.msg) return j({ error: e.msg }, e.status); console.error("hata", path, e && e.stack);
+      if (e && e.status && e.msg) return j({ error: e.msg }, e.status); console.error("hata", path, e && e.stack); ctx.waitUntil(M.logErr(env, "panel", path, String(e && e.message || e)));
       return path === "/c" ? new Response(null, { status: 503, headers: CORS(env, req) }) : j({ error: "Sunucu hatası. İşlem uygulanmadı; biraz sonra yeniden dene." }, 500);
     }
   },
   async scheduled(evt, env) {
-    await checkAll(env); const d = new Date(evt.scheduledTime || now()); if (d.getUTCHours() !== 0 || d.getUTCMinutes() >= 30) return;   // 03:00 (TR): günlük bakım
-    const t = now(); await env.DB.batch([["live", "ts", t - 3600e3], ["hits", "ts", t - 400 * 864e5], ["audit", "ts", t - 730 * 864e5], ["source_log", "ts", t - 180 * 864e5], ["otp", "exp", t], ["sessions", "exp", t], ["ratelimit", "win", t]].map(([a, b, c]) => env.DB.prepare(`DELETE FROM ${a} WHERE ${b} < ?`).bind(c)));
+    await checkAll(env).catch(async (e) => { await M.logErr(env, "zamanlanmış görev", "kaynak denetimi", String(e && e.message || e)); }); const d = new Date(evt.scheduledTime || now()); if (d.getUTCHours() !== 0 || d.getUTCMinutes() >= 30) return;   // 03:00 (TR): günlük bakım
+    const t = now(); await env.DB.batch([["live", "ts", t - 3600e3], ["hits", "ts", t - 400 * 864e5], ["audit", "ts", t - 730 * 864e5], ["source_log", "ts", t - 180 * 864e5], ["logins", "ts", t - 180 * 864e5], ["errors", "ts", t - 60 * 864e5], ["vitals", "ts", t - 60 * 864e5], ["otp", "exp", t], ["sessions", "exp", t], ["ratelimit", "win", t]].map(([a, b, c]) => env.DB.prepare(`DELETE FROM ${a} WHERE ${b} < ?`).bind(c)));
+    await run(env, "DELETE FROM revisions WHERE id NOT IN (SELECT id FROM revisions ORDER BY id DESC LIMIT 1000)");
     await C.takeBackup(env, "sistem", "Günlük otomatik");
   }
 };

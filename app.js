@@ -212,7 +212,7 @@
       const W = w / 100, rows = [];
       if (ok(fin)) {
         const avg = mid * W + fin * (1 - W), ps = (!ok(pass) || avg >= pass) && (!ok(fmin) || fin >= fmin);
-        rows.push([t('Ortalamanız', 'Your overall grade'), n(avg, 2)], [t('Durum', 'Status'), ps ? t('Geçtiniz ✓', 'Target reached ✓') : t('Kaldınız ✗', 'Below target ✗')]);
+        rows.push([t('Ortalamanız', 'Your overall grade'), n(avg, 2)], [t('Durum', 'Status'), ps ? t('Geçtiniz', 'Target reached') : t('Kaldınız ✗', 'Below target ✗')]);
       }
       if (ok(pass)) {
         let need = (pass - mid * W) / (1 - W); if (ok(fmin)) need = Math.max(need, fmin);
@@ -458,7 +458,7 @@
     if (!e.target.classList.contains('copy')) return;
     const ta = out.querySelector('.outtext');
     (navigator.clipboard ? navigator.clipboard.writeText(ta.value) : Promise.reject()).catch(() => { ta.select(); document.execCommand('copy'); });
-    e.target.textContent = t('Kopyalandı ✓', 'Copied ✓');
+    e.target.textContent = t('Kopyalandı', 'Copied');
     setTimeout(() => { e.target.textContent = t('Kopyala', 'Copy'); }, 1500);
   });
   form.addEventListener('click', e => {

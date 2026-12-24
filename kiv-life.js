@@ -13,13 +13,13 @@
   var speaking = false;
   function readAloud(btn) {
     if (!("speechSynthesis" in window)) { alert(tx("Tarayıcın sesli okumayı desteklemiyor.", "Your browser does not support reading aloud.")); return; }
-    if (speaking) { speechSynthesis.cancel(); speaking = false; if (btn) btn.textContent = "🔊 " + btn.dataset.read; return; }
+    if (speaking) { speechSynthesis.cancel(); speaking = false; if (btn) btn.textContent = btn.dataset.read; return; }
     var main = document.querySelector("main") || document.body, parts = [];
     main.querySelectorAll("h1, h2, h3, p, li, td, th, summary, .md-big, .pr-next").forEach(function (el) { if (el.closest("script, style, [hidden], nav, .ez-ctl") || !el.offsetParent) return; var t = el.innerText.trim(); if (t && parts.indexOf(t) < 0) parts.push(t); });
     var text = parts.join(". ").slice(0, 12000); if (!text) return;
     var chunks = text.match(/[^.!?]{1,220}[.!?]?/g) || [text], voices = speechSynthesis.getVoices(), lang = EN ? "en" : "tr", v = voices.filter(function (x) { return x.lang && x.lang.toLowerCase().indexOf(lang) === 0; })[0];
-    speechSynthesis.cancel(); speaking = true; if (btn) btn.textContent = "⏹ " + btn.dataset.stop;
-    chunks.forEach(function (c, i) { var u = new SpeechSynthesisUtterance(c.trim()); u.lang = EN ? "en-GB" : "tr-TR"; if (v) u.voice = v; u.rate = 0.95; if (i === chunks.length - 1) u.onend = function () { speaking = false; if (btn) btn.textContent = "🔊 " + btn.dataset.read; }; speechSynthesis.speak(u); });
+    speechSynthesis.cancel(); speaking = true; if (btn) btn.textContent = btn.dataset.stop;
+    chunks.forEach(function (c, i) { var u = new SpeechSynthesisUtterance(c.trim()); u.lang = EN ? "en-GB" : "tr-TR"; if (v) u.voice = v; u.rate = 0.95; if (i === chunks.length - 1) u.onend = function () { speaking = false; if (btn) btn.textContent = btn.dataset.read; }; speechSynthesis.speak(u); });
   }
   document.addEventListener("click", function (e) {
     var t = e.target.closest(".ez-toggle, #kv-easy-fab"); if (t) { toggle(); return; }
@@ -40,7 +40,7 @@
     if (i > -1) list.splice(i, 1); else list.unshift({ u: u, t: (document.querySelector("h1") || {}).textContent || document.title });
     set(FAV, list.slice(0, 30)); paintFav(btn);
   }
-  function paintFav(btn) { var on = favs().some(function (x) { return x.u === location.pathname; }); btn.setAttribute("aria-pressed", String(on)); btn.textContent = on ? tx("★ Favorilerde", "★ In favourites") : tx("☆ Favorilere ekle", "☆ Add to favourites"); }
+  function paintFav(btn) { var on = favs().some(function (x) { return x.u === location.pathname; }); btn.setAttribute("aria-pressed", String(on)); btn.innerHTML = '<svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#' + (on ? "star-filled" : "star") + '"/></svg>' + (on ? tx("Favorilerde", "In favourites") : tx("Favorilere ekle", "Add to favourites")); }
   function favBtn() {
     var row = document.querySelector(".thead .row, .cat-hero h1, .hero-tool h1"); if (!row || document.querySelector(".kv-fav-btn")) return;
     if (/^\/(en\/)?$/.test(location.pathname)) return;
@@ -65,10 +65,16 @@
       var choice = get("kv_privacy_choice_v1", null); if (!choice || !choice.analytics) return;   /* yalnızca analitik izni varsa */
       var sid = sessionStorage.getItem("kv_sid"), newSess = !sid; if (!sid) { sid = Math.random().toString(36).slice(2, 12) + Date.now().toString(36).slice(-6); sessionStorage.setItem("kv_sid", sid); }
       var isNew = !localStorage.getItem("kv_seen_v1"); try { localStorage.setItem("kv_seen_v1", "1"); } catch (e) {}
-      var send = function (t) { var body = JSON.stringify({ t: t, p: location.pathname, r: t === "hit" ? document.referrer : "", n: t === "hit" && isNew ? 1 : 0, s: t === "hit" && newSess ? 1 : 0, sid: sid, l: document.documentElement.lang });
+      var send = function (t, x) { var body = JSON.stringify(Object.assign({ t: t, p: location.pathname, r: t === "hit" ? document.referrer : "", n: t === "hit" && isNew ? 1 : 0, s: t === "hit" && newSess ? 1 : 0, sid: sid, l: document.documentElement.lang }, x || {}));
         try { fetch(ep + "/c", { method: "POST", body: body, headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit" }); } catch (e) {} };
       send("hit"); isNew = false; newSess = false;
       setInterval(function () { if (document.visibilityState === "visible") send("ping"); }, 60000);
+      /* sayfa hızı (LCP, INP, CLS, TTFB): sayfa gizlenince bir kez gönderilir */
+      var v = { cls: 0 }, sent = false, ob = function (t, f, o) { try { new PerformanceObserver(function (l) { l.getEntries().forEach(f); }).observe(Object.assign({ type: t, buffered: true }, o || {})); } catch (e) {} };
+      ob("largest-contentful-paint", function (e) { v.lcp = Math.round(e.startTime); }); ob("layout-shift", function (e) { if (!e.hadRecentInput) v.cls += e.value; }); ob("event", function (e) { if (e.interactionId) v.inp = Math.max(v.inp || 0, Math.round(e.duration)); }, { durationThreshold: 40 });
+      var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0]; if (nav) v.ttfb = Math.round(nav.responseStart);
+      document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden" && !sent && v.lcp) { sent = true; v.cls = Math.round(v.cls * 1000) / 1000; send("v", v); } });
+      var errs = 0; window.addEventListener("error", function (e) { if (e.message && String(e.filename || "").indexOf(location.origin) === 0 && errs++ < 2) send("e", { m: e.message.slice(0, 200) + " (" + e.filename.replace(location.origin, "").replace(/\?.*/, "") + ":" + e.lineno + ")" }); });
     }).catch(function () {});
   }
   var go = function () { fab(); favBtn(); apply(root.classList.contains("kv-easy")); admin(); };

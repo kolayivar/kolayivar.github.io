@@ -30,7 +30,7 @@
           ac = new (window.AudioContext || window.webkitAudioContext)(); var an = ac.createAnalyser(); an.fftSize = 512; ac.createMediaStreamSource(stream).connect(an);
           var buf = new Float32Array(an.fftSize), peak = 0;
           (function loop() { an.getFloatTimeDomainData(buf); var rms = Math.sqrt(buf.reduce(function (a, v) { return a + v * v; }, 0) / buf.length), lvl = Math.min(1, rms * 4); peak = Math.max(peak * .97, lvl);
-            $("#cm-meter").value = lvl; $("#cm-ainfo").textContent = lvl > .02 ? (EN ? "Sound detected ✓" : "Ses algılanıyor ✓") : (EN ? "Speak or tap near the microphone" : "Konuş ya da mikrofona yakın bir yere dokun"); raf = requestAnimationFrame(loop); })();
+            $("#cm-meter").value = lvl; $("#cm-ainfo").textContent = lvl > .02 ? (EN ? "Sound detected" : "Ses algılanıyor") : (EN ? "Speak or tap near the microphone" : "Konuş ya da mikrofona yakın bir yere dokun"); raf = requestAnimationFrame(loop); })();
         }
       } catch (e) { $("#cm-msg").textContent = errText(e); }
     }

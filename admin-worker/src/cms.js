@@ -4,11 +4,14 @@ export const cleanPath = (p) => { p = clip(p, 200); return /^\/([a-z0-9-]+\/)*$/
 const link = (l) => (/^(\/([a-z0-9-]+\/)*|https:\/\/[^\s"'<>\\]{3,300})$/.test(l || "") ? l : "");
 const line = (s, n) => clip(s, n * 2).replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim().slice(0, n);
 const imgKey = (k) => (/^[a-z0-9-]+\.(png|jpg|webp|avif)$/.test(k || "") ? k : "");
-export const DEF = { announce: { on: false, text: "", link: "", tone: "info" }, featured: [], showcase: { tr: { on: false, title: "", text: "", link: "", button: "", image: "" }, en: { on: false, title: "", text: "", link: "", button: "", image: "" } } };
+export const SECS = ["quick", "today", "live", "cats", "picks", "who", "trust"];
+const HOME = () => ({ h1: "", lede: "", popular: [], order: [...SECS], hidden: [] }), isDay = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "");
+export const DEF = { home: { tr: HOME(), en: HOME() }, announce: { on: false, text: "", link: "", tone: "info", from: "", to: "" }, featured: [], showcase: { tr: { on: false, title: "", text: "", link: "", button: "", image: "" }, en: { on: false, title: "", text: "", link: "", button: "", image: "" } } };
 
 export function vConfig(b) {
   const out = {};
-  if (b.announce) { const a = b.announce; out.announce = { on: !!a.on, text: line(a.text, 220), link: link(a.link), tone: ["info", "warn", "ok"].includes(a.tone) ? a.tone : "info" }; }
+  if (b.announce) { const a = b.announce; out.announce = { on: !!a.on, text: line(a.text, 220), link: link(a.link), tone: ["info", "warn", "ok"].includes(a.tone) ? a.tone : "info", from: isDay(a.from), to: isDay(a.to) }; }
+  if (b.home) { out.home = {}; for (const l of ["tr", "en"]) { const h = b.home[l] || {}, arr = (x) => (Array.isArray(x) ? x : []), o = arr(h.order).filter((k, i, a) => SECS.includes(k) && a.indexOf(k) === i); out.home[l] = { h1: line(h.h1, 80), lede: line(h.lede, 240), popular: [...new Set(arr(h.popular).map(cleanPath).filter(Boolean))].slice(0, 5), order: [...o, ...SECS.filter((k) => !o.includes(k))], hidden: SECS.filter((k) => arr(h.hidden).includes(k)) }; } }
   if (Array.isArray(b.featured)) out.featured = [...new Set(b.featured.map(cleanPath).filter(Boolean))].slice(0, 12);
   if (b.showcase) { out.showcase = {}; for (const l of ["tr", "en"]) { const s = b.showcase[l] || {}; out.showcase[l] = { on: !!s.on && !!line(s.title, 80), title: line(s.title, 80), text: line(s.text, 260), link: link(s.link), button: line(s.button, 30), image: imgKey(s.image) }; } }
   return out;
@@ -43,6 +46,9 @@ export function vPage(b, cats) {
 export const vTool = (b) => ({ path: cleanPath(b.path), title: line(b.title, 70), descr: line(b.descr, 200), badge: ["", "new", "none"].includes(b.badge) ? b.badge : "", hidden: b.hidden ? 1 : 0 });
 export const vCat = (b) => ({ path: cleanPath(b.path), name: line(b.name, 50), lede: line(b.lede, 240), ord: Number.isInteger(+b.ord) && +b.ord > 0 && +b.ord < 100 ? +b.ord : null, hidden: b.hidden ? 1 : 0 });
 
+export const vSeo = (b) => ({ path: b.path === "/" ? "/" : cleanPath(b.path), title: line(b.title, 70), descr: line(b.descr, 170) });
+/* Duyuru yalnızca açıkken ve seçilen tarih aralığında görünür (Türkiye günü) */
+export const annOn = (a, today) => !!(a && a.on && a.text && (!a.from || a.from <= today) && (!a.to || a.to >= today));
 export async function getConfig(env) {
   const c = JSON.parse(JSON.stringify(DEF)); c.rev = 0;
   for (const r of await all(env, "SELECT k, v FROM settings")) try { c[r.k] = JSON.parse(r.v); } catch {}
@@ -53,20 +59,25 @@ export const bump = (env) => env.DB.prepare("INSERT INTO settings (k, v, updated
 export const pageRow = (r) => ({ ...r, calc: r.calc ? JSON.parse(r.calc) : null });
 export const upTool = (env, t) => env.DB.prepare("INSERT INTO tools (path,title,descr,badge,hidden,updated) VALUES (?,?,?,?,?,?) ON CONFLICT(path) DO UPDATE SET title=excluded.title, descr=excluded.descr, badge=excluded.badge, hidden=excluded.hidden, updated=excluded.updated").bind(t.path, t.title, t.descr, t.badge, t.hidden, now());
 export const upCat = (env, c) => env.DB.prepare("INSERT INTO categories (path,name,lede,ord,hidden,updated) VALUES (?,?,?,?,?,?) ON CONFLICT(path) DO UPDATE SET name=excluded.name, lede=excluded.lede, ord=excluded.ord, hidden=excluded.hidden, updated=excluded.updated").bind(c.path, c.name, c.lede, c.ord, c.hidden, now());
-const insPage = (env, p, id) => env.DB.prepare("INSERT INTO pages (id,lang,slug,kind,cat,icon,title,descr,body,calc,status,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id ?? null, p.lang, p.slug, p.kind, p.cat, p.icon, p.title, p.descr, p.body, p.calc ? JSON.stringify(p.calc) : null, p.status, p.created || now(), now());
+export const upSeo = (env, s) => env.DB.prepare("INSERT INTO seo (path,title,descr,updated) VALUES (?,?,?,?) ON CONFLICT(path) DO UPDATE SET title=excluded.title, descr=excluded.descr, updated=excluded.updated").bind(s.path, s.title, s.descr, now());
+/* tüm alanlar boşsa kayıt silinir: özgün metin geri gelir */
+export const putTool = (env, t) => (t.title || t.descr || t.badge || t.hidden ? upTool(env, t) : env.DB.prepare("DELETE FROM tools WHERE path=?").bind(t.path));
+export const putCat = (env, c) => (c.name || c.lede || c.ord || c.hidden ? upCat(env, c) : env.DB.prepare("DELETE FROM categories WHERE path=?").bind(c.path));
+export const putSeo = (env, s) => (s.title || s.descr ? upSeo(env, s) : env.DB.prepare("DELETE FROM seo WHERE path=?").bind(s.path));
+export const insPage = (env, p, id) => env.DB.prepare("INSERT INTO pages (id,lang,slug,kind,cat,icon,title,descr,body,calc,status,created,updated) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)").bind(id ?? null, p.lang, p.slug, p.kind, p.cat, p.icon, p.title, p.descr, p.body, p.calc ? JSON.stringify(p.calc) : null, p.status, p.created || now(), now());
 export async function savePage(env, p, id) {
   if (id) return run(env, "UPDATE pages SET lang=?,slug=?,kind=?,cat=?,icon=?,title=?,descr=?,body=?,calc=?,status=?,updated=? WHERE id=?", p.lang, p.slug, p.kind, p.cat, p.icon, p.title, p.descr, p.body, p.calc ? JSON.stringify(p.calc) : null, p.status, now(), id);
   return insPage(env, p).run();
 }
 /* Sitenin GitHub Actions ile çektiği paket: yalnızca yayımlanmış, herkese açık içerik */
 export async function bundle(env) {
-  const [c, pages, tools, categories] = await Promise.all([getConfig(env), all(env, "SELECT * FROM pages WHERE status='published' ORDER BY id"), all(env, "SELECT * FROM tools ORDER BY path"), all(env, "SELECT * FROM categories ORDER BY path")]);
+  const [c, pages, tools, categories, seo] = await Promise.all([getConfig(env), all(env, "SELECT * FROM pages WHERE status='published' ORDER BY id"), all(env, "SELECT * FROM tools ORDER BY path"), all(env, "SELECT * FROM categories ORDER BY path"), all(env, "SELECT path, title, descr FROM seo ORDER BY path")]);
   const img = new Set(Object.values(c.showcase).map((s) => s.image).filter(Boolean)); pages.forEach((p) => { for (const m of p.body.matchAll(/\]\(media:([a-z0-9-]+\.(?:png|jpg|webp|avif))\)/g)) img.add(m[1]); });
-  return { v: 1, rev: c.rev, announce: c.announce, featured: c.featured, showcase: c.showcase, images: [...img].slice(0, 60), pages: pages.map(pageRow).map(({ id, status, created, ...p }) => p), tools: tools.map(({ updated, ...t }) => t), categories: categories.map(({ updated, ...t }) => t) };
+  return { v: 1, rev: c.rev, announce: c.announce, featured: c.featured, showcase: c.showcase, home: c.home, seo, images: [...img].slice(0, 60), pages: pages.map(pageRow).map(({ id, status, created, ...p }) => p), tools: tools.map(({ updated, ...t }) => t), categories: categories.map(({ updated, ...t }) => t) };
 }
 export async function snapshot(env) {
-  const [c, pages, tools, categories, images] = await Promise.all([getConfig(env), all(env, "SELECT * FROM pages ORDER BY id"), all(env, "SELECT * FROM tools"), all(env, "SELECT * FROM categories"), all(env, "SELECT key,name,type,size FROM images")]);
-  return { format: "kolayivar-yedek", v: 1, at: new Date().toISOString(), config: { announce: c.announce, featured: c.featured, showcase: c.showcase }, pages: pages.map(pageRow), tools, categories, images };
+  const [c, pages, tools, categories, images, seo] = await Promise.all([getConfig(env), all(env, "SELECT * FROM pages ORDER BY id"), all(env, "SELECT * FROM tools"), all(env, "SELECT * FROM categories"), all(env, "SELECT key,name,type,size FROM images"), all(env, "SELECT * FROM seo")]);
+  return { format: "kolayivar-yedek", v: 1, at: new Date().toISOString(), config: { announce: c.announce, featured: c.featured, showcase: c.showcase, home: c.home }, pages: pages.map(pageRow), tools, categories, seo, images };
 }
 export async function takeBackup(env, who, note) {
   const data = JSON.stringify(await snapshot(env)); if (data.length > 1800000) throw new Error("Yedek D1 satır sınırını aşıyor.");
@@ -76,10 +87,11 @@ export async function takeBackup(env, who, note) {
 export async function restore(env, d) {
   if (!d || d.format !== "kolayivar-yedek" || d.v !== 1 || !Array.isArray(d.pages) || !Array.isArray(d.tools) || !Array.isArray(d.categories)) return { error: "Bu dosya bir Kolayı Var yedeği değil." };
   if (d.pages.length > 500) return { error: "Yedekte çok fazla sayfa var." };
-  const st = ["pages", "tools", "categories"].map((t) => env.DB.prepare("DELETE FROM " + t)), seen = new Set();
-  for (const p of d.pages) { const v = vPage(p); if (v.error) return { error: "Yedekteki sayfa geçersiz (" + clip(p && p.slug, 40) + "): " + v.error }; const k = v.page.lang + v.page.slug; if (seen.has(k)) return { error: "Yedekte yinelenen adres: " + v.page.slug }; seen.add(k); v.page.created = +p.created || now(); st.push(insPage(env, v.page)); }
+  const st = ["pages", "tools", "categories"].map((t) => env.DB.prepare("DELETE FROM " + t)), seen = new Set(), ids = new Set();
+  for (const p of d.pages) { const v = vPage(p); if (v.error) return { error: "Yedekteki sayfa geçersiz (" + clip(p && p.slug, 40) + "): " + v.error }; const k = v.page.lang + v.page.slug; if (seen.has(k)) return { error: "Yedekte yinelenen adres: " + v.page.slug }; seen.add(k); v.page.created = +p.created || now(); const pid = Number.isInteger(p.id) && p.id > 0 && !ids.has(p.id) ? p.id : null; ids.add(pid); st.push(insPage(env, v.page, pid)); }
   for (const t of d.tools.slice(0, 600).map(vTool)) if (t.path) st.push(upTool(env, t));
   for (const c of d.categories.slice(0, 60).map(vCat)) if (c.path) st.push(upCat(env, c));
+  if (Array.isArray(d.seo)) { st.push(env.DB.prepare("DELETE FROM seo")); for (const s of d.seo.slice(0, 600).map(vSeo)) if (s.path) st.push(upSeo(env, s)); }
   for (const [k, v] of Object.entries(vConfig(d.config || {}))) st.push(setS(env, k, v));
   st.push(bump(env)); await env.DB.batch(st);   // tek işlem: biri başarısız olursa hiçbiri uygulanmaz
   return { ok: true, pages: d.pages.length };

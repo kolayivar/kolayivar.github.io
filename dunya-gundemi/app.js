@@ -54,7 +54,7 @@
   }
   function appendConnErr() {
     var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'tr', 'Haber verisi')) ||
-      '<p class="note kiv-stale-warn">⚠️ Haber verisi şu anda güncellenemiyor.</p>';
+      '<p class="note kiv-stale-warn">Haber verisi şu anda güncellenemiyor.</p>';
     meta.innerHTML += errHtml;
   }
 

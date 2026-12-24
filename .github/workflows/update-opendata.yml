@@ -1,4 +1,4 @@
-name: Belediye açık verileri güncelle (İzmir durakları, İBB trafik indeksi)
+name: Belediye açık verileri güncelle (İzmir durakları)
 
 on:
   schedule:
@@ -28,7 +28,7 @@ jobs:
 
       - name: Değişiklik varsa commit et
         run: |
-          for f in data/izmir_stops.json data/ibb_traffic.json; do [ -f "$f" ] && git add -- "$f"; done
+          for f in data/izmir_stops.json; do [ -f "$f" ] && git add -- "$f"; done
           if [ -n "$(git status --porcelain -- data/)" ]; then
             git config user.name "kolayivar-opendata-bot"
             git config user.email "actions@users.noreply.github.com"

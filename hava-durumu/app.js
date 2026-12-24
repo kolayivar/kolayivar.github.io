@@ -8,17 +8,17 @@ const $=s=>document.querySelector(s),form=$('#weather-form'),city=$('#city'),sta
 const tx=(tr,eng)=>en?eng:tr;const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // MET Norway symbol_code -> [TR etiket, EN etiket, emoji]
 const SYM={
-  clearsky:['Açık','Clear','☀️'],fair:['Az bulutlu','Fair','🌤️'],partlycloudy:['Parçalı bulutlu','Partly cloudy','⛅'],
-  cloudy:['Kapalı','Cloudy','☁️'],fog:['Sisli','Fog','🌫️'],
-  lightrain:['Hafif yağmur','Light rain','🌦️'],rain:['Yağmur','Rain','🌧️'],heavyrain:['Kuvvetli yağmur','Heavy rain','🌧️'],
-  lightrainshowers:['Hafif sağanak','Light showers','🌦️'],rainshowers:['Sağanak','Showers','🌧️'],heavyrainshowers:['Kuvvetli sağanak','Heavy showers','⛈️'],
-  lightsleet:['Hafif sulu kar','Light sleet','🌨️'],sleet:['Sulu kar','Sleet','🌨️'],heavysleet:['Kuvvetli sulu kar','Heavy sleet','🌨️'],
-  lightsnow:['Hafif kar','Light snow','🌨️'],snow:['Kar','Snow','❄️'],heavysnow:['Kuvvetli kar','Heavy snow','❄️'],
-  lightsnowshowers:['Hafif kar sağanağı','Light snow showers','🌨️'],snowshowers:['Kar sağanağı','Snow showers','❄️'],heavysnowshowers:['Kuvvetli kar sağanağı','Heavy snow showers','❄️'],
-  rainandthunder:['Gök gürültülü yağmur','Rain and thunder','⛈️'],heavyrainandthunder:['Gök gürültülü kuvvetli yağmur','Heavy rain and thunder','⛈️'],
-  sleetandthunder:['Gök gürültülü sulu kar','Sleet and thunder','⛈️'],snowandthunder:['Gök gürültülü kar','Snow and thunder','⛈️'],
+  clearsky:['Açık','Clear','sun-high'],fair:['Az bulutlu','Fair','sun-high'],partlycloudy:['Parçalı bulutlu','Partly cloudy','cloud'],
+  cloudy:['Kapalı','Cloudy','cloud'],fog:['Sisli','Fog','cloud-fog'],
+  lightrain:['Hafif yağmur','Light rain','cloud-rain'],rain:['Yağmur','Rain','cloud-rain'],heavyrain:['Kuvvetli yağmur','Heavy rain','cloud-rain'],
+  lightrainshowers:['Hafif sağanak','Light showers','cloud-rain'],rainshowers:['Sağanak','Showers','cloud-rain'],heavyrainshowers:['Kuvvetli sağanak','Heavy showers','cloud-storm'],
+  lightsleet:['Hafif sulu kar','Light sleet','cloud-snow'],sleet:['Sulu kar','Sleet','cloud-snow'],heavysleet:['Kuvvetli sulu kar','Heavy sleet','cloud-snow'],
+  lightsnow:['Hafif kar','Light snow','cloud-snow'],snow:['Kar','Snow','cloud-snow'],heavysnow:['Kuvvetli kar','Heavy snow','cloud-snow'],
+  lightsnowshowers:['Hafif kar sağanağı','Light snow showers','cloud-snow'],snowshowers:['Kar sağanağı','Snow showers','cloud-snow'],heavysnowshowers:['Kuvvetli kar sağanağı','Heavy snow showers','cloud-snow'],
+  rainandthunder:['Gök gürültülü yağmur','Rain and thunder','cloud-storm'],heavyrainandthunder:['Gök gürültülü kuvvetli yağmur','Heavy rain and thunder','cloud-storm'],
+  sleetandthunder:['Gök gürültülü sulu kar','Sleet and thunder','cloud-storm'],snowandthunder:['Gök gürültülü kar','Snow and thunder','cloud-storm'],
 };
-function symbolInfo(code){if(!code)return[tx('Değişken','Variable'),'🌡️'];const base=code.replace(/_(day|night|polartwilight)$/,'');const m=SYM[base];if(!m)return[tx('Değişken','Variable'),'🌡️'];return[en?m[1]:m[0],m[2]]}
+function symbolInfo(code){if(!code)return[tx('Değişken','Variable'),'temperature'];const base=code.replace(/_(day|night|polartwilight)$/,'');const m=SYM[base];if(!m)return[tx('Değişken','Variable'),'temperature'];return[en?m[1]:m[0],m[2]]}
 
 async function searchLocations(q){
   if(q.trim().length<2){suggestions.innerHTML='';return[]}
@@ -66,7 +66,7 @@ function render(p,ts,checkedAt){
     const w=symbolInfo(n1.summary&&n1.summary.symbol_code);
     const precip=n1.details&&n1.details.precipitation_amount;
     const t=new Date(e.time);
-    return `<div class="wx-hour"><span>${t.toLocaleTimeString(en?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit'})}</span><span class="wx-hour-icon" aria-label="${w[0]}">${w[1]}</span><b>${Math.round(i.air_temperature)}°</b><small>☂ ${precip!=null?precip+'mm':'—'}</small></div>`;
+    return `<div class="wx-hour"><span>${t.toLocaleTimeString(en?'en-GB':'tr-TR',{hour:'2-digit',minute:'2-digit'})}</span><span class="wx-hour-icon" aria-label="${w[0]}"><svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#${w[1]}"/></svg></span><b>${Math.round(i.air_temperature)}°</b><small>${precip!=null?precip+'mm':'—'}</small></div>`;
   }).join('');
   // Günlük: önümüzdeki 5 takvim günü için min/max ve next_6_hours sembolü
   const byDay={};
@@ -82,7 +82,7 @@ function render(p,ts,checkedAt){
     const d=byDay[key];const symCode=d.symbols[Math.floor(d.symbols.length/2)]||d.symbols[0];const w=symbolInfo(symCode);
     const dt=new Date(key+'T12:00:00Z');
     const label=i===0?tx('Bugün','Today'):i===1?tx('Yarın','Tomorrow'):dt.toLocaleDateString(en?'en-GB':'tr-TR',{weekday:'short',day:'numeric',month:'short'});
-    return `<article class="wx-day"><b class="wx-day-name">${label}</b><span class="wx-day-icon" aria-label="${w[0]}">${w[1]}</span><span class="wx-day-condition">${w[0]}</span><div class="wx-range"><span>${Math.round(d.min)}°</span><b>${Math.round(d.max)}°</b></div></article>`;
+    return `<article class="wx-day"><b class="wx-day-name">${label}</b><span class="wx-day-icon" aria-label="${w[0]}"><svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#${w[1]}"/></svg></span><span class="wx-day-condition">${w[0]}</span><div class="wx-range"><span>${Math.round(d.min)}°</span><b>${Math.round(d.max)}°</b></div></article>`;
   }).join('');
   // "Son kontrol": bu tarayıcının MET Norway'e az önce ne zaman sorduğu
   // (checkedAt) — üstteki "wx-time" (tahminin geçerli olduğu saat) ile

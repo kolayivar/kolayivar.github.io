@@ -1,0 +1,928 @@
+{
+ "/abonelik-takibi/": {
+  "d": "Dizi, müzik, internet ve üyeliklerin aylık ve yıllık toplamını, yenileme tarihlerini ve 30 gündür kullanmadığın abonelikleri tek listede gör.",
+  "s": "Abonelik Takibi",
+  "t": "Abonelik ve Üyelik Takipçisi"
+ },
+ "/aile-takvimi/": {
+  "d": "Doğum günlerini, yıl dönümlerini, okul ve doktor randevularını tek takvimde tut; kaç yaşına gireceğini gör, telefon takvimine aktar.",
+  "t": "Aile Takvimi ve Hatırlatma Merkezi"
+ },
+ "/akaryakit-fiyatlari/": {
+  "d": "Benzin, motorin ve LPG için dağıtıcıların resmî fiyat sayfaları; ödediğin fiyatları kaydedip tüketimini (L/100 km) ve harcamanı hesaplayan defter.",
+  "s": "Akaryakıt Fiyatları",
+  "t": "Akaryakıt Fiyat Merkezi"
+ },
+ "/akilli-alisveris-listesi/": {
+  "d": "Ürünleri reyonlara göre gruplayan, alınanları işaretleyen ve toplamı bütçeyle karşılaştıran alışveriş listesi.",
+  "t": "Akıllı Alışveriş Listesi"
+ },
+ "/ales-net-hesaplama/": {
+  "d": "ALES sayısal ve sözel doğru-yanlış sayılarınızı girin; 4 yanlış 1 doğru kuralıyla test test ve toplam ALES netinizi anında hesaplayın.",
+  "t": "ALES Net Hesaplama"
+ },
+ "/altin-fiyatlari/": {
+  "d": "Gram, çeyrek, yarım, tam, ata, gremse, külçe altın ve 22 ayar bilezik alış/satış fiyatlarını görün.",
+  "t": "Altın Fiyatları"
+ },
+ "/arac-bakim-takibi/": {
+  "d": "Muayene, sigorta, kasko, MTV, yağ ve lastik değişimi ile masraflarını kaydet; tarih ve kilometreye göre yaklaşanları gör.",
+  "s": "Araç Bakım Takibi",
+  "t": "Araç Sahibi Kontrol Merkezi"
+ },
+ "/arka-plan-temizleme/": {
+  "d": "Beyaz ya da düz renkli arka planı tek tıkla şeffaf yap: ürün fotoğrafı, imza, logo ve vesikalık için.",
+  "s": "Arka Plan Temizleme",
+  "t": "Fotoğraf Arka Plan Temizleyici"
+ },
+ "/aylik-butce-plani/": {
+  "d": "Her harcama kategorisine aylık limit (zarf) koy, harcadıkça kaydet; zarflarda ne kaldığını ve günde ne kadar harcayabileceğini anında gör.",
+  "s": "Aylık Bütçe Planı",
+  "t": "Aylık Bütçe Planı (Zarf Yöntemi)"
+ },
+ "/barkod-olusturucu/": {
+  "d": "Code 128 ve EAN-13 barkod oluştur, kontrol basamağını otomatik hesapla, PNG ya da SVG indir.",
+  "t": "Barkod Oluşturucu ve Okuyucu"
+ },
+ "/belge-tarayici/": {
+  "d": "Belge fotoğraflarını döndür, kenarlarını kırp, siyah-beyaz tarama görünümüne çevir ve sırala; tek bir A4 PDF olarak indir.",
+  "s": "Belge Tarayıcı",
+  "t": "Belge Tarayıcı ve Sayfa Düzeltici"
+ },
+ "/benim-gunum/": {
+  "d": "Hava ve giyim önerisi, sıradaki namaz vakti, yaklaşan ödeme ve doğum günleri, favori araçların ve günün notu tek ekranda.",
+  "t": "Benim Günüm"
+ },
+ "/bilesik-faiz-hesaplama/": {
+  "d": "Ana para, yıllık getiri oranı, süre ve aylık ek yatırım ile birikiminizin ne kadar büyüyeceğini bileşik faizle hesaplayın.",
+  "t": "Bileşik Faiz Hesaplama"
+ },
+ "/birikim-meydan-okumasi/": {
+  "d": "Kendi günlük birikim hedefini belirle, tamamladığın günleri işaretle ve 30 günlük ilerlemeni gör. Banka hesabına bağlanmaz.",
+  "s": "30 Günlük Birikim",
+  "t": "30 Günlük Birikim Meydan Okuması"
+ },
+ "/birim-cevirici/": {
+  "d": "Metre, kilometre, inç, feet, kilogram, pound, santigrat, fahrenhayt, dönüm, litre ve daha fazlası arasında anında birim çevirme.",
+  "t": "Birim Çevirici"
+ },
+ "/birim-fiyat-karsilastirma/": {
+  "d": "Farklı gramaj ve litredeki ürünlerin kilogram, litre ya da adet fiyatını hesapla; hangi paketin gerçekten daha ucuz olduğunu yüzde farkıyla gör.",
+  "s": "Birim Fiyat Karşılaştırma",
+  "t": "Market Birim Fiyat Karşılaştırıcı"
+ },
+ "/brutten-nete-maas-hesaplama/": {
+  "d": "Brüt maaşınızı girin; 2026 için SGK, işsizlik, kümülatif gelir vergisi ve damga vergisi kesintileriyle 12 aylık brütten nete maaş tablonuzu.",
+  "s": "Brütten Nete Maaş 2026",
+  "t": "Brütten Nete Maaş Hesaplama 2026"
+ },
+ "/bugun-ne-giysem/": {
+  "d": "Şehrindeki gerçek sıcaklık, yağış, rüzgâr ve UV'ye göre bugün ne giyeceğini söyler; iş, spor, gezi ve özel gün için ipuçları.",
+  "t": "Bugün Ne Giysem?"
+ },
+ "/bugun-ne-yesem/": {
+  "d": "Evdeki malzemelerini yaz, öğün türünü seç ve eşleşen yemek fikirlerini gör. Kararsız kaldığında rastgele öneri al.",
+  "t": "Bugün Ne Yesem?"
+ },
+ "/burc-hesaplama/": {
+  "d": "Doğum tarihinizi girin; güneş burcunuzu, elementini ve burcunuzun tarih aralığını anında öğrenin.",
+  "t": "Burç Hesaplama"
+ },
+ "/burs-staj-firsatlari/": {
+  "d": "KYK burs ve kredisi, TÜBİTAK bursları, Yetenek Kapısı ve Millî Staj Programı, Erasmus+ ve ücretsiz BTK Akademi kurslarına resmî bağlantılar.",
+  "s": "Burs ve Staj Fırsatları",
+  "t": "Burs, Staj ve Öğrenci Fırsatları"
+ },
+ "/buyuk-kucuk-harf-cevirme/": {
+  "d": "Metni büyük harfe, küçük harfe, baş harfleri büyük veya cümle düzenine çevirin.",
+  "t": "Büyük Küçük Harf Çevirici"
+ },
+ "/cv-hazirlama/": {
+  "d": "Canlı önizlemeli, ATS uyumlu CV hazırla ve PDF olarak kaydet.",
+  "t": "CV Hazırlama"
+ },
+ "/deneme-takip/": {
+  "d": "YKS, KPSS, LGS ve ALES denemelerini kaydet, net değişimini izle.",
+  "t": "Deneme Takip Defteri"
+ },
+ "/deprem-takip/": {
+  "d": "Türkiye ve dünya genelinde son depremleri AFAD ve USGS'in resmî verisiyle takip edin.",
+  "s": "Son Depremler",
+  "t": "Deprem Takip Merkezi"
+ },
+ "/ders-calisma-merkezi/": {
+  "d": "Ders ders çalışma süreni ölç, günlük hedef belirle, haftalık grafiğini ve serini gör.",
+  "s": "Ders Çalışma Merkezi",
+  "t": "Günlük Ders Çalışma Merkezi"
+ },
+ "/ders-programi/": {
+  "d": "Ders programını hazırla, şimdiki ve sıradaki dersi gör, yazdır.",
+  "t": "Haftalık Ders Programı"
+ },
+ "/desi-hesaplama/": {
+  "d": "Paketinizin en, boy ve yüksekliğini girin; kargo desisini ve gerçek ağırlıkla karşılaştırarak ücretlendirmeye esas ağırlığı anında hesaplayın.",
+  "s": "Desi Hesaplama",
+  "t": "Desi Hesaplama (Kargo)"
+ },
+ "/doviz-kuru/": {
+  "d": "Dolar, euro ve sterlinin TL karşılığını güncel referans kuruna göre görün.",
+  "t": "Döviz Kuru"
+ },
+ "/dunya-gundemi/": {
+  "d": "GDELT açık veri projesinden Türkiye ve dünya gündemindeki güncel haber başlıklarını takip edin.",
+  "s": "Dünya Gündemi",
+  "t": "Dünya Gündemi ve Haber Radarı"
+ },
+ "/e-devlet-kisayollari/": {
+  "d": "SGK hizmet dökümü, emeklilik, trafik cezası, vergi borcu, tapu, dava dosyası ve adli sicil gibi e-Devlet hizmetlerine doğrulanmış resmî bağlantılar.",
+  "s": "e-Devlet Kısayolları",
+  "t": "Kamu İşlemleri ve e-Devlet Kısayol Merkezi"
+ },
+ "/en/age-calculator/": {
+  "d": "Find your exact age in years, months and days, total days lived, the weekday you were born and days until your next birthday.",
+  "t": "Age Calculator"
+ },
+ "/en/air-quality/": {
+  "d": "Air quality index and pollutant levels for the city you choose.",
+  "t": "Air Quality Tracker"
+ },
+ "/en/audio-trimmer/": {
+  "d": "Select a part of an MP3, M4A, WAV or OGG file on the waveform, add fades and download it as WAV. Files are not uploaded.",
+  "t": "Audio Cutter and Converter"
+ },
+ "/en/background-remover/": {
+  "d": "Make a white or solid-colour background transparent in one click: product photos, signatures, logos.",
+  "t": "Photo Background Remover"
+ },
+ "/en/barcode-generator/": {
+  "d": "Create Code 128 and EAN-13 barcodes with automatic check digits and download PNG or SVG.",
+  "t": "Barcode Generator and Reader"
+ },
+ "/en/basket-comparison/": {
+  "d": "Compare the total of your shopping list at different stores; see the cheapest basket and what you would pay buying each item where it is cheapest.",
+  "t": "Shopping Basket Comparison"
+ },
+ "/en/bmi-calculator/": {
+  "d": "Calculate your Body Mass Index (BMI) in metric or imperial units and see the healthy weight range for your height.",
+  "t": "BMI Calculator"
+ },
+ "/en/budget-tracker/": {
+  "d": "Log your daily income and expenses by category and see your balance instantly. No sign-up — your data stays on your device.",
+  "t": "Budget Tracker"
+ },
+ "/en/calorie-calculator/": {
+  "d": "Estimate your basal metabolic rate (BMR) and daily calorie needs (TDEE) from age, height, weight and activity level.",
+  "t": "Calorie Calculator"
+ },
+ "/en/camera-mic-test/": {
+  "d": "Check your webcam picture and resolution, and whether your microphone picks up sound, before a meeting.",
+  "t": "Camera and Microphone Test"
+ },
+ "/en/car-maintenance/": {
+  "d": "Log inspections, insurance, tax, oil and tyre changes, services and costs; see what is due by date and mileage.",
+  "t": "Car Maintenance Tracker"
+ },
+ "/en/career-hub/": {
+  "d": "Track job applications by status, see the dates of your next steps and prepare for interviews with a checklist linked to the resume builder.",
+  "t": "Career Hub"
+ },
+ "/en/case-converter/": {
+  "d": "Convert text to UPPERCASE, lowercase, Title Case or Sentence case instantly. Copy the result with one click.",
+  "t": "Case Converter"
+ },
+ "/en/chore-rota/": {
+  "d": "Share chores fairly with family or housemates; the turn rotates daily, weekly or monthly on its own and everyone can see who does what.",
+  "t": "Chore Rota"
+ },
+ "/en/class-timetable/": {
+  "d": "Build your class timetable, see the current and next lesson, print it.",
+  "t": "Weekly Class Timetable"
+ },
+ "/en/color-contrast-checker/": {
+  "d": "Calculate the contrast ratio of text and background colours, see whether they pass WCAG 2.2 AA and AAA, and get the closest passing colour.",
+  "s": "Contrast Checker",
+  "t": "Colour Contrast and Accessibility Checker"
+ },
+ "/en/compound-interest-calculator/": {
+  "d": "See how your savings grow with compound interest. Enter a starting amount, annual rate, years and monthly contributions.",
+  "t": "Compound Interest Calculator"
+ },
+ "/en/compress-pdf/": {
+  "d": "Reduce the size of scanned and image-heavy PDFs in your browser.",
+  "t": "Compress PDF"
+ },
+ "/en/countdown/": {
+  "d": "See days, hours and weekdays left until your exam or event.",
+  "t": "Countdown"
+ },
+ "/en/days-between-dates/": {
+  "d": "Count the days, weeks, months and business days between two dates. Option to include the end date.",
+  "t": "Days Between Dates"
+ },
+ "/en/dimensional-weight-calculator/": {
+  "d": "Calculate the dimensional (volumetric) weight of a parcel and the chargeable weight for shipping.",
+  "t": "Dimensional Weight Calculator"
+ },
+ "/en/discount-calculator/": {
+  "d": "Find the sale price and how much you save. Supports stacked discounts (e.g. 30% off plus an extra 10%).",
+  "t": "Discount Calculator"
+ },
+ "/en/document-scanner/": {
+  "d": "Rotate, trim and clean up photos of documents into a black-and-white scan look, reorder pages and download a single A4 PDF.",
+  "t": "Document Scanner and Page Fixer"
+ },
+ "/en/earthquake-tracker/": {
+  "d": "See recent, measured earthquakes in Türkiye and worldwide from official AFAD and USGS data — magnitude, depth, location and time.",
+  "t": "Earthquake Tracker"
+ },
+ "/en/easy-view/": {
+  "d": "An easy view for the whole site with large text, high contrast, bigger buttons and read-aloud, plus big shortcuts to the most used tools.",
+  "t": "Easy View"
+ },
+ "/en/envelope-budget/": {
+  "d": "Set a monthly limit (envelope) for each spending category and log spending; see what is left, what you can spend per day and any overspend.",
+  "t": "Envelope Budget"
+ },
+ "/en/exchange-rate/": {
+  "d": "See the Turkish lira value of the US dollar, euro and pound using European Central Bank reference rates, with daily change and 7-day history.",
+  "t": "Exchange Rate"
+ },
+ "/en/family-calendar/": {
+  "d": "Keep family birthdays, anniversaries, school and doctor appointments and shared tasks in one calendar; see the age someone turns and export.",
+  "t": "Family Calendar"
+ },
+ "/en/final-grade-calculator/": {
+  "d": "Find out what score you need on your final exam to reach your target grade, or calculate your overall grade.",
+  "t": "Final Grade Calculator"
+ },
+ "/en/flashcards/": {
+  "d": "Make your own cards and review the ones due today with spaced repetition.",
+  "t": "Flashcards"
+ },
+ "/en/free-games/": {
+  "d": "See currently free PC games and the biggest discounts across Steam, GOG, Epic Games and other stores in one place. Auto-updated, sourced from CheapShark.",
+  "t": "Free Games"
+ },
+ "/en/fuel-cost-calculator/": {
+  "d": "Estimate fuel used and trip cost from distance, consumption (L/100 km) and fuel price, split per person.",
+  "t": "Fuel Cost Calculator"
+ },
+ "/en/gold-prices/": {
+  "d": "Gram, quarter, half, full, Ata, Gremse and bullion gold buy/sell prices in Türkiye from the Darphane open data project, with source and date.",
+  "t": "Gold Prices"
+ },
+ "/en/gpa-calculator/": {
+  "d": "Calculate your semester and cumulative GPA on the 4.0 scale. Add your courses, credits and letter grades.",
+  "t": "GPA Calculator"
+ },
+ "/en/ideal-weight-calculator/": {
+  "d": "Find your ideal body weight for your height using four classic formulas plus the healthy BMI range.",
+  "t": "Ideal Weight Calculator"
+ },
+ "/en/image-compressor/": {
+  "d": "Compress and resize photos in your browser without uploading them.",
+  "t": "Image Compressor and Resizer"
+ },
+ "/en/image-to-text-ocr/": {
+  "d": "Turn text in photos, screenshots and scanned PDFs into editable text in English or Turkish.",
+  "s": "Image and PDF to Text",
+  "t": "Image and PDF to Text (OCR)"
+ },
+ "/en/internet-speed-test/": {
+  "d": "Measure download speed, latency (ping) and jitter in your browser.",
+  "t": "Internet Speed and Connection Test"
+ },
+ "/en/jpg-to-pdf/": {
+  "d": "Convert JPG, PNG and WEBP images into a single PDF. Choose A4 pages or original image size.",
+  "t": "JPG to PDF"
+ },
+ "/en/label-maker/": {
+  "d": "Design labels for jars, gifts, folders and products: pick round, rectangle or pill shapes, colours and size, and print as many as fit on an A4 sheet.",
+  "t": "Label and Sticker Maker"
+ },
+ "/en/loan-calculator/": {
+  "d": "Calculate your monthly loan payment, total repayment and total interest for personal, auto or mortgage loans. Free loan calculator.",
+  "t": "Loan Calculator"
+ },
+ "/en/meal-planner/": {
+  "d": "Plan the week's meals and get an automatic shopping list.",
+  "t": "Weekly Meal Planner"
+ },
+ "/en/medication-schedule/": {
+  "d": "Enter the medicines your doctor prescribed with their times; see today's schedule hour by hour, print it and track end dates.",
+  "t": "Medication Schedule"
+ },
+ "/en/merge-pdf/": {
+  "d": "Combine multiple PDF files into one, in any order. Free, unlimited and private — files never leave your browser.",
+  "t": "Merge PDF"
+ },
+ "/en/meter-readings/": {
+  "d": "Log electricity, gas and water meter readings; see usage between readings, the daily average and the unit cost before your bill arrives.",
+  "t": "Meter Readings and Bills"
+ },
+ "/en/my-day/": {
+  "d": "Weather and what to wear, upcoming payments and birthdays, your favourite tools and a note for the day on one screen.",
+  "t": "My Day"
+ },
+ "/en/outfit-color-matcher/": {
+  "d": "Find outfit colours that go with your main piece using colour-wheel rules.",
+  "t": "Outfit Colour Matcher"
+ },
+ "/en/overtime-pay-calculator/": {
+  "d": "Enter your gross monthly salary and overtime hours to calculate your overtime pay under Turkish Labor Law No. 4857 (25%/50% premium).",
+  "t": "Overtime Pay Calculator"
+ },
+ "/en/pantry-tracker/": {
+  "d": "Track stock and use-by dates in your kitchen, fridge and cupboards; spot items close to their date and add low items to your shopping list.",
+  "t": "Pantry and Use-by Tracker"
+ },
+ "/en/password-generator/": {
+  "d": "Generate strong, random, secure passwords with custom length, letters, numbers and symbols. Created locally on your device.",
+  "t": "Password Generator"
+ },
+ "/en/payment-calendar/": {
+  "d": "See rent, bills, instalments and paydays on a calendar; repeating payments move forward automatically.",
+  "t": "Payment and Payday Calendar"
+ },
+ "/en/pdf-to-jpg/": {
+  "d": "Convert every PDF page into a high-quality JPG image. Multi-page files download as a ZIP.",
+  "t": "PDF to JPG"
+ },
+ "/en/pdf-to-word/": {
+  "d": "Extract the text of a PDF into an editable Word (.docx) document. Free, no sign-up, no uploads.",
+  "t": "PDF to Word"
+ },
+ "/en/percentage-calculator/": {
+  "d": "Calculate percentages instantly: X% of Y, what percent X is of Y, percentage increase and decrease. Free online percentage calculator.",
+  "t": "Percentage Calculator"
+ },
+ "/en/photo-editor/": {
+  "d": "Adjust brightness, contrast and saturation, rotate, resize and add a text watermark to your photo.",
+  "t": "Photo Editor and Watermark"
+ },
+ "/en/practice-question-tracker/": {
+  "d": "Log practice questions by subject and track your goal, streak and accuracy.",
+  "t": "Practice Question Tracker"
+ },
+ "/en/pregnancy-due-date-calculator/": {
+  "d": "Enter the first day of your last period to estimate your due date, how many weeks pregnant you are and your trimester.",
+  "t": "Pregnancy Due Date Calculator"
+ },
+ "/en/price-tracker/": {
+  "d": "Log the prices you see with the shop, date and link; see the lowest and highest price, the change and a small chart built only from your own entries.",
+  "t": "Price Tracker Notebook"
+ },
+ "/en/profit-margin-calculator/": {
+  "d": "Work out profit per unit, net margin, break-even sales and the price needed for a target margin, including VAT, marketplace fees and shipping.",
+  "t": "Business Profit and Cost Analyser"
+ },
+ "/en/qr-code-generator/": {
+  "d": "Create QR codes for links, text, Wi-Fi, phone, SMS, email and contact cards; pick colours and download PNG or SVG.",
+  "t": "QR Code Studio"
+ },
+ "/en/quote-maker/": {
+  "d": "Enter items, VAT and validity period to create a tidy price quotation instantly and save it as PDF.",
+  "t": "Quote and Price Document Maker"
+ },
+ "/en/raise-calculator/": {
+  "d": "Calculate your new salary after a percentage raise, or find the raise percentage from your old and new pay.",
+  "t": "Raise Calculator"
+ },
+ "/en/random-draw/": {
+  "d": "Fairly pick winners and reserves from a list of names, split people into teams or shuffle an order; dice, coin flip and random numbers on.",
+  "t": "Random Draw Centre"
+ },
+ "/en/recipe-scaler/": {
+  "d": "Scale a recipe up or down by servings and convert cups and spoons to grams by ingredient.",
+  "s": "Recipe Scaler",
+  "t": "Recipe Scaler and Kitchen Converter"
+ },
+ "/en/resume-builder/": {
+  "d": "Build a clean ATS-friendly resume with live preview and save it as a PDF.",
+  "t": "Resume Builder"
+ },
+ "/en/rotate-pdf/": {
+  "d": "Rotate upside-down or sideways PDF pages by 90°, 180° or 270°. All pages or only the ones you choose.",
+  "t": "Rotate PDF"
+ },
+ "/en/shift-tracker/": {
+  "d": "Log the days you work, start and end times, overtime, night shifts, annual leave and sick days on a calendar; see monthly hours and.",
+  "t": "Shift and Hours Tracker"
+ },
+ "/en/shopping-list/": {
+  "d": "A shopping list that groups items by aisle, lets you tick them off and compares the estimated total with your budget.",
+  "t": "Smart Shopping List"
+ },
+ "/en/space-weather/": {
+  "d": "See the current Kp index, geomagnetic alerts and aurora forecast map from NOAA's official space weather data.",
+  "t": "Space Weather"
+ },
+ "/en/split-pdf/": {
+  "d": "Extract selected pages from a PDF or split every page into its own file. Free and private.",
+  "t": "Split PDF"
+ },
+ "/en/square-meter-calculator/": {
+  "d": "Enter room lengths and widths to get each room's area and the total in square meters and square feet.",
+  "t": "Square Meter Calculator"
+ },
+ "/en/study-hub/": {
+  "d": "Time your study by subject, set a daily goal and see your weekly chart and streak.",
+  "t": "Study Hub"
+ },
+ "/en/study-planner/": {
+  "d": "Get a day-by-day study plan with spaced review before your exam.",
+  "t": "Exam Study Planner"
+ },
+ "/en/subscription-tracker/": {
+  "d": "See the monthly and yearly cost of all your subscriptions, their renewal dates and the ones you have not used for 30 days.",
+  "t": "Subscription Tracker"
+ },
+ "/en/tip-calculator/": {
+  "d": "Calculate the tip and split the bill between any number of people. Quick, free tip calculator that works on your phone.",
+  "t": "Tip & Bill Split Calculator"
+ },
+ "/en/unit-converter/": {
+  "d": "Convert between meters, feet, inches, miles, kilograms, pounds, Celsius, Fahrenheit, acres, liters, gallons and more.",
+  "t": "Unit Converter"
+ },
+ "/en/unit-price-comparison/": {
+  "d": "Work out the price per kilogram, litre or piece for products in different sizes and see which pack is really cheaper, with the percentage difference.",
+  "t": "Supermarket Unit Price Comparison"
+ },
+ "/en/vat-calculator/": {
+  "d": "Add VAT to a net price or remove VAT from a gross price instantly. Works with any VAT or sales tax rate. Free online VAT calculator.",
+  "t": "VAT Calculator"
+ },
+ "/en/weather/": {
+  "d": "Search for any city worldwide to see current conditions, an hourly forecast and the next five days. No location permission required.",
+  "t": "Weather"
+ },
+ "/en/what-is-my-ip/": {
+  "d": "See your public IP address, approximate location and internet provider, plus browser language, time zone and connection type.",
+  "t": "IP and Network Information"
+ },
+ "/en/what-to-wear/": {
+  "d": "What to wear today based on the real temperature, rain, wind and UV in your city, with tips for work, exercise and occasions.",
+  "t": "What to Wear Today"
+ },
+ "/en/word-counter/": {
+  "d": "Count words, characters, sentences and paragraphs instantly, plus reading and speaking time. Ideal for essays, articles and social posts.",
+  "t": "Word Counter"
+ },
+ "/en/word-to-pdf/": {
+  "d": "Save your Word (.docx) document as a PDF in seconds. Headings, bold/italic text and tables are preserved.",
+  "t": "Word to PDF"
+ },
+ "/en/world-news/": {
+  "d": "Track current Türkiye and world news headlines and topic volume by category, from the open GDELT Project.",
+  "t": "World News"
+ },
+ "/en/zodiac-sign-calculator/": {
+  "d": "Enter your date of birth to find your sun sign, its element and date range instantly.",
+  "t": "Zodiac Sign Calculator"
+ },
+ "/etiket-tasarimci/": {
+  "d": "Kavanoz, hediye, dosya ve ürün etiketlerini tasarla; yuvarlak, dikdörtgen ya da kapsül biçimini, renkleri ve ölçüyü seç, A4 sayfaya sığacak.",
+  "t": "Etiket ve Sticker Tasarımcısı"
+ },
+ "/ev-isleri-cizelgesi/": {
+  "d": "Ev işlerini aile ya da ev arkadaşlarıyla adil paylaş; sıra her gün, hafta ya da ayda kendiliğinden döner, kimde ne olduğu tek bakışta görünür.",
+  "t": "Ev İşleri Paylaşım Çizelgesi"
+ },
+ "/ev-stok-skt-takibi/": {
+  "d": "Evdeki ürünlerin miktarını ve son kullanma tarihlerini takip et; tarihi yaklaşanları gör, azalanları tek dokunuşla alışveriş listesine ekle.",
+  "s": "Ev Stok ve SKT Takibi",
+  "t": "Ev Stok ve Son Kullanma Tarihi Takibi"
+ },
+ "/fazla-mesai-hesaplama/": {
+  "d": "Brüt maaşınızı ve fazla çalıştığınız saat sayısını girin; 4857 sayılı İş Kanunu'na göre %25/%50 zamlı fazla mesai ücretinizi anında hesaplayın.",
+  "t": "Fazla Mesai Hesaplama"
+ },
+ "/film-secici/": {
+  "d": "Neşeli, gizemli veya rahat bir akşama göre film fikri seç. İzlediğin önerileri bu cihazda işaretle ve yeni bir seçenek bul.",
+  "t": "Bu Akşam Ne İzlesek?"
+ },
+ "/fiyat-takip-defteri/": {
+  "d": "Takip ettiğin ürünlerin fiyatını mağaza ve tarihle kaydet; en düşük ve en yüksek fiyatı, değişimi ve grafiği yalnızca kendi kayıtlarından gör.",
+  "s": "Fiyat Takip Defteri",
+  "t": "Ürün Fiyat Takip Defteri"
+ },
+ "/fotograf-duzenleme/": {
+  "d": "Fotoğrafın parlaklık, kontrast ve doygunluğunu ayarla, döndür, boyutlandır ve metin filigranı ekle.",
+  "s": "Fotoğraf Düzenleme",
+  "t": "Fotoğraf Düzenleme ve Filigran"
+ },
+ "/gebelik-haftasi-hesaplama/": {
+  "d": "Son adet tarihinizi girerek kaç haftalık hamile olduğunuzu ve tahmini doğum tarihinizi öğrenin.",
+  "s": "Gebelik Haftası",
+  "t": "Gebelik Haftası ve Doğum Tarihi Hesaplama"
+ },
+ "/gelir-gider-takibi/": {
+  "d": "Günlük gelir ve giderlerini kaydet, bakiyeni anında gör.",
+  "t": "Gelir Gider Takibi"
+ },
+ "/geri-sayim/": {
+  "d": "Sınav ve etkinliklere kaç gün, saat ve iş günü kaldığını gör.",
+  "t": "Geri Sayım"
+ },
+ "/gorsel-sikistirma/": {
+  "d": "Fotoğrafları yüklemeden, tarayıcıda küçült ve yeniden boyutlandır.",
+  "s": "Görsel Sıkıştırma",
+  "t": "Görsel Sıkıştırma ve Boyutlandırma"
+ },
+ "/gunluk-kalori-ihtiyaci-hesaplama/": {
+  "d": "Yaş, boy, kilo ve aktivite düzeyinize göre bazal metabolizma hızınızı ve günlük kalori ihtiyacınızı hesaplayın.",
+  "t": "Günlük Kalori İhtiyacı Hesaplama"
+ },
+ "/gunluk-plan/": {
+  "d": "Yapılacaklar listeni tut, hedefleri işaretle ve odak sayacı başlat.",
+  "t": "Günlük Planım"
+ },
+ "/gunluk-sudoku/": {
+  "d": "Her gün yenilenen 9×9 Sudoku bulmacasını çöz. Cevap kontrolü, ilerlemeyi sıfırlama ve çözümü görme seçenekleri ücretsiz; kayıt gerekmez.",
+  "t": "Günün Sudoku’su"
+ },
+ "/gunluk-yasam/": {
+  "d": "Alışkanlık, su, harcama, alışveriş, öğün ve okuma notlarını cihazında takip et.",
+  "t": "Günlük Yaşam Panosu"
+ },
+ "/gunun-kelimesi/": {
+  "d": "Herkes için aynı kelime bulmacası. Altı tahminde çöz ve serini sürdür.",
+  "t": "Günün Kelimesi"
+ },
+ "/gunun-quiz/": {
+  "d": "Genel kültür yarışmasında her gün beş soruyla bilginle yarış.",
+  "t": "Günün Bilgi Ligi"
+ },
+ "/hafiza-kartlari/": {
+  "d": "16 kart arasındaki 8 simge çiftini bul. Hamle sayını ve süreni azaltarak kişisel rekorunu geliştir; skorun yalnızca tarayıcında saklanır.",
+  "t": "Hafıza Kartları"
+ },
+ "/haftalik-yemek-plani/": {
+  "d": "Haftanın yemeklerini planla, alışveriş listesi otomatik oluşsun.",
+  "t": "Haftalık Yemek Planı"
+ },
+ "/hava-durumu/": {
+  "d": "Şehrini ara; saatlik görünümü ve 5 günlük hava tahminini gör.",
+  "t": "Hava Durumu"
+ },
+ "/hava-kalitesi/": {
+  "d": "Anahtarsız, ücretsiz ve ticari kullanıma uygun bir hava kalitesi kaynağı bulununca burada canlı yayınlanacak; şu anda dürüst bir \"araştırma sürüyor\" sayfası gösteriliyor.",
+  "s": "Hava Kalitesi",
+  "t": "Hava Kalitesi Takip Merkezi"
+ },
+ "/hesap-bolustur/": {
+  "d": "Restoran veya grup masrafı toplamını kişi sayısına böl. İsteğe bağlı bahşiş oranıyla kişi başına düşen yaklaşık tutarı anında hesapla.",
+  "t": "Hesabı Bölüştür"
+ },
+ "/hizli-matematik-meydan-okumasi/": {
+  "d": "10 zihinden işlemi süreye karşı çöz; hızın puanını artırır.",
+  "s": "Hızlı Matematik",
+  "t": "Hızlı Matematik Meydan Okuması"
+ },
+ "/ideal-kilo-hesaplama/": {
+  "d": "Boyunuza ve cinsiyetinize göre ideal kilonuzu dört farklı formülle ve sağlıklı kilo aralığıyla hesaplayın.",
+  "t": "İdeal Kilo Hesaplama"
+ },
+ "/ihbar-tazminati-hesaplama/": {
+  "d": "Çalışma sürenize göre ihbar sürenizi (2-8 hafta) ve brüt/net ihbar tazminatınızı hesaplayın.",
+  "t": "İhbar Tazminatı Hesaplama"
+ },
+ "/iki-tarih-arasi-gun-hesaplama/": {
+  "d": "İki tarih arasında kaç gün, hafta, ay ve iş günü olduğunu hesaplayın.",
+  "t": "İki Tarih Arası Gün Hesaplama"
+ },
+ "/ilac-saatleri/": {
+  "d": "Doktorunun yazdığı ilaçları saatleriyle gir; bugünün çizelgesini saat saat gör, yazdır, bitiş tarihlerini takip et.",
+  "t": "İlaç ve Vitamin Saatleri"
+ },
+ "/indirim-hesaplama/": {
+  "d": "Yüzde indirimli fiyatı ve ne kadar tasarruf ettiğinizi anında hesaplayın.",
+  "t": "İndirim Hesaplama"
+ },
+ "/internet-hiz-testi/": {
+  "d": "İndirme hızını, gecikmeyi (ping) ve dalgalanmayı tarayıcında ölç.",
+  "t": "İnternet Hız ve Bağlantı Testi"
+ },
+ "/ip-adresim/": {
+  "d": "Genel IP adresini, yaklaşık konumunu ve internet sağlayıcını gör; tarayıcı dili, saat dilimi ve bağlantı türü gibi bilgileri kontrol et.",
+  "s": "IP Adresim",
+  "t": "IP ve Ağ Bilgisi Sorgulama"
+ },
+ "/is-ilanlari/": {
+  "d": "İŞKUR iş ilanları, Kariyer Kapısı kamu işe alım ilanları ve diğer resmî kaynaklar tek yerde; başvurularını Kariyer Merkezi'nde takip et.",
+  "s": "İş İlanları",
+  "t": "Günlük İş İlanları Merkezi"
+ },
+ "/jpg-pdf-cevirme/": {
+  "d": "JPG, PNG ve WEBP fotoğraflarını tek bir PDF dosyasına çevirin.",
+  "t": "JPG'den PDF'e Çevirme"
+ },
+ "/kamera-mikrofon-testi/": {
+  "d": "Toplantıdan önce kameranın görüntüsünü, çözünürlüğünü ve mikrofonunun sesi alıp almadığını kontrol et.",
+  "t": "Kamera ve Mikrofon Testi"
+ },
+ "/kar-maliyet-analizi/": {
+  "d": "KDV, pazaryeri komisyonu ve kargo dahil birim kârını, net kâr marjını, başa baş satış adedini ve hedef marj için gereken fiyatı hesapla.",
+  "s": "Kâr ve Maliyet Analizi",
+  "t": "İşletme Kâr ve Maliyet Analizörü"
+ },
+ "/kargo-takip/": {
+  "d": "Yurtiçi, Aras, PTT, Sürat, HepsiJET, UPS, DHL ve diğer gönderilerini tek listede tut; takip numarasını kopyala, resmî takip sayfasını aç.",
+  "t": "Kargo Takip Merkezi"
+ },
+ "/kariyer-merkezi/": {
+  "d": "İş başvurularını durumuna göre takip et, sıradaki adımların tarihini gör; mülakat hazırlık listesi ve CV aracıyla bağlantılı kariyer merkezi.",
+  "t": "Kişisel Kariyer Merkezi"
+ },
+ "/karne-ortalamasi-hesaplama/": {
+  "d": "Ders puanlarınızı ve haftalık ders saatlerini girin; karne ortalamanızı ve takdir-teşekkür alıp almayacağınızı öğrenin.",
+  "s": "Karne Ortalaması",
+  "t": "Karne Ortalaması Hesaplama (Takdir – Teşekkür)"
+ },
+ "/kdv-hesaplama/": {
+  "d": "KDV dahil ve KDV hariç fiyatı anında hesaplayın.",
+  "t": "KDV Hesaplama"
+ },
+ "/kelime-avi/": {
+  "d": "Her gün değişen harf tablosunda altı gizli Türkçe kelimeyi bul. Kelimeler yatay, dikey veya çapraz yerleşebilir; oyun ücretsiz ve kayıt gere",
+  "t": "Kelime Avı"
+ },
+ "/kelime-karistirmaca/": {
+  "d": "Karışık harfleri bir Türkçe kelimeye dönüştür. Her gün değişen kelime, ipucu ve cevap kontrolü ile ücretsiz günlük kelime oyunu.",
+  "t": "Kelime Karıştırmaca"
+ },
+ "/kelime-kartlari/": {
+  "d": "Kendi kartlarını oluştur, aralıklı tekrarla her gün zamanı gelenleri çalış.",
+  "t": "Kelime Kartları"
+ },
+ "/kelime-sayaci/": {
+  "d": "Metninizdeki kelime, karakter, cümle ve paragraf sayısını ve okuma süresini anında görün.",
+  "t": "Kelime ve Karakter Sayacı"
+ },
+ "/kesinti-merkezi/": {
+  "d": "İlindeki elektrik dağıtım şirketini ve su–doğalgaz kuruluşlarını bul, planlı kesinti sayfalarına git.",
+  "s": "Elektrik, Su, Doğalgaz Kesintisi",
+  "t": "Elektrik, Su ve Doğalgaz Kesinti Merkezi"
+ },
+ "/kidem-tazminati-hesaplama/": {
+  "d": "İşe giriş ve çıkış tarihi, brüt maaş ve kıdem tazminatı tavanı ile net ve brüt kıdem tazminatınızı hesaplayın.",
+  "t": "Kıdem Tazminatı Hesaplama"
+ },
+ "/kira-artis-hesaplama/": {
+  "d": "Mevcut kiranızı ve TÜFE 12 aylık ortalama oranını girerek yasal kira artışını ve yeni kira bedelini hesaplayın.",
+  "t": "Kira Artışı Hesaplama"
+ },
+ "/kiyafet-renk-uyumu/": {
+  "d": "Ana parçanın rengine uyan kombin renklerini renk çemberiyle bul.",
+  "t": "Kıyafet Renk Uyumu"
+ },
+ "/kolay-kullanim/": {
+  "d": "Tüm sitede büyük yazı, yüksek kontrast ve sesli okuma sağlayan kolay görünüm; ileri yaştakiler için büyük kısayollar ve acil numaralar.",
+  "s": "Kolay Görünüm",
+  "t": "Kolay Kullanım Merkezi"
+ },
+ "/kontrol-listesi/": {
+  "d": "Liste hazırla ve bağlantı olarak paylaş.",
+  "t": "Kontrol Listesi"
+ },
+ "/kpss-net-hesaplama/": {
+  "d": "KPSS Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girin, ders ders ve toplam netinizi anında hesaplayın.",
+  "t": "KPSS Net Hesaplama"
+ },
+ "/kpss-puan-hesaplama/": {
+  "d": "KPSS Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girin; netlerinizi ve geçmiş yıl verilerine dayalı tahmini KPSS P3 (lisans).",
+  "s": "KPSS Puan Hesaplama",
+  "t": "KPSS Puan Hesaplama (Tahmini P3)"
+ },
+ "/kredi-hesaplama/": {
+  "d": "İhtiyaç, taşıt ve konut kredisi aylık taksitinizi, toplam geri ödemeyi ve toplam faizi anında hesaplayın.",
+  "t": "Kredi Hesaplama"
+ },
+ "/kura-cekilis/": {
+  "d": "İsim listesinden adil şekilde kazanan ve yedek seç, takımlara ayır ya da sırayı karıştır; zar, yazı tura ve rastgele sayı da tek sayfada.",
+  "t": "Kura ve Çekiliş Merkezi"
+ },
+ "/lgs-net-hesaplama/": {
+  "d": "LGS doğru ve yanlış sayılarınızı girin; Türkçe, Matematik, Fen, İnkılap, Din ve İngilizce netlerinizi 3 yanlış 1 doğru kuralıyla ders ders hesaplayın.",
+  "t": "LGS Net Hesaplama"
+ },
+ "/lgs-puan-hesaplama/": {
+  "d": "LGS doğru ve yanlış sayılarınızı girin; netlerinizi ve 2025 LGS verilerine dayalı tahmini puanınızı 500 üzerinden görün.",
+  "s": "LGS Puan Hesaplama",
+  "t": "LGS Puan Hesaplama (Tahmini)"
+ },
+ "/market-firsatlari/": {
+  "d": "TÜBİTAK'ın resmî Market Fiyatı platformu ile BİM, A101, ŞOK, Migros ve CarrefourSA kampanya sayfaları tek yerde; kendi sepetini karşılaştır.",
+  "s": "Market Fırsatları",
+  "t": "Market Fırsatları ve Katalog Merkezi"
+ },
+ "/mesai-vardiya-takvimi/": {
+  "d": "Çalışma günlerini, giriş–çıkış saatlerini, fazla mesaiyi, gece vardiyasını ve izinleri takvimde tut; aylık toplam saatleri otomatik gör.",
+  "s": "Mesai ve Vardiya Takibi",
+  "t": "İş ve Mesai Takip Merkezi"
+ },
+ "/metrekare-hesaplama/": {
+  "d": "Odalarınızın en ve boyunu girin; her odanın ve evin toplam metrekaresini anında hesaplayın.",
+  "t": "Metrekare Hesaplama"
+ },
+ "/namaz-vakitleri/": {
+  "d": "81 il için bugünün imsak, güneş, öğle, ikindi, akşam ve yatsı vakitleri, sıradaki vakte kalan süre ve aylık imsakiye; Diyanet yöntemiyle otomatik.",
+  "t": "Namaz Vakitleri"
+ },
+ "/obp-hesaplama/": {
+  "d": "Diploma notunuzdan Ortaöğretim Başarı Puanınızı (OBP) ve YKS yerleştirme puanınıza katkısını hesaplayın.",
+  "s": "OBP Hesaplama",
+  "t": "OBP Hesaplama (Diploma Notu)"
+ },
+ "/odeme-takvimi/": {
+  "d": "Kira, fatura, taksit, kart ve maaş günlerini takvimde gör; tekrarlayan ödemeler kendiliğinden ilerler.",
+  "s": "Ödeme Takvimi",
+  "t": "Maaş ve Ödeme Takvimi"
+ },
+ "/pdf-birlestirme/": {
+  "d": "Birden fazla PDF dosyasını sıralayıp tek PDF'de birleştirin.",
+  "t": "PDF Birleştirme"
+ },
+ "/pdf-bolme/": {
+  "d": "PDF'den istediğiniz sayfaları ayırın veya her sayfayı ayrı PDF yapın.",
+  "t": "PDF Bölme ve Sayfa Ayırma"
+ },
+ "/pdf-dondurme/": {
+  "d": "Ters veya yan duran PDF sayfalarını 90°, 180° ya da 270° döndürüp kaydedin.",
+  "t": "PDF Döndürme"
+ },
+ "/pdf-jpg-cevirme/": {
+  "d": "PDF'in her sayfasını yüksek kaliteli JPG resme dönüştürün.",
+  "t": "PDF'den JPG'ye Çevirme"
+ },
+ "/pdf-sikistirma/": {
+  "d": "Taranmış ve görsel ağırlıklı PDF'lerin boyutunu tarayıcıda küçült.",
+  "t": "PDF Sıkıştırma"
+ },
+ "/pdf-word-cevirme/": {
+  "d": "PDF'teki metni düzenlenebilir Word (.docx) dosyasına aktarın.",
+  "t": "PDF'den Word'e Çevirme"
+ },
+ "/piksel-atolyesi/": {
+  "d": "16×16 piksellik küçük bir tuvalde çiz, hazır renkleri seç ve çalışmanı PNG olarak indir. Görsel sunucuya yüklenmez.",
+  "t": "Piksel Atölyesi"
+ },
+ "/pomodoro-odak-saati/": {
+  "d": "Çalışma ve mola döngüleriyle odak seanslarını say.",
+  "t": "Pomodoro Odak Saati"
+ },
+ "/qr-kod-olusturucu/": {
+  "d": "Bağlantı, metin, Wi-Fi, telefon, SMS, e-posta ve kartvizit için QR kod oluştur; rengini seç, PNG veya SVG indir.",
+  "t": "QR Kod Stüdyosu"
+ },
+ "/refleks-testi/": {
+  "d": "Yeşil sinyali bekle, tıklama süreni ölç.",
+  "t": "Refleks Testi"
+ },
+ "/renk-kontrast-kontrolu/": {
+  "d": "Yazı ve arka plan renginin kontrast oranını hesapla, WCAG 2.2 AA ve AAA eşiklerini geçip geçmediğini gör, geçen en yakın rengi öneri olarak al.",
+  "s": "Renk Kontrastı Kontrolü",
+  "t": "Renk Kontrastı ve Erişilebilirlik Kontrolü"
+ },
+ "/renk-paleti-olusturucu/": {
+  "d": "Beş renkli paletler üret, HEX kodunu kopyala.",
+  "t": "Renk Paleti Oluşturucu"
+ },
+ "/resimden-yaziya-ocr/": {
+  "d": "Fotoğraf, ekran görüntüsü ve taranmış PDF'teki yazıyı Türkçe ve İngilizce olarak metne çevir.",
+  "s": "Resimden Yazıya (OCR)",
+  "t": "Fotoğraf ve PDF'den Yazı Okuma (OCR)"
+ },
+ "/resmi-tatiller/": {
+  "d": "2027 resmî tatilleri ve bayramları: Ramazan Bayramı 9–11 Mart, Kurban Bayramı 16–19 Mayıs; hangi güne denk geldikleri ve köprü günleri.",
+  "s": "Resmî Tatiller 2027",
+  "t": "2027 Resmî Tatiller ve Köprü Günleri"
+ },
+ "/saat-dilimi-karsilastirici/": {
+  "d": "Altı şehir arasında yerel saatleri karşılaştır.",
+  "t": "Saat Dilimi Karşılaştırıcı"
+ },
+ "/sayac-fatura-takibi/": {
+  "d": "Elektrik, doğalgaz ve su sayacını kaydet; iki okuma arasındaki tüketimi, günlük ortalamayı ve faturadan birim maliyeti fatura gelmeden gör.",
+  "t": "Sayaç Okuma ve Fatura Takibi"
+ },
+ "/sepet-karsilastirma/": {
+  "d": "Alışveriş listenin her marketteki toplamını karşılaştır; en ucuz sepeti ve her ürünü en ucuz yerden alırsan ödeyeceğin tutarı gör.",
+  "s": "Sepet Karşılaştırma",
+  "t": "Alışveriş Sepeti Karşılaştırma"
+ },
+ "/ses-kesme/": {
+  "d": "MP3, M4A, WAV veya OGG dosyasından istediğin bölümü dalga formu üzerinde seç, yumuşak geçiş ekle ve WAV olarak indir.",
+  "s": "Ses Kesme",
+  "t": "Ses Kesme ve Dönüştürme"
+ },
+ "/sifre-olusturucu/": {
+  "d": "Güçlü, rastgele ve güvenli şifreler oluşturun.",
+  "t": "Güçlü Şifre Oluşturucu"
+ },
+ "/sinav-calisma-planlayici/": {
+  "d": "Sınav tarihine göre gün gün, aralıklı tekrarlı çalışma planı oluştur.",
+  "t": "Sınav Çalışma Planlayıcısı"
+ },
+ "/sinav-takvimi/": {
+  "d": "ÖSYM 2027 takvimine göre YKS, KPSS, ALES, DGS, YDS, MSÜ ve diğer sınavların sınav, başvuru ve sonuç tarihleri; geri sayım ve takvime ekleme.",
+  "s": "Sınav Takvimi 2027",
+  "t": "Sınav ve Başvuru Takvimi 2027"
+ },
+ "/soru-takip/": {
+  "d": "Çözdüğün soruları ders ders kaydet; hedef, seri ve doğruluğunu gör.",
+  "t": "Günlük Soru Takipçisi"
+ },
+ "/spor-merkezi/": {
+  "d": "Futbol, basketbol ve voleybolda fikstür, puan durumu ve sonuçlar için federasyonların resmî sayfaları; önemli maçları takvimine ekle.",
+  "s": "Spor Merkezi",
+  "t": "Spor Merkezi"
+ },
+ "/tabu-gecesi/": {
+  "d": "İki veya daha fazla takıma ayrıl, kelimeyi yasaklı ifadeleri kullanmadan anlat ve süre dolmadan puan topla. Kurulum ve hesap yok.",
+  "t": "Evde Tabu Gecesi"
+ },
+ "/tarif-olcekleme/": {
+  "d": "Tarifi kişi sayısına göre büyüt ya da küçült; su bardağı, çay bardağı ve kaşık ölçülerini malzemeye göre grama çevir.",
+  "s": "Tarif Ölçekleme",
+  "t": "Tarif Ölçekleme ve Mutfak Dönüştürücü"
+ },
+ "/teklif-olusturucu/": {
+  "d": "Kalemleri, KDV'yi ve geçerlilik süresini gir; düzenli bir fiyat teklifini anında hazırla ve PDF olarak kaydet.",
+  "s": "Teklif Oluşturucu",
+  "t": "Teklif ve Fiyat Belgesi Oluşturucu"
+ },
+ "/toplu-tasima/": {
+  "d": "İzmir'de durağa yaklaşan ESHOT otobüslerini canlı gör; İstanbul, Ankara, İzmir ve Bursa'nın resmî metro, otobüs, vapur ve tren sefer sayfaları.",
+  "s": "Toplu Taşıma",
+  "t": "Toplu Taşıma Merkezi"
+ },
+ "/ucretsiz-oyunlar/": {
+  "d": "Steam, GOG ve Epic Games mağazalarındaki ücretsiz oyunları ve en yüksek indirimleri görün.",
+  "s": "Ücretsiz PC Oyunları",
+  "t": "Ücretsiz PC Oyunları"
+ },
+ "/universite-ortalama-hesaplama/": {
+  "d": "Ders kredilerini ve harf notlarını (AA, BA, BB…) girerek dönem ortalamanızı (ANO) ve genel not ortalamanızı (GANO) hesaplayın.",
+  "s": "Üniversite Ortalaması",
+  "t": "Üniversite Ortalama Hesaplama (GANO)"
+ },
+ "/uzay-havasi/": {
+  "d": "NOAA uzay havası verileriyle güncel Kp indeksi, güneş rüzgârı ve kuzey ışığı tahminini görün.",
+  "s": "Uzay Havası",
+  "t": "Uzay Havası ve Kuzey Işıkları Merkezi"
+ },
+ "/vize-final-ortalama-hesaplama/": {
+  "d": "Vize notunuzu ve yüzdesini girin; dersi geçmek için finalden kaç almanız gerektiğini ve ortalamanızı anında hesaplayın.",
+  "t": "Vize Final Ortalama Hesaplama"
+ },
+ "/vucut-kitle-indeksi-hesaplama/": {
+  "d": "Boy ve kilonuzu girin; vücut kitle indeksinizi (VKİ / BMI), sınıfınızı ve boyunuza göre sağlıklı kilo aralığını öğrenin.",
+  "t": "Vücut Kitle İndeksi Hesaplama"
+ },
+ "/word-pdf-cevirme/": {
+  "d": "Word (.docx) belgenizi saniyeler içinde PDF olarak kaydedin.",
+  "t": "Word'den PDF'e Çevirme"
+ },
+ "/yakit-tuketimi-hesaplama/": {
+  "d": "Gideceğiniz mesafe, aracınızın 100 km'de yaktığı yakıt ve litre fiyatıyla yol masrafınızı ve kişi başı maliyeti hesaplayın.",
+  "s": "Yakıt ve Yol Masrafı",
+  "t": "Yakıt Tüketimi ve Yol Masrafı Hesaplama"
+ },
+ "/yas-hesaplama/": {
+  "d": "Doğum tarihinizi girin; tam yaşınızı yıl, ay, gün olarak, toplam yaşadığınız günü ve sonraki doğum gününüze kalan süreyi öğrenin.",
+  "t": "Yaş Hesaplama"
+ },
+ "/yillik-izin-hesaplama/": {
+  "d": "İşe giriş tarihinize ve yaşınıza göre İş Kanunu'na göre yıllık ücretli izin hakkınızı hesaplayın.",
+  "t": "Yıllık İzin Hesaplama"
+ },
+ "/yks-net-hesaplama/": {
+  "d": "TYT ve AYT doğru-yanlış sayılarınızı girin; 4 yanlış 1 doğru kuralıyla Türkçe, Matematik, Fen, Sosyal ve tüm AYT testleri için netinizi anında görün.",
+  "s": "YKS",
+  "t": "YKS (TYT – AYT) Net Hesaplama"
+ },
+ "/yks-puan-hesaplama/": {
+  "d": "TYT ve AYT doğru-yanlış sayılarınızı ve diploma notunuzu girin; tahmini TYT, sayısal, eşit ağırlık ve sözel ham ve yerleştirme puanlarınızı görün.",
+  "s": "YKS Puan Hesaplama",
+  "t": "YKS Puan Hesaplama (TYT – AYT Tahmini)"
+ },
+ "/yol-trafik-durumu/": {
+  "d": "Karayolları ve büyükşehirlerin resmî canlı trafik sayfaları ve İstanbul'un anlık trafik yoğunluğu.",
+  "s": "Yol ve Trafik Durumu",
+  "t": "Yol ve Trafik Durumu"
+ },
+ "/yuzde-hesaplama/": {
+  "d": "Bir sayının yüzdesini, yüzde kaç olduğunu, yüzde artış ve azalışı saniyeler içinde hesaplayın.",
+  "t": "Yüzde Hesaplama"
+ },
+ "/zam-hesaplama/": {
+  "d": "Maaşınıza yapılan zammı yüzde olarak veya yeni maaştan zam oranını hesaplayın.",
+  "t": "Zam Hesaplama"
+ },
+ "/zihin-arenasi/": {
+  "d": "Hafıza, hız ve örüntü oyunlarında bugünün skorunu yap.",
+  "t": "Zihin Arenası"
+ }
+}
