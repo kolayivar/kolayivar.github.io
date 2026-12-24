@@ -1,22 +1,22 @@
 (function(){
   var LANG = 'tr';
   /* İki ayrı resmî kaynak, iki ayrı güncellik bilgisi:
-     - Türkiye: AFAD — sunucu tarafında (GitHub Actions) çekilip
-       /data/earthquakes.json'a yazılır (AFAD servisi CORS'a kapalı).
+     - Türkiye: kiv-source.js — AFAD dosyası tazeyse o, değilse EMSC
+       (AFAD ve Kandilli ölçümleri) doğrudan tarayıcıdan.
      - Dünya: USGS — resmi M4.5+ haftalık besleme doğrudan tarayıcıdan
        okunur (kiv-live-sources.js), Actions ile ayrıca çekilmez.
      Her kaynağın verisi, zamanı ve hata durumu kendi satırında gösterilir. */
   var T = {
-    tr: { tr24:'Son 24 saat (Türkiye · AFAD)', tr7:'Son 7 gün (Türkiye · AFAD)', w24:'Son 24 saat (Dünya · USGS, M4.5+)',
-      eq:' deprem, en büyük ', afadUpd:'Türkiye verisi (AFAD) güncelleme', usgsUpd:'Dünya verisi (USGS) besleme zamanı',
-      src:'Kaynak', afadErr:'Türkiye (AFAD) verisi', usgsErr:'Dünya (USGS) verisi', loading:'yükleniyor…',
+    tr: { tr24:'Son 24 saat (Türkiye)', tr7:'Son 7 gün (Türkiye)', w24:'Son 24 saat (Dünya · USGS, M4.5+)',
+      eq:' deprem, en büyük ', afadUpd:'Türkiye verisi', usgsUpd:'Dünya verisi (USGS) besleme zamanı',
+      src:'Kaynak', emsc:'EMSC (AFAD ve Kandilli ölçümleri, CC BY 4.0)', afadErr:'Türkiye (AFAD) verisi', usgsErr:'Dünya (USGS) verisi', loading:'yükleniyor…',
       afadNone:'Türkiye (AFAD) verisi şu anda yüklenemiyor.', usgsNone:'Dünya (USGS) verisine şu anda ulaşılamıyor; henüz hiç veri alınamadı.',
       noMatch:'Bu filtreye uyan deprem bulunamadı.', none:'Veri şu anda yüklenemiyor.',
       th:['Zaman','Yer','Büyüklük','Derinlik','Kaynak'], osm:'&copy; OpenStreetMap katkıda bulunanlar',
       usgsNote:'Dünya listesi USGS\'nin M4.5 ve üzeri resmi beslemesidir; Türkiye için resmî kaynak AFAD\'dır.' },
-    en: { tr24:'Last 24h (Türkiye · AFAD)', tr7:'Last 7 days (Türkiye · AFAD)', w24:'Last 24h (World · USGS, M4.5+)',
-      eq:' earthquakes, largest ', afadUpd:'Türkiye data (AFAD) updated', usgsUpd:'World data (USGS) feed time',
-      src:'Source', afadErr:'Türkiye (AFAD) data', usgsErr:'World (USGS) data', loading:'loading…',
+    en: { tr24:'Last 24h (Türkiye)', tr7:'Last 7 days (Türkiye)', w24:'Last 24h (World · USGS, M4.5+)',
+      eq:' earthquakes, largest ', afadUpd:'Türkiye data', usgsUpd:'World data (USGS) feed time',
+      src:'Source', emsc:'EMSC (AFAD and KOERI measurements, CC BY 4.0)', afadErr:'Türkiye (AFAD) data', usgsErr:'World (USGS) data', loading:'loading…',
       afadNone:'Türkiye (AFAD) data cannot be loaded right now.', usgsNone:'World (USGS) data cannot be reached right now; no data has been fetched yet.',
       noMatch:'No earthquakes match this filter.', none:'Data is temporarily unavailable.',
       th:['Time','Place','Magnitude','Depth','Source'], osm:'&copy; OpenStreetMap contributors',
@@ -52,34 +52,21 @@
   function block(title, s) { return '<div><b>' + title + '</b><br>' + s.count + T.eq + (s.max != null ? Number(s.max).toFixed(1) : '—') + '</div>'; }
 
   function renderSummary() {
-    var html = '<div class="row" style="gap:18px;flex-wrap:wrap">';
+    var html = '', n = function (s, cap) { return { count: s.count + (cap ? '+' : ''), max: s.max_mag }; };
     if (AFAD) {
-      html += block(T.tr24, {count: AFAD.summary_tr_24h.count, max: AFAD.summary_tr_24h.max_mag});
-      html += block(T.tr7, {count: AFAD.summary_tr_7d.count, max: AFAD.summary_tr_7d.max_mag});
-    } else {
-      html += '<div><b>' + T.tr24 + '</b><br>' + (afadErr ? '—' : T.loading) + '</div>';
+      html += block(T.tr24, n(AFAD.summary_tr_24h));
+      if (AFAD.summary_tr_7d) html += block(T.tr7, n(AFAD.summary_tr_7d, AFAD.capped));
     }
-    html += USGS ? block(T.w24, stat(USGS.events, 24)) : '<div><b>' + T.w24 + '</b><br>' + (usgsErr ? '—' : T.loading) + '</div>';
-    html += '</div>';
-    // AFAD satırı
-    if (AFAD) {
-      html += '<p class="note">' + T.afadUpd + ': ' + fmtTime(AFAD.updated_utc) + (afadAt && F ? ' · ' + F.checkedLabel(afadAt, LANG) : '') +
-        ' · ' + T.src + ': <a href="https://deprem.afad.gov.tr/" target="_blank" rel="noopener">AFAD Deprem Dairesi Başkanlığı</a></p>';
-      html += (F && F.staleWarningHtml(AFAD.updated_utc, 6, LANG)) || '';
-      if (afadErr) html += (F && F.connectionErrorHtml(afadAt, LANG, T.afadErr)) || '';
-    } else if (afadErr) {
-      html += '<p class="note kiv-stale-warn">⚠️ ' + T.afadNone + '</p>';
-    }
-    // USGS satırı
-    if (USGS) {
-      html += '<p class="note">' + T.usgsUpd + ': ' + (USGS.generated ? fmtTime(USGS.generated) : '—') + (F ? ' · ' + F.checkedLabel(USGS.fetchedAt, LANG) : '') +
-        ' · ' + T.src + ': <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>. ' + T.usgsNote + '</p>';
-      if (USGS.generated && F) html += F.sourceDateWarningHtml(USGS.generated.toISOString(), 'Z', 1, LANG);
-      if (usgsErr) html += (F && F.connectionErrorHtml(USGS.fetchedAt, LANG, T.usgsErr)) || '';
-    } else if (usgsErr) {
-      html += '<p class="note kiv-stale-warn">⚠️ ' + T.usgsNone + '</p>';
-    }
-    el.summary.innerHTML = html;
+    if (USGS) html += block(T.w24, stat(USGS.events, 24));
+    html = html ? '<div class="row" style="gap:18px;flex-wrap:wrap">' + html + '</div>' : '';
+    if (AFAD) html += '<p class="note">' + T.afadUpd + ': ' + fmtTime(AFAD.updated_utc) + (afadAt && F ? ' · ' + F.checkedLabel(afadAt, LANG) : '') +
+      ' · ' + T.src + ': <a href="' + AFAD.src_url + '" target="_blank" rel="noopener">' + (AFAD.src === 'EMSC' ? T.emsc : 'AFAD Deprem Dairesi Başkanlığı') + '</a></p>';
+    if (USGS) html += '<p class="note">' + T.usgsUpd + ': ' + fmtTime(USGS.generated) + (F ? ' · ' + F.checkedLabel(USGS.fetchedAt, LANG) : '') +
+      ' · ' + T.src + ': <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>. ' + T.usgsNote + '</p>';
+    el.summary.innerHTML = html || '<p class="note">' + T.loading + '</p>';
+    /* güncel veri yoksa özet, süzgeç, harita ve liste birlikte gizlenir */
+    var gone = !AFAD && !USGS && afadErr && usgsErr;
+    [el.summary, el.list.closest('.box')].forEach(function (x) { if (gone) x.style.setProperty('display', 'none', 'important'); else if (x.style.getPropertyPriority('display')) x.style.removeProperty('display'); });
   }
 
   function matches(ev, minmag, q) {
@@ -90,10 +77,10 @@
   }
 
   function renderList() {
-    if (!AFAD && !USGS) { if (afadErr && usgsErr) el.list.innerHTML = '<p class="note">' + T.none + '</p>'; return; }
+    if (!AFAD && !USGS) { if (afadErr && usgsErr) el.list.innerHTML = ''; return; }
     var minmag = parseFloat(el.minmag.value || '0');
     var q = el.search.value.trim();
-    var all = ((AFAD && AFAD.turkiye) || []).map(function(e){ var c = Object.assign({}, e); c._src = 'AFAD'; return c; })
+    var all = ((AFAD && AFAD.turkiye) || []).map(function(e){ var c = Object.assign({}, e); c._src = AFAD.src; return c; })
       .concat(((USGS && USGS.events) || []).map(function(e){ var c = Object.assign({}, e); c._src = 'USGS'; return c; }));
     all.sort(function(a, b){ var x = toDate(a.time_utc), y = toDate(b.time_utc); return (y ? y.getTime() : 0) - (x ? x.getTime() : 0); });
     var filtered = all.filter(function(ev){ return matches(ev, minmag, q); }).slice(0, 150);
@@ -133,15 +120,10 @@
   function refresh(){ renderSummary(); renderList(); }
   refresh();
 
-  if (F) {
-    F.watch('/data/earthquakes.json', function(d, meta){
-      if (meta.error || !d || !Array.isArray(d.turkiye) || !d.summary_tr_24h) { afadErr = true; refresh(); return; }
-      AFAD = d; afadAt = meta.checkedAt; afadErr = false; refresh();
-    }, { intervalMs: 5 * 60 * 1000 });
-  }
+  window.KVSource.sub('eq', function (d, at) { AFAD = d; afadAt = at; afadErr = !d; refresh(); });
   if (window.kivLive) {
     window.kivLive.watchUsgs(function(st, meta){
-      USGS = st; usgsErr = !!meta.error; refresh();
-    }, 5 * 60 * 1000);
+      USGS = st; usgsErr = !st; refresh();
+    }, 60 * 1000);
   } else { usgsErr = true; refresh(); }
 })();

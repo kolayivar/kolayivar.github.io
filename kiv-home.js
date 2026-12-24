@@ -1,5 +1,5 @@
 /* Kolayı Var — ana sayfa: günün panosu, takvim yaprağı, favoriler ve son kullanılanlar.
-   Her göstergede kaynak ve zaman yazar; veri alınamazsa sayı yerine durum gösterilir, eskiyse "güncel değil" işaretlenir. */
+   Her göstergede kaynak ve zaman yazar; güncel ve doğrulanmış veri yoksa gösterge hiç görünmez (kiv-source.js). */
 (function () {
   "use strict";
   var EN = document.documentElement.lang === "en", tx = function (a, b) { return EN ? b : a; }, LOC = EN ? "en-GB" : "tr-TR";
@@ -15,70 +15,23 @@
   var when = function (d) { d = new Date(d); var t = new Date(); return d.toDateString() === t.toDateString() ? tx("bugün ", "today ") + clock(d) : d.toLocaleDateString(LOC, { day: "numeric", month: "short" }) + " " + clock(d); };
   function city() { var c = get("kv_city_v1", "İstanbul"); return CITIES.filter(function (x) { return x[0] === c; })[0] || CITIES.filter(function (x) { return x[0] === "İstanbul"; })[0]; }
 
-  /* ---- zaman aşımlı, yeniden denemeli istek ---- */
-  function req(url, tries) {
-    var c = new AbortController(), t = setTimeout(function () { c.abort(); }, 9000);
-    return fetch(url, { signal: c.signal, cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).finally(function () { clearTimeout(t); })
-      .catch(function (e) { if (tries > 0) return new Promise(function (ok) { setTimeout(ok, 1500 * (3 - tries)); }).then(function () { return req(url, tries - 1); }); throw e; });
-  }
-  /* ---- hava: pano ve ayrıntı kartı aynı isteği paylaşır ---- */
-  var wx = { at: 0, key: "", p: null };
-  window.KVHome = {
-    city: city,
-    weather: function () {
-      var c = city(); if (wx.p && wx.key === c[0] && Date.now() - wx.at < 5 * 60e3) return wx.p;
-      wx.key = c[0]; wx.at = Date.now();
-      wx.p = req("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + c[1].toFixed(2) + "&lon=" + c[2].toFixed(2), 1).catch(function (e) { wx.p = null; throw e; });
-      return wx.p;
-    }
-  };
-  function cell(id, big, sub, stamp, state) {
-    var el = $("#bd-" + id); if (!el) return;
-    el.dataset.state = state || "ok";
-    $(".bd-v", el).textContent = big; $(".bd-s", el).textContent = sub || ""; $(".bd-t", el).textContent = (state === "stale" ? tx("Güncel değil · ", "Not current · ") : "") + stamp;
-  }
-  function fail(id, src) { var el = $("#bd-" + id); if (!el) return;
-    if (el.dataset.state === "ok" || el.dataset.state === "stale") { el.dataset.state = "stale"; var t = $(".bd-t", el); if (!/^(Güncel değil|Not current)/.test(t.textContent)) t.textContent = tx("Güncel değil · ", "Not current · ") + t.textContent; return; }
-    cell(id, "—", tx("Şu an alınamıyor", "Unavailable right now"), src + tx(" · yeniden denenecek", " · will retry"), "err"); }
-  var hours = function (iso) { return (Date.now() - new Date(iso).getTime()) / 36e5; };
-
-  function gold() {
-    return req("/data/gold.json", 2).then(function (d) {
-      var g = d.items && d.items.gram; if (!g || !d.rate_date) throw 0;
-      var ts = d.rate_date.replace(" ", "T") + "+03:00";
-      cell("gold", num(g.sell, 2) + " TL", tx("Alış ", "Buy ") + num(g.buy, 2), when(ts), hours(ts) > 36 ? "stale" : "ok");
-    }).catch(function () { fail("gold", "Darphane"); });
-  }
-  function fx() {
-    return req("/data/fx.json", 2).then(function (d) {
-      if (!d.rates || !d.rates.USD) throw 0;
-      /* AMB yalnızca iş günleri yayımlar: 5 günü aşan tarih "güncel değil" sayılır */
-      var old = hours(d.rate_date + "T14:00:00Z") > 120, day = new Date(d.rate_date + "T12:00:00Z").toLocaleDateString(LOC, { day: "numeric", month: "short" });
-      [["usd", "USD"], ["eur", "EUR"]].forEach(function (p) {
-        var h = (d.history && d.history[p[1]]) || [], cur = 1 / d.rates[p[1]], prev = h.filter(function (x) { return x.date < d.rate_date; }).pop(), sub = tx("AMB referans kuru", "ECB reference rate");
-        if (prev && prev.value) { var ch = (cur / (1 / prev.value) - 1) * 100; sub = (ch >= 0 ? "+" : "−") + tx("%", "") + num(Math.abs(ch), 2) + tx(" günlük", "% on the day"); }
-        cell(p[0], num(cur, 2) + " TL", sub, tx("AMB · ", "ECB · ") + day, old ? "stale" : "ok");
-      });
-    }).catch(function () { fail("usd", "Frankfurter"); fail("eur", "Frankfurter"); });
+  var S = window.KVSource;
+  window.KVHome = { city: city };
+  function cell(id, big, sub, stamp) { var el = $("#bd-" + id); if (!el) return; el.dataset.state = "ok"; $(".bd-v", el).textContent = big; $(".bd-s", el).textContent = sub || ""; $(".bd-t", el).textContent = stamp; S.card(el, true); }
+  function off(id) { S.card($("#bd-" + id), false); }
+  var dayf = function (iso) { return new Date(iso + "T12:00:00Z").toLocaleDateString(LOC, { day: "numeric", month: "short" }); };
+  function start() {
+    S.sub("gold", function (d) { if (!d) return off("gold"); cell("gold", num(d.items.gram.sell, 2) + " TL", tx("Alış ", "Buy ") + num(d.items.gram.buy, 2), tx("Günlük · ", "Daily · ") + when(d.at)); });
+    S.sub("fx", function (d) { [["usd", "USD"], ["eur", "EUR"]].forEach(function (p) { if (!d) return off(p[0]);
+      var h = d.history[p[1]] || [], cur = 1 / d.rates[p[1]], prev = h.filter(function (x) { return x.date < d.rate_date; }).pop(), sub = tx("AMB referans kuru", "ECB reference rate");
+      if (prev && prev.value) { var ch = (cur * prev.value - 1) * 100; sub = (ch >= 0 ? "+" : "−") + tx("%", "") + num(Math.abs(ch), 2) + tx(" günlük", "% on the day"); }
+      cell(p[0], num(cur, 2) + " TL", sub, tx("AMB günlük · ", "ECB daily · ") + dayf(d.rate_date)); }); });
+    S.sub("wx", function (d) { if (!d) return off("wx"); var n = $("#bd-wx .bd-n"), x = d.ts[0], n1 = x.data.next_1_hours || x.data.next_6_hours; if (n) n.textContent = d.city;
+      cell("wx", Math.round(x.data.instant.details.air_temperature) + "°", sky(n1 && n1.summary && n1.summary.symbol_code), "MET Norway · " + when(d.at).replace(/^(bugün|today) /, "")); });
+    S.sub("eq", function (d) { if (!d) return off("eq"); var q = d.turkiye[0], t = q.time_utc; if (!/Z|[+-]\d\d:?\d\d$/.test(t)) t = t.replace(" ", "T") + "Z"; cell("eq", "M" + num(q.mag, 1), q.place, d.src + " · " + when(t)); });
   }
   var SY = { clearsky: ["Açık", "Clear"], fair: ["Az bulutlu", "Fair"], partlycloudy: ["Parçalı bulutlu", "Partly cloudy"], cloudy: ["Bulutlu", "Cloudy"], fog: ["Sisli", "Fog"] };
   function sky(c) { c = String(c || "").replace(/_.*/, ""); if (SY[c]) return tx(SY[c][0], SY[c][1]); if (/thunder/.test(c)) return tx("Gök gürültülü", "Thunder"); if (/sleet/.test(c)) return tx("Karla karışık yağmur", "Sleet"); if (/snow/.test(c)) return tx("Kar yağışlı", "Snow"); if (/rain/.test(c)) return tx("Yağmurlu", "Rain"); return ""; }
-  function weather() {
-    var c = city(), n = $("#bd-wx .bd-n"); if (n) n.textContent = c[0];
-    return window.KVHome.weather().then(function (d) {
-      var ts = d.properties.timeseries, now = ts.filter(function (x) { return new Date(x.time) <= new Date(Date.now() + 18e5); }).pop() || ts[0], i = now.data.instant.details, n1 = now.data.next_1_hours || now.data.next_6_hours;
-      var stamp = d.properties.meta && d.properties.meta.updated_at;
-      cell("wx", Math.round(i.air_temperature) + "°", sky(n1 && n1.summary && n1.summary.symbol_code), "MET Norway · " + when(stamp || now.time).replace(/^(bugün|today) /, ""), stamp && hours(stamp) > 12 ? "stale" : "ok");
-    }).catch(function () { fail("wx", "MET Norway"); });
-  }
-  function quake() {
-    return req("/data/earthquakes.json", 2).then(function (d) {
-      var q = (d.turkiye || [])[0]; if (!q) throw 0;
-      var t = q.time_utc; if (!/Z|[+-]\d\d:?\d\d$/.test(t)) t = t.replace(" ", "T") + "Z";
-      cell("eq", "M" + num(q.mag, 1), q.place, "AFAD · " + when(d.updated_utc), hours(d.updated_utc) > 12 ? "stale" : "ok");
-      $("#bd-eq .bd-s").title = when(t);
-    }).catch(function () { fail("eq", "AFAD"); });
-  }
   /* ---- takvim yaprağı: sıradaki resmî tatil ---- */
   function nextDay() {
     var el = $("#cal-next"); if (!el) return; var t = new Date(); t.setHours(0, 0, 0, 0);
@@ -103,12 +56,7 @@
   /* ---- başlat ve yenile ---- */
   var sel = $("#bd-city");
   if (sel) { CITIES.forEach(function (c) { var o = document.createElement("option"); o.textContent = c[0]; sel.appendChild(o); }); sel.value = city()[0];
-    sel.addEventListener("change", function () { try { localStorage.setItem("kv_city_v1", JSON.stringify(sel.value)); } catch (e) {} $("#bd-wx").dataset.state = "load"; weather(); document.dispatchEvent(new Event("kv-city")); }); }
+    sel.addEventListener("change", function () { try { localStorage.setItem("kv_city_v1", JSON.stringify(sel.value)); } catch (e) {} S.reload("wx"); document.dispatchEvent(new Event("kv-city")); }); }
   nextDay(); you();
-  var last = 0;
-  function all() { last = Date.now(); gold(); fx(); weather(); quake(); }
-  /* ilk açılışta önce küçük dosyalar; büyük deprem dosyası sayfa yüklendikten sonra */
-  last = Date.now(); gold(); fx(); weather(); if (document.readyState === "complete") quake(); else window.addEventListener("load", function () { setTimeout(quake, 0); }); setInterval(function () { if (!document.hidden) all(); }, 10 * 60e3);
-  document.addEventListener("visibilitychange", function () { if (!document.hidden && Date.now() - last > 5 * 60e3) all(); });
-  window.addEventListener("online", all);
+  start();
 })();

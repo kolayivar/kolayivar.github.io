@@ -127,24 +127,16 @@
     var timer = null;
 
     function renderAll() {
+      var live = function (st) { return st.bid > 0 && st.ask > 0 && st.lastGoodAt && Date.now() - st.lastGoodAt.getTime() < 60000; };
+      var shown = symbols.filter(function (s) { return live(state[s]); });
+      if (!shown.length) { el.innerHTML = ""; if (global.KVSource) global.KVSource.card(el, false); return; }
       var rows = symbols
         .map(function (s) {
           var st = state[s];
           var label = t.label[s] || s;
-          if (st.bid == null) {
-            return (
-              '<div class="crypto-row crypto-row-empty"><b>' +
-              label +
-              "</b> — " +
-              (st.error ? t.errNoData : "…") +
-              "</div>"
-            );
-          }
+          if (!live(st)) return "";
           var secs = st.lastGoodAt ? Math.round((Date.now() - st.lastGoodAt.getTime()) / 1000) : null;
           var ageHtml = secs != null ? ' <span class="crypto-age">(' + t.ago(secs) + ")</span>" : "";
-          var errHtml = st.error
-            ? '<div class="note kiv-stale-warn">' + t.err + " " + t.lastGood + (secs != null ? t.ago(secs) : "—") + "</div>"
-            : "";
           return (
             '<div class="crypto-row"><b>' +
             label +
@@ -158,14 +150,13 @@
             fmt(st.ask, lang) +
             "</b>" +
             ageHtml +
-            "</div>" +
-            errHtml
+            "</div>"
           );
         })
         .join("");
 
-      var hasFx = symbols.indexOf("USDTTRY") !== -1;
-      var hasGold = symbols.indexOf("PAXGUSDT") !== -1 || symbols.indexOf("XAUTUSDT") !== -1;
+      var hasFx = shown.indexOf("USDTTRY") !== -1;
+      var hasGold = shown.indexOf("PAXGUSDT") !== -1 || shown.indexOf("XAUTUSDT") !== -1;
       var disclaimers =
         (hasFx ? '<p class="note crypto-disclaimer">' + t.disclaimerUsdt + "</p>" : "") +
         (hasGold ? '<p class="note crypto-disclaimer">' + t.disclaimerGold + "</p>" : "");
@@ -178,6 +169,7 @@
         "</span></div>" +
         rows +
         disclaimers;
+      if (global.KVSource) global.KVSource.card(el, true);
     }
 
     function tickOne(sym) {

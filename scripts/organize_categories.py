@@ -9,7 +9,7 @@ PRO = PRO0 + LIFE
 CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
           "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu"}
 NEWSET = {"/" + p["slug"] + "/" for p in PRO}
-LIVE = {"/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/altin-fiyatlari/", "/doviz-kuru/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/gold-prices/", "/en/exchange-rates/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
+LIVE = {"/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
 # sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
 G = {
  "dosya-ve-pdf-araclari": [("PDF düzenleme ve dönüştürme", ["/pdf-birlestirme/", "/pdf-bolme/", "/pdf-dondurme/", "/pdf-sikistirma/", "/pdf-jpg-cevirme/", "/jpg-pdf-cevirme/", "/pdf-word-cevirme/", "/word-pdf-cevirme/"]),

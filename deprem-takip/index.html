@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="/style.css?v=2026-12-16">
 <link rel="stylesheet" href="/kiv-system.css?v=2026-12-21"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/kiv-theme.css?v=9.0.0">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kolayivar.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Deprem Takip Merkezi", "item": "https://kolayivar.github.io/deprem-takip/"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Deprem Takip Merkezi", "url": "https://kolayivar.github.io/deprem-takip/", "description": "AFAD ve USGS verisiyle son depremleri takip edin.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "tr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bu sayfadaki depremler ne kadar günceldir?", "acceptedAnswer": {"@type": "Answer", "text": "Türkiye verisi AFAD'ın resmi servisinden sunucumuzca alınır (hedef 10 dakikada bir; GitHub'ın zamanlanmış görevleri gecikebildiği için gerçek aralık daha uzun olabilir). Dünya verisi USGS'nin resmi beslemesinden, sayfa açıkken tarayıcınızda 5 dakikada bir doğrudan okunur. Her kaynağın son güncelleme zamanı sayfada ayrı gösterilir."}}, {"@type": "Question", "name": "Bu sayfa deprem tahmini yapıyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Bu sayfa yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir; deprem tahmini veya bilimsel risk değerlendirmesi yapmaz."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Deprem Takip Merkezi", "url": "https://kolayivar.github.io/deprem-takip/", "description": "AFAD ve USGS verisiyle son depremleri takip edin.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "tr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Bu sayfadaki depremler ne kadar günceldir?", "acceptedAnswer": {"@type": "Answer", "text": "Türkiye verisi AFAD'dan, dosyamız 30 dakikadan eskiyse AFAD ve Kandilli ölçümlerini derleyen EMSC'den (Avrupa-Akdeniz Sismoloji Merkezi) doğrudan alınır; dünya verisi USGS'den gelir. Sayfa açıkken kaynaklar dakikada bir denetlenir. Ölçümün yayımlanması depremden sonra dakikalar sürebilir."}}, {"@type": "Question", "name": "Bu sayfa deprem tahmini yapıyor mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Bu sayfa yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir; deprem tahmini veya bilimsel risk değerlendirmesi yapmaz."}}]}</script>
 <meta property="og:image" content="https://kolayivar.github.io/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -62,9 +62,9 @@
 <div id="eq-map" style="height:360px;border-radius:14px;overflow:hidden;margin-bottom:14px"></div>
 <div id="eq-list"><p class="note">Depremler yükleniyor…</p></div>
 </div>
-<article><h2>Bu veriler nereden geliyor?</h2><p>Türkiye depremleri <b>AFAD Deprem Dairesi Başkanlığı</b>'nın resmi servisinden, dünya genelindeki depremler ise <b>USGS Earthquake Hazards Program</b>'dan (ABD Jeoloji Araştırmaları Kurumu, kamu malı veri) alınır. Türkiye verisi sunucumuzca (hedef 10 dakikada bir), dünya verisi ise tarayıcınızda doğrudan USGS'ten (5 dakikada bir) yenilenir; her kaynağın zamanı ayrı gösterilir.</p>
+<article><h2>Bu veriler nereden geliyor?</h2><p>Türkiye depremleri <b>AFAD Deprem Dairesi Başkanlığı</b>'nın resmi servisinden, dünya genelindeki depremler ise <b>USGS Earthquake Hazards Program</b>'dan (ABD Jeoloji Araştırmaları Kurumu, kamu malı veri) alınır. Türkiye verisi AFAD'dan, dosyamız 30 dakikadan eskiyse AFAD ve Kandilli ölçümlerini derleyen EMSC'den (Avrupa-Akdeniz Sismoloji Merkezi) doğrudan alınır; dünya verisi USGS'den gelir. Sayfa açıkken kaynaklar dakikada bir denetlenir. Ölçümün yayımlanması depremden sonra dakikalar sürebilir.</p>
 <p class="note">Bu sayfa yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir. Deprem tahmini, kesin tehlike öngörüsü veya bilimsel dayanağı olmayan risk uyarısı içermez.</p></article>
-<section class="faq"><h2>Sıkça Sorulan Sorular</h2><details><summary>Bu sayfadaki depremler ne kadar günceldir?</summary><p>Türkiye verisi AFAD'ın resmi servisinden sunucumuzca alınır (hedef 10 dakikada bir; GitHub'ın zamanlanmış görevleri gecikebildiği için gerçek aralık daha uzun olabilir). Dünya verisi USGS'nin resmi beslemesinden, sayfa açıkken tarayıcınızda 5 dakikada bir doğrudan okunur. Her kaynağın son güncelleme zamanı sayfada ayrı gösterilir.</p></details><details><summary>Bu sayfa deprem tahmini yapıyor mu?</summary><p>Hayır. Yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir.</p></details></section>
+<section class="faq"><h2>Sıkça Sorulan Sorular</h2><details><summary>Bu sayfadaki depremler ne kadar günceldir?</summary><p>Türkiye verisi AFAD'dan, dosyamız 30 dakikadan eskiyse AFAD ve Kandilli ölçümlerini derleyen EMSC'den (Avrupa-Akdeniz Sismoloji Merkezi) doğrudan alınır; dünya verisi USGS'den gelir. Sayfa açıkken kaynaklar dakikada bir denetlenir. Ölçümün yayımlanması depremden sonra dakikalar sürebilir.</p></details><details><summary>Bu sayfa deprem tahmini yapıyor mu?</summary><p>Hayır. Yalnızca ölçülmüş, gerçekleşmiş depremleri gösterir.</p></details></section>
 </div>
 <footer><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Ücretsiz hesaplama ve günlük araçlar platformu. Kayıt yok, ücret yok.</p></div>
@@ -75,11 +75,12 @@
 </div><p class="copy">© 2026 Kolayı Var</p></footer>
 <script src="/kiv-nav.js?v=3" defer></script>
 <script src="/kiv-search.js?v=4" defer></script>
-<script src="/kiv-freshness.js?v=2026-12-20c"></script>
+<script src="/kiv-source.js?v=1"></script>
+<script src="/kiv-freshness.js?v=3"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="/kiv-live-sources.js?v=2026-12-20c"></script>
-<script src="/deprem-takip/app.js?v=2026-12-20c"></script>
+<script src="/kiv-live-sources.js?v=3"></script>
+<script src="/deprem-takip/app.js?v=20261224"></script>
 <script src="/kiv-life.js?v=3" defer></script>
 </body>
 </html>

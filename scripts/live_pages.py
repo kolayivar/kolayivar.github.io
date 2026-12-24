@@ -26,8 +26,8 @@ def main():
                 lead = "Bütün ücretsiz araçlar, kategorilere göre sıralı." if l == "tr" else "Every free tool, sorted by category."
             else:
                 lead = "Altın, döviz, hava, deprem, trafik ve gündem. Her birinin kaynağı ve saati yanında." if l == "tr" else "Gold, currency, weather, earthquakes, traffic and headlines, each with its source and time."
-                th = ("Veri", "Kaynak", "Durum", "Verinin zamanı") if l == "tr" else ("Data", "Source", "Status", "Data time")
-                body = f'<p class="lv-city"><label for="bd-city">{"Şehir" if l == "tr" else "City"}</label> <select id="bd-city"></select></p><div class="lv-grid live-page">' + "".join(f'<section class="lv-card"><h2>{E(n)}</h2><div data-kv-{k}{"=8" if k in ("quakes", "news") else ""}></div>' + (f'<p><a href="{x}">{"Ayrıntılar" if l == "tr" else "Details"}</a></p>' if x else "") + "</section>" for n, k, x in LIVE[l]) + f'</div><section class="lv-card"><h2>{"Kaynakların durumu" if l == "tr" else "Source status"}</h2><div style="overflow-x:auto"><table class="st"><thead><tr>{"".join(f"<th>{x}</th>" for x in th)}</tr></thead><tbody data-kv-status></tbody></table></div></section>'
+                th = ("Veri", "Kaynak", "Yenilenme", "Verinin zamanı") if l == "tr" else ("Data", "Source", "Update frequency", "Data time")
+                body = f'<p class="lv-city"><label for="bd-city">{"Şehir" if l == "tr" else "City"}</label> <select id="bd-city"></select></p><div class="lv-grid live-page">' + "".join(f'<section class="lv-card"><h2>{E(n)}</h2><div data-kv-{k}{"=8" if k in ("quakes", "news") else ""}></div>' + (f'<p><a href="{x}">{"Ayrıntılar" if l == "tr" else "Details"}</a></p>' if x else "") + "</section>" for n, k, x in LIVE[l]) + f'</div><section class="lv-card"><h2>{"Kaynaklar ve yenilenme sıklığı" if l == "tr" else "Sources and update frequency"}</h2><div style="overflow-x:auto"><table class="st"><thead><tr>{"".join(f"<th>{x}</th>" for x in th)}</tr></thead><tbody data-kv-status></tbody></table></div></section>'
             a = s.index('<div class="wrap">'); b = s.index("<footer")
             s = s[:a] + f'<main class="wrap dir-page"><div class="crumb"><a href="{"/" if l == "tr" else "/en/"}">{"Ana sayfa" if l == "tr" else "Home"}</a> › {E(h)}</div><h1>{E(h)}</h1><p class="dir-lead">{E(lead)}</p>{body}</main>\n' + s[b:]
             s = re.sub(r"<title>.*?</title>", f"<title>{E(t)}</title>", s); s = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")[^"]*', lambda m: m[1] + E(d), s); s = re.sub(r'(<meta (?:property="og:title"|name="twitter:title") content=")[^"]*', lambda m: m[1] + E(t), s)
@@ -37,7 +37,7 @@ def main():
             s = re.sub(r'(?:<script type="application/ld\+json">.*?</script>\s*)+', lambda m: f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n', s, count=1, flags=re.S)
             s = re.sub(r'(<a class="pill-btn" href=")[^"]*', lambda m: m[1] + alt, s); s = re.sub(r'(<a class="m-today-link" style="[^"]*" href=")[^"]*', lambda m: m[1] + alt, s); s = re.sub(r'(<li><a href=")[^"]*(">(?:English|Türkçe)</a>)', lambda m: m[1] + alt + m[2], s)
             s = s.replace("</head>", '<link rel="stylesheet" href="/kv-live.css?v=1">\n</head>', 1)
-            if i: s = s.replace("</body>", '<script src="/kv-home.js?v=11" defer></script>\n</body>', 1)
+            if i: s = s.replace("</body>", '<script src="/kiv-source.js?v=1" defer></script>\n<script src="/kv-home.js?v=12" defer></script>\n</body>', 1)
             f = R / u.strip("/") / "index.html"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(s, encoding="utf-8")
     x = R / "sitemap.xml"; s = x.read_text(encoding="utf-8"); y = R / "sitemap.txt"; q = y.read_text(encoding="utf-8").strip().split("\n")
     for l in PG:
@@ -49,6 +49,6 @@ def traffic():
     """Uygulama üreticisi trafik sayfasını baştan yazar; canlı İstanbul trafiği için gereken stil ve betik burada geri eklenir."""
     f = R / "yol-trafik-durumu/index.html"; s = f.read_text(encoding="utf-8").replace("&#x27;", "'")
     if "/kv-live.css" not in s: s = s.replace("</head>", '<link rel="stylesheet" href="/kv-live.css?v=1">\n</head>', 1)
-    if "/kv-home.js" not in s: s = s.replace("</body>", '<script src="/kv-home.js?v=11" defer></script>\n</body>', 1)
+    if "/kv-home.js" not in s: s = s.replace("</body>", '<script src="/kiv-source.js?v=1" defer></script>\n<script src="/kv-home.js?v=12" defer></script>\n</body>', 1)
     f.write_text(s, encoding="utf-8")
 if __name__ == "__main__": main(); traffic()
