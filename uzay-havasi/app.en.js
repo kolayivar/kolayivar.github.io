@@ -41,7 +41,7 @@
 
   if (!window.kivLive) { box.innerHTML = '<p class="note">' + T.none + '</p>'; return; }
   window.kivLive.watchNoaa(function(st, meta){
-    if (!st.kp && !st.xray && !st.alerts) { box.innerHTML = '<p class="note kiv-stale-warn">' + T.none + '</p>'; return; }
+    if (!st.kp && !st.xray && !st.alerts) { box.innerHTML = '<p class="note kiv-stale-warn">⚠️ ' + T.none + '</p>'; return; }
     var html = '<div class="row" style="gap:24px;flex-wrap:wrap;margin-bottom:16px">';
     if (st.kp) {
       html += '<div><b>' + T.kp + '</b><br><span style="font-size:28px;font-weight:700">' + st.kp.kp.toFixed(2) + '</span><br><span class="note">' + kpLevel(st.kp.kp) + '</span><br><small>' + T.measured + ': ' + fmt(st.kp.time) + '</small></div>';
@@ -71,9 +71,9 @@
     var checked = window.kivFreshness ? window.kivFreshness.checkedLabel(meta.checkedAt, LANG) : '';
     html += '<p class="note">' + checked + ' · ' + T.source + ': <a href="https://www.swpc.noaa.gov/" target="_blank" rel="noopener">NOAA Space Weather Prediction Center</a> · ' + T.refresh + '</p>';
     if (meta.allFailed) {
-      html += '<p class="note kiv-stale-warn">' + T.allFail + '</p>';
+      html += '<p class="note kiv-stale-warn">⚠️ ' + T.allFail + '</p>';
     } else if (meta.failed.length) {
-      html += '<p class="note kiv-stale-warn">' + T.partial(meta.failed.map(function(n){return T.names[n];}).join(', ')) + '</p>';
+      html += '<p class="note kiv-stale-warn">⚠️ ' + T.partial(meta.failed.map(function(n){return T.names[n];}).join(', ')) + '</p>';
     }
     box.innerHTML = html;
   }, 5 * 60 * 1000);

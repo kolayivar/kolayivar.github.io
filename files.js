@@ -10,7 +10,7 @@
   let files = [];
 
   function render() {
-    list.innerHTML = files.map((f, i) => `<li><span>${esc(f.name)} <small>${fmt(f.size)}</small></span><span>` +
+    list.innerHTML = files.map((f, i) => `<li><span>${op === 'img2pdf' ? '🖼️' : '📄'} ${esc(f.name)} <small>${fmt(f.size)}</small></span><span>` +
       (files.length > 1 ? `<button type="button" data-up="${i}" aria-label="up">↑</button><button type="button" data-down="${i}" aria-label="down">↓</button>` : '') +
       `<button type="button" data-del="${i}" aria-label="remove">×</button></span></li>`).join('');
   }
@@ -215,13 +215,13 @@
     try {
       const r = await ops[op](v);
       if (r.word) {
-        out.innerHTML = `<div class="done"><p><b>${t('Belge hazır', 'Document ready')}</b> ${t('Aşağıdaki butona basın ve açılan pencerede <b>Hedef: PDF olarak kaydet</b> seçin.', 'Click the button below and choose <b>Save as PDF</b> as the destination.')}</p>` +
+        out.innerHTML = `<div class="done"><p><b>${t('Belge hazır ✓', 'Document ready ✓')}</b> ${t('Aşağıdaki butona basın ve açılan pencerede <b>Hedef: PDF olarak kaydet</b> seçin.', 'Click the button below and choose <b>Save as PDF</b> as the destination.')}</p>` +
           (r.imgs ? `<p class="hint warn">${t('Not: Belgedeki resimler bu sürümde PDF\'e aktarılmaz.', 'Note: images in the document are not included in this version.')}</p>` : '') +
-          `<button type="button" class="btn" id="printpdf">${t('PDF olarak kaydet', 'Save as PDF')}</button><iframe class="preview" title="preview"></iframe></div>`;
+          `<button type="button" class="btn" id="printpdf">⬇ ${t('PDF olarak kaydet', 'Save as PDF')}</button><iframe class="preview" title="preview"></iframe></div>`;
         const fr = out.querySelector('iframe'); fr.srcdoc = r.word;
         out.querySelector('#printpdf').onclick = () => fr.contentWindow.print();
       } else {
-        out.innerHTML = '<div class="done"><p><b>' + t('Hazır', 'Done') + '</b></p>' + r.map(([b, n, info]) => { const u = URL.createObjectURL(b); return `<a class="btn dl" href="${u}" download="${esc(n)}">${esc(n)}</a><p class="help">${info ? esc(info) + ' · ' : ''}${fmt(b.size)}</p>`; }).join('') + '</div>';
+        out.innerHTML = '<div class="done"><p><b>' + t('Hazır ✓', 'Done ✓') + '</b></p>' + r.map(([b, n, info]) => { const u = URL.createObjectURL(b); return `<a class="btn dl" href="${u}" download="${esc(n)}">⬇ ${esc(n)}</a><p class="help">${info ? esc(info) + ' · ' : ''}${fmt(b.size)}</p>`; }).join('') + '</div>';
       }
     } catch (err) {
       const m = String(err && err.message || err);

@@ -26,8 +26,9 @@ jobs:
         run: |
           if grep -q '"endpoint": *""' data/admin-config.json; then echo "Panel kurulu değil; atlandı."; exit 0; fi
           python3 scripts/apply_cms.py --fetch
-          python3 scripts/ui.py
-          python3 scripts/seo_report.py
+          python3 scripts/build_home.py
+          python3 scripts/home_showcase.py
+          python3 scripts/sync_counts.py
       - name: Değişiklik varsa yayınla
         run: |
           if [ -z "$(git status --porcelain)" ]; then echo "Değişiklik yok."; exit 0; fi

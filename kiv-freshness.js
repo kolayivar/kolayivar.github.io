@@ -48,7 +48,7 @@
     if (hrs === null) {
       // Zaman damgası okunamadı: "güncel" demek yerine durumu belirt.
       return (
-        '<p class="note kiv-stale-warn">' +
+        '<p class="note kiv-stale-warn">⚠️ ' +
         (isTr
           ? "Bu verinin ne zaman güncellendiği şu anda doğrulanamıyor."
           : "We could not verify when this data was last updated.") +
@@ -58,7 +58,7 @@
     if (hrs <= maxHours) return "";
     var roundedHrs = Math.round(hrs);
     return (
-      '<p class="note kiv-stale-warn">' +
+      '<p class="note kiv-stale-warn">⚠️ ' +
       (isTr
         ? "Bu veri yaklaşık " + roundedHrs + " saattir güncellenmedi; otomatik güncelleme geçici olarak aksamış olabilir. Güncel olmayabilir."
         : "This data has not refreshed for about " + roundedHrs + " hours; the automatic update may be temporarily stalled. It may be out of date.") +
@@ -161,7 +161,7 @@
     var subject = what || (isTr ? "Veri" : "Data");
     if (when) {
       return (
-        '<p class="note kiv-stale-warn">' +
+        '<p class="note kiv-stale-warn">⚠️ ' +
         (isTr
           ? "Bağlantı hatası — " + subject.toLowerCase() + " şu anda alınamıyor. Son başarılı güncelleme: " + when + "."
           : subject + " could not be fetched right now due to a connection error. Last successful update: " + when + ".") +
@@ -169,7 +169,7 @@
       );
     }
     return (
-      '<p class="note kiv-stale-warn">' +
+      '<p class="note kiv-stale-warn">⚠️ ' +
       (isTr ? "Henüz hiç veri alınamadı." : "No data has been fetched yet.") +
       "</p>"
     );
@@ -200,7 +200,7 @@
     if (hrs <= maxHours) return "";
     var h = Math.round(hrs);
     return (
-      '<p class="note kiv-stale-warn">' +
+      '<p class="note kiv-stale-warn">⚠️ ' +
       (isTr
         ? "Kaynağın yayımladığı en son veri yaklaşık " + h + " saat önceki tarihli; kaynak o zamandan beri yeni veri yayımlamadı veya alınamadı. Güncel durumdan farklı olabilir."
         : "The newest data published by the source is about " + h + " hours old; the source has not published newer data since, or it could not be fetched. It may differ from the current situation.") +
@@ -235,7 +235,7 @@
       );
     }
     return (
-      '<p class="note kiv-stale-warn">' +
+      '<p class="note kiv-stale-warn">⚠️ ' +
       (isTr
         ? "Gösterilen kur " + rateDate + " tarihli; normalde " + expStr + " tarihli ECB kuru beklenirdi. Resmî tatil olabilir veya güncelleme gecikmiş olabilir."
         : "The rate shown is dated " + rateDate + "; an ECB rate dated " + expStr + " would normally be expected. It may be a holiday, or the update may be delayed.") +

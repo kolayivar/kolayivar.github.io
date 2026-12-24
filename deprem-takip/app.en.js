@@ -68,7 +68,7 @@
       html += (F && F.staleWarningHtml(AFAD.updated_utc, 6, LANG)) || '';
       if (afadErr) html += (F && F.connectionErrorHtml(afadAt, LANG, T.afadErr)) || '';
     } else if (afadErr) {
-      html += '<p class="note kiv-stale-warn">' + T.afadNone + '</p>';
+      html += '<p class="note kiv-stale-warn">⚠️ ' + T.afadNone + '</p>';
     }
     // USGS satırı
     if (USGS) {
@@ -77,7 +77,7 @@
       if (USGS.generated && F) html += F.sourceDateWarningHtml(USGS.generated.toISOString(), 'Z', 1, LANG);
       if (usgsErr) html += (F && F.connectionErrorHtml(USGS.fetchedAt, LANG, T.usgsErr)) || '';
     } else if (usgsErr) {
-      html += '<p class="note kiv-stale-warn">' + T.usgsNone + '</p>';
+      html += '<p class="note kiv-stale-warn">⚠️ ' + T.usgsNone + '</p>';
     }
     el.summary.innerHTML = html;
   }

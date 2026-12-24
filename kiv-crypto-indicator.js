@@ -45,7 +45,7 @@
 
   var TXT = {
     tr: {
-      title: "Anlık Piyasa Göstergesi (Binance)",
+      title: "⚡ Anlık Piyasa Göstergesi (Binance)",
       buy: "Alış",
       sell: "Satış",
       checked: "Güncellik",
@@ -60,8 +60,8 @@
         "USDT/TRY resmi döviz kuru değildir; Tether (USD'ye sabit kripto para birimi) ile TL arasındaki Binance borsası fiyatıdır.",
       disclaimerGold:
         "PAXG ve XAUT, 1 ons altına sabitlenmiş kripto tokenlerdir; gram, çeyrek veya cumhuriyet altını fiyatı değildir. Fiyatlar ons (USD) bazlıdır.",
-      err: "Bağlantı hatası — Binance verisine şu anda ulaşılamıyor.",
-      errNoData: "Henüz hiç veri alınamadı.",
+      err: "⚠️ Bağlantı hatası — Binance verisine şu anda ulaşılamıyor.",
+      errNoData: "⚠️ Henüz hiç veri alınamadı.",
       lastGood: "Son başarılı veri: ",
       label: {
         USDTTRY: "USDT/TRY (Tether/TL, kripto borsası)",
@@ -70,7 +70,7 @@
       },
     },
     en: {
-      title: "Live Market Indicator (Binance)",
+      title: "⚡ Live Market Indicator (Binance)",
       buy: "Bid",
       sell: "Ask",
       checked: "Freshness",
@@ -85,8 +85,8 @@
         "USDT/TRY is not an official exchange rate; it is the Binance exchange price between Tether (a USD-pegged cryptocurrency) and the Turkish lira.",
       disclaimerGold:
         "PAXG and XAUT are crypto tokens pegged to 1 troy ounce of gold; they are not gram, quarter, or republic gold coin prices. Prices are per troy ounce, in USD.",
-      err: "Connection error — Binance data is not reachable right now.",
-      errNoData: "No data has been fetched yet.",
+      err: "⚠️ Connection error — Binance data is not reachable right now.",
+      errNoData: "⚠️ No data has been fetched yet.",
       lastGood: "Last successful data: ",
       label: {
         USDTTRY: "USDT/TRY (Tether/TRY, crypto exchange)",

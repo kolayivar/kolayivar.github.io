@@ -1,12 +1,20 @@
 #!/bin/sh
-# Siteyi kaynaklarından yeniden kurar. Kullanım: sh scripts/build_all.sh
-# Tasarım: css-src/kv.css · katalog: scripts/catalog.py + catalog-text.json · kabuk ve listeler: scripts/ui.py + ui_home.py
+# Üretilen sayfaları doğru sırayla yeniden kurar. Kullanım: sh scripts/build_all.sh
 set -e
 cd "$(dirname "$0")/.."
-python3 scripts/apply_cms.py --reset >/dev/null   # panel eklerini geri al, özgün sayfalar üzerinde çalış
+python3 scripts/apply_cms.py --reset >/dev/null   # önce panel eklerini geri al, özgün sayfalar üzerinde çalış
 python3 scripts/build_new_apps.py >/dev/null      # uygulama sayfaları (kdv/vat şablonundan)
-python3 scripts/seo_enrich.py                     # Search Console verisine dayalı başlık, açıklama, SSS
-python3 scripts/apply_cms.py                      # yönetim panelinde yayımlanan içerik
-python3 scripts/ui.py                             # menü, ana sayfa, kategoriler, dizin, canlı veri merkezi, ilgili araçlar, arama dizini
-python3 scripts/build_css.py                      # css-src → kv.css
-python3 scripts/seo_report.py                     # yönetim panelinin okuduğu arama ve sağlık raporu
+python3 scripts/register_new_apps.py              # menü, arama, sitemap
+python3 scripts/organize_categories.py >/dev/null # kategori grupları, Yeni/Canlı etiketleri
+python3 scripts/category_showcase.py              # kategori vitrinleri
+python3 scripts/related_tools.py                  # ilgili araçlar
+python3 scripts/inject_sitewide.py                # site geneli: Kolay görünüm + favoriler
+python3 scripts/seo_enrich.py                     # Search Console verisine dayalı başlık/açıklama/SSS
+python3 scripts/apply_cms.py                     # yönetim panelinde yayımlanan içerik
+python3 scripts/build_home.py                     # ana sayfa keşfet + kategori kartları
+python3 scripts/home_showcase.py                  # ana sayfa: senin için, yeni, kitle vitrinleri
+python3 scripts/sync_counts.py                   # menü sayıları, dosya sürümleri, araç dizini
+python3 scripts/live_pages.py                    # tüm araçlar dizini ve canlı veriler
+python3 scripts/seo_report.py                    # panelin okuduğu arama raporu
+npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-theme.css -o kiv-theme.css
+npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-system.css -o kiv-system.css

@@ -53,7 +53,7 @@
   }
   function appendConnErr() {
     var errHtml = (window.kivFreshness && window.kivFreshness.connectionErrorHtml(lastGoodAt, 'en', 'News data')) ||
-      '<p class="note kiv-stale-warn">News data could not be refreshed right now.</p>';
+      '<p class="note kiv-stale-warn">⚠️ News data could not be refreshed right now.</p>';
     meta.innerHTML += errHtml;
   }
 

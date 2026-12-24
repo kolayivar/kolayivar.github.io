@@ -248,6 +248,6 @@ https://kolayivar.github.io/burs-staj-firsatlari/
 https://kolayivar.github.io/is-ilanlari/
 https://kolayivar.github.io/e-devlet-kisayollari/
 https://kolayivar.github.io/araclar/
-https://kolayivar.github.io/en/tools/
 https://kolayivar.github.io/canli-veriler/
+https://kolayivar.github.io/en/tools/
 https://kolayivar.github.io/en/live-data/

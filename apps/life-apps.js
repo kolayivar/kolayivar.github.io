@@ -18,7 +18,7 @@
   /* küçük ay takvimi: işaretli günler {gün: [renk sınıfı, başlık]} */
   function monthGrid(ymStr, marks) {
     var p = ymStr.split("-"), first = new Date(+p[0], p[1] - 1, 1), days = new Date(+p[0], +p[1], 0).getDate();
-    var start = (first.getDay() + 6) % 7, h = '<div class="lf-cal">';
+    var start = (first.getDay() + 6) % 7, h = '<div class="lf-cal" role="grid">';
     var wd = EN ? ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"] : ["Pt", "Sa", "Ça", "Pe", "Cu", "Ct", "Pz"];
     h += wd.map(function (w) { return '<span class="lf-wd">' + w + "</span>"; }).join("");
     for (var i = 0; i < start; i++) h += "<span></span>";

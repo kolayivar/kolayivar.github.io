@@ -62,11 +62,11 @@
   }
 
   /* ---- Hava (MET Norway) ---- */
-  var SYM = { clearsky: ["sun-high", tx("Açık", "Clear")], fair: ["sun-high", tx("Az bulutlu", "Fair")], partlycloudy: ["cloud", tx("Parçalı bulutlu", "Partly cloudy")], cloudy: ["cloud", tx("Bulutlu", "Cloudy")], fog: ["cloud-fog", tx("Sisli", "Fog")],
-    lightrain: ["cloud-rain", tx("Hafif yağmur", "Light rain")], rain: ["cloud-rain", tx("Yağmur", "Rain")], heavyrain: ["cloud-rain", tx("Kuvvetli yağmur", "Heavy rain")], lightrainshowers: ["cloud-rain", tx("Hafif sağanak", "Light showers")], rainshowers: ["cloud-rain", tx("Sağanak", "Showers")], heavyrainshowers: ["cloud-storm", tx("Kuvvetli sağanak", "Heavy showers")],
-    lightsnow: ["cloud-snow", tx("Hafif kar", "Light snow")], snow: ["cloud-snow", tx("Kar", "Snow")], heavysnow: ["cloud-snow", tx("Yoğun kar", "Heavy snow")], sleet: ["cloud-snow", tx("Karla karışık yağmur", "Sleet")], lightsleet: ["cloud-snow", tx("Hafif sulu kar", "Light sleet")], snowshowers: ["cloud-snow", tx("Kar sağanağı", "Snow showers")],
-    rainandthunder: ["cloud-storm", tx("Gök gürültülü yağmur", "Rain and thunder")], heavyrainandthunder: ["cloud-storm", tx("Gök gürültülü kuvvetli yağmur", "Heavy rain and thunder")], rainshowersandthunder: ["cloud-storm", tx("Gök gürültülü sağanak", "Thundery showers")] };
-  function sym(code) { var k = String(code || "").replace(/_(day|night|polartwilight)$/, ""); return SYM[k] || ["temperature", k]; }
+  var SYM = { clearsky: ["☀️", tx("Açık", "Clear")], fair: ["🌤️", tx("Az bulutlu", "Fair")], partlycloudy: ["⛅", tx("Parçalı bulutlu", "Partly cloudy")], cloudy: ["☁️", tx("Bulutlu", "Cloudy")], fog: ["🌫️", tx("Sisli", "Fog")],
+    lightrain: ["🌦️", tx("Hafif yağmur", "Light rain")], rain: ["🌧️", tx("Yağmur", "Rain")], heavyrain: ["🌧️", tx("Kuvvetli yağmur", "Heavy rain")], lightrainshowers: ["🌦️", tx("Hafif sağanak", "Light showers")], rainshowers: ["🌦️", tx("Sağanak", "Showers")], heavyrainshowers: ["⛈️", tx("Kuvvetli sağanak", "Heavy showers")],
+    lightsnow: ["🌨️", tx("Hafif kar", "Light snow")], snow: ["❄️", tx("Kar", "Snow")], heavysnow: ["❄️", tx("Yoğun kar", "Heavy snow")], sleet: ["🌨️", tx("Karla karışık yağmur", "Sleet")], lightsleet: ["🌨️", tx("Hafif sulu kar", "Light sleet")], snowshowers: ["🌨️", tx("Kar sağanağı", "Snow showers")],
+    rainandthunder: ["⛈️", tx("Gök gürültülü yağmur", "Rain and thunder")], heavyrainandthunder: ["⛈️", tx("Gök gürültülü kuvvetli yağmur", "Heavy rain and thunder")], rainshowersandthunder: ["⛈️", tx("Gök gürültülü sağanak", "Thundery showers")] };
+  function sym(code) { var k = String(code || "").replace(/_(day|night|polartwilight)$/, ""); return SYM[k] || ["🌡️", k]; }
   function weatherFetcher(c) {
     return function () {
       return fetch("https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=" + c[1].toFixed(2) + "&lon=" + c[2].toFixed(2), { headers: { Accept: "application/json" } })
@@ -96,7 +96,7 @@
     box.addEventListener("change", function (e) { prefs.cards[e.target.dataset.k] = e.target.checked; set(PREF, prefs); apply(); }); apply();
     /* hava */
     var w = live({ key: "kv_live_wx_" + city()[0], ttl: 30 * 60e3, refresh: 30 * 60e3, fetchers: [weatherFetcher(city())],
-      onData: function (d, m) { var s = sym(d.sym); $("#md-wx").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#' + s[0] + '"/></svg>' + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("Önümüzdeki 12 saat: ", "Next 12 hours: ") + Math.round(d.min) + "° / " + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>"; stamp($("#md-wx-st"), m, "MET Norway"); outfit(d, $("#md-outfit")); },
+      onData: function (d, m) { var s = sym(d.sym); $("#md-wx").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">' + s[0] + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("Önümüzdeki 12 saat: ", "Next 12 hours: ") + Math.round(d.min) + "° / " + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>"; stamp($("#md-wx-st"), m, "MET Norway"); outfit(d, $("#md-outfit")); },
       onState: function () { $("#md-wx").innerHTML = '<p class="warn">' + tx("Hava durumu şu an alınamıyor. Otomatik yeniden denenecek.", "Weather is unavailable right now. It will retry automatically.") + "</p>"; } });
     /* namaz */
     var p = live({ key: "kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(function () { return city(); })],
@@ -113,7 +113,7 @@
       : '<p class="note">' + tx("Önümüzdeki 14 günde kayıtlı bir şey yok. Ödeme takvimi, aile takvimi, abonelikler, araç ve stok araçlarına eklediğin tarihler burada toplanır.", "Nothing in the next 14 days. Dates you add to the payment, family, subscription, car and pantry tools appear here.") + "</p>";
     /* favoriler */
     var favs = get("kv_favs_v1", []);
-    $("#md-favs").innerHTML = favs.length ? '<div class="md-favs">' + favs.slice(0, 12).map(function (f) { return '<a href="' + esc(f.u) + '">' + esc(f.t) + "</a>"; }).join("") + "</div>" : '<p class="note">' + tx("Henüz favorin yok. Herhangi bir araç sayfasında “Favorilere ekle” düğmesine bas.", "No favourites yet. Press ☆ Add to favourites on any tool page.") + "</p>";
+    $("#md-favs").innerHTML = favs.length ? '<div class="md-favs">' + favs.slice(0, 12).map(function (f) { return '<a href="' + esc(f.u) + '">' + esc(f.t) + "</a>"; }).join("") + "</div>" : '<p class="note">' + tx("Henüz favorin yok. Herhangi bir araç sayfasında ☆ Favorilere ekle düğmesine bas.", "No favourites yet. Press ☆ Add to favourites on any tool page.") + "</p>";
     /* not */
     var note = $("#md-note"); note.value = get("kv_myday_note_v1", ""); note.addEventListener("input", function () { set("kv_myday_note_v1", note.value); });
   }
@@ -136,7 +136,7 @@
     return { i: 0, name: PN[0][1], at: d.Fajr, tomorrow: true };
   }
   function untilStr(at, tomorrow) { var p = at.split(":"), now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (tomorrow ? 1 : 0), +p[0], +p[1]); var m = Math.max(0, Math.round((t - now) / 60000)); return (m >= 60 ? Math.floor(m / 60) + tx(" sa ", " h ") : "") + (m % 60) + tx(" dk", " min"); }
-  function renderNext(el, d) { if (!el || !d) return; var n = nextPrayer(d); el.innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#building-mosque"/></svg></span><b>' + n.at + "</b><span>" + esc(n.name) + (n.tomorrow ? tx(" (yarın)", " (tomorrow)") : "") + "</span></div><p>" + tx("Kalan: ", "In ") + untilStr(n.at, n.tomorrow) + "</p>"; }
+  function renderNext(el, d) { if (!el || !d) return; var n = nextPrayer(d); el.innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">🕌</span><b>' + n.at + "</b><span>" + esc(n.name) + (n.tomorrow ? tx(" (yarın)", " (tomorrow)") : "") + "</span></div><p>" + tx("Kalan: ", "In ") + untilStr(n.at, n.tomorrow) + "</p>"; }
   function prayer() {
     var root = $("#prayer"); if (!root) return;
     var notifyOn = get("kv_prayer_notify_v1", false), notified = {};
@@ -195,7 +195,7 @@
     citySelect("wr-city", function (c) { lv.setKey("kv_live_wx_" + c[0]); });
     var paint = function (d, m) {
       last = { d: d, m: m }; var s = sym(d.sym);
-      $("#wr-now").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true"><svg class="i" aria-hidden="true"><use href="/brand/icons.svg?v=1#' + s[0] + '"/></svg>' + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("12 saat içinde ", "Next 12 h: ") + Math.round(d.min) + "°–" + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>";
+      $("#wr-now").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">' + s[0] + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("12 saat içinde ", "Next 12 h: ") + Math.round(d.min) + "°–" + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>";
       outfit(d, $("#wr-out"));
       var tips = { gunluk: tx("Rahat ve kat kat: tişört üstüne çıkarılabilir bir katman en esnek seçenek.", "Comfortable and layered: a removable layer over a T-shirt is the most flexible."), is: tx("İş için: düz renk gömlek ya da bluz, kumaş pantolon; serinse blazer ya da ince kazak.", "For work: a plain shirt or blouse with trousers; add a blazer or light jumper if cool."),
         spor: tx("Spor için: ter atan sentetik tişört; soğuksa ince termal ve rüzgârlık, pamuktan kaçın.", "For exercise: a wicking synthetic top; in cold weather a thin thermal and windbreaker; avoid cotton."), ozel: tx("Özel gün için: hava serinse kombinin üstüne şık bir kaban ya da trençkot planla; yağış varsa ayakkabıyı ona göre seç.", "For a special occasion: plan a smart coat or trench if it is cool; choose shoes for the rain if needed."),
