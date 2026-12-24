@@ -56,6 +56,7 @@
       wrap.querySelector('#kv-analytics').checked = !!current.analytics;
       wrap.querySelector('#kv-save').onclick = () => save({analytics:wrap.querySelector('#kv-analytics').checked});
     } else {
+      wrap.querySelector('#kv-necessary').onclick = () => save({analytics:false});
       wrap.querySelector('#kv-stats').onclick = () => save({analytics:true});
     }
     wrap.querySelector('#kv-close').onclick = () => { wrap.hidden = true; };
