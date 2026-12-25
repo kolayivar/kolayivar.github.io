@@ -1,18 +1,8 @@
 {
-  "updated_utc": "2026-12-25T11:28:05Z",
+  "updated_utc": "2026-12-25T19:51:25Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
-    {
-      "title": "Sea of Stars: Sunset Edition",
-      "store": "Epic Games Store",
-      "salePrice": "0.00",
-      "normalPrice": "34.99",
-      "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1244090/07c31553c860220fcdae733c9a42b2c20eb23fda/capsule_231x87.jpg?t=1796951944",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
-      "dealRating": "10.0"
-    },
     {
       "title": "Train Sim World 7: Metrolink Holiday Train Pack",
       "store": "Epic Games Store",
@@ -146,16 +136,6 @@
       "dealRating": "10.0"
     },
     {
-      "title": "Sea of Stars: Sunset Edition",
-      "store": "Epic Games Store",
-      "salePrice": "0.00",
-      "normalPrice": "34.99",
-      "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1244090/07c31553c860220fcdae733c9a42b2c20eb23fda/capsule_231x87.jpg?t=1796951944",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
-      "dealRating": "10.0"
-    },
-    {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "GreenManGaming",
       "salePrice": "2.91",
@@ -163,6 +143,16 @@
       "savings": 95.8,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Strange Brigade - Deluxe Edition",
+      "store": "GamersGate",
+      "salePrice": "8.00",
+      "normalPrice": "79.99",
+      "savings": 90.0,
+      "thumb": "https://sttc.gamersgate.com/images/product/strange-brigade-deluxe-edition/cover-180-0ff6d5.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=ut1jqPlDrAYP%2BfA%2BWwDTf7DX%2B69aQWre5UlfuOLtLwE%3D",
       "dealRating": "10.0"
     }
   ]
