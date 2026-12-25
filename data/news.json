@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-24T23:36:58Z",
+ "updated_utc": "2026-12-25T01:01:41Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,218 +9,218 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Selçuk Bayraktar'dan çok konuşulacak KAAN göndermesi! Beğeni yağmuruna tutuldu",
-     "url": "https://www.haber7.com/guncel/haber/3687776-selcuk-bayraktardan-cok-konusulacak-kaan-gondermesi-begeni-yagmuruna-tutuldu",
-     "domain": "haber7.com",
-     "date": "20261224T221300Z",
+     "title": "Vivo V80 ve V80 FE satışa çıktı: İşte fiyatı ve özellikleri",
+     "url": "https://www.mavikocaeli.com.tr/vivo-v80-ve-v80-fe-satisa-cikti-iste-fiyati-ve-ozellikleri/262306/",
+     "domain": "mavikocaeli.com.tr",
+     "date": "20261225T000000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "G20 Zirvesi'ne damga vurmuştu: Bakan Bayraktar, Trump ile görüşmesinin perde arkasını anlattı!",
+     "url": "https://www.sabah.com.tr/gundem/2026/12/24/g20-zirvesine-damga-vurmustu-bakan-bayraktar-trump-ile-gorusmesinin-perde-arkasini-anlatti",
+     "domain": "sabah.com.tr",
+     "date": "20261224T231900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Atama kararları Resmi Gazete'de",
+     "url": "https://www.yeniakit.com.tr/haber/atama-kararlari-resmi-gazetede-2040752.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261224T231400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Doctor Doom kimdir? Avengers: Doomsday'in kötü karakteri",
+     "url": "https://www.haberay.com.tr/doctor-doom-kimdir-avengers-doomsdayin-kotu-karakteri-1278h",
+     "domain": "haberay.com.tr",
+     "date": "20261224T231200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Elektrik ve doğal gaz yatırımlarına ilişkin genelge Resmi Gazete'de",
+     "url": "https://www.haberturk.com/gundem/elektrik-ve-dogal-gaz-yatirimlarina-iliskin-genelge-resmi-gazete-de-3937677",
+     "domain": "haberturk.com",
+     "date": "20261224T231200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ahmet Ürkmezgil, Süleyman Seba Hatıra Merkezi'ni Tanıttı",
+     "url": "https://www.haberaktuel.com/ahmet-urkmezgil-suleyman-seba-hatira-merkezini-tanitti-3551257",
+     "domain": "haberaktuel.com",
+     "date": "20261224T225300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Eren Bülbül ve annesine yönelik hakaret içerikli paylaşım yapan şüpheli yakalandı",
+     "url": "https://www.milliyet.com.tr/gundem/eren-bulbul-ve-annesine-yonelik-hakaret-icerikli-paylasim-yapan-supheli-yakalandi-7741194",
+     "domain": "milliyet.com.tr",
+     "date": "20261224T225000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "25 Aralık ne günü? Noel ile yılbaşı aynı şey mi, Noel Bayramı ile yılbaşı arasındaki fark nedir?",
+     "url": "https://www.haberturk.com/bilgi/foto/25-aralik-ne-gunu-noel-ile-yilbasi-ayni-sey-mi-arasindaki-fark-nedir-3937646",
+     "domain": "haberturk.com",
+     "date": "20261224T224600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Trump'ın adının geçtiği Epstein belgeleri teslim edilecek mi? Süre doluyor",
+     "url": "https://www.haberler.com/haberler/trumpin-adinin-gectigi-epstein-belgeleri-teslim-20559641-haberi/",
+     "domain": "haberler.com",
+     "date": "20261224T224300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beşiktaş, Tüpraş Park'ta rakiplerine geçit vermiyor!",
+     "url": "https://www.star.com.tr/spor/besiktas-tupras-parkta-rakiplerine-gecit-vermiyor-haber-2062263/",
+     "domain": "star.com.tr",
+     "date": "20261224T223300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kocaeli'de bariyere saplanan aracın sürücüsü yara almadan kurtuldu",
+     "url": "https://www.star.com.tr/guncel/kocaelide-bariyere-saplanan-aracin-surucusu-yara-almadan-kurtuldu-haber-2062262/",
+     "domain": "star.com.tr",
+     "date": "20261224T222900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kayseri'de otomobil, park halindeki kamyona çarptı: 1 ölü, 1 yaralı",
+     "url": "https://www.dha.com.tr/gundem/kayseride-otomobil-park-halindeki-kamyona-carpti-1-olu-1-yarali-3006740",
+     "domain": "dha.com.tr",
+     "date": "20261224T222600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Gelenekten bilime fermente miras: Tarhana",
+     "url": "https://www.yenimesaj.com.tr/gelenekten-bilime-fermente-miras-tarhana-H1624842.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261224T222300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kuzeydoğu'yu Vuran Kış Fırtınası: Elektrikler Kesildi, Seyahatler Aksadı",
+     "url": "https://www.haberaktuel.com/kuzeydoguyu-vuran-kis-firtinasi-elektrikler-kesildi-seyahatler-aksadi-3551247",
+     "domain": "haberaktuel.com",
+     "date": "20261224T222300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kayseri Yahyalı'da kamyona çarpan otomobilde 1 kişi öldü, 1 kişi ağır yaralandı",
+     "url": "https://www.haberler.com/guncel/kayseri-yahyali-da-kamyona-carpan-otomobilde-1-20559639-haberi/",
+     "domain": "haberler.com",
+     "date": "20261224T222200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Resmi Gazete'de yayımlandı! AFAD'da 3 isim görevden alındı",
+     "url": "https://www.cnnturk.com/turkiye/resmi-gazetede-yayimlandi-afadda-3-isim-gorevden-alindi-3512387",
+     "domain": "cnnturk.com",
+     "date": "20261224T221600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Selçuk Bayraktar'dan 'VİLEDA' akrostişli KAAN paylaşımı",
+     "url": "https://www.haberturk.com/gundem/selcuk-bayraktar-dan-vileda-akrostisli-kaan-paylasimi-3937672",
+     "domain": "haberturk.com",
+     "date": "20261224T220700Z",
      "lang": "Turkish"
     },
     {
      "title": "Ahmet Hakan savaşta olan ülkelerdeki enflasyonu örnek gösterdi, Bakan Şimşek yanıt verdi: Seviye değil, yön",
-     "url": "https://www.haberler.com/haberler/ahmet-hakan-savasta-olan-ulkelerdeki-enflasyonu-20559629-haberi/",
-     "domain": "haberler.com",
+     "url": "https://www.sondakika.com/haber/haber-ahmet-hakan-savasta-olan-ulkelerdeki-enflasyonu-20559630/",
+     "domain": "sondakika.com",
      "date": "20261224T215800Z",
      "lang": "Turkish"
     },
     {
-     "title": "Şehit Eren Bülbül'ün annesine hakaret mesajı... Alçak paylaşımı yapan şüpheli yakalandı",
-     "url": "https://www.star.com.tr/guncel/sehit-eren-bulbulun-annesine-hakaret-mesaji-alcak-paylasimi-yapan-supheli-yakalandi-haber-2062260/",
-     "domain": "star.com.tr",
-     "date": "20261224T214900Z",
+     "title": "Bursa'da silahlı kavga: 1 yaralı",
+     "url": "https://www.dha.com.tr/gundem/bursada-silahli-kavga-1-yarali-3006734",
+     "domain": "dha.com.tr",
+     "date": "20261224T215700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Şimşek, nemasıyla ödeme yapıldığını, 46 bin kişinin fon ödemesinin sürdüğünü söyledi",
-     "url": "https://www.haberler.com/ekonomi/simsek-nemasiyla-odeme-yapildigini-46-bin-kisinin-20559621-haberi/",
+     "title": "11. Balkan Panorama Film Festivali sona erdi, en iyi film ödülü Onur'un oldu",
+     "url": "https://www.haberler.com/guncel/11-balkan-panorama-film-festivali-sona-erdi-en-iyi-20559631-haberi/",
      "domain": "haberler.com",
-     "date": "20261224T214900Z",
+     "date": "20261224T215700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Cumhurbaşkanı Erdoğan imzayı attı! Gece yarısı görevden alındılar",
-     "url": "https://www.yeniakit.com.tr/haber/cumhurbaskani-erdogan-imzayi-atti-gece-yarisi-gorevden-alindilar-2040746.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261224T214200Z",
+     "title": "Hatay'da otomobil takla attı: Sürücü yaralandı!",
+     "url": "https://www.sabah.com.tr/yasam/hatayda-otomobil-takla-atti-otomobil-surucusu-yaralandi-7729057",
+     "domain": "sabah.com.tr",
+     "date": "20261224T215700Z",
      "lang": "Turkish"
     },
     {
-     "title": "SUV tipi araç bariyerlere saplandı, sürücü yara almadan kurtuldu!",
-     "url": "https://www.haber7.com/guncel/haber/3687775-suv-tipi-arac-bariyerlere-saplandi-surucu-yara-almadan-kurtuldu",
-     "domain": "haber7.com",
-     "date": "20261224T214100Z",
+     "title": "İyi ki varsın Eren! Şehidimizin ailesine hakaret eden şahıs yakalandı",
+     "url": "https://www.aksam.com.tr/guncel/iyi-ki-varsin-eren-sehidimizin-ailesine-hakaret-eden-sahis-yakalandi/haber-1725226",
+     "domain": "aksam.com.tr",
+     "date": "20261224T215600Z",
      "lang": "Turkish"
     },
     {
-     "title": "Hercai'nin Reyyan'ı Ebru Şahin'den düet sürprizi! Uğur Güneş ile birlikte söyledi",
-     "url": "https://www.haberler.com/haberler/hercainin-reyyani-ebru-sahinden-duet-surprizi-20559601-haberi/",
+     "title": "Bakan Kacır'dan KAAN'ın seri üretime esas ilk prototipinin uçuşuna ilişkin paylaşım",
+     "url": "https://www.hurriyet.com.tr/gundem/bakan-kacirdan-kaanin-seri-uretime-esas-ilk-prototipinin-ucusuna-iliskin-paylasim-43426155",
+     "domain": "hurriyet.com.tr",
+     "date": "20261224T215400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Samsun'da 3 aracın karıştığı zincirleme kaza: 3 yaralı",
+     "url": "https://www.dha.com.tr/gundem/samsunda-3-aracin-karistigi-zincirleme-kaza-3-yarali-3006733",
+     "domain": "dha.com.tr",
+     "date": "20261224T215300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa Yıldırım'da şüpheliler sürücüyü araçtan indirip darbetti, bacaklarından vurdu",
+     "url": "https://www.haberler.com/3-sayfa/bursa-yildirim-da-supheliler-surucuyu-aractan-20559613-haberi/",
      "domain": "haberler.com",
-     "date": "20261224T213700Z",
+     "date": "20261224T214500Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bakan Çiftçi'den mülki idare ve AFAD atamalarına ilişkin \"hayırlı olsun\" mesajı",
-     "url": "https://www.haberler.com/guncel/bakan-ciftci-den-mulki-idare-ve-afad-atamalarina-20559603-haberi/",
-     "domain": "haberler.com",
-     "date": "20261224T213700Z",
+     "title": "İzmir'in işgali sonrası Karadeniz'in savunmaya geçmesi",
+     "url": "https://www.yenimesaj.com.tr/izmirin-isgali-sonrasi-karadenizin-savunmaya-gecmesi-H1624846.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261224T213900Z",
      "lang": "Turkish"
     },
     {
-     "title": "İkinci el otomobil satışında 6 ay 6 bin kilometre şartı değişti",
-     "url": "https://www.haberturk.com/ekonomi/ikinci-el-otomobil-satisinda-6-ay-6-bin-kilometre-sarti-degisti-3937673",
-     "domain": "haberturk.com",
-     "date": "20261224T213400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Başörtüsünü çıkartıp atan Elif Çakır, Gezi Kalkışması militanlarına özenmiş",
-     "url": "https://www.yeniakit.com.tr/haber/basortusunu-cikartip-atan-elif-cakir-gezi-kalkismasi-militanlarina-ozenmis-2040745.html",
-     "domain": "yeniakit.com.tr",
+     "title": "Vesuvius direnişinde işçiler ifadeye çağrıldı",
+     "url": "https://www.haberay.com.tr/vesuvius-direnisinde-isciler-ifadeye-cagrildi-1273h",
+     "domain": "haberay.com.tr",
      "date": "20261224T213300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Gök Vatan'da tarihi uçuş! Siyasilerden peş peşe KAAN mesajları",
-     "url": "https://www.cnnturk.com/turkiye/gok-vatanda-tarihi-ucus-siyasilerden-pes-pese-kaan-mesajlari-3512283",
-     "domain": "cnnturk.com",
-     "date": "20261224T213000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Resmi Gazete'de yayımlandı! Çok sayıda kaymakam ve vali yardımcısı atandı",
-     "url": "https://www.haber7.com/guncel/haber/3687773-resmi-gazetede-yayimlandi-cok-sayida-kaymakam-ve-vali-yardimcisi-atandi",
-     "domain": "haber7.com",
-     "date": "20261224T212500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Atama kararları Resmi Gazete'de! AFAD'da 3 isim görevden alındı",
-     "url": "https://www.ahaber.com.tr/gundem/2026/12/25/atama-kararlari-resmi-gazetede-afadda-3-isim-gorevden-alindi",
-     "domain": "ahaber.com.tr",
-     "date": "20261224T212300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya Vali Yardımcılığı ataması iptal edildi! Yeni görev yeri Antalya'ya oldu",
-     "url": "https://www.yenikonya.com.tr/konya/konya_vali_yardimciligi_atamasi_iptal_edildi_yeni_gorev_yeri_antalya_ya_oldu-1990260",
-     "domain": "yenikonya.com.tr",
-     "date": "20261224T212100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "17 yaşındaki motosiklet sürücüsünün feci ölümü!",
-     "url": "https://www.haber7.com/guncel/haber/3687772-17-yasindaki-motosiklet-surucusunun-feci-olumu",
-     "domain": "haber7.com",
-     "date": "20261224T211800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mustafa Destici'den dikkat çeken Terörsüz Türkiye açıklaması: Karşıda bir samimiyet göremiyoruz",
-     "url": "https://www.yeniakit.com.tr/haber/mustafa-desticiden-dikkat-ceken-terorsuz-turkiye-aciklamasi-karsida-bir-samimiyet-goremiyoruz-2040743.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261224T211600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Güler'den Terörsüz Türkiye mesajı: Ekonomiye nefes aldıracak!",
-     "url": "https://www.ahaber.com.tr/gundem/2026/12/24/bakan-gulerden-terorsuz-turkiye-mesaji-ekonomiye-nefes-aldiracak",
-     "domain": "ahaber.com.tr",
-     "date": "20261224T211400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "25 ARALIK İL İL HAVA DURUMU: Meteoroloji'den 6 ile kuvvetli sağanak yağış uyarısı! Bugün havalar nasıl olacak?",
-     "url": "https://www.cnnturk.com/turkiye/25-aralik-il-il-hava-durumu-meteorolojiden-6-ile-kuvvetli-saganak-yagis-uyarisi-bugun-havalar-nasil-olacak-3512282",
-     "domain": "cnnturk.com",
-     "date": "20261224T211400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Doğan Alemdar: Vlahovic ile arkadaşlığımız inanılmaz",
-     "url": "https://www.star.com.tr/spor/dogan-alemdar-vlahovic-ile-arkadasligimiz-inanilmaz-haber-2062257/",
-     "domain": "star.com.tr",
+     "title": "Marmara ve Ege için sağanak ve kuvvetli rüzgar uyarısı",
+     "url": "https://www.haberay.com.tr/marmara-ve-ege-icin-saganak-ve-kuvvetli-ruzgar-uyarisi-1272h",
+     "domain": "haberay.com.tr",
      "date": "20261224T211100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Karar Resmi Gazete'de yayımlandı... Mülki idarede dev atama listesi",
-     "url": "https://www.star.com.tr/guncel/karar-resmi-gazetede-yayimlandi-mulki-idarede-dev-atama-listesi-haber-2062256/",
-     "domain": "star.com.tr",
-     "date": "20261224T210600Z",
+     "title": "Asgari ücretin anlamı: 'Verdim yetkiyi gördüm etkiyi'",
+     "url": "https://www.yenimesaj.com.tr/asgari-ucretin-anlami-verdim-yetkiyi-gordum-etkiyi-H1624858.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261224T210000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Türkiye Kupası'nda Son 16'da Sadece Üst Lig Takımları Var",
-     "url": "https://www.haberaktuel.com/turkiye-kupasinda-son-16da-sadece-ust-lig-takimlari-var-3551225",
-     "domain": "haberaktuel.com",
-     "date": "20261224T210400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul Anadolu 12. AİLE MAHKEMESİNDEN",
-     "url": "https://www.yeniakit.com.tr/haber/istanbul-anadolu-12-aile-mahkemesinden-2040709.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261224T210200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Özge Koca soruşturmasında tutuklama kararı! Aksaray'da gözaltındaki E.A. hakim karşısına çıktı",
-     "url": "https://www.sondakika.com/guncel/haber-aksaray-da-4-kattan-dusen-ozge-koca-nin-olumune-20559571/",
-     "domain": "sondakika.com",
-     "date": "20261224T210100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "BDDK'dan kredi kartı limitlerine yeni düzenleme",
-     "url": "https://www.yenikonya.com.tr/ekonomi/bddk_dan_kredi_karti_limitlerine_yeni_duzenleme-1990258",
-     "domain": "yenikonya.com.tr",
-     "date": "20261224T205500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "MASTERCHEF AYŞE NUR İNAL KİMDİR? Ayşe Nur İnal kaç yaşında ve nereli? İşte biyografisi!",
-     "url": "https://www.cnnturk.com/magazin/masterchef-ayse-nur-inal-kimdir-ayse-nur-inal-kac-yasinda-ve-nereli-iste-biyografisi-3512279",
-     "domain": "cnnturk.com",
-     "date": "20261224T205300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Şimşek: \"Enflasyonun yüzde 21'e inme olasılığı son derece yüksek\"",
-     "url": "https://www.yenikonya.com.tr/ekonomi/bakan_simsek_enflasyonun_yuzde_21_e_inme_olasiligi_son_derece_yuksek-1990257",
-     "domain": "yenikonya.com.tr",
-     "date": "20261224T204800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "S-400'lerin yeni adresi Endonezya! Nakil önümüzdeki saatlerde başlayacak",
-     "url": "https://www.ahaber.com.tr/dunya/2026/12/24/s-400lerin-yeni-adresi-endonezya-nakil-onumuzdeki-saatlerde-baslayacak",
-     "domain": "ahaber.com.tr",
-     "date": "20261224T204600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Beşiktaş'ta Vincenzo Italiano'dan yedek kadro açıklaması! 'Bir kulüp için büyük mutluluk'",
-     "url": "https://www.milliyet.com.tr/skorer/besiktasta-vincenzo-italianodan-yedek-kadro-aciklamasi-bir-kulup-icin-buyuk-mutluluk-7733462",
-     "domain": "milliyet.com.tr",
-     "date": "20261224T204400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "SK Oceanplant'a üçüncü kimyasal tanker siparişi geldi",
-     "url": "https://www.denizhaber.com/sk-oceanplanta-ucuncu-kimyasal-tanker-siparisi-geldi/128829",
-     "domain": "denizhaber.com",
-     "date": "20261224T204400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gereksiz gemi tutulmaları İstanbul'da masaya yatırıldı",
-     "url": "https://www.denizhaber.com/gereksiz-gemi-tutulmalari-istanbulda-masaya-yatirildi/128825",
-     "domain": "denizhaber.com",
-     "date": "20261224T204200Z",
+     "title": "Türkiye'yi terör değil, farklı dil böler!",
+     "url": "https://www.yenimesaj.com.tr/turkiyeyi-teror-degil-farkli-dil-boler-H1624818.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261224T210000Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-24T23:36:58Z"
+   "fetched_utc": "2026-12-25T01:01:41Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -436,7 +436,8 @@
      "lang": "English"
     }
    ],
-   "count": 30
+   "count": 30,
+   "fetched_utc": "2026-12-25T01:01:41Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -652,7 +653,8 @@
      "lang": "Vietnamese"
     }
    ],
-   "count": 30
+   "count": 30,
+   "fetched_utc": "2026-12-25T01:01:41Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -869,7 +871,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-24T22:23:02Z"
+   "fetched_utc": "2026-12-25T01:01:41Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -1734,7 +1736,8 @@
      "lang": "Slovenian"
     }
    ],
-   "count": 30
+   "count": 30,
+   "fetched_utc": "2026-12-25T01:01:41Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
