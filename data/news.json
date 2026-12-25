@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T01:01:41Z",
+ "updated_utc": "2026-12-25T07:38:12Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,218 +9,218 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Vivo V80 ve V80 FE satışa çıktı: İşte fiyatı ve özellikleri",
-     "url": "https://www.mavikocaeli.com.tr/vivo-v80-ve-v80-fe-satisa-cikti-iste-fiyati-ve-ozellikleri/262306/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20261225T000000Z",
+     "title": "Çin'de balıkçı gemisi alabora oldu, yedi denizci kayıp",
+     "url": "https://www.denizhaber.com/cinde-balikci-gemisi-alabora-oldu-yedi-denizci-kayip/128834",
+     "domain": "denizhaber.com",
+     "date": "20261225T071500Z",
      "lang": "Turkish"
     },
     {
-     "title": "G20 Zirvesi'ne damga vurmuştu: Bakan Bayraktar, Trump ile görüşmesinin perde arkasını anlattı!",
-     "url": "https://www.sabah.com.tr/gundem/2026/12/24/g20-zirvesine-damga-vurmustu-bakan-bayraktar-trump-ile-gorusmesinin-perde-arkasini-anlatti",
-     "domain": "sabah.com.tr",
-     "date": "20261224T231900Z",
+     "title": "İngiltere 2028 sonunda fırkateynsiz kalabilir",
+     "url": "https://www.denizhaber.com/ingiltere-2028-sonunda-firkateynsiz-kalabilir/128833",
+     "domain": "denizhaber.com",
+     "date": "20261225T071400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Atama kararları Resmi Gazete'de",
-     "url": "https://www.yeniakit.com.tr/haber/atama-kararlari-resmi-gazetede-2040752.html",
+     "title": "Ukrayna, İHA'nın vurduğu GLADIUS'u satışa çıkardı",
+     "url": "https://www.denizhaber.com/ukrayna-ihanin-vurdugu-gladiusu-satisa-cikardi/128832",
+     "domain": "denizhaber.com",
+     "date": "20261225T071400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Mahalleli el ele verdi! Alevler otobüsü sardı, otomobilin sürücüsüne ulaşamadılar",
+     "url": "https://www.yeniakit.com.tr/haber/mahalleli-el-ele-verdi-alevler-otobusu-sardi-otomobilin-surucusune-ulasamadilar-2040783.html",
      "domain": "yeniakit.com.tr",
-     "date": "20261224T231400Z",
+     "date": "20261225T070700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Doctor Doom kimdir? Avengers: Doomsday'in kötü karakteri",
-     "url": "https://www.haberay.com.tr/doctor-doom-kimdir-avengers-doomsdayin-kotu-karakteri-1278h",
-     "domain": "haberay.com.tr",
-     "date": "20261224T231200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Elektrik ve doğal gaz yatırımlarına ilişkin genelge Resmi Gazete'de",
-     "url": "https://www.haberturk.com/gundem/elektrik-ve-dogal-gaz-yatirimlarina-iliskin-genelge-resmi-gazete-de-3937677",
+     "title": "Yargıtay'dan modifiye araç kararı",
+     "url": "https://www.haberturk.com/ekonomi/yargitay-dan-modifiye-arac-karari-3937712",
      "domain": "haberturk.com",
-     "date": "20261224T231200Z",
+     "date": "20261225T070500Z",
      "lang": "Turkish"
     },
     {
-     "title": "Ahmet Ürkmezgil, Süleyman Seba Hatıra Merkezi'ni Tanıttı",
-     "url": "https://www.haberaktuel.com/ahmet-urkmezgil-suleyman-seba-hatira-merkezini-tanitti-3551257",
-     "domain": "haberaktuel.com",
-     "date": "20261224T225300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Eren Bülbül ve annesine yönelik hakaret içerikli paylaşım yapan şüpheli yakalandı",
-     "url": "https://www.milliyet.com.tr/gundem/eren-bulbul-ve-annesine-yonelik-hakaret-icerikli-paylasim-yapan-supheli-yakalandi-7741194",
-     "domain": "milliyet.com.tr",
-     "date": "20261224T225000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "25 Aralık ne günü? Noel ile yılbaşı aynı şey mi, Noel Bayramı ile yılbaşı arasındaki fark nedir?",
-     "url": "https://www.haberturk.com/bilgi/foto/25-aralik-ne-gunu-noel-ile-yilbasi-ayni-sey-mi-arasindaki-fark-nedir-3937646",
-     "domain": "haberturk.com",
-     "date": "20261224T224600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trump'ın adının geçtiği Epstein belgeleri teslim edilecek mi? Süre doluyor",
-     "url": "https://www.haberler.com/haberler/trumpin-adinin-gectigi-epstein-belgeleri-teslim-20559641-haberi/",
-     "domain": "haberler.com",
-     "date": "20261224T224300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Beşiktaş, Tüpraş Park'ta rakiplerine geçit vermiyor!",
-     "url": "https://www.star.com.tr/spor/besiktas-tupras-parkta-rakiplerine-gecit-vermiyor-haber-2062263/",
-     "domain": "star.com.tr",
-     "date": "20261224T223300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kocaeli'de bariyere saplanan aracın sürücüsü yara almadan kurtuldu",
-     "url": "https://www.star.com.tr/guncel/kocaelide-bariyere-saplanan-aracin-surucusu-yara-almadan-kurtuldu-haber-2062262/",
-     "domain": "star.com.tr",
-     "date": "20261224T222900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kayseri'de otomobil, park halindeki kamyona çarptı: 1 ölü, 1 yaralı",
-     "url": "https://www.dha.com.tr/gundem/kayseride-otomobil-park-halindeki-kamyona-carpti-1-olu-1-yarali-3006740",
-     "domain": "dha.com.tr",
-     "date": "20261224T222600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gelenekten bilime fermente miras: Tarhana",
-     "url": "https://www.yenimesaj.com.tr/gelenekten-bilime-fermente-miras-tarhana-H1624842.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261224T222300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kuzeydoğu'yu Vuran Kış Fırtınası: Elektrikler Kesildi, Seyahatler Aksadı",
-     "url": "https://www.haberaktuel.com/kuzeydoguyu-vuran-kis-firtinasi-elektrikler-kesildi-seyahatler-aksadi-3551247",
-     "domain": "haberaktuel.com",
-     "date": "20261224T222300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kayseri Yahyalı'da kamyona çarpan otomobilde 1 kişi öldü, 1 kişi ağır yaralandı",
-     "url": "https://www.haberler.com/guncel/kayseri-yahyali-da-kamyona-carpan-otomobilde-1-20559639-haberi/",
-     "domain": "haberler.com",
-     "date": "20261224T222200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Resmi Gazete'de yayımlandı! AFAD'da 3 isim görevden alındı",
-     "url": "https://www.cnnturk.com/turkiye/resmi-gazetede-yayimlandi-afadda-3-isim-gorevden-alindi-3512387",
-     "domain": "cnnturk.com",
-     "date": "20261224T221600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Selçuk Bayraktar'dan 'VİLEDA' akrostişli KAAN paylaşımı",
-     "url": "https://www.haberturk.com/gundem/selcuk-bayraktar-dan-vileda-akrostisli-kaan-paylasimi-3937672",
-     "domain": "haberturk.com",
-     "date": "20261224T220700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ahmet Hakan savaşta olan ülkelerdeki enflasyonu örnek gösterdi, Bakan Şimşek yanıt verdi: Seviye değil, yön",
-     "url": "https://www.sondakika.com/haber/haber-ahmet-hakan-savasta-olan-ulkelerdeki-enflasyonu-20559630/",
-     "domain": "sondakika.com",
-     "date": "20261224T215800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursa'da silahlı kavga: 1 yaralı",
-     "url": "https://www.dha.com.tr/gundem/bursada-silahli-kavga-1-yarali-3006734",
-     "domain": "dha.com.tr",
-     "date": "20261224T215700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "11. Balkan Panorama Film Festivali sona erdi, en iyi film ödülü Onur'un oldu",
-     "url": "https://www.haberler.com/guncel/11-balkan-panorama-film-festivali-sona-erdi-en-iyi-20559631-haberi/",
-     "domain": "haberler.com",
-     "date": "20261224T215700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hatay'da otomobil takla attı: Sürücü yaralandı!",
-     "url": "https://www.sabah.com.tr/yasam/hatayda-otomobil-takla-atti-otomobil-surucusu-yaralandi-7729057",
+     "title": "Borsa güne yükselişle başladı",
+     "url": "https://finans.sabah.com.tr/borsa/borsa-gune-yukselisle-basladi-7729272",
      "domain": "sabah.com.tr",
-     "date": "20261224T215700Z",
+     "date": "20261225T070100Z",
      "lang": "Turkish"
     },
     {
-     "title": "İyi ki varsın Eren! Şehidimizin ailesine hakaret eden şahıs yakalandı",
-     "url": "https://www.aksam.com.tr/guncel/iyi-ki-varsin-eren-sehidimizin-ailesine-hakaret-eden-sahis-yakalandi/haber-1725226",
-     "domain": "aksam.com.tr",
-     "date": "20261224T215600Z",
+     "title": "58 Düzensiz Göçmen Yunanistan'a Geçmeye Çalışırken Yakalandı",
+     "url": "https://www.haberaktuel.com/58-duzensiz-gocmen-yunanistana-gecmeye-calisirken-yakalandi-3551401",
+     "domain": "haberaktuel.com",
+     "date": "20261225T065300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bakan Kacır'dan KAAN'ın seri üretime esas ilk prototipinin uçuşuna ilişkin paylaşım",
-     "url": "https://www.hurriyet.com.tr/gundem/bakan-kacirdan-kaanin-seri-uretime-esas-ilk-prototipinin-ucusuna-iliskin-paylasim-43426155",
-     "domain": "hurriyet.com.tr",
-     "date": "20261224T215400Z",
+     "title": "SON DAKİKA HABER | İBB kripto para soruşturmasında 26 şüpheli adliyeye sevk",
+     "url": "https://www.haberturk.com/gundem/son-dakika-haber-ibb-kripto-para-sorusturmasinda-26-supheli-adliyeye-sevk-3937711",
+     "domain": "haberturk.com",
+     "date": "20261225T065300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Samsun'da 3 aracın karıştığı zincirleme kaza: 3 yaralı",
-     "url": "https://www.dha.com.tr/gundem/samsunda-3-aracin-karistigi-zincirleme-kaza-3-yarali-3006733",
-     "domain": "dha.com.tr",
-     "date": "20261224T215300Z",
+     "title": "Voleybolda yeni hafta heyecanı başlıyor",
+     "url": "https://www.star.com.tr/spor/voleybolda-yeni-hafta-heyecani-basliyor-haber-2062299/",
+     "domain": "star.com.tr",
+     "date": "20261225T065100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bursa Yıldırım'da şüpheliler sürücüyü araçtan indirip darbetti, bacaklarından vurdu",
-     "url": "https://www.haberler.com/3-sayfa/bursa-yildirim-da-supheliler-surucuyu-aractan-20559613-haberi/",
+     "title": "Serdal Adalı \"Sağ kanat için görüştüğümüz 1-2 isim var\" demişti! Vincenzo Italiano Matteo Politano'yu işaret etti",
+     "url": "https://www.haberturk.com/spor/foto/serdal-adali-sag-kanat-icin-gorustugumuz-1-2-isim-var-demisti-vincenzo-italiano-matteo-politano-yu-isaret-etti-3937705",
+     "domain": "haberturk.com",
+     "date": "20261225T065100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Dünya Etnospor Birliği Başkanı Erdoğan, Putin ile görüştü",
+     "url": "https://www.star.com.tr/guncel/bilal-erdogandan-moskovaya-ziyaret-putin-ile-bir-araya-geldi-haber-2062298/",
+     "domain": "star.com.tr",
+     "date": "20261225T064800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Dünya Basını KAAN'ı Değerlendirdi",
+     "url": "https://www.haberaktuel.com/dunya-basini-kaani-degerlendirdi-3551399",
+     "domain": "haberaktuel.com",
+     "date": "20261225T064800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Reuters, Türkiye'nin S-400'leri Endonezya'ya göndermeye başladığını duyurdu",
+     "url": "https://www.haberturk.com/dunya/reuters-turkiye-nin-s-400-leri-endonezya-ya-gondermeye-basladigini-duyurdu-3937704",
+     "domain": "haberturk.com",
+     "date": "20261225T064700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Rusya'da tartışmalar alevlendi: 'Türkiye'ye engeli kaldıralım'",
+     "url": "https://www.yeniakit.com.tr/haber/rusyada-tartismalar-alevlendi-turkiyeye-engeli-kaldiralim-2040778.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261225T064300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İBB'ye kripto para operasyonunda yeni gelişme",
+     "url": "https://www.ntv.com.tr/turkiye/ibbye-kripto-para-operasyonunda-yeni-gelisme-1757156",
+     "domain": "ntv.com.tr",
+     "date": "20261225T064000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe'nin rakibi Yukatel Denizli Basket!",
+     "url": "https://www.milliyet.com.tr/skorer/fenerbahcenin-rakibi-yukatel-denizli-basket-7771133",
+     "domain": "milliyet.com.tr",
+     "date": "20261225T063900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Etnospor Kültür Festivali Rusya yolunda! Bilal Erdoğan Putin ile bir araya geldi",
+     "url": "https://www.sabah.com.tr/gundem/2026/12/25/etnospor-kultur-festivali-rusya-yolunda-bilal-erdogan-putin-ile-bir-araya-geldi",
+     "domain": "sabah.com.tr",
+     "date": "20261225T063800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Resmi Gazete'de yayımlandı! TEDAŞ o illerde acele kamulaştırma kararları aldı",
+     "url": "https://www.yeniakit.com.tr/haber/resmi-gazetede-yayimlandi-tedas-o-illerde-acele-kamulastirma-kararlari-aldi-2040777.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261225T063600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "''İmamoğlu suç örgütü'' soruşturmasında yeni gelişme: Şüpheliler adliyede",
+     "url": "https://www.star.com.tr/guncel/imamoglu-suc-orgutu-sorusturmasinda-yeni-gelisme-supheliler-adliyede-haber-2062294/",
+     "domain": "star.com.tr",
+     "date": "20261225T063400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "18 yaşındaki Özge hayatını kaybetti! Yine aynı iddia: \"Camdan düştü\"",
+     "url": "https://www.cnnturk.com/turkiye/18-yasindaki-ozge-hayatini-kaybetti-yine-ayni-iddia-camdan-dustu-3512955",
+     "domain": "cnnturk.com",
+     "date": "20261225T063400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurum'da sağlık kadrosu güçleniyor! 46 yeni hekim görevlendirildi",
+     "url": "https://www.yeniakit.com.tr/haber/erzurumda-saglik-kadrosu-gucleniyor-46-yeni-hekim-gorevlendirildi-2040776.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261225T063200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "DEPREM SON DAKİKA 25 ARALIK! Bugün deprem mi oldu, nerede, kaç şiddetinde? 25 Aralık 2026 AFAD ve Kandilli Rasathanesi son depremler listesi",
+     "url": "https://www.cnnturk.com/turkiye/deprem-son-dakika-25-aralik-bugun-deprem-mi-oldu-nerede-kac-siddetinde-25-aralik-2026-afad-ve-kandilli-rasathanesi-son-depremler-listesi-3512956",
+     "domain": "cnnturk.com",
+     "date": "20261225T063200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kadıköy'de 73 bin dolarlık tuzak! Dolandırıcı parkta suçüstü yakalandı",
+     "url": "https://www.star.com.tr/yasam/kadikoyde-73-bin-dolarlik-tuzak-dolandirici-parkta-sucustu-yakalandi-haber-2062291/",
+     "domain": "star.com.tr",
+     "date": "20261225T063100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Küresel piyasalar tatil havasında",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/kuresel-piyasalar-tatil-havasinda-7770253",
+     "domain": "milliyet.com.tr",
+     "date": "20261225T062400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Haklı olmak mı, haklı kalmak mı?",
+     "url": "https://www.haber7.com/yazarlar/doc-dr-yuksel-oksak/3687807-hakli-olmak-mi-hakli-kalmak-mi",
+     "domain": "haber7.com",
+     "date": "20261225T062400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Van'daki uyuyan tehlike! Depremlerin ardından gözler sıcak su kaynaklarında",
+     "url": "https://www.milliyet.com.tr/gundem/5-7-ve-5-4luk-depremlerin-ardindan-gozler-nemrut-volkanina-cevrildi-7769252",
+     "domain": "milliyet.com.tr",
+     "date": "20261225T062200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Resmî Gazete'de yayımlandı: 13 ilde çok sayıda taşınmaz için acele kamulaştırılacak",
+     "url": "https://www.sabah.com.tr/ekonomi/resmi-gazetede-yayimlandi-13-ilde-cok-sayida-tasinmaz-icin-acele-kamulastirilacak-7729238",
+     "domain": "sabah.com.tr",
+     "date": "20261225T062000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Emekliye zamda yeni kriter! Maaşlar değişecek",
+     "url": "https://www.mavikocaeli.com.tr/emekliye-zamda-yeni-kriter-maaslar-degisecek/262325/",
+     "domain": "mavikocaeli.com.tr",
+     "date": "20261225T061600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Vali Çeber, Balıkesir'in potansiyelini katma değerli üretime dönüştürmeyi hedefliyor",
+     "url": "https://www.haberler.com/ekonomi/vali-ceber-balikesir-in-potansiyelini-katma-20559806-haberi/",
      "domain": "haberler.com",
-     "date": "20261224T214500Z",
+     "date": "20261225T060900Z",
      "lang": "Turkish"
     },
     {
-     "title": "İzmir'in işgali sonrası Karadeniz'in savunmaya geçmesi",
-     "url": "https://www.yenimesaj.com.tr/izmirin-isgali-sonrasi-karadenizin-savunmaya-gecmesi-H1624846.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261224T213900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Vesuvius direnişinde işçiler ifadeye çağrıldı",
-     "url": "https://www.haberay.com.tr/vesuvius-direnisinde-isciler-ifadeye-cagrildi-1273h",
-     "domain": "haberay.com.tr",
-     "date": "20261224T213300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Marmara ve Ege için sağanak ve kuvvetli rüzgar uyarısı",
-     "url": "https://www.haberay.com.tr/marmara-ve-ege-icin-saganak-ve-kuvvetli-ruzgar-uyarisi-1272h",
-     "domain": "haberay.com.tr",
-     "date": "20261224T211100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Asgari ücretin anlamı: 'Verdim yetkiyi gördüm etkiyi'",
-     "url": "https://www.yenimesaj.com.tr/asgari-ucretin-anlami-verdim-yetkiyi-gordum-etkiyi-H1624858.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261224T210000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'yi terör değil, farklı dil böler!",
-     "url": "https://www.yenimesaj.com.tr/turkiyeyi-teror-degil-farkli-dil-boler-H1624818.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261224T210000Z",
+     "title": "El atına binen çabuk iner!",
+     "url": "https://www.haber7.com/yazarlar/arif-altunbas/3687801-el-atina-binen-cabuk-iner",
+     "domain": "haber7.com",
+     "date": "20261225T060800Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T01:01:41Z"
+   "fetched_utc": "2026-12-25T07:38:12Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T01:01:41Z"
+   "fetched_utc": "2026-12-25T07:38:12Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -654,7 +654,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T01:01:41Z"
+   "fetched_utc": "2026-12-25T07:38:12Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -871,7 +871,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T01:01:41Z"
+   "fetched_utc": "2026-12-25T07:38:12Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -1310,217 +1310,218 @@
    "label": "Sağlık",
    "articles": [
     {
-     "title": "COALITION TENSIONS : UTJ Yaakov Tessler To Receive Deputy Minister Position After Promised Committee Given To Arab Party – The Yeshiva World",
-     "url": "https://www.theyeshivaworld.com/news/israel-news/2640626/coalition-tensions-utjs-yaakov-tessler-to-receive-deputy-minister-position-after-promised-committee-given-to-arab-party.html",
-     "domain": "theyeshivaworld.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
+     "title": "Arrestohet kryetari i Komunës së Dimitrovgradit në Serbi dhe të gjithë anëtarët e Këshillit Komunal",
+     "url": "https://www.epokaere.com/arrestohet-kryetari-i-komunes-se-dimitrovgradit-ne-serbi-dhe-te-gjithe-anetaret-e-keshillit-komunal/",
+     "domain": "epokaere.com",
+     "date": "20261224T164500Z",
+     "lang": "Albanian"
     },
     {
-     "title": "Dood gewaande Syriëstrijder Olivier Calebout uit Kortrijk leeft toch nog , familie wil hem naar België halen",
-     "url": "https://www.vrt.be/vrtnws/nl/2026/12/23/kortrijkse-syriestrijder-leeft-nog-familie-wil-hem-naar-belgie/",
-     "domain": "vrt.be",
-     "date": "20261223T143000Z",
-     "lang": "Dutch"
+     "title": "Eski taklit ve tağşiş duyurularına e - Devletten erişim",
+     "url": "https://www.haberay.com.tr/eski-taklit-ve-tagsis-duyurularina-e-devletten-erisim-1250h",
+     "domain": "haberay.com.tr",
+     "date": "20261224T164500Z",
+     "lang": "Turkish"
     },
     {
-     "title": "Podwyżki w ochronie zdrowia . Nowe stawki w budżetówce i Centrum e - Zdrowia",
-     "url": "https://edgp.gazetaprawna.pl/kadry-i-place/artykuly/11421834,wyzsze-widelki-placowe-w-ochronie-zdrowia-w-centrum-ezdrowia-nawet-p.html",
-     "domain": "edgp.gazetaprawna.pl",
-     "date": "20261223T143000Z",
-     "lang": "Polish"
-    },
-    {
-     "title": "BV Tech : acquisisce DSC e rafforza la propria presenza nella sanita  digitale",
-     "url": "https://www.borsaitaliana.it/borsa/notizie/radiocor/finanza/dettaglio/bv-tech-acquisisce-dsc-e-rafforza-la-propria-presenza-nella-sanita--digitale-nRC_23122026_1153_239701813.html",
-     "domain": "borsaitaliana.it",
-     "date": "20261223T143000Z",
-     "lang": "Italian"
-    },
-    {
-     "title": "UK GPs told to watch for MERS - CoV  camel Covid  after China outbreak",
-     "url": "https://www.walesonline.co.uk/news/uk-news/uk-gps-told-watch-mers-35096229",
-     "domain": "walesonline.co.uk",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Oxfordshire care home takes legal advice after damning inspection",
-     "url": "https://www.witneygazette.co.uk/news/26842689.oxfordshire-care-home-takes-legal-advice-damning-inspection/",
-     "domain": "witneygazette.co.uk",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Ramadan : la France retire de ses magasins des dattes algériennes contaminées",
-     "url": "https://fr.le360.ma/monde/ramadan-la-france-retire-de-ses-magasins-des-dattes-algeriennes-contaminees_S5UPFJOWF5C33FEKGOXXICJ2RQ/",
-     "domain": "fr.le360.ma",
-     "date": "20261223T143000Z",
-     "lang": "French"
-    },
-    {
-     "title": "Nanopartículas de óxido de hierro frenan la replicación de los virus de la gripe y covid - Ciencia",
-     "url": "https://www.abc.com.py/ciencia/2026/12/23/nanoparticulas-de-oxido-de-hierro-frenan-la-replicacion-de-los-virus-de-la-gripe-y-covid/",
-     "domain": "abc.com.py",
-     "date": "20261223T143000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "El Newcom se fortalece en el Libertador : Crean segunda asociación regional",
-     "url": "https://www.elrancaguino.cl/2026/12/23/el-newcom-se-fortalece-en-el-libertador-crean-segunda-asociacion-regional/",
-     "domain": "elrancaguino.cl",
-     "date": "20261223T143000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "AI重現武俠電影大師胡金銓之聲 中原大學跨界演繹 《 大醉俠 》 經典",
-     "url": "https://n.yam.com/Article/20261223920568",
-     "domain": "n.yam.com",
-     "date": "20261223T143000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "Son cinco pymes premiadas con productos en distintos mercados , que se acercan a los clientes confiadas en el valor que ofrecen y muestran gran capacidad de resiliencia",
-     "url": "https://www.elfinancierocr.com/emprender/son-cinco-pymes-premiadas-con-productos-en/D3FMOWVIIZE5NERRQYEWRZGDQY/story/",
-     "domain": "elfinancierocr.com",
-     "date": "20261223T143000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "新ETF怎麼選 ？ 阮慕驊揭2大投資趨勢 點名看好 「 10元新兵 」 | 財經 | 三立新聞網 SETN . COM",
-     "url": "https://www.setn.com/news/1960699",
-     "domain": "setn.com",
-     "date": "20261223T143000Z",
-     "lang": "Chinese"
-    },
-    {
-     "title": "ECDC : Μέτρια η προστασία των εμβολίων κατά της γρίπης - Το ποσοστό της αποτελεσματικότητας",
-     "url": "https://www.naftemporiki.gr/health/2207471/ecdc-metria-i-prostasia-ton-emvolion-kata-tis-gripis-sto-38-i-apotelesmatikotita/",
-     "domain": "naftemporiki.gr",
-     "date": "20261223T143000Z",
-     "lang": "Greek"
-    },
-    {
-     "title": "뉴욕증시 프리뷰 , 美 PCE 물가 앞두고 선물 소폭 상승 … 반도체주 혼조 · 희토류주 급등",
-     "url": "https://www.newspim.com/news/view/20261223001340",
-     "domain": "newspim.com",
-     "date": "20261223T143000Z",
-     "lang": "Korean"
-    },
-    {
-     "title": "Comércio e shoppings têm horários especiais para o Natal - ACidade ON Ribeirão Preto",
-     "url": "https://www.acidadeon.com/ribeiraopreto/cotidiano/comercio-e-shoppings-tem-horarios-especiais-para-o-natal/",
-     "domain": "acidadeon.com",
-     "date": "20261223T143000Z",
-     "lang": "Portuguese"
-    },
-    {
-     "title": "Appeals court upholds $8 million judgment against Missouri state fund",
-     "url": "https://www.newstribune.com/news/2026/dec/23/appeals-court-upholds-8-million-judgment-against/",
-     "domain": "newstribune.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Gobernador electo de Piura , Reynaldo Hilbck :  La obstrucción en el reservorio Poechos es un problema serio  | EDICION",
-     "url": "https://diariocorreo.pe/edicion/piura/gobernador-electo-de-piura-reynaldo-hilbck-la-obstruccion-en-el-reservorio-poechos-es-un-problema-serio-noticia/",
-     "domain": "diariocorreo.pe",
-     "date": "20261223T143000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "SPF Seniorerna Gimådalen – Östersunds - Posten",
-     "url": "https://www.op.se/bracke/spf-seniorerna-gimadalen-_RHc3/",
-     "domain": "op.se",
-     "date": "20261223T143000Z",
-     "lang": "Swedish"
-    },
-    {
-     "title": "Bolivia New Amazon Route to Peru Has a Catch : It Isnt Ready for Full - Scale Asia Trade",
-     "url": "https://www.latintimes.com/bolivias-new-amazon-route-peru-has-catch-it-isnt-ready-full-scale-asia-trade-603337",
-     "domain": "latintimes.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Aguas Décima intensificó durante 2026 trabajos para prevenir infiltraciones de aguas lluvias al sistema sanitario",
-     "url": "https://www.diariofutrono.cl/noticia/actualidad/2026/12/aguas-decima-intensifico-durante-2026-trabajos-para-prevenir-infiltraciones-de-aguas-lluvias-al-sistema-sanitario",
-     "domain": "diariofutrono.cl",
-     "date": "20261223T143000Z",
-     "lang": "Spanish"
-    },
-    {
-     "title": "До 100 деца дневно на преглед во Куманово , дел хоспитализирани поради респираторни инфекции",
-     "url": "https://mkd.mk/makedonija/do-100-deca-dnevno-na-pregled-vo-kumanovo-del-hospitalizirani-poradi-respiratorni-infekcii/",
-     "domain": "mkd.mk",
-     "date": "20261223T143000Z",
-     "lang": "Macedonian"
-    },
-    {
-     "title": "Travelling with pets this festive season ? Here what you need to know about the EU rules",
-     "url": "https://www.euronews.com/2026/12/23/travelling-with-pets-this-festive-season-heres-what-you-need-to-know-about-the-eu-rules",
-     "domain": "euronews.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Риски езды с малым количеством топлива спровоцируют поломку погружного бензонасоса",
-     "url": "https://auto.pravda.ru/news/2144489-dangerous-driving-habits/",
-     "domain": "auto.pravda.ru",
-     "date": "20261223T143000Z",
+     "title": "Шапошников : Парламентское движение столиц БРИКС выросло до 11 городов",
+     "url": "https://www.pnp.ru/politics/shaposhnikov-parlamentskoe-dvizhenie-stolic-briks-vyroslo-do-11-gorodov.html",
+     "domain": "pnp.ru",
+     "date": "20261224T164500Z",
      "lang": "Russian"
     },
     {
-     "title": "Повітряні сили ЗСУ повідомили про атаку РФ понад 40 ракетами та 243 БпЛА , основний напрямок – Київщина",
-     "url": "https://www.radiosvoboda.org/a/news-ataka-rf-povitryani-syly-zsu/33926531.html",
-     "domain": "radiosvoboda.org",
-     "date": "20261223T143000Z",
+     "title": "మహిళల ఆరోగ్యమే లక్ష్యంగా రూ . 10 కోట్ల కార్పస్ ఫండ్ ఏర్పాటు చేసి .. ",
+     "url": "https://www.eenadu.net/telugu-news/women/some-interesting-facts-about-entrepreneur-and-shark-tank-india-judge-namita-thapar-in-telugu/6207/126234809",
+     "domain": "eenadu.net",
+     "date": "20261224T164500Z",
+     "lang": "Telugu"
+    },
+    {
+     "title": "Number of flu patients in hospital falls but NHS still faces significant demand",
+     "url": "https://www.eastlondonadvertiser.co.uk/news/national/26845913.number-flu-patients-hospital-falls-nhs-still-faces-significant-demand/",
+     "domain": "eastlondonadvertiser.co.uk",
+     "date": "20261224T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "阿斯报 ： 女足开启生育保护变革 ， 冻卵与带娃客场渐成常态",
+     "url": "https://www.163.com/dy/article/LEV1ENMG0549BAP0.html",
+     "domain": "163.com",
+     "date": "20261224T164500Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "A do ta kompensojë BE - ja Kosovën për vonesat në projektin e filtrave në  Kosovën B ? Zëri",
+     "url": "https://zeri.info/ekonomia/a-do-ta-kompensoje-be-ja-kosoven-per-vonesat-ne-projektin-e-filtrave-ne-kosoven-b/",
+     "domain": "zeri.info",
+     "date": "20261224T164500Z",
+     "lang": "Albanian"
+    },
+    {
+     "title": "House Democrats Confirm Plans to Promote Abortion Bills in First 100 Days",
+     "url": "https://www.ncregister.com/news/house-democrats-confirm-plans-to-promote-abortion-bills-in-first-100-days",
+     "domain": "ncregister.com",
+     "date": "20261224T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": " 〈 薩迦哲思 〉 做完七七 ， 為什麼還是那麼想念你 ？ ",
+     "url": "https://n.yam.com/Article/20261225375706",
+     "domain": "n.yam.com",
+     "date": "20261224T164500Z",
+     "lang": "Chinese"
+    },
+    {
+     "title": "Uşakta çıkan kavgada 1 kişi öldü , 1 kişi yaralandı ve 2 şüpheli tutuklandı",
+     "url": "https://www.haberler.com/3-sayfa/usak-ta-cikan-kavgada-1-kisi-oldu-1-kisi-yaralandi-20559031-haberi/",
+     "domain": "haberler.com",
+     "date": "20261224T164500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Muestras de la Armada descartan , de momento , alteración en calidad de agua de la región de Valparaíso | Nacional",
+     "url": "https://www.biobiochile.cl/noticias/nacional/region-de-valparaiso/2026/12/24/muestras-de-la-armada-descartan-de-momento-alteracion-en-calidad-de-agua-de-la-region-de-valparaiso.shtml",
+     "domain": "biobiochile.cl",
+     "date": "20261224T164500Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Η ElvalHalcor με δωρεά σύγχρονου ασθενοφόρου στηρίζει έμπρακτα το Κέντρο Υγείας Οινοφύτων",
+     "url": "https://bankwars.gr/i-elvalhalcor-me-dorea-sygchronou-asthenoforou-stirizei-ebrakta-to-kentro-ygeias-oinofyton/",
+     "domain": "bankwars.gr",
+     "date": "20261224T164500Z",
+     "lang": "Greek"
+    },
+    {
+     "title": "Critical step cleared toward construction of new hospital",
+     "url": "https://www.northumberlandnews.com/news/critical-step-cleared-toward-construction-of-new-hospital/article_2bfb0b6e-bf11-53bf-b8a9-94c3b17ea11d.html",
+     "domain": "northumberlandnews.com",
+     "date": "20261224T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Экосистема Ready For Astra пополнилась новыми сертификатами за ноябрь",
+     "url": "https://www.computerra.ru/383005/ekosistema-ready-for-astra-popolnilas-novymi-sertifikatami-za-noyabr/",
+     "domain": "computerra.ru",
+     "date": "20261224T164500Z",
+     "lang": "Russian"
+    },
+    {
+     "title": "Kerem Aktürkoğlu Kahirede Gazzeli çocuklarla buluştu",
+     "url": "https://www.haberay.com.tr/kerem-akturkoglu-kahirede-gazzeli-cocuklarla-bulustu-1253h",
+     "domain": "haberay.com.tr",
+     "date": "20261224T164500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Muere motociclista tras ser impactado por un vehículo en Zapopan",
+     "url": "https://www.notisistema.com/noticias/muere-motociclista-tras-ser-impactado-por-un-vehiculo-en-zapopan/",
+     "domain": "notisistema.com",
+     "date": "20261224T164500Z",
+     "lang": "Spanish"
+    },
+    {
+     "title": "Uttarakhand CM Dhami inaugurates , lays foundation stones for 17 projects worth Rs 984 . 16 crore in Paui Garhwal",
+     "url": "http://www.indiagazette.com/news/279523077/uttarakhand-cm-dhami-inaugurates-lays-foundation-stones-for-17-projects-worth-rs-98416-crore-in-paui-garhwal",
+     "domain": "indiagazette.com",
+     "date": "20261224T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Hatay Reyhanlı  da husumetlisini bacağından vuran saldırganın anları kameraya yansıdı",
+     "url": "https://www.haberler.com/3-sayfa/hatay-reyhanli-da-husumetlisini-bacagindan-vuran-20558993-haberi/",
+     "domain": "haberler.com",
+     "date": "20261224T164500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Influenza , infezioni in deciso rialzo : 835mila casi in Italia in 7 giorni – Padovanews",
+     "url": "https://www.padovanews.it/2026/12/24/influenza-infezioni-in-deciso-rialzo-835mila-casi-in-italia-in-7-giorni/",
+     "domain": "padovanews.it",
+     "date": "20261224T164500Z",
+     "lang": "Italian"
+    },
+    {
+     "title": "Does Anybody Actually Go to the ER on Christmas ? Here What the Numbers Say . ",
+     "url": "https://www.vice.com/en/article/does-anybody-actually-go-to-the-er-on-christmas-heres-what-the-numbers-say/",
+     "domain": "vice.com",
+     "date": "20261224T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Графік роботи інформаційного агентства  Інтерфакс - Україна  у різдвяні та новорічні дні",
+     "url": "https://interfax.com.ua/news/general/1257728.html",
+     "domain": "interfax.com.ua",
+     "date": "20261224T164500Z",
      "lang": "Ukrainian"
     },
     {
-     "title": "Επίσκεψη αγάπης και προσφοράς της Κ16 του Ιάλυσου στο Κέντρο Παιδικής Μέριμνας Θηλέων Ρόδου",
-     "url": "https://rodiaki.gr/article/558983/episkepsh-agaphs-kai-prosforas-ths-k16-toy-ialysoy-sto-kentro-paidikhs-merimnas-thhlewn-rodoy",
-     "domain": "rodiaki.gr",
-     "date": "20261223T143000Z",
+     "title": "Κλίμα γιορτινό και κάλαντα στο γραφείο του Περιφερειάρχη Νοτίου Αιγαίου",
+     "url": "https://www.dimokratiki.gr/24-12-2026/klima-giortino-ke-kalanta-sto-grafio-tou-periferiarchi-notiou-egeou/",
+     "domain": "dimokratiki.gr",
+     "date": "20261224T164500Z",
      "lang": "Greek"
     },
     {
-     "title": "Εκταμιεύθηκαν από την ΕΕ τα τελευταία 11 , 32 δισ . ευρώ του Ταμείου Ανάκαμψης προς την Ελλάδα",
-     "url": "https://www.inewsgr.com/441/ektamiefthikan-apo-tin-ee-ta-teleftaia-1132-dis-evro-tou-tameiou-anakampsis-pros-tin-ellada.htm",
-     "domain": "inewsgr.com",
-     "date": "20261223T143000Z",
-     "lang": "Greek"
+     "title": "002382实控人拟变更 ， 周五复牌 _ 东方财富网",
+     "url": "https://finance.eastmoney.com/a/202612243963687371.html",
+     "domain": "finance.eastmoney.com",
+     "date": "20261224T164500Z",
+     "lang": "Chinese"
     },
     {
-     "title": "Why the Titans Will Beat the Raiders in Week 16 , Why They Wont , and a Prediction",
-     "url": "https://www.si.com/nfl/titans/onsi/why-the-titans-will-beat-the-raiders-in-week-16-why-they-won-t-and-a-prediction-01mahj3cqfz3",
-     "domain": "si.com",
-     "date": "20261223T143000Z",
+     "title": "జిల్లా వైద్య ఆరోగ్యశాఖ అధికారినిగా డాక్టర్ ప్రశాంతి నియామకం . ",
+     "url": "https://www.suryaa.com/telugu-news/andhrapradesh/jillaa-vaidya-aarogyashaakha-adhikaarinigaa-daaktar-prashamti-niyaamakm",
+     "domain": "suryaa.com",
+     "date": "20261224T164500Z",
+     "lang": "Telugu"
+    },
+    {
+     "title": "Փաշինյանը ռուսական սահմանափակումների հարցով տնտեսվարողների համար հուսադրող լուր չունի",
+     "url": "https://www.azatutyun.am/a/pashinyan-rousakan-sahmanapakoumner-tntesvaroghner-housadrogh-lour-chouni/33927244.html",
+     "domain": "azatutyun.am",
+     "date": "20261224T164500Z",
+     "lang": "Armenian"
+    },
+    {
+     "title": "Waskada grain elevator rubble removed",
+     "url": "https://www.wellandtribune.ca/news/canada/waskada-grain-elevator-rubble-removed/article_81578a04-ba23-596d-814b-e30ebd4c9de7.html",
+     "domain": "wellandtribune.ca",
+     "date": "20261224T164500Z",
      "lang": "English"
     },
     {
-     "title": "Abbott Launches Next - Generation Alinity Anti - HCV Assay to Enable Early Detection of Hepatitis C Antibodies",
-     "url": "https://www.newsx.com/brand-desk/abbott-launches-next-generation-alinity-anti-hcv-assay-to-enable-early-detection-of-hepatitis-c-antibodies-300874/",
-     "domain": "newsx.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
+     "title": "PTOD : przy świątecznym stole nie zmuszajmy dzieci do jedzenia i nie komentujmy ich wyglądu",
+     "url": "https://naukawpolsce.pl/aktualnosci/news,116593,ptod-przy-swiatecznym-stole-nie-zmuszajmy-dzieci-do-jedzenia-i-nie",
+     "domain": "naukawpolsce.pl",
+     "date": "20261224T164500Z",
+     "lang": "Polish"
     },
     {
-     "title": "2026 in pictures : February",
-     "url": "https://guernseypress.com/island-life/2026/12/23/2026-in-pictures-february",
-     "domain": "guernseypress.com",
-     "date": "20261223T143000Z",
-     "lang": "English"
-    },
-    {
-     "title": "La deuda física detrás de la nube y la IA : lo que realmente frena las redes de las empresas cuando salimos a relevar el terreno – TeleSemana . com",
-     "url": "https://www.telesemana.com/blog/2026/12/23/la-deuda-fisica-detras-de-la-nube-y-la-ia-lo-que-realmente-frena-las-redes-de-las-empresas-cuando-salimos-a-relevar-el-terreno/",
-     "domain": "telesemana.com",
-     "date": "20261223T143000Z",
+     "title": "Se conoció la causa de la muerte de Clint Eastwood y las últimas fotos junto a su familia",
+     "url": "https://www.canal26.com/espectaculos/2026/12/24/se-conocio-la-causa-de-la-muerte-de-clint-eastwood-y-las-ultimas-fotos-junto-a-su-familia/",
+     "domain": "canal26.com",
+     "date": "20261224T164500Z",
      "lang": "Spanish"
+    },
+    {
+     "title": "Brooklyn man subway death ruled homicide , 11th transit killing this year",
+     "url": "https://www.foxnews.com/us/brooklyn-mans-death-single-subway-punch-marks-11th-transit-homicide-2026-killer-large",
+     "domain": "foxnews.com",
+     "date": "20261224T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trouble in COMMIE - VILLE ?! HA ! Mamdani Actually Does ONE Sane Thing and the DSA Completely FLIPS OUT",
+     "url": "https://twitchy.com/samj/2026/12/24/dsa-turning-on-mamdani-n2435708",
+     "domain": "twitchy.com",
+     "date": "20261224T164500Z",
+     "lang": "English"
     }
    ],
-   "count": 30
+   "count": 30,
+   "fetched_utc": "2026-12-25T07:38:12Z"
   },
   "spor": {
    "label": "Spor",
