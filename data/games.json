@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-23T19:58:28Z",
+  "updated_utc": "2026-12-25T11:28:05Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
     {
-      "title": "Fortune Seller",
+      "title": "Sea of Stars: Sunset Edition",
       "store": "Epic Games Store",
       "salePrice": "0.00",
-      "normalPrice": "6.99",
+      "normalPrice": "34.99",
       "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3874000/1be265ee6432da0e950fe26a7d09e3427b5b8f0b/capsule_231x87.jpg?t=1797935172",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=h431UOKCN2yyjeAtPqvMPMNOKjmHSXiQsp9PE%2BtEr9Q%3D",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1244090/07c31553c860220fcdae733c9a42b2c20eb23fda/capsule_231x87.jpg?t=1796951944",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
       "dealRating": "10.0"
     },
     {
@@ -21,7 +21,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=5%2BMc7IHXNKt6mnRKhhenVWkbEAKOiY33%2FWuhd7HWyjw%3D",
-      "dealRating": "8.5"
+      "dealRating": "8.2"
     },
     {
       "title": "Courier of the Dead",
@@ -31,7 +31,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
-      "dealRating": "10.0"
+      "dealRating": "9.7"
     },
     {
       "title": "Bunnyhop",
@@ -41,7 +41,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
-      "dealRating": "9.4"
+      "dealRating": "9.1"
     },
     {
       "title": "Wondering Heart",
@@ -51,7 +51,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=FgI2tN0xeo9le0BSrNFtUxFArDMdd73lvsK%2BOBjmbTM%3D",
-      "dealRating": "9.2"
+      "dealRating": "9.0"
     },
     {
       "title": "Pinlody Midnight Gold",
@@ -61,30 +61,10 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=QabMy1%2BlvMq4S5CaCFewJAUzS82sNZBR1BaSq0tpAH4%3D",
-      "dealRating": "9.3"
+      "dealRating": "9.0"
     }
   ],
   "hot_deals": [
-    {
-      "title": "Waltz and Jam",
-      "store": "Steam",
-      "salePrice": "24.10",
-      "normalPrice": "42.98",
-      "savings": 43.9,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2686570/7314e7b13896ad8a13478dbb78ba5a7bb499da92/capsule_231x87.jpg?t=1796709170",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=hKHWcOEZrD4DLe0gVt%2Bqh0q6I8HuZXAyZJ9KXVCUOBE%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Gray Zone Warfare",
-      "store": "GameBillet",
-      "salePrice": "22.05",
-      "normalPrice": "39.99",
-      "savings": 44.9,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=QR0CmPEKsDGUYEhN%2B4TN4iXxFtPw05swgEV0NQ1mWM0%3D",
-      "dealRating": "10.0"
-    },
     {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "IndieGala",
@@ -136,23 +116,23 @@
       "dealRating": "10.0"
     },
     {
-      "title": "Gray Zone Warfare",
-      "store": "Steam",
-      "salePrice": "25.99",
-      "normalPrice": "39.99",
-      "savings": 35.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=TWtp9Qcp5CDEu0qsteGxrM0WpdAifR%2FsOMtW0yURvjo%3D",
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
+      "store": "GameBillet",
+      "salePrice": "7.00",
+      "normalPrice": "69.99",
+      "savings": 90.0,
+      "thumb": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-deluxe-edition/cover-180-974999.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=RQOvZtfJANbexKgCW1RpkgzNp%2Beklz65sWIDTaoa484%3D",
       "dealRating": "10.0"
     },
     {
-      "title": "Gray Zone Warfare",
-      "store": "GreenManGaming",
-      "salePrice": "25.99",
-      "normalPrice": "39.99",
-      "savings": 35.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2479810/3bb657b18d90fdbee41aeabf798cba5a6a2ab78a/capsule_231x87_alt_assets_8.jpg?t=1797530708",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=nugMKgw%2BrFITk2HauITu32gSKG%2FfqavqESMi7cLKg0k%3D",
+      "title": "Warhammer Age of Sigmar: Realms of Ruin Ultimate Edition",
+      "store": "GameBillet",
+      "salePrice": "7.50",
+      "normalPrice": "74.99",
+      "savings": 90.0,
+      "thumb": "https://sttc.gamersgate.com/images/product/warhammer-age-of-sigmar-realms-of-ruin-ultimate-edition/cover-180-f62047.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=y7ujahjHzWcqASOz7OUxi2qjKEgmf9vbOXOxobV30mE%3D",
       "dealRating": "10.0"
     },
     {
@@ -163,6 +143,26 @@
       "savings": 95.0,
       "thumb": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Sea of Stars: Sunset Edition",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "34.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1244090/07c31553c860220fcdae733c9a42b2c20eb23fda/capsule_231x87.jpg?t=1796951944",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=SBHNYrVuxTxahGqelM6hW%2BNsuj1WJbY5BlBRT5SqBrw%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "store": "GreenManGaming",
+      "salePrice": "2.91",
+      "normalPrice": "69.99",
+      "savings": 95.8,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
       "dealRating": "10.0"
     }
   ]
