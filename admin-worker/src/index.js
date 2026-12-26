@@ -8,6 +8,8 @@ import * as M from "./manage.js";
 import { checkAll, listSources, sourceLog, pubQuakes, taskRuns, TRY_HOSTS } from "./monitor.js";
 import { searchData, searchReady } from "./gsc.js";
 import * as O from "./olcum.js";
+import * as T from "./temel.js";
+import * as K from "./passkey.js";
 import { bakim, durum } from "./bakim.js";
 import PANEL_HTML from "./panel/panel.html";
 import LOGIN_HTML from "./panel/login.html";
@@ -27,8 +29,9 @@ const EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "im
 const MAX_D1 = 600 * 1024, MAX_R2 = 2 * 1024 * 1024;
 const CORS = (env, req) => (req.headers.get("origin") === env.SITE_ORIGIN ? { "access-control-allow-origin": env.SITE_ORIGIN, "access-control-allow-methods": "GET,POST,OPTIONS", "access-control-allow-headers": "content-type", "access-control-max-age": "86400", vary: "origin" } : {});
 /* Kötüye kullanım sınırı: adres yalnızca bellekte, kısa süre durur (her dakika başında silinir); hiçbir yere yazılmaz. */
-let CW = 0; const CM = new Map(); const tooMany = (ip) => { const w = Math.floor(now() / 60e3); if (w !== CW) { CM.clear(); CW = w; } const n = (CM.get(ip) || 0) + 1; CM.set(ip, n); return n > 40; };
+let CW = 0; const CM = new Map(); const tooMany = (ip) => { const w = Math.floor(now() / 60e3); if (w !== CW) { CM.clear(); CW = w; } const n = (CM.get(ip) || 0) + 1; CM.set(ip, n); return n > 120; };
 /* Yalnızca sitede gerçekten bulunan sayfalar ayrı sayılır; uydurma adresler tek satırda toplanır. */
+const BOT = /bot|crawl|spider|slurp|preview|headless|lighthouse|pagespeed|monitor|curl|wget|python|axios|java\/|okhttp|facebookexternalhit|scan/i;
 let YL = null, YT = 0;
 async function yolBul(env, p) { if (!YL || now() - YT > 3600e3) { const d = await siteJson(env, "seo-report.json"); if (d && d.pages) { YL = new Set(d.pages.map((x) => x.p)); YT = now(); } } return YL && YL.has(p) ? p : "(diğer)"; }
 async function siteJson(env, name) { try { const r = await fetch(env.SITE_ORIGIN + "/data/" + name + "?p=" + Math.floor(now() / 60e3), { signal: AbortSignal.timeout(8000) }); return r.ok ? await r.json() : null; } catch { return null; } }
@@ -48,6 +51,9 @@ async function api(req, env, url, me) {
     if (p === "me") return j({ email: me.email, role: me.role, mode: mode(env), max: env.IMAGES ? MAX_R2 : MAX_D1, repo: env.GH_REPO });
     if (p === "overview") return j(await overview(env));
     if (p === "olcum") { const [o, y, t] = await Promise.all([O.ozet(env, +url.searchParams.get("gun")), M.sys(env), M.syncState(env)]); return j({ ...o, counting: y.counting, sayac: t.sayac, linked: t.linked }); }
+    if (p === "temel") { const [o, y] = await Promise.all([T.ozet(env, url.searchParams.get("bas"), url.searchParams.get("son")), M.sys(env)]); return j({ ...o, acik: y.temel }); }
+    if (p === "temel/aktif") return j({ aktif: await T.aktif(env), at: now() });
+    if (p === "passkeys") return j(await K.liste(env, me.email));
     if (p === "olcum/aktif") return j({ aktif: await O.aktif(env), at: now() });
     if (p === "config") return j(await C.getConfig(env));
     if (p === "index") { const [i, t, c] = await Promise.all([siteJson(env, "site-index.json"), all(env, "SELECT * FROM tools"), all(env, "SELECT * FROM categories")]); return i ? j({ ...i, over: { tools: t, categories: c } }) : j({ error: "Sitenin araç dizinine ulaşılamadı." }, 502); }
@@ -67,6 +73,9 @@ async function api(req, env, url, me) {
     return j({ error: "Bulunamadı." }, 404);
   }
   if (p === "logout" && m === "POST") { const b = await body(); const h = await logout(req, env, !!b.all, me.email); await audit(env, me.email, "çıkış", b.all ? "Tüm cihazlar" : ""); return j({ ok: true }, 200, h); }
+  if (p === "passkeys/new" && m === "POST") { const r = await K.ekleSor(req, env, url, me); return j(r.body, r.status, r.headers); }
+  if (p === "passkeys" && m === "POST") { const r = await K.ekle(req, env, url, me, await body()); return j(r.body, r.status); }
+  if (p === "passkeys" && m === "DELETE") { const r = await K.kaldir(env, me, (await body()).id); return j(r.body, r.status); }
   if (p === "config" && m === "PUT") { const v = C.vConfig(await body()), ks = Object.keys(v); if (!ks.length) return j({ error: "Kaydedilecek alan yok." }, 400); const o = await C.getConfig(env), sub = (x) => Object.fromEntries(ks.map((k) => [k, x[k]])); await env.DB.batch([...ks.map((k) => C.setS(env, k, v[k])), C.bump(env)]); for (const k of ks) await M.rev(env, me.email, "config", k, { announce: "Duyuru", featured: "Öne çıkan araçlar", showcase: "Kampanya alanı", home: "Ana sayfa düzeni" }[k], { [k]: v[k] }, { [k]: sub(o)[k] }); return ok("ana sayfa ve duyuru", ks.join(", "), { config: await C.getConfig(env) }); }
   if (p === "pages" && m === "POST" || seg[0] === "pages" && /^\d+$/.test(seg[1]) && m === "PUT") {
     const id = m === "PUT" ? +seg[1] : 0, b = await body(), ix = await siteJson(env, "site-index.json"); if (!ix) return j({ error: "Sitenin kategori listesine ulaşılamadı; biraz sonra yeniden dene." }, 502);
@@ -130,9 +139,16 @@ export default {
         if (req.headers.get("sec-gpc") === "1") return new Response(null, { status: 204, headers: h });
         if (b.iz !== 1) return new Response(null, { status: 403, headers: h });   // sayım izni bildirilmemiş istek (eski sürüm sayfalar dahil) kaydedilmez
         const p = C.cleanPath(b.p); if (!p || !/^[a-f0-9]{24}$/.test(b.sid || "") || !["hit", "ping", "bye"].includes(b.t)) return new Response(null, { status: 400, headers: h });
-        if (/bot|crawl|spider|slurp|preview|headless|lighthouse/i.test(req.headers.get("user-agent") || "")) return new Response(null, { status: 202, headers: h });
+        if (BOT.test(req.headers.get("user-agent") || "")) return new Response(null, { status: 202, headers: h });
         if (!(await M.sys(env)).counting) return new Response(null, { status: 202, headers: h });
         const r = await O.kaydet(env, b, b.t === "hit" ? await yolBul(env, p) : ""); return new Response(null, { status: r === "ok" ? 204 : 202, headers: h });   // 204: yazıldı, 202: yazılmadı
+      }
+      if (path === "/t") {   // temel istatistik: çerezsiz toplam sayılar (temel.js)
+        const h = CORS(env, req), ip = req.headers.get("cf-connecting-ip") || ""; if (m === "OPTIONS") return new Response(null, { status: 204, headers: h }); if (m !== "POST") return new Response(null, { status: 405 }); if (req.headers.get("origin") !== env.SITE_ORIGIN) return new Response(null, { status: 403 });
+        if (tooMany(ip)) return new Response(null, { status: 429, headers: h }); const t = await req.text(); if (t.length > 1000) return new Response(null, { status: 413, headers: h }); let b; try { b = JSON.parse(t); } catch { return new Response(null, { status: 400, headers: h }); }
+        const p = C.cleanPath(b.p); if (!p || !["ac", "bak", "cik"].includes(b.t)) return new Response(null, { status: 400, headers: h });
+        if (req.headers.get("sec-gpc") === "1" || req.headers.get("dnt") === "1" || BOT.test(req.headers.get("user-agent") || "bot") || !(await M.sys(env)).temel) return new Response(null, { status: 202, headers: h });
+        const r = await T.kaydet(env, b, b.t === "bak" ? "" : await yolBul(env, p), ip, req.cf && req.cf.country); return new Response(null, { status: r === "ok" ? 204 : 202, headers: h });
       }
       if (path === "/pub/eq" && m === "GET") { const h = CORS(env, req); try { const r = new Response((await pubQuakes(env)).body, { headers: { ...h, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", vary: "origin" } }); return r; } catch { return j({ error: "Kaynak yanıt vermiyor." }, 502, { ...h, "cache-control": "no-store", vary: "origin" }); } }
       if (path === "/api/public/config" && m === "GET") { const c = await C.getConfig(env), hid = await all(env, "SELECT path FROM tools WHERE hidden=1"); return j({ announce: C.annOn(c.announce, dayOf(now())) ? c.announce : null, featured: c.featured, hidden: hid.map((x) => x.path) }, 200, { ...CORS(env, req), "cache-control": "public, max-age=300", vary: "origin" }); }
@@ -147,8 +163,8 @@ export default {
         /* yazma isteklerinde CSRF koruması: aynı köken + özel başlık (CORS izni hiç verilmez) */
         if (m !== "GET" && m !== "HEAD" && (req.headers.get("origin") !== url.origin || req.headers.get("x-kv-admin") !== "1")) return j({ error: "İstek reddedildi (köken)." }, 403);
         if (path.startsWith("/admin/auth/") && m === "POST") {
-          if (mode(env) !== "otp") return j({ error: "E-posta koduyla giriş bu kurulumda kapalı." }, 404); const t = await req.text(); if (t.length > 2000) return j({ error: "İstek çok büyük." }, 413); let b; try { b = JSON.parse(t); } catch { return j({ error: "Geçersiz istek." }, 400); }
-          const r = path === "/admin/auth/request" ? await requestCode(req, env, b) : path === "/admin/auth/verify" ? await verifyCode(req, env, b) : { status: 404, body: { error: "Bulunamadı." } }; return j(r.body, r.status, r.headers);
+          if (mode(env) !== "otp") return j({ error: "E-posta koduyla giriş bu kurulumda kapalı." }, 404); const t = await req.text(); if (t.length > 8000) return j({ error: "İstek çok büyük." }, 413); let b; try { b = JSON.parse(t); } catch { return j({ error: "Geçersiz istek." }, 400); }
+          const r = path === "/admin/auth/request" ? await requestCode(req, env, b) : path === "/admin/auth/verify" ? await verifyCode(req, env, b) : path === "/admin/auth/pk" ? await K.girisSor(req, env, url) : path === "/admin/auth/pk-verify" ? await K.girisDogrula(req, env, url, b) : { status: 404, body: { error: "Bulunamadı." } }; return j(r.body, r.status, r.headers);
         }
         const me = await who(req, env);
         if (!me.ok) {
