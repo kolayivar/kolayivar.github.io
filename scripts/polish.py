@@ -3,7 +3,7 @@
 araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
 --reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(__file__).resolve().parent.parent; V = "1"
+R = pathlib.Path(__file__).resolve().parent.parent; V = "2"
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
 slug = lambda u: u.strip("/").split("/")[-1]
 ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{n}"/></svg>'
@@ -13,7 +13,7 @@ def reset(s, home=False):
     s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)
     s = s.replace(PNG, "").replace("/apple-touch-icon.png?v=2", "/apple-touch-icon.png")
     m = re.search(r'<!--live-->(.+?)<!--/live-->', s, re.S)   # ana sayfanın canlı kartları kategori içinden eski yerine
-    if m and home: s = s.replace(m[0], '', 1); i = s.index('<div class="home-section hd-sec'); s = s[:i] + m[1] + '\n' + s[i:]
+    if m and home: s = s.replace(m[0], '', 1); i = s.find('<div class="home-section hd-sec'); i = i if i >= 0 else s.index('<div class="home-section home-explore'); s = s[:i] + m[1] + '\n' + s[i:]
     s = re.sub(r"<!--ui-->.*?<!--/ui-->", "", s, flags=re.S)
     s = re.sub(r'(<(?:div|span) class="(?:tc-ic [a-z]+|ic|cs-ic)"(?: aria-hidden="true")?) data-e="([^"]*)">.*?</svg>', lambda m: f"{m[1]}>{html.unescape(m[2])}", s, flags=re.S)
     return s.replace('<a class="nav-today" href="/bugun/">Bugün</a>', '<a class="nav-today" href="/bugun/">🎁 Bugün</a>')
