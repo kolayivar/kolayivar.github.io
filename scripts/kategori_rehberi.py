@@ -106,13 +106,13 @@ def govde(u):
 def main():
     n = 0
     for u in list(REHBER) + list(EK):
-        f = R / u / "index.html"; s = o = f.read_text(encoding="utf-8"); s = re.sub(r"\n?<!--rehber-->.*?<!--/rehber-->", "", s, flags=re.S)
+        f = R / u / "index.html"; s = o = f.read_text(encoding="utf-8"); s = re.sub(r"\n*<!--rehber-->.*?<!--/rehber-->\n*", "\n", s, flags=re.S)
         b = f'\n<!--rehber-->{govde(u) if u in REHBER else "<article class=" + chr(34) + "ek" + chr(34) + ">" + EK[u] + "</article>"}<!--/rehber-->'
         if u in EK: i = s.find('<section class="faq">'); i = i if i > 0 else s.find('<section class="related-tools">'); i = i if i > 0 else s.rindex("</main>") if "</main>" in s else s.rindex("<footer")
         elif u in ("uzay-havasi", "en/space-weather", "dunya-gundemi", "en/world-news"): k = [x for x in (s.find('<section class="faq">'), s.find('<section class="related-tools">')) if x > 0]; i = min(k) if k else s.rindex("</main>") if "</main>" in s else s.rindex("<footer")
         elif u in ("canli-veriler", "en/live-data"): i = s.rindex("</main>")
         else: i = [m.end() for m in re.finditer(r'<div class="subcat-block [a-z]+" id="sub-\d+">.*?</div></div>', s, re.S)][-1]
-        s = s[:i] + b + s[i:]
+        s = s[:i].rstrip("\n") + b + "\n" + s[i:].lstrip("\n")
         if s != o: f.write_text(s, encoding="utf-8"); n += 1
     print("kategori_rehberi:", n, "sayfa")
 if __name__ == "__main__": main()
