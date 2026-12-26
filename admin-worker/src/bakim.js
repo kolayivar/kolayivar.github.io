@@ -5,11 +5,12 @@ import { admins } from "./auth.js";
 import * as C from "./cms.js";
 import { logErr } from "./manage.js";
 import { kapat } from "./olcum.js";
+import { temizle } from "./temel.js";
 const G = 864e5;
-export const SAKLA = [["live", "ts", G / 24], ["visits", "last", 30 * G], ["hits", "ts", 400 * G], ["audit", "ts", 730 * G], ["source_log", "ts", 180 * G], ["logins", "ts", 30 * G], ["errors", "ts", 60 * G], ["vitals", "ts", 60 * G], ["otp", "exp", 0], ["sessions", "exp", 0], ["ratelimit", "win", 0]];
-export const TOPLAM = ["olcum_gun", "olcum_saat", "olcum_sayfa", "olcum_tekil"];   // kişiye bağlı olmayan toplamlar: 400 gün
+export const SAKLA = [["live", "ts", G / 24], ["visits", "last", 30 * G], ["hits", "ts", 400 * G], ["audit", "ts", 730 * G], ["source_log", "ts", 180 * G], ["logins", "ts", 30 * G], ["errors", "ts", 60 * G], ["vitals", "ts", 60 * G], ["otp", "exp", 0], ["sessions", "exp", 0], ["ratelimit", "win", 0], ["pk_soru", "exp", 0]];
+export const TOPLAM = ["olcum_gun", "olcum_saat", "olcum_sayfa", "olcum_tekil", "temel", "temel_goz", "temel_butce"];   // kişiye bağlı olmayan toplamlar: 400 gün
 const son03 = (t) => { const g = Math.floor(t / G) * G; return t >= g ? g : g - G; };   // 00:00 UTC = 03:00 TR
-const isler = (env, t) => [["oturum toplama", () => kapat(env, t), true], ...SAKLA.map(([tb, k, s]) => [tb, () => run(env, `DELETE FROM ${tb} WHERE ${k} < ?`, t - s)]),
+const isler = (env, t) => [["oturum toplama", () => kapat(env, t), true], ["anlık işaret temizliği", () => temizle(env, t), true], ...SAKLA.map(([tb, k, s]) => [tb, () => run(env, `DELETE FROM ${tb} WHERE ${k} < ?`, t - s)]),
   ...TOPLAM.map((tb) => [tb, () => run(env, `DELETE FROM ${tb} WHERE gun < ?`, new Date(t + 3 * 3600e3 - 400 * G).toISOString().slice(0, 10))]),
   ["revisions", () => run(env, "DELETE FROM revisions WHERE id NOT IN (SELECT id FROM revisions ORDER BY id DESC LIMIT 1000)")], ["yedek", () => C.takeBackup(env, "sistem", "Günlük otomatik")]];
 export async function durum(env) { const [r] = await all(env, "SELECT v FROM settings WHERE k='bakim'"); try { return { son: {}, hata: {}, posta: 0, ...JSON.parse(r.v) }; } catch { return { son: {}, hata: {}, posta: 0 }; } }

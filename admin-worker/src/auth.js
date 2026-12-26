@@ -1,4 +1,4 @@
-/* Yönetici girişi. İki yöntem vardır, parola yoktur:
+/* Yönetici girişi, parola yoktur. Geçiş anahtarı (parmak izi, yüz, ekran kilidi) passkey.js'tedir; ilk kurulumu ve yedeği e-posta kodudur:
  *  A) E-posta kodu: yalnızca ADMIN_EMAILS'teki adrese 6 haneli, 10 dakika geçerli, tek kullanımlık kod gider (Resend).
  *     Kod ve oturum anahtarı veritabanında karma olarak durur; 5 yanlış denemede kod yanar.
  *  B) Cloudflare Access: ACCESS_TEAM ve ACCESS_AUD tanımlıysa yalnızca Access'in imzalı kimliği kabul edilir.
@@ -9,10 +9,10 @@ const OTP_MIN = 10, SES_H = 12, COOKIE = "__Host-kv_s", RID = "__Host-kv_r";
 export const admins = (env) => (env.ADMIN_EMAILS || "").toLowerCase().split(",").map((x) => x.trim()).filter(Boolean);
 /* Sahipler ADMIN_EMAILS'ten gelir; panelden eklenen hesaplar "editor" ya da "viewer" olur. */
 export async function roleOf(env, email) { if (admins(env).includes(email)) return "owner"; const [u] = await all(env, "SELECT role FROM users WHERE email=? AND active=1", email); return u && ["editor", "viewer"].includes(u.role) ? u.role : null; }
-const logIn = (req, env, email, ok, why) => run(env, "INSERT INTO logins (ts,email,ok,why,place,ua) VALUES (?,?,?,?,?,?)", now(), clip(email, 200), ok ? 1 : 0, why, clip([req.cf && req.cf.city, req.cf && req.cf.country].filter(Boolean).join(", "), 80), clip(req.headers.get("user-agent"), 160)).catch(() => {});
+export const logIn = (req, env, email, ok, why) => run(env, "INSERT INTO logins (ts,email,ok,why,place,ua) VALUES (?,?,?,?,?,?)", now(), clip(email, 200), ok ? 1 : 0, why, clip([req.cf && req.cf.city, req.cf && req.cf.country].filter(Boolean).join(", "), 80), clip(req.headers.get("user-agent"), 160)).catch(() => {});
 export function mode(env) { if (!admins(env).length) return "none"; if (env.ACCESS_TEAM && env.ACCESS_AUD) return "access"; if (env.RESEND_API_KEY) return "otp"; return "none"; }
-const cookie = (req, n) => { const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + n + "=([a-f0-9]{16,128})(?:;|$)")); return m ? m[1] : ""; };
-const setC = (n, v, sec) => `${n}=${v}; Path=/; Max-Age=${sec}; HttpOnly; Secure; SameSite=Strict`;
+export const cookie = (req, n) => { const m = (req.headers.get("cookie") || "").match(new RegExp("(?:^|; )" + n + "=([a-f0-9]{16,128})(?:;|$)")); return m ? m[1] : ""; };
+export const setC = (n, v, sec) => `${n}=${v}; Path=/; Max-Age=${sec}; HttpOnly; Secure; SameSite=Strict`;
 
 export async function who(req, env) {
   const m = mode(env);
@@ -48,9 +48,12 @@ export async function verifyCode(req, env, body) {
   const [o] = await all(env, "UPDATE otp SET tries = tries + 1 WHERE rid = ? AND exp > ? AND tries < 5 RETURNING email, salt, code_h", id, now());
   if (!o || !same(await sha(o.salt + code), o.code_h) || !await roleOf(env, o.email)) { await logIn(req, env, o ? o.email : "", false, o ? "Yanlış kod" : "Süresi dolmuş ya da kilitlenmiş kod"); return bad; }
   const used = await all(env, "DELETE FROM otp WHERE rid = ? RETURNING rid", id); if (!used.length) return bad;   // tek kullanımlık
+  return oturumAc(req, env, o.email, "E-posta koduyla");
+}
+export async function oturumAc(req, env, email, nasil) {
   const tok = rand(32), H = (await sys(env)).hours || SES_H;
-  await run(env, "INSERT INTO sessions (id_h, email, created, exp, ua) VALUES (?,?,?,?,?)", await sha(tok), o.email, now(), now() + H * 3600e3, clip(req.headers.get("user-agent"), 120));
-  await audit(env, o.email, "giriş", "E-posta koduyla"); await logIn(req, env, o.email, true, "E-posta koduyla");
+  await run(env, "INSERT INTO sessions (id_h, email, created, exp, ua) VALUES (?,?,?,?,?)", await sha(tok), email, now(), now() + H * 3600e3, clip(req.headers.get("user-agent"), 120));
+  await audit(env, email, "giriş", nasil); await logIn(req, env, email, true, nasil);
   return { status: 200, headers: { "set-cookie": setC(COOKIE, tok, H * 3600) }, body: { ok: true } };
 }
 export async function logout(req, env, everywhere, email) {

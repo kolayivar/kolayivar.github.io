@@ -2,7 +2,7 @@
 import { now, dayOf, hourOf, all } from "./util.js";
 const GUN = 864e5, BOS = 30 * 60e3, AKTIF = 120e3;
 /* Günlük üst sınır hem sayacın şişirilmesini hem de ücretsiz veritabanı yazma hakkının (günde 100.000 satır) tükenip panel girişinin durmasını önler: istek başına en çok 5 satır. */
-export const GUN_SINIR = 15000, OTURUM_SINIR = 400;
+export const GUN_SINIR = 9000, OTURUM_SINIR = 400;
 const once = (g, n) => new Date(Date.parse(g + "T00:00:00Z") - n * GUN).toISOString().slice(0, 10);
 
 /* b: { t: hit|ping|bye, sid, u }; yol: sitede gerçekten bulunan sayfa ya da "(diğer)" */
@@ -33,7 +33,8 @@ export async function ozet(env, gun) {
   const [ak, tk, gs, sg, ss, sy, top] = await Promise.all([aktif(env), all(env, "SELECT * FROM olcum_tekil WHERE gun >= ?", b30), all(env, "SELECT * FROM olcum_gun WHERE gun >= ? ORDER BY gun", b30), all(env, "SELECT gun, SUM(n) n FROM olcum_saat WHERE gun >= ? GROUP BY gun", b30),
     all(env, "SELECT saat, SUM(n) n FROM olcum_saat WHERE gun >= ? GROUP BY saat", bn), all(env, "SELECT yol k, SUM(n) n FROM olcum_sayfa WHERE gun >= ? GROUP BY yol ORDER BY n DESC LIMIT 25", bn), all(env, "SELECT COALESCE(SUM(n),0) n, MIN(gun) ilk FROM olcum_saat")]);
   const pv = Object.fromEntries(sg.map((r) => [r.gun, r.n])), toplam = (x) => Array.from({ length: x }, (_, i) => pv[once(t, i)] || 0).reduce((a, c) => a + c, 0), kap = gs.filter((r) => r.gun >= bn), ot = kap.reduce((a, r) => a + r.oturum, 0), bu = gs.find((r) => r.gun === t);
-  return { gun: n, aktif: ak, tekil: { 1: tekil(tk, t, 1), dun: tekil(tk, once(t, 1), 1), 7: tekil(tk, t, 7), 30: tekil(tk, t, 30) }, goruntuleme: { 1: toplam(1), 7: toplam(7), 30: toplam(30), hepsi: top[0].n }, ilk: top[0].ilk,
+  const pt = tk.filter((r) => r.gun >= bn && r.gun <= t), yeni = pt.filter((r) => r.ara === 31).reduce((a, r) => a + r.n, 0);
+  return { gun: n, aktif: ak, yeni, donen: tekil(tk, t, n) - Math.min(yeni, tekil(tk, t, n)), tekil: { 1: tekil(tk, t, 1), dun: tekil(tk, once(t, 1), 1), 7: tekil(tk, t, 7), 30: tekil(tk, t, 30) }, goruntuleme: { 1: toplam(1), 7: toplam(7), 30: toplam(30), hepsi: top[0].n }, ilk: top[0].ilk,
     oturum: ot, sure: ot ? Math.round(kap.reduce((a, r) => a + r.sure, 0) / ot) : null, saatler: Array.from({ length: 24 }, (_, h) => (ss.find((r) => r.saat === h) || { n: 0 }).n),
     gunler: Array.from({ length: 30 }, (_, i) => { const g = once(t, 29 - i); return { gun: g, pv: pv[g] || 0, tekil: tekil(tk, g, 1) }; }), sayfalar: sy, sinir: !!(bu && bu.istek >= GUN_SINIR), at: now() };
 }

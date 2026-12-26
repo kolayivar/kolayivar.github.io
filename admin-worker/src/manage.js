@@ -3,16 +3,16 @@ import { now, clip, dayOf, all, run } from "./util.js";
 import { admins } from "./auth.js";
 import { SOURCES } from "./monitor.js";
 import * as C from "./cms.js";
-export const SYS = { alerts: true, hours: 12, counting: false };   // ayar okunamazsa sayım kapalı kalır
+export const SYS = { alerts: true, hours: 12, counting: false, temel: true };   // ayar okunamazsa sayım kapalı kalır
 export async function sys(env) { const [r] = await all(env, "SELECT v FROM settings WHERE k='sys'"); try { return { ...SYS, ...JSON.parse(r.v) }; } catch { return { ...SYS }; } }
-export const vSys = (b) => ({ alerts: !!b.alerts, counting: !!b.counting, hours: [4, 12, 24].includes(+b.hours) ? +b.hours : 12 });
+export const vSys = (b) => ({ alerts: !!b.alerts, counting: !!b.counting, temel: b.temel !== false, hours: [4, 12, 24].includes(+b.hours) ? +b.hours : 12 });
 
 /* ---- yetki: hangi rol neyi yazabilir ---- */
 const OWNER = [/^users/, /^restore$/, /^sessions/, /^system$/];
 export function may(role, method, p) {
   if (role === "owner") return true;
   if (method === "GET") return !/^(users|system|backups)/.test(p);
-  if (p === "logout") return true;
+  if (p === "logout" || p === "passkeys" || p === "passkeys/new") return true;   // herkes yalnızca kendi cihazını yönetir
   return role === "editor" && !OWNER.some((r) => r.test(p));
 }
 export const listUsers = async (env) => [...admins(env).map((email) => ({ email, role: "owner", active: 1, fixed: true })), ...(await all(env, "SELECT email, role, active, added, by_who FROM users ORDER BY added")).filter((u) => !admins(env).includes(u.email))];
@@ -66,7 +66,7 @@ export async function syncState(env) {
   try { const [w, c, k] = await Promise.all([get(`https://raw.githubusercontent.com/${env.GH_REPO}/main/.github/workflows/sync-content.yml`), get(env.SITE_ORIGIN + "/data/admin-config.json?p=" + Math.floor(now() / 60e3)), get(env.SITE_ORIGIN + "/consent.js?p=" + Math.floor(now() / 60e3))]); const t = w.ok ? await w.text() : "", e = c.ok ? (await c.json()).endpoint : ""; return { sync: !t ? "unknown" : /^\s*if:\s*false\s*$/m.test(t) ? "off" : /schedule:\s*\n/.test(t.replace(/#.*$/gm, "")) ? "auto" : "manual", linked: !!e, sayac: k.ok ? /SAYIM_ACIK = true;/.test(await k.text()) : null }; } catch { return { sync: "unknown", linked: null, sayac: null }; }
 }
 export async function system(env, sess) {
-  const T = ["olcum_oturum", "olcum_gun", "olcum_saat", "olcum_sayfa", "olcum_tekil", "hits", "visits", "pages", "revisions", "audit", "logins", "errors", "vitals", "backups", "images", "source_log"];
+  const T = ["olcum_oturum", "olcum_gun", "olcum_saat", "olcum_sayfa", "olcum_tekil", "temel", "temel_goz", "passkeys", "hits", "visits", "pages", "revisions", "audit", "logins", "errors", "vitals", "backups", "images", "source_log"];
   const [counts, ses, log, err, s, ck, size, sy] = await Promise.all([Promise.all(T.map((t) => all(env, `SELECT COUNT(*) n FROM ${t}`).then((r) => [t, r[0].n]))), all(env, "SELECT id_h, email, created, exp, ua FROM sessions WHERE exp > ? ORDER BY created DESC LIMIT 50", now()), all(env, "SELECT * FROM logins ORDER BY ts DESC LIMIT 100"), all(env, "SELECT * FROM errors ORDER BY ts DESC LIMIT 100"), sys(env), all(env, "SELECT MAX(checked) t FROM sources"), env.DB.prepare("SELECT 1").all().then((r) => (r.meta && r.meta.size_after) || null).catch(() => null), syncState(env)]);
   return { counts: Object.fromEntries(counts), sessions: ses.map((x) => ({ id: x.id_h.slice(0, 16), email: x.email, created: x.created, exp: x.exp, ua: x.ua, me: x.id_h === sess })), logins: log, errors: err, settings: s, cron: ck[0].t, size, ...sy, mail: !!env.RESEND_API_KEY, dispatch: !!env.GH_TOKEN, store: env.IMAGES ? "R2" : "D1", repo: env.GH_REPO, sender: env.MAIL_FROM };
 }

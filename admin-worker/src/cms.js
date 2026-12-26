@@ -4,7 +4,7 @@ export const cleanPath = (p) => { p = clip(p, 200); return /^\/([a-z0-9-]+\/)*$/
 const link = (l) => (/^(\/([a-z0-9-]+\/)*|https:\/\/[^\s"'<>\\]{3,300})$/.test(l || "") ? l : "");
 const line = (s, n) => clip(s, n * 2).replace(/[\u0000-\u001f\u007f\u2028\u2029]+/g, " ").trim().slice(0, n);
 const imgKey = (k) => (/^[a-z0-9-]+\.(png|jpg|webp|avif)$/.test(k || "") ? k : "");
-export const SECS = ["you", "cats", "todo", "live", "per", "explore"];
+export const SECS = ["you", "cats", "live", "explore"];
 const HOME = () => ({ h1: "", lede: "", popular: [], order: [...SECS], hidden: [] }), isDay = (d) => (/^\d{4}-\d{2}-\d{2}$/.test(d || "") ? d : "");
 export const DEF = { home: { tr: HOME(), en: HOME() }, announce: { on: false, text: "", link: "", tone: "info", from: "", to: "" }, featured: [], showcase: { tr: { on: false, title: "", text: "", link: "", button: "", image: "" }, en: { on: false, title: "", text: "", link: "", button: "", image: "" } } };
 
