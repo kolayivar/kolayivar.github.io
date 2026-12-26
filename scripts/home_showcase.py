@@ -43,8 +43,7 @@ H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaştan sınav puan
                 do="Got something to do?", dop="You don't need to know the tool's name; pick the job.")}
 CATS = [("fin", "/finans-ve-para/", "/en/finance-and-money/"), ("calc", "/hesaplama-araclari/", "/en/calculators/"), ("edu", "/egitim-ve-sinav/", "/en/education-and-exams/"),
         ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/"), ("life", "/gunluk-yasam-kategori/", "/en/daily-life/"),
-        ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/"), ("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"), ("air", "/cevre-ve-hava-kalitesi/", "/en/environment-and-air-quality/"),
-        ("news", "/dunya-gundemi-kategori/", "/en/world-news-category/"), ("space", "/uzay-ve-bilim/", "/en/space-and-science/")]
+        ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/"), ("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"),]
 PICK = {"tr": {"fin": ["/brutten-nete-maas-hesaplama/", "/kdv-hesaplama/", "/kredi-hesaplama/", "/altin-fiyatlari/"], "calc": ["/yuzde-hesaplama/", "/yas-hesaplama/", "/birim-cevirici/"], "edu": ["/sinav-takvimi/", "/yks-puan-hesaplama/", "/kpss-puan-hesaplama/"],
                "pdf": ["/pdf-birlestirme/", "/pdf-sikistirma/", "/resimden-yaziya-ocr/"], "life": ["/benim-gunum/", "/namaz-vakitleri/", "/hava-durumu/", "/e-devlet-kisayollari/"], "tech": ["/cv-hazirlama/", "/qr-kod-olusturucu/", "/internet-hiz-testi/"], "game": ["/gunun-kelimesi/", "/gunluk-sudoku/", "/ucretsiz-oyunlar/"]},
         "en": {"fin": ["/en/vat-calculator/", "/en/loan-calculator/", "/en/envelope-budget/", "/en/exchange-rate/"], "calc": ["/en/percentage-calculator/", "/en/age-calculator/", "/en/bmi-calculator/"], "edu": ["/en/gpa-calculator/", "/en/study-hub/", "/en/flashcards/"],
@@ -157,7 +156,7 @@ for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
     s = re.sub(r"fetch\('https://api\.met\.no/weatherapi/locationforecast/2\.0/compact\?lat=[\d.]+&lon=[\d.]+',\{cache:'no-store'\}\)\s*\.then\(function\(r\)\{[^\n]*\n?", "window.KVHome.weather()\n", s)
     s = re.sub(r"'<p class=\"note\">[A-Za-zıİşŞ]+ · MET Norway'", "'<p class=\"note\">'+window.KVHome.city()[0]+' · MET Norway'", s)
     s = re.sub(r'<script src="/(?:kiv-home|kiv-source)\.js[^"]*"></script>\n?', "", s)
-    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=4"></script>\n<script src="/kiv-home.js?v=3"></script>\n<script src="/kiv-freshness.js', 1)
+    s = s.replace('<script src="/kiv-freshness.js', '<script src="/kiv-source.js?v=20261228"></script>\n<script src="/kiv-home.js?v=20261228"></script>\n<script src="/kiv-freshness.js', 1)
     # aşağıdaki canlı kartlar, görünmeye yaklaşınca veri indirir (pano verisi hemen yüklenir)
     s = re.sub(r"<!--lz-->.*?<!--/lz-->\n?", "", s, flags=re.S)
     s = re.sub(r'(<script src="/kiv-live-sources\.js[^"]*"></script>\n)', lambda m: m[1] + LAZY, s, count=1)

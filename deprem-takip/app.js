@@ -53,7 +53,7 @@
 
   function renderSummary() {
     var html = '', n = function (s, cap) { return { count: s.count + (cap ? '+' : ''), max: s.max_mag }; };
-    if (AFAD && !AFAD.stale) {
+    if (AFAD) {
       html += block(T.tr24, n(AFAD.summary_tr_24h));
       if (AFAD.summary_tr_7d) html += block(T.tr7, n(AFAD.summary_tr_7d, AFAD.capped));
     }
@@ -63,7 +63,6 @@
       ' · ' + T.src + ': <a href="' + AFAD.src_url + '" target="_blank" rel="noopener">' + (AFAD.src === 'EMSC' ? T.emsc : 'AFAD Deprem Dairesi Başkanlığı') + '</a>' + (AFAD.src2 ? ' + ' + T.emsc : '') + '</p>';
     if (USGS) html += '<p class="note">' + T.usgsUpd + ': ' + fmtTime(USGS.generated) + (F ? ' · ' + F.checkedLabel(USGS.fetchedAt, LANG) : '') +
       ' · ' + T.src + ': <a href="https://earthquake.usgs.gov/" target="_blank" rel="noopener">USGS Earthquake Hazards Program</a>. ' + T.usgsNote + '</p>';
-    if (AFAD && AFAD.stale) html = '<p class="note kiv-stale-warn" role="alert"><b>⚠️ Güncel deprem verisine ulaşılamıyor. Aşağıdaki liste eski: son güncelleme ' + fmtTime(AFAD.updated_utc) + '. Yeni depremler eksik olabilir; resmî bilgi için AFAD’a bak.</b></p>' + html;
     el.summary.innerHTML = html || '<p class="note">' + T.loading + '</p>';
     /* güncel veri yoksa özet, süzgeç, harita ve liste birlikte gizlenir */
     var gone = !AFAD && !USGS && afadErr && usgsErr;

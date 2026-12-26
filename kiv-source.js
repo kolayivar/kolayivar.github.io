@@ -22,18 +22,14 @@
   function first(fs) { return fs.reduce(function (p, f) { return p.catch(f); }, Promise.reject(new Error("-"))); }
   var ist = function (t) { return new Date(t + 3 * HOUR).toISOString().slice(0, 16).replace("T", " "); };   /* Türkiye sabit UTC+3 */
 
-  /* ---- altın: Darphane projesi günde bir yayımlar, saati UTC'dir ---- */
-  var GK = [["GRAM_ALTIN", "gram", "Gram Altın", "Gram Gold"], ["GRAM_HAS_ALTIN", "kulce", "Gram Has Altın (Külçe referansı)", "Gram Fine Gold (bullion reference)"], ["22_AYAR_BILEZIK", "bilezik22", "22 Ayar Bilezik", "22 Carat Bracelet Gold"], ["CEYREK_ALTIN", "ceyrek", "Çeyrek Altın", "Quarter Gold Coin"], ["YARIM_ALTIN", "yarim", "Yarım Altın", "Half Gold Coin"], ["TAM_ALTIN", "tam", "Tam Altın", "Full Gold Coin"], ["ATA_ALTIN", "ata", "Ata Altın", "Ata Gold Coin"], ["GREMSE_ALTIN", "gremse", "Gremse Altın", "Gremse Gold Coin"]];
-  function goldOut(items, stamp) {
-    var t = ms(stamp), exp = until(t, 24 * HOUR), ok = {};
-    Object.keys(items).forEach(function (k) { var x = items[k]; if (x.buy > 0 && x.sell >= x.buy && x.sell < x.buy * 1.5) ok[k] = x; }); must(ok.gram, "gram");
-    var a = '<a href="https://github.com/kessinc/darphane" target="_blank" rel="noopener">';
-    return { exp: exp, v: { items: ok, at: new Date(t).toISOString(), updated_utc: new Date(t).toISOString(), rate_date: ist(t), attribution_html: a + "Kaynak: Darphane (MIT lisanslı açık veri projesi)</a>", attribution_html_en: a + "Source: Darphane (MIT-licensed open data project)</a>",
-      note_tr: "Günde bir yayımlanan fiyattır; anlık piyasa fiyatı değildir. Darphane adlı açık kaynak projeden alınır, resmî bir kurumun fiyatı ya da yatırım tavsiyesi değildir.", note_en: "Published once a day; this is not a live market price. It comes from the open-source Darphane project and is neither an official price nor investment advice." } };
-  }
-  function gold() { return first([
-    function () { return json("https://raw.githubusercontent.com/kessinc/darphane/main/altin.json").then(function (d) { var o = {}; GK.forEach(function (k) { var x = d.altin_ve_emtia[k[0]]; if (x) o[k[1]] = { label_tr: k[2], label_en: k[3], buy: +x.alis, sell: +x.satis }; }); return goldOut(o, d.son_guncelleme); }); },
-    function () { return json("/data/gold.json").then(function (d) { return goldOut(d.items, d.rate_date); }); }]); }
+  /* ---- altın: dakikalık piyasa. İki ayrı altın göstergesi (PAXG ve XAUT, 1 birim = 1 ons) ve dolar/TL okunur; ikisi %1,5'ten fazla ayrışırsa ya da
+     dolar, Avrupa Merkez Bankası kurundan %6'dan fazla saparsa veri doğrulanmamış sayılır ve gösterilmez. Sikke değerleri yasal has altın ağırlığından hesaplanır. ---- */
+  var ONS = 31.1034768, GK = [["gram", 1, "Gram altın (24 ayar, has)", "Gold, 1 gram (24 carat)"], ["bilezik22", .9166, "22 ayar, 1 gram", "22 carat, 1 gram"], ["ayar18", .75, "18 ayar, 1 gram", "18 carat, 1 gram"], ["ayar14", .585, "14 ayar, 1 gram", "14 carat, 1 gram"], ["ceyrek", 1.754 * .9166, "Çeyrek altın", "Quarter gold coin"], ["yarim", 3.508 * .9166, "Yarım altın", "Half gold coin"], ["tam", 7.016 * .9166, "Tam altın", "Full gold coin"], ["ata", 7.216 * .9166, "Ata (Cumhuriyet) altını", "Ata (Republic) coin"]], ECB = null;
+  function gold() { return Promise.all([json("https://data-api.binance.vision/api/v3/ticker/24hr?symbols=" + encodeURIComponent('["PAXGUSDT","XAUTUSDT","USDTTRY"]')), ECB || (ECB = fx().then(function (x) { return 1 / x.v.rates.USD; }).catch(function () { ECB = null; return 0; }))]).then(function (r) {
+    var m = {}, eski = Infinity; r[0].forEach(function (x) { m[x.symbol] = x; eski = Math.min(eski, x.closeTime); }); var p = +m.PAXGUSDT.lastPrice, x = +m.XAUTUSDT.lastPrice, t = +m.USDTTRY.lastPrice, e = r[1];
+    must(p > 0 && x > 0 && t > 0 && Math.abs(p / x - 1) < .015, "göstergeler uyuşmuyor"); must(!e || Math.abs(t / e - 1) < .06, "dolar uyuşmuyor");
+    var g = (p + x) / 2 * t / ONS, d = ((1 + m.PAXGUSDT.priceChangePercent / 100) * (1 + m.USDTTRY.priceChangePercent / 100) - 1) * 100, it = {}; GK.forEach(function (k) { it[k[0]] = { label_tr: k[2], label_en: k[3], value: g * k[1] }; });
+    return { exp: until(eski, 10 * MIN), v: { items: it, change: d, ounce: (p + x) / 2, usdtry: t, at: new Date(eski).toISOString(), updated_utc: new Date(eski).toISOString() } }; }); }
 
   /* ---- döviz: Avrupa Merkez Bankası iş günlerinde bir kez yayımlar. En son yayımlanması gereken gün elde yoksa geçersizdir. ---- */
   function easter(y) { var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), h = (19 * a + b - d - Math.floor((b - f + 1) / 3) + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1); }
@@ -66,11 +62,11 @@
     var last = 0, l = d.features.map(function (f) { return f.properties; }).filter(function (p) { last = Math.max(last, ms(p.lastupdate) || 0); return p.evtype === "ke" && /TURKEY|TURKIYE|TÜRKIYE/.test(p.flynn_region) && typeof p.mag === "number" && ms(p.time) < Date.now() + 5 * MIN; })
       .map(function (p) { var c = near(p.lat, p.lon); return { id: p.unid, src: "EMSC", time_utc: p.time, lat: p.lat, lon: p.lon, depth_km: p.depth, mag: p.mag, province: c[0], place: EN ? Math.round(c[1]) + " km from " + c[0] : c[0] + ", il merkezine " + Math.round(c[1]) + " km" }; });
     must(l.length, "boş"); until(last, 6 * HOUR); return { l: l, at: last, capped: d.features.length >= cap }; }); }
-  /* Sıra: AFAD (kendi aktarıcımız, 60 sn önbellek) + EMSC birlikte; AFAD yoksa EMSC; ikisi de yoksa GitHub dosyası, o da eskiyse yalnızca deprem sayfasında açık uyarıyla son liste. */
+  /* Sıra: AFAD (kendi aktarıcımız, 60 sn önbellek) + EMSC birlikte; AFAD yoksa EMSC; ikisi de yoksa tazeyse GitHub dosyası. Hiçbiri güncel değilse liste gösterilmez. */
   var API = "https://kolayivar-admin.mrhmtsz24.workers.dev";
   function eq() { var wide = !!document.getElementById("eq-list"), h = wide ? 168 : 24, cap = wide ? 1500 : 400, no = function () { return null; };
     return Promise.all([json(API + "/pub/eq").then(afad).catch(no), emsc(h, cap).catch(no)]).then(function (r) { return r[0] ? r : json("/data/earthquakes.json").then(afad).catch(no).then(function (d) { return [d, r[1]]; }); }).then(function (r) {
-      var f = r[0], e = r[1], t = f ? ms(f.updated_utc) : 0, fresh = t > Date.now() - 30 * MIN && t < Date.now() + 10 * MIN; if (!fresh && !e && wide && f && t > Date.now() - 48 * HOUR && t < Date.now() + 10 * MIN) return { exp: Date.now() + 10 * MIN, v: { stale: true, turkiye: merge(f.turkiye, []), summary_tr_24h: null, summary_tr_7d: null, updated_utc: new Date(t).toISOString(), src: "AFAD", src_url: "https://deprem.afad.gov.tr/", capped: false } };
+      var f = r[0], e = r[1], t = f ? ms(f.updated_utc) : 0, fresh = t > Date.now() - 30 * MIN && t < Date.now() + 10 * MIN;
       must(fresh || e, "güncel kaynak yok");   /* olmuş deprem kaydı eskimez; listenin güncelliğini ise taze kaynak sağlar */
       var l = merge(f ? f.turkiye : [], e ? e.l : []).filter(function (q) { return ms(q.time_utc) > Date.now() - h * HOUR; }), at = Math.max(fresh ? t : 0, e ? e.at : 0); must(l.length, "boş");
       return { exp: e ? Date.now() + 10 * MIN : t + 30 * MIN, v: { turkiye: l, summary_tr_24h: sum(l, 24), summary_tr_7d: wide ? sum(l, 168) : null, updated_utc: new Date(at).toISOString(), src: fresh ? "AFAD" : "EMSC", src2: fresh && e ? "EMSC" : null, src_url: fresh ? "https://deprem.afad.gov.tr/" : "https://www.seismicportal.eu/", capped: !!(e && e.capped) || !!(!e && f.turkiye.length >= 300) } }; }); }
@@ -98,7 +94,7 @@
   function space() { return json("https://services.swpc.noaa.gov/json/planetary_k_index_1m.json").then(function (d) { var x = d[d.length - 1], v = parseFloat(x.estimated_kp != null ? x.estimated_kp : x.kp_index); must(v >= 0 && v <= 9, "kp"); var t = ms(x.time_tag); return { exp: until(t, 20 * MIN), v: { kp: v, at: new Date(t).toISOString() } }; }); }
 
   /* [okuyucu, denetleme aralığı]: aralık bizim sorma sıklığımızdır; kaynağın yayın sıklığını değiştirmez */
-  var S = { gold: [gold, 10 * MIN], fx: [fx, 15 * MIN], wx: [wx, 10 * MIN], eq: [eq, MIN], news: [news, 5 * MIN], games: [games, 30 * MIN], tr: [tr, 3 * MIN], space: [space, MIN] }, R = {};
+  var S = { gold: [gold, MIN], fx: [fx, 15 * MIN], wx: [wx, 10 * MIN], eq: [eq, MIN], news: [news, 5 * MIN], games: [games, 30 * MIN], tr: [tr, 3 * MIN], space: [space, MIN] }, R = {};
   function emit(r) { var v = r.v; r.subs.forEach(function (f) { try { f(v, r.at); } catch (e) { if (g.console) console.error("KVSource", e); } }); }
   function load(k) { var r = R[k]; if (r.busy) return; r.busy = true; var n = ++r.seq;
     S[k][0]().then(function (x) { if (n !== r.seq) return; r.fail = 0; r.v = x.v; r.exp = x.exp; r.at = new Date(); r.next = Date.now() + S[k][1]; emit(r); })

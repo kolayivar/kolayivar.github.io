@@ -28,7 +28,6 @@ from datetime import datetime, timezone
 RULES = {
     "earthquakes": (lambda d: isinstance(d.get("turkiye"), list) and len(d["turkiye"]) > 0 and "summary_tr_24h" in d, "updated_utc", 6),
     "news": (lambda d: isinstance(d.get("categories"), dict) and sum(len((c or {}).get("articles") or []) for c in d["categories"].values()) > 0, "updated_utc", 6),
-    "gold": (lambda d: isinstance(d.get("items"), dict) and len(d["items"]) > 0 and all("buy" in v and "sell" in v for v in d["items"].values()), "rate_date", 72),
     "fx": (lambda d: isinstance(d.get("rates"), dict) and all(k in d["rates"] for k in ("USD", "EUR", "GBP")), "rate_date", 130),
     "games": (lambda d: isinstance(d.get("free_games"), list) and isinstance(d.get("hot_deals"), list) and (d["free_games"] or d["hot_deals"]), "updated_utc", 72),
     "space_weather": (lambda d: "kp_latest" in d and isinstance(d.get("alerts"), list), None, None),

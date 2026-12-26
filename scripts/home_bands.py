@@ -18,7 +18,7 @@ from apply_cms import COLORS
 ORDER = ["you", "cats", "live", "explore"]   # "todo" ve "per" kategorilerdeki araçları tekrar ediyordu
 C = [("fin", "/finans-ve-para/", "/en/finance-and-money/", "coins"), ("edu", "/egitim-ve-sinav/", "/en/education-and-exams/", "school"), ("life", "/gunluk-yasam-kategori/", "/en/daily-life/", "home"),
      ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/", "file-text"), ("calc", "/hesaplama-araclari/", "/en/calculators/", "calculator"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/", "device-laptop"), ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/", "puzzle")]
-HUB = [("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"), ("air", "/cevre-ve-hava-kalitesi/", "/en/environment-and-air-quality/"), ("news", "/dunya-gundemi-kategori/", "/en/world-news-category/"), ("space", "/uzay-ve-bilim/", "/en/space-and-science/")]
+HUB = [("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/")]
 KISA = json.loads((R / "scripts/home-short.json").read_text(encoding="utf-8"))   # ana sayfa kartları: tek satıra sığan açıklama
 F = {"tr": {"fin": "brutten-nete-maas-hesaplama kredi-hesaplama mevduat-faizi-hesaplama kidem-tazminati-hesaplama issizlik-maasi-hesaplama altin-fiyatlari doviz-kuru kredi-karti-asgari-odeme-hesaplama", "edu": "yks-puan-hesaplama kpss-puan-hesaplama lgs-puan-hesaplama sinav-takvimi kelime-kartlari universite-ortalama-hesaplama",
             "life": "hava-durumu namaz-vakitleri bugun-ne-giysem zamanlayici-kronometre haftalik-yemek-plani futbol-puan-durumu", "pdf": "pdf-birlestirme pdf-imzalama pdf-sikistirma pdf-word-cevirme vesikalik-fotograf-yapma belge-tarayici",

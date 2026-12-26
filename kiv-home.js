@@ -21,7 +21,7 @@
   function off(id) { S.card($("#bd-" + id), false); }
   var dayf = function (iso) { return new Date(iso + "T12:00:00Z").toLocaleDateString(LOC, { day: "numeric", month: "short" }); };
   function start() {
-    S.sub("gold", function (d) { if (!d) return off("gold"); cell("gold", num(d.items.gram.sell, 2) + " TL", tx("Alış ", "Buy ") + num(d.items.gram.buy, 2), tx("Günlük · ", "Daily · ") + when(d.at)); });
+    S.sub("gold", function (d) { if (!d) return off("gold"); cell("gold", num(d.items.gram.value, 0) + " TL", (d.change >= 0 ? "+" : "−") + tx("%", "") + num(Math.abs(d.change), 2) + tx("", "%") + tx(" son 24 saat", " in 24 hours"), tx("Piyasa · ", "Market · ") + when(d.at)); });
     S.sub("fx", function (d) { [["usd", "USD"], ["eur", "EUR"]].forEach(function (p) { if (!d) return off(p[0]);
       var h = d.history[p[1]] || [], cur = 1 / d.rates[p[1]], prev = h.filter(function (x) { return x.date < d.rate_date; }).pop(), sub = tx("AMB referans kuru", "ECB reference rate");
       if (prev && prev.value) { var ch = (cur * prev.value - 1) * 100; sub = (ch >= 0 ? "+" : "−") + tx("%", "") + num(Math.abs(ch), 2) + tx(" günlük", "% on the day"); }

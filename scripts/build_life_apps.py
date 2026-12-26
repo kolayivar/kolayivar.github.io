@@ -8,7 +8,7 @@ CATS = {"life": (("Günlük Yaşam", "/gunluk-yasam-kategori/"), ("Daily Life", 
         "edu": (("Eğitim ve Sınav", "/egitim-ve-sinav/"), ("Education & Exams", "/en/education-and-exams/"))}
 V = "?v=3"
 ENGINE = ["/apps/life-engine.js" + V, "/apps/life-apps.js?v=4"]
-CUSTOM = ENGINE + ["/apps/life-custom.js?v=4"]
+CUSTOM = ENGINE + ["/apps/life-custom.js?v=20261228"]
 H = {"tr": ("Nasıl kullanılır?", "Nasıl çalışır?", "Sınırlar ve gizlilik", "Sık sorulanlar"), "en": ("How to use it", "How it works", "Limits and privacy", "Frequently asked questions")}
 E = lambda s: html.escape(s, quote=True)
 
@@ -67,7 +67,7 @@ add("benim-gunum", "en/my-day", "life", "☀️", CUSTOM,
       desc="Şehrinin hava durumu, sıradaki namaz vakti, yaklaşan ödeme ve doğum günleri, favori araçların ve günün notu tek ekranda. Kartları kendine göre seç; veriler cihazında kalır.",
       lede="Günün başında bakacağın tek sayfa: hava ve giyim önerisi, sıradaki vakit, yaklaşan ödemeler, doğum günleri ve favori araçların.", main=myday("tr"),
       steps=["Şehrini seç; hava ve namaz vakitleri o şehre göre gelir.", "Ödeme takvimi, aile takvimi, abonelikler, araç ve ev stok araçlarına tarih ekledikçe önümüzdeki 14 gün burada toplanır.", "“Kartları özelleştir”den görmek istemediğin kartları kapat; tercihin bu cihazda saklanır."],
-      how="Hava verisi MET Norway'den yarım saatte bir, namaz vakitleri AlAdhan servisinden Diyanet hesaplama yöntemiyle günde birkaç kez otomatik yenilenir. Sayfa açık kaldıkça veriler kendiliğinden güncellenir; bağlantı koparsa son başarılı veri tarihiyle birlikte “eski” olarak gösterilir ve arka arkaya artan aralıklarla yeniden denenir. Yaklaşanlar listesi sitedeki diğer günlük araçlara bu cihazda kaydettiğin tarihlerden hesaplanır.",
+      how="Hava verisi MET Norway'den yarım saatte bir, namaz vakitleri AlAdhan servisinden Diyanet hesaplama yöntemiyle günde birkaç kez otomatik yenilenir. Sayfa açık kaldıkça veriler kendiliğinden güncellenir; güncel veri yoksa ilgili kart gizlenir, gelince geri açılır. Yaklaşanlar listesi sitedeki diğer günlük araçlara bu cihazda kaydettiğin tarihlerden hesaplanır.",
       lim="Hiçbir kişisel bilgi sunucuya gönderilmez; yalnızca seçtiğin şehrin koordinatı hava servisine iletilir. Tarayıcı verilerini silersen notların ve tercihlerin de silinir. Hava tahminleri değişebilir.",
       faq=[("Yaklaşanlar neden boş?", "Liste, Ödeme Takvimi, Aile Takvimi, Abonelik Takibi, Araç Bakım Takibi ve Ev Stok gibi araçlara bu cihazda eklediğin tarihlerden oluşur. Bu araçlara bir tarih eklediğinde burada görünür."),
            ("Veriler ne sıklıkla yenileniyor?", "Hava yarım saatte bir, namaz vakitleri günde birkaç kez yenilenir. Sayfa arka planda kaldığında istek gönderilmez; sekmeye döndüğünde veri eskiyse hemen yenilenir."),
@@ -76,7 +76,7 @@ add("benim-gunum", "en/my-day", "life", "☀️", CUSTOM,
       desc="Your city's weather with what to wear, upcoming payments and birthdays, your favourite tools and a note for the day on one screen. Choose your cards; data stays on your device.",
       lede="The one page to check each morning: weather and what to wear, upcoming payments, birthdays and your favourite tools.", main=myday("en"),
       steps=["Choose your city for the weather.", "Dates you add to the payment, family, subscription, car and pantry tools appear here for the next 14 days.", "Use “Customise cards” to hide cards you do not need; your choice is saved on this device."],
-      how="Weather comes from MET Norway every 30 minutes and refreshes automatically while the page is open. If the connection drops, the last successful data is shown with its time and marked as out of date, and the page retries at increasing intervals. The coming-up list is built from dates you saved in the site's other daily tools on this device.",
+      how="Weather comes from MET Norway every 30 minutes and refreshes automatically while the page is open. If there is no current data, that card is hidden until it returns. The coming-up list is built from dates you saved in the site's other daily tools on this device.",
       lim="No personal data is sent anywhere; only your chosen city's coordinates go to the weather service. Clearing your browser data also deletes your notes and preferences. Forecasts can change.",
       faq=[("Why is “Coming up” empty?", "It is built from dates you add on this device to tools such as the Payment Calendar, Family Calendar, Subscription Tracker, Car Maintenance and Pantry Tracker."),
            ("How often does it refresh?", "Weather every 30 minutes. Nothing is requested while the tab is in the background; when you come back, stale data is refreshed straight away."),
@@ -170,7 +170,7 @@ add("toplu-tasima", None, "life", "🚌", CUSTOM,
                     ("İzmir", [("ESHOT", "https://www.eshot.gov.tr/", "Otobüs hat ve sefer saatleri."), ("İzmir Metro", "https://www.izmirmetro.com.tr/", "Metro ve tramvay seferleri."), ("İZBAN", "https://www.izban.com.tr/", "Banliyö tren seferleri.")]),
                     ("Diğer şehirler ve şehirlerarası", [("Burulaş (Bursa)", "https://www.burulas.com.tr/", "Bursaray, otobüs ve deniz otobüsü."), ("TCDD Taşımacılık", "https://www.tcddtasimacilik.gov.tr/", "YHT, anahat ve bölgesel tren seferleri.")])]),
       steps=["İzmir'deysen durak adını yaz, listeden durağını seç; yaklaşan otobüsler ve kaç durak uzakta oldukları gelir.", "Liste her 30 saniyede kendiliğinden yenilenir; son seçtiğin durak hatırlanır.", "Diğer şehirlerde resmî kurumun sefer sayfasını aç."],
-      how="Canlı otobüs bilgisi İzmir Büyükşehir Belediyesi'nin açık veri portalındaki anonim “durağa yaklaşan otobüsler” servisinden doğrudan alınır. Durak listesi aynı portaldan haftada bir otomatik görevle çekilir. Servise ulaşılamazsa eski sonuç gösterilmez; sayfa bunu belirtir ve artan aralıklarla yeniden dener.",
+      how="Canlı otobüs bilgisi İzmir Büyükşehir Belediyesi'nin açık veri portalındaki anonim “durağa yaklaşan otobüsler” servisinden doğrudan alınır. Durak listesi aynı portaldan haftada bir otomatik görevle çekilir. Canlı veri yoksa bölüm gizlenir, geri gelince kendiliğinden açılır.",
       lim="Canlı veri şimdilik yalnızca, belediyesi bu veriyi açık ve anonim olarak sunan İzmir'de var. İstanbul ve Ankara'nın canlı servisleri erişim anahtarı ya da izin gerektirdiği için resmî sayfalarına yönlendiriyoruz. Gece ve seferin olmadığı saatlerde liste boştur.",
       faq=[("Neden yalnızca İzmir canlı?", "İzmir Büyükşehir Belediyesi canlı otobüs verisini anonim ve açık olarak yayımlıyor. Diğer büyükşehirlerin canlı servisleri anahtar ya da başvuru gerektiriyor; izinsiz veri çekmiyoruz."),
            ("Durak numaramı nereden bulurum?", "Durak tabelasında yazar; ya da durak adının bir kısmını yazıp listeden seçebilirsin.")]))

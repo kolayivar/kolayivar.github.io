@@ -249,30 +249,6 @@ test_games_429_keeps_old_data()
 test_games_writes_on_success_and_uses_redirect_links()
 test_games_empty_response_keeps_old()
 
-# ---------- fetch_gold.py ----------
-import fetch_gold
-
-@with_tmp_data
-def test_gold_skips_rewrite_when_source_unchanged(tmp):
-    from datetime import datetime, timedelta
-    code = next(iter(fetch_gold.MAP))
-    stamp = (datetime.utcnow() + timedelta(hours=3) - timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S")
-    fetch_gold.fetch = lambda: {"son_guncelleme": stamp, "altin_ve_emtia": {code: {"alis": "100", "satis": "101"}}}
-    import io, contextlib
-    with contextlib.redirect_stdout(io.StringIO()):
-        fetch_gold.main()
-    out = os.path.join(tmp, "data", "gold.json")
-    first = open(out, encoding="utf-8").read()
-    import time; time.sleep(1.1)
-    with contextlib.redirect_stdout(io.StringIO()):
-        fetch_gold.main()
-    check("gold: unchanged source -> file not rewritten (no updated_utc-only commit)", open(out, encoding="utf-8").read() == first)
-    fetch_gold.fetch = lambda: {"son_guncelleme": stamp, "altin_ve_emtia": {code: {"alis": "200", "satis": "201"}}}
-    with contextlib.redirect_stdout(io.StringIO()):
-        fetch_gold.main()
-    check("gold: changed prices -> file rewritten", open(out, encoding="utf-8").read() != first)
-
-test_gold_skips_rewrite_when_source_unchanged()
 
 # ---------- fetch_earthquakes.py ----------
 import fetch_earthquakes

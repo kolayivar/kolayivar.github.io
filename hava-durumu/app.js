@@ -30,8 +30,10 @@ async function searchLocations(q){
   return arr.map(it=>({name:it.name||(it.display_name||'').split(',')[0],admin1:it.address&&(it.address.state||it.address.province||it.address.region)||'',country:it.address&&it.address.country||'',latitude:parseFloat(it.lat),longitude:parseFloat(it.lon)}));
 }
 function placeName(p){return[p.name,p.admin1,p.country].filter((v,i,a)=>v&&a.indexOf(v)===i).join(', ')}
-async function chooseFirst(q){status.textContent=tx('Şehir aranıyor…','Searching cities…');try{const found=await searchLocations(q);if(!found.length){status.innerHTML=`<span class="wx-error">${tx('Bu şehir bulunamadı. Adını kontrol edip yeniden dene.','City not found. Check the spelling and try again.')}</span>`;return}await loadWeather(found[0])}catch(e){status.innerHTML=`<span class="wx-error">${safe((!(e instanceof TypeError)&&e.name!=="AbortError"&&e.message)||tx('Şehir araması başarısız oldu. Lütfen yeniden dene.','City search failed. Please try again.'))}</span>`}}
+async function chooseFirst(q){status.textContent=tx('Şehir aranıyor…','Searching cities…');try{const found=await searchLocations(q);if(!found.length){status.innerHTML=`<span class="wx-error">${tx('Bu şehir bulunamadı. Adını kontrol edip yeniden dene.','City not found. Check the spelling and try again.')}</span>`;return}await loadWeather(found[0])}catch(e){kapat()}}
 
+/* Güncel tahmin yoksa tahmin kutusu bütünüyle kapanır; hata ya da eski tahmin gösterilmez, resmî sayfaya bağlantı kalır. */
+function kapat(){result.hidden=true;status.innerHTML=tx('Resmî tahmin için: <a href="https://www.mgm.gov.tr/" target="_blank" rel="noopener">Meteoroloji Genel Müdürlüğü</a>','For the official forecast, see your <a href="https://worldweather.wmo.int/" target="_blank" rel="noopener">national weather service</a>')}
 async function loadWeather(p){
   suggestions.innerHTML='';city.value=placeName(p);
   status.textContent=tx(`${placeName(p)} için tahmin yükleniyor…`,`Loading forecast for ${placeName(p)}…`);
@@ -55,9 +57,7 @@ async function loadWeather(p){
     render(p,ts,checkedAt);
     if(!en&&qCity)document.title=`${p.name} Hava Durumu: Bugün, Saatlik ve 5 Günlük | Kolayı Var`;
     status.textContent=tx(`${placeName(p)} için son tahmin`,`Latest forecast for ${placeName(p)}`);
-  }catch(e){
-    status.innerHTML=`<span class="wx-error">${safe((!(e instanceof TypeError)&&e.name!=="AbortError"&&e.message)||tx('Tahmin alınamadı. İnternet bağlantını kontrol edip yeniden dene.','Could not load the forecast. Check your connection and try again.'))}</span>`;
-  }
+  }catch(e){kapat()}
 }
 
 // Açık kalan sayfa: 30 dakikayı geçen tahmin kendiliğinden yenilenir.

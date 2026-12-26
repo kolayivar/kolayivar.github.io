@@ -78,14 +78,6 @@ META.update({
   "Son Depremler ve Afet Bilgisi: Türkiye ve Dünya | Kolayı Var",
   "Türkiye’deki ve dünyadaki son depremleri büyüklük, yer ve saatiyle listele. Kaynaklar AFAD, EMSC ve USGS; her kayıtta kaynağı yazar."
  ],
- "dunya-gundemi-kategori": [
-  "Türkiye ve Dünya Gündemi: Güncel Haber Başlıkları | Kolayı Var",
-  "Türkiye ve dünya gündemindeki haber başlıklarını konu konu gör, kaynağına git. Başlıklar GDELT açık veri projesinden gelir."
- ],
- "uzay-ve-bilim": [
-  "Uzay ve Bilim: Kp İndeksi ve Kuzey Işıkları | Kolayı Var",
-  "NOAA verisiyle güncel Kp indeksini, uzay havasını ve kuzey ışığı ihtimalini gör. Ölçüm saati her değerin yanında yazar."
- ],
  "hava-durumu": [
   "Hava Durumu: 81 İl, Saatlik ve 5 Günlük Tahmin | Kolayı Var",
   "İstanbul, Ankara, İzmir, Batman ve 81 ilin tamamı için saatlik ve 5 günlük hava durumu: sıcaklık, yağış, rüzgâr ve nem. Şehrine dokun, hemen gör."
@@ -166,14 +158,6 @@ META.update({
   "Latest Earthquakes: Türkiye and Worldwide | Kolayı Var",
   "See recent earthquakes in Türkiye and worldwide with magnitude, place and time. Data comes from AFAD, EMSC and USGS, with the source on every record."
  ],
- "en/world-news-category": [
-  "World and Türkiye News Headlines | Kolayı Var",
-  "Browse current Türkiye and world news headlines by topic and open the original source. Headlines come from the open GDELT project."
- ],
- "en/space-and-science": [
-  "Space Weather: Kp Index and Aurora Forecast | Kolayı Var",
-  "Check the current Kp index, space weather and aurora chances using official NOAA data, with the measurement time shown."
- ]
 })
 
 BLOCKS = {

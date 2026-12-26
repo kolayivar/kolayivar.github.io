@@ -129,7 +129,7 @@ for page, groups in G.items():
     open(f, "w", encoding="utf-8").write(s)
     print(f"{page}: {before} -> {n} kart, gruplar: {[t for t, _ in allg]}")
 # canlı etiketi diğer kategori sayfalarındaki kartlara da
-for page in ["afet-ve-deprem", "dunya-gundemi-kategori", "uzay-ve-bilim", "cevre-ve-hava-kalitesi", "en/disaster-and-earthquake", "en/world-news-category", "en/space-and-science"]:
+for page in ["afet-ve-deprem", "en/disaster-and-earthquake"]:
     f = page + "/index.html"
     if not os.path.exists(f): continue
     s = open(f, encoding="utf-8").read(); lang = "en" if page.startswith("en/") else "tr"

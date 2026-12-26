@@ -56,10 +56,12 @@
   }
   function stamp(el, meta, src) {
     if (!el) return;
-    if (meta.loading) { el.innerHTML = tx("Güncelleniyor… Aşağıdaki veri ", "Updating… The data below is from ") + fmtTime(meta.t) + tx(" tarihli.", "."); el.className = "lv-stamp warn"; return; }
-    el.className = "lv-stamp" + (meta.fresh ? "" : " warn");
-    el.innerHTML = (meta.fresh ? tx("Son güncelleme: ", "Last updated: ") : tx("Bağlantı kurulamadı. Gösterilen veri eski: ", "Could not connect. The data shown is out of date: ")) + fmtTime(meta.t) + " · " + tx("Kaynak: ", "Source: ") + src + (meta.fresh ? "" : tx(" · Otomatik olarak yeniden deneniyor.", " · Retrying automatically."));
+    el.className = "lv-stamp";
+    el.innerHTML = tx("Son güncelleme: ", "Last updated: ") + fmtTime(meta.t) + " · " + tx("Kaynak: ", "Source: ") + src;
   }
+
+  /* Güncel veri yoksa kutu bütünüyle gizlenir, gelince geri açılır; hata ya da eski veri kutusu gösterilmez. */
+  function gizle(e, off) { if (!e) return; e = e.closest("section.box, .box") || e; if (off) e.style.setProperty("display", "none", "important"); else e.style.removeProperty("display"); }
 
   /* ---- Hava (MET Norway) ---- */
   var SYM = { clearsky: ["☀️", tx("Açık", "Clear")], fair: ["🌤️", tx("Az bulutlu", "Fair")], partlycloudy: ["⛅", tx("Parçalı bulutlu", "Partly cloudy")], cloudy: ["☁️", tx("Bulutlu", "Cloudy")], fog: ["🌫️", tx("Sisli", "Fog")],
@@ -144,8 +146,8 @@
     var notifyOn = get("kv_prayer_notify_v1", false), notified = {};
     citySelect("pr-city", function (c) { lv.setKey("kv_live_pr_" + c[0] + "_" + new Date().toDateString()); month(); });
     var lv = live({ key: "kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(city)],
-      onData: function (d, m) { draw(d); stamp($("#pr-stamp"), m, "AlAdhan API · " + tx("Diyanet İşleri Başkanlığı hesaplama yöntemi", "Diyanet calculation method")); },
-      onState: function () { $("#pr-today").innerHTML = '<p class="warn">' + tx("Vakitler şu an alınamıyor. İnternet bağlantını kontrol et; sayfa otomatik olarak yeniden deneyecek.", "Prayer times are unavailable. Check your connection; the page will retry automatically.") + "</p>"; } });
+      onData: function (d, m) { gizle($("#pr-today"), false); draw(d); stamp($("#pr-stamp"), m, "AlAdhan API · " + tx("Diyanet İşleri Başkanlığı hesaplama yöntemi", "Diyanet calculation method")); },
+      onState: function () { gizle($("#pr-today"), true); } });
     var cur = null;
     function draw(d) {
       cur = d; var n = nextPrayer(d);
@@ -166,7 +168,7 @@
       out.innerHTML = '<p class="note">' + tx("Aylık takvim yükleniyor…", "Loading the monthly calendar…") + "</p>";
       fetch("https://api.aladhan.com/v1/calendarByCity/" + now.getFullYear() + "/" + (now.getMonth() + 1) + "?city=" + encodeURIComponent(asciiCity(c[0])) + "&country=Turkey&method=13")
         .then(function (r) { return r.json(); }).then(function (j) { var rows = j.data.map(function (x) { var o = { d: x.date.gregorian.day }; PN.forEach(function (p) { o[p[0]] = String(x.timings[p[0]]).slice(0, 5); }); return o; }); set(key, rows); draw2(rows); })
-        .catch(function () { out.innerHTML = '<p class="warn">' + tx("Aylık takvim alınamadı. Sayfayı daha sonra yeniden açtığında otomatik denenecek.", "The monthly calendar could not be loaded. It will retry when you reopen the page.") + "</p>"; });
+        .catch(function () { gizle(out, true); });
     }
     month();
   }
@@ -195,7 +197,7 @@
     var ev = $("#wr-event"); var EV = get("kv_wear_event_v1", "gunluk"); if (ev) { ev.value = EV; ev.addEventListener("change", function () { set("kv_wear_event_v1", ev.value); if (last) paint(last.d, last.m); }); }
     var last = null;
     citySelect("wr-city", function (c) { lv.setKey("kv_live_wx_" + c[0]); });
-    var paint = function (d, m) {
+    var paint = function (d, m) { gizle($("#wr-now"), false);
       last = { d: d, m: m }; var s = sym(d.sym);
       $("#wr-now").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">' + s[0] + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("12 saat içinde ", "Next 12 h: ") + Math.round(d.min) + "°–" + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>";
       outfit(d, $("#wr-out"));
@@ -206,7 +208,7 @@
       stamp($("#wr-stamp"), m, "MET Norway (CC BY 4.0)");
     };
     var lv = live({ key: "kv_live_wx_" + city()[0], ttl: 30 * 60e3, refresh: 30 * 60e3, fetchers: [function () { return weatherFetcher(city())(); }], onData: paint,
-      onState: function () { $("#wr-now").innerHTML = '<p class="warn">' + tx("Hava verisi şu an alınamıyor; otomatik yeniden denenecek.", "Weather is unavailable; retrying automatically.") + "</p>"; } });
+      onState: function () { gizle($("#wr-now"), true); } });
   }
 
   /* ================= 4) Resmî tatiller ve köprü günleri 2027 ================= */
@@ -340,14 +342,13 @@
       clearTimeout(timer); if (!cur) return;
       out.innerHTML = '<p class="note">' + tx("Yükleniyor…", "Loading…") + "</p>";
       fetch("https://openapi.izmir.bel.tr/api/iztek/duragayaklasanotobusler/" + encodeURIComponent(cur.id)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (list) {
-        fails = 0; list = Array.isArray(list) ? list : [];
+        fails = 0; gizle(root, false); list = Array.isArray(list) ? list : [];
         out.innerHTML = list.length ? '<ul class="iz-list">' + list.sort(function (a, b) { return (a.KalanDurakSayisi || 0) - (b.KalanDurakSayisi || 0); }).map(function (b) { return "<li><b>" + esc(b.HatNumarasi) + "</b><span>" + esc(b.HatAdi || "") + "</span><em>" + (b.KalanDurakSayisi != null ? b.KalanDurakSayisi + tx(" durak kaldı", " stops away") : "") + "</em>" + (b.EngelliMi ? '<small aria-label="' + tx("Engelli erişimine uygun", "Wheelchair accessible") + '">♿</small>' : "") + "</li>"; }).join("") + "</ul>"
           : '<p class="note">' + tx("Şu an bu durağa yaklaşan otobüs görünmüyor. Gece saatlerinde ya da seferin olmadığı saatlerde liste boş olur.", "No bus is approaching this stop right now. The list is empty at night or when no service runs.") + "</p>";
         stampEl.className = "lv-stamp"; stampEl.textContent = tx("Canlı · son sorgu ", "Live · last checked ") + hm(new Date()) + tx(" · 30 saniyede bir yenilenir · kaynak: İzmir Büyükşehir Belediyesi (ESHOT) açık veri", " · refreshes every 30 seconds · source: İzmir Metropolitan Municipality (ESHOT) open data");
         timer = setTimeout(poll, 30000);
       }).catch(function () {
-        fails++; stampEl.className = "lv-stamp warn"; stampEl.textContent = tx("Servise ulaşılamadı; ", "Service unreachable; ") + Math.min(300, 30 * fails) + tx(" saniye sonra yeniden denenecek.", " seconds until the next retry.");
-        out.innerHTML = '<p class="warn">' + tx("Canlı veri şu an alınamıyor. Eski sonuç gösterilmiyor.", "Live data is unavailable right now. Old results are not shown.") + "</p>";
+        fails++; out.innerHTML = ""; stampEl.textContent = ""; $("#iz-title").textContent = ""; if (fails > 1) gizle(root, true);
         timer = setTimeout(poll, Math.min(300000, 30000 * fails));
       });
     }
@@ -355,29 +356,7 @@
     var last = get("kv_izbus_last_v1", null); if (last) pick(last.id, last.name);
   }
 
-  window.KV_FEED_RENDER = window.KV_FEED_RENDER || {};
-  window.KV_FEED_RENDER.traffic = function (el, j, ok) {
-    var rows = j.rows || []; if (!rows.length) { el.innerHTML = '<p class="warn">' + tx("İBB açık veri sunucusuna şu an ulaşılamıyor; günlük otomatik görev her gün yeniden deniyor. Veri gelene kadar sayı göstermiyoruz.", "The İBB open data server cannot be reached; a daily job keeps retrying. No numbers are shown until data arrives.") + "</p>"; return; }
-    var last = rows[rows.length - 1], mx = Math.max.apply(null, rows.map(function (r) { return +r.avg || 0; }).concat([1]));
-    var fd = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]).toLocaleDateString(EN ? "en-GB" : "tr-TR", { day: "numeric", month: "short" }); };
-    el.innerHTML = (ok ? "" : '<p class="warn">' + tx("Kaynak son 7 günde yeni veri yayımlamadı; aşağıdaki değerler ", "The source has not published new data in 7 days; values below are from ") + fd(last.d) + tx(" tarihine kadardır ve güncel değildir.", " and are not current.") + "</p>") +
-      '<div class="lf-kpis"><div class="lf-kpi"><span>' + fd(last.d) + tx(" ortalaması", " average") + "</span><b>" + last.avg + '</b><small>' + tx("En düşük ", "Min ") + last.min + " · " + tx("en yüksek ", "max ") + last.max + "</small></div></div>" +
-      '<div class="st-week tr-week">' + rows.slice(-14).map(function (r) { return '<div class="st-col"><i style="height:' + Math.round((+r.avg || 0) / mx * 100) + '%"></i><b>' + Math.round(r.avg) + "</b><span>" + fd(r.d) + "</span></div>"; }).join("") + "</div>";
-  };
-
-  /* ================= 8) Veri dosyası tazelik rozetleri (GitHub görevleriyle güncellenen JSON) ================= */
-  function dataFeeds() {
-    document.querySelectorAll("[data-feed]").forEach(function (el) {
-      var url = el.getAttribute("data-feed"), maxAge = +(el.getAttribute("data-maxage") || 36) * 36e5, render = window.KV_FEED_RENDER && window.KV_FEED_RENDER[el.getAttribute("data-render")];
-      fetch(url + "?t=" + Math.floor(Date.now() / 6e5)).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
-        var age = j.updated ? Date.now() - new Date(j.updated).getTime() : Infinity, ok = j.ok !== false && age < maxAge;
-        if (render) render(el, j, ok);
-        var st = el.parentNode.querySelector(".lv-stamp"); if (st) { st.className = "lv-stamp" + (ok ? "" : " warn"); st.textContent = (j.updated ? (ok ? tx("Son güncelleme: ", "Last updated: ") : tx("Veri güncel değil. Son başarılı güncelleme: ", "Data is not current. Last successful update: ")) + fmtTime(j.updated) : tx("Henüz başarılı güncelleme yok. Son deneme: ", "No successful update yet. Last attempt: ") + (j.last_attempt ? fmtTime(j.last_attempt) : "—")) + tx(" · Kaynak: ", " · Source: ") + (j.source || "") + (ok ? "" : tx(" · Otomatik görev yeniden deneyecek.", " · The scheduled job will retry.")); }
-      }).catch(function () { var st = el.parentNode.querySelector(".lv-stamp"); if (st) { st.className = "lv-stamp warn"; st.textContent = tx("Veri dosyası okunamadı.", "The data file could not be read."); } });
-    });
-  }
-
-  var go = function () { myDay(); prayer(); wearPage(); holidays(); exams(); study(); izmirBus(); dataFeeds(); };
+  var go = function () { myDay(); prayer(); wearPage(); holidays(); exams(); study(); izmirBus(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   window.KV_LIVE = { live: live, CITIES: CITIES };
 })();
