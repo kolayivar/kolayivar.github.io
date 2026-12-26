@@ -24,3 +24,4 @@ npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-theme.css -o kiv-theme.css
 npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-system.css -o kiv-system.css
 npx -y lightningcss-cli@1.28.2 --minify --targets ">= 0.3%, safari >= 14" css-src/kv-ui.css -o kv-ui.css
 npx -y lightningcss-cli@1.28.2 --minify --targets ">= 0.3%, safari >= 14" css-src/kiv-bands.css -o kiv-bands.css
+npx -y lightningcss-cli@1.28.2 --minify --targets ">= 0.3%, safari >= 14" css-src/a30.css -o a30.css
