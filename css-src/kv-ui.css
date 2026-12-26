@@ -103,4 +103,8 @@ html:root{
   @media(max-width:640px){.thead .row{display:grid!important;grid-template-columns:50px minmax(0,1fr)!important;gap:12px 14px!important;align-items:center!important}.thead .row .ic{width:50px!important;height:50px!important;margin:0!important}.thead .row h1{font-size:27px!important;line-height:1.12!important;margin:0!important}.thead .row>button{grid-column:2;justify-self:start;margin:0!important;min-height:44px}.thead{padding-top:18px!important;padding-bottom:22px!important}.thead p{margin-top:12px!important}}
   main>.wrap:first-child:not(:has(.cat-hero,.crumb)){padding-top:28px}
   main .bd #cal-next{color:#FFE14D!important}
+  /* favori düğmesi sonradan gelir: yeri baştan ayrılır, sayfa kaymaz */
+  .thead .row:has(>.ic):not(:has(.kv-fav-btn))::after{content:"";display:block;height:44px;width:136px;flex:none}
+  @media(max-width:640px){.thead .row:has(>.ic):not(:has(.kv-fav-btn))::after{grid-column:2;width:auto}}
+  #fxc:empty{min-height:237px}@media(max-width:640px){#fxc:empty{min-height:345px}}
 }
