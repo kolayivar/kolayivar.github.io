@@ -119,18 +119,19 @@ def satir_en(r, simdi):
         t = datetime.strptime(r[1], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
     if not simdi - PENCERE_EN < t <= simdi + timedelta(minutes=5): return None, "eski"
     b = re.sub(r"\s+[|–-]\s+[^|–-]{2,40}$", "", re.sub(r"\s+", " ", html.unescape(alan(r[26], "PAGE_TITLE")))).strip()
+    b = re.sub(r"^([^|]{2,24}) \| (?=\S)", lambda m: "" if re.sub(r"\W", "", m[1].lower())[:6] in dom.replace("-", "") else m[0], b)
     if len(b) < 20 or len(b.split()) < 4 or "\ufffd" in b: return None, "başlık"
     return {"title": b[:220], "url": url, "domain": dom, "date": t.strftime("%Y%m%dT%H%M%SZ"), "lang": "English", "k": k}, None
 
 
-PENCERE_EN = timedelta(hours=12)
+PENCERE_EN = timedelta(hours=24)
 
 
-def bolumler(simdi=None, al=indir, yaz=print, dosya=10):
+def bolumler(simdi=None, al=indir, yaz=print, dosya=32, onceki=None):
     """{bölüm: haberler} ya da hiçbir dosya okunamazsa None."""
     simdi = simdi or datetime.now(timezone.utc); t = simdi.replace(minute=simdi.minute // 15 * 15, second=0, microsecond=0)
     out, okunan, hata, neden, gor = {}, 0, 0, {}, set()
-    for i in range(dosya + 8):
+    for i in range(dosya + 6):
         d = t - timedelta(minutes=15 * i)
         try: rows = coz(al(KOK + d.strftime("%Y%m%d%H%M00") + ".gkg.csv.zip"), None)
         except (OSError, ValueError, zipfile.BadZipFile): hata += 1; continue
@@ -142,11 +143,16 @@ def bolumler(simdi=None, al=indir, yaz=print, dosya=10):
             if iz in gor or h["url"] in gor: continue
             gor |= {iz, h["url"]}; out.setdefault(h.pop("k"), []).append(h)
         if okunan >= dosya: break
+    for k, v in (onceki or {}).items():   # önceki çalışmanın aynı yöntemle seçilmiş, süresi dolmamış haberleri korunur
+        for h in v:
+            iz = re.sub(r"\W+", "", h["title"].lower())[:60]
+            if h["domain"] in EN_YAYIN and konu(h["domain"], h["url"]) == k and iz not in gor and h["url"] not in gor and datetime.strptime(h["date"], "%Y%m%dT%H%M%SZ").replace(tzinfo=timezone.utc) > simdi - PENCERE_EN:
+                gor |= {iz, h["url"]}; out.setdefault(k, []).append(dict(h))
     if not okunan: yaz("⚠️ GDELT İngilizce ham dosyaları okunamadı"); return None
     for k in out:
         say, l = {}, []
         for h in sorted(out[k], key=lambda x: x["date"], reverse=True):
-            if say.get(h["domain"], 0) < 6: say[h["domain"]] = say.get(h["domain"], 0) + 1; l.append(h)
+            if say.get(h["domain"], 0) < 4: say[h["domain"]] = say.get(h["domain"], 0) + 1; l.append(h)
         out[k] = l[:30]
     yaz(f"GDELT ham (İngilizce): {okunan} dosya, bölümler {({k: len(v) for k, v in out.items()})}. Elenen: {neden}. Ulaşılamayan: {hata}"); return out
 
