@@ -21,8 +21,8 @@
   function renderBoard(){
     board.replaceChildren();
     for(let r=0;r<MAX;r++)for(let c=0;c<SIZE;c++){
-      const cell=document.createElement('div');cell.className='tile';cell.setAttribute('role','gridcell');
-      if(guesses[r]){const ch=Array.from(guesses[r])[c]||'';cell.textContent=ch;cell.classList.add('filled',score(guesses[r])[c]);}
+      const cell=document.createElement('div');cell.className='tile';
+      if(guesses[r]){const ch=Array.from(guesses[r])[c]||'';cell.textContent=ch;const sc=score(guesses[r])[c];cell.classList.add('filled',sc);cell.setAttribute('role','img');cell.setAttribute('aria-label',ch+', '+({correct:'doğru yerde',present:'kelimede var, yeri yanlış',absent:'kelimede yok'}[sc]||''));}
       else if(!done&&r===guesses.length&&Array.from(current)[c]){cell.textContent=Array.from(current)[c];cell.classList.add('filled');}
       board.append(cell);
     }

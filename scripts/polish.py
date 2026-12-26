@@ -38,6 +38,12 @@ def apply(s, u):
     s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
     s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=4", s)
     return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
+def ana(s):
+    """Her sayfada tek bir <main>: üreticiler ekleyip kaldırsa da son hâl aynıdır."""
+    s = s.replace('<main data-ana>\n', "").replace("</main><!--ana-->\n", "")
+    if "<main" in s or 'class="mobile-panel' not in s: return s
+    m = s.index('class="mobile-panel'); k = [x for x in (s.find('<section class="cal-hero', m), s.find('<div class="wrap', m)) if x > 0]; j = s.rfind("<footer")
+    return s[:min(k)] + "<main data-ana>\n" + s[min(k):j] + "</main><!--ana-->\n" + s[j:] if k and j > min(k) else s
 def main():
     rs = "--reset" in sys.argv; n = 0
     for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.html"], cwd=R, capture_output=True, text=True).stdout.split():
@@ -47,6 +53,7 @@ def main():
         o = p.read_text(encoding="utf-8")
         if "kiv-theme.css" not in o: continue
         s = reset(o, rs).replace('<nav class="main-nav" id="kvNav">', '<nav class="main-nav">')
+        s = ana(s) if not rs else s.replace('<main data-ana>\n', "").replace("</main><!--ana-->\n", "")
         if not rs: s = apply(s, "/" + f.replace("index.html", ""))
         if s != o: p.write_text(s, encoding="utf-8"); n += 1
     for l in ("tr", "en"):   # arama sonuçlarındaki kesik açıklamalar

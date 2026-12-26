@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr">
-<head><script src="/consent.js?v=2026-11-16" defer></script>
+<head><script src="/consent.js?v=2026-12-27" defer></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Deneme Takip Defteri: Netlerini Kaydet | Kolayı Var</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -67,7 +67,7 @@
 <label class="wide">Boş sayısı (isteğe bağlı)<input id="blank" type="number" min="0" max="500" step="1" value="0"></label>
 </div><div class="result" id="preview" aria-live="polite">Net: —</div><div class="actions"><button class="btn" type="submit">Denemeyi kaydet</button></div></form></section>
 <section class="panel"><h2 style="margin-top:0">İlerlemen</h2><div id="summary" class="notice">Henüz kayıt yok. İlk denemeni ekleyince özet burada görünecek.</div><div id="chart" style="margin-top:18px"></div></section>
-<section class="panel"><h2 style="margin-top:0">Kayıtların</h2><p class="notice">Bu kayıtlar sadece bu tarayıcıda tutulur. Tarayıcı verilerini silersen kayıtların da silinir. Yedeklemek için CSV indir.</p><div class="actions"><button class="btn secondary" id="export" type="button">CSV indir</button><button class="btn secondary" id="clear" type="button">Tüm kayıtları sil</button></div><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Sınav</th><th>Deneme</th><th>D</th><th>Y</th><th>B</th><th>Net</th><th></th></tr></thead><tbody id="rows"></tbody></table><p id="empty" class="empty">Henüz deneme eklenmedi.</p></div></section>
+<section class="panel"><h2 style="margin-top:0">Kayıtların</h2><p class="notice">Bu kayıtlar sadece bu tarayıcıda tutulur. Tarayıcı verilerini silersen kayıtların da silinir. Yedeklemek için CSV indir.</p><div class="actions"><button class="btn secondary" id="export" type="button">CSV indir</button><button class="btn secondary" id="clear" type="button">Tüm kayıtları sil</button></div><div class="table-wrap"><table><thead><tr><th>Tarih</th><th>Sınav</th><th>Deneme</th><th>D</th><th>Y</th><th>B</th><th>Net</th><td></td></tr></thead><tbody id="rows"></tbody></table><p id="empty" class="empty">Henüz deneme eklenmedi.</p></div></section>
 <section class="panel"><h2 style="margin-top:0">Net nasıl hesaplanır?</h2><p>Net = doğru sayısı − (yanlış sayısı ÷ yanlış cezası). Örneğin 4 yanlışın 1 doğruyu götürdüğü sistemde 30 doğru ve 8 yanlış, 28 net eder. Sınav ve kurum kuralları farklı olabilir; seçtiğin deneme için geçerli kuralı kullan.</p><p>Bu araç puan veya yerleştirme tahmini yapmaz. Yalnızca girdiğin sayıları kaydeder ve seçtiğin net formülünü uygular. Gerçek sınav sonuçları için ilgili kurumun resmî duyurularını esas al.</p><p>İlgili araçlar: <a href="/yks-net-hesaplama/">YKS net hesaplama</a>, <a href="/kpss-net-hesaplama/">KPSS net hesaplama</a>, <a href="/lgs-net-hesaplama/">LGS net hesaplama</a>, <a href="/ales-net-hesaplama/">ALES net hesaplama</a>.</p></section>
 </div></div>
 
@@ -99,5 +99,5 @@ render();updatePreview()})();
 <script src="/kiv-nav.js?v=4" defer></script>
 <script src="/kiv-search.js?v=5" defer></script>
 
-<script src="/kiv-life.js?v=4" defer></script>
+<script src="/kiv-life.js?v=5" defer></script>
 </body></html>

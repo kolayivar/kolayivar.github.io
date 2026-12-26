@@ -54,6 +54,21 @@ G["dosya-ve-pdf-araclari"][2][1].insert(0, "/vesikalik-fotograf-yapma/"); G["en/
 _ek("gunluk-yasam-kategori", ("Zaman, uyku ve spor", ["/zamanlayici-kronometre/", "/uyku-saati-hesaplama/", "/yumurtlama-hesaplama/", "/futbol-puan-durumu/"]))
 _ek("en/daily-life", ("Time, sleep and sport", ["/en/online-timer/", "/en/sleep-calculator/", "/en/ovulation-calculator/", "/en/football-standings/"]))
 _ek("oyunlar-ve-eglence", ("Karar ver", ["/carkifelek/"])); _ek("en/games-and-entertainment", ("Decide", ["/en/wheel-spinner/"]))
+# Az araçlı ya da birbirine yakın gruplar tek başlıkta toplanır; TASI tek tek aracı doğru gruba alır.
+BIRLES = {"finans-ve-para": {"Vergi &amp; Fiyat": "Alışveriş ve fiyat", "Kredi &amp; Yatırım": "Kredi, banka ve yatırım", "Banka, kredi ve kart": "Kredi, banka ve yatırım", "Maaş &amp; İşçilik Hakları": "Maaş, iş ve vergi", "İş, vergi ve ev giderleri": "Maaş, iş ve vergi", "Döviz &amp; Bütçe": "Döviz, altın ve bütçe", "Bütçe ve ödeme takibi": "Döviz, altın ve bütçe"},
+ "hesaplama-araclari": {"Sağlık": "Sağlık ve vücut", "Vücut ve takvim": "Sağlık ve vücut"}, "dosya-ve-pdf-araclari": {"Ses": "Tarama, yazı ve ses", "Tarama ve yazı tanıma": "Tarama, yazı ve ses"}, "oyunlar-ve-eglence": {"Karar ver": "Eğlence ve arkadaşlarla"},
+ "gunluk-yasam-kategori": {"Etkinlik, hediye ve el işi": "Keyif, etkinlik ve el işi", "Hava, keyif ve yaratıcılık": "Keyif, etkinlik ve el işi", "Zaman, uyku ve spor": "Planlama, zaman ve uyku", "Planlama ve takip": "Planlama, zaman ve uyku"},
+ "teknoloji-ve-metin-araclari": {"Kayıt": "Cihaz, kayıt ve bağlantı", "Bağlantı ve cihaz testleri": "Cihaz, kayıt ve bağlantı", "Metin ve belge": "Metin, belge ve dönüştürme", "Yazı ve dönüştürme": "Metin, belge ve dönüştürme"},
+ "en/finance-and-money": {"Tax &amp; Price": "Shopping and prices", "Credit &amp; Investing": "Loans, banking and savings", "Banking": "Loans, banking and savings", "Currency &amp; Budget": "Currency, gold and budgets", "Budgets and payments": "Currency, gold and budgets"},
+ "en/calculators": {"Health": "Health and body", "Body and calendar": "Health and body"}, "en/pdf-and-file-tools": {"Audio": "Scanning, text and audio", "Scanning and text recognition": "Scanning, text and audio"},
+ "en/games-and-entertainment": {"Decide": "Games and fun", "More tools": "Games and fun"}, "en/daily-life": {"Planning": "Planning, time and sleep", "Time, sleep and sport": "Planning, time and sleep", "Weather": "Every day", "Events and crafts": "Kitchen, events and crafts", "Kitchen and style": "Kitchen, events and crafts"},
+ "en/tech-and-text-tools": {"Recording": "Devices, recording and connection", "Connection and device tests": "Devices, recording and connection", "Text and documents": "Text, documents and converting", "Typing and converting": "Text, documents and converting"}}
+TASI = {"/hicri-takvim-cevirme/": "Tarih &amp; Zaman", "/en/hijri-date-converter/": "Date &amp; Time", "/futbol-puan-durumu/": "Keyif, etkinlik ve el işi", "/zekat-hesaplama/": "Döviz, altın ve bütçe", "/elektrik-tuketimi-hesaplama/": "Döviz, altın ve bütçe"}
+def topla(page, allg):
+    b = BIRLES.get(page, {}); out = {}
+    for t, it in allg:
+        for c in it: out.setdefault(TASI.get(re.search(r'href="([^"]+)"', c).group(1), b.get(t, b.get(t.replace("&amp;", "&"), t))), []).append(c)
+    return list(out.items())
 NEWW = {"tr": "Yeni", "en": "New"}; LIVEW = {"tr": "Canlı", "en": "Live"}
 def card(p, ck):
     d = p["desc"] if len(p["desc"]) <= 120 else p["desc"][:118].rsplit(" ", 1)[0] + "…"
@@ -95,7 +110,7 @@ for page, groups in G.items():
         allg = newgroups
     if rest:
         allg.append(("Diğer araçlar" if lang == "tr" else "More tools", rest))
-    allg = [(t, it) for t, it in allg if it]
+    allg = topla(page, [(t, it) for t, it in allg if it])
     def badge(c):
         h = re.search(r'href="([^"]+)"', c).group(1); c = re.sub(r'\s*<span class="tc-badge[^"]*">[^<]*</span>', "", c)
         if h in NEWSET: c = c.replace("</b>", f' <span class="tc-badge new">{NEWW[lang]}</span></b>', 1)

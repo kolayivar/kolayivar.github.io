@@ -70,7 +70,7 @@ for f in sorted(glob.glob(str(ROOT / "**/index.html"), recursive=True)):
             spot = (f'<div class="cs-spot" aria-label="{L[lang][2]}"><p class="cs-spot-h">{L[lang][2]}</p><div class="cs-spot-grid">'
                     + "".join(f'<a class="cs-card" href="{u}"><span class="cs-ic" aria-hidden="true">{t["ic"]}</span><b>{E(t["h"])}</b><span>{E(t["d"])}</span></a>' for u, t in items) + "</div></div>")
     art = ART.get(key, ART["life"])
-    new = (f'<section class="cat-show {key}"><!--cat-hero-orig:{E(m.group(0))}--><div class="cs-wrap"><div class="cs-text"><p class="cs-kicker"><span aria-hidden="true">{ic}</span> {tools} {L[lang][0]} · {groups} {L[lang][1]}</p>'
+    new = (f'<section class="cat-show {key}"><!--cat-hero-orig:{E(m.group(0))}--><div class="cs-wrap"><div class="cs-text"><p class="cs-kicker">{tools} {L[lang][0]}, {groups} {L[lang][1]}</p>'
            f'<h1>{h1}</h1><p class="cs-lede">{p}</p><a class="cs-jump" href="#sub-0">{L[lang][3]} ↓</a></div>'
            f'<svg class="cs-art" viewBox="0 0 320 220" aria-hidden="true" focusable="false">{art}</svg></div>{spot}</section><!--/cat-show-->')
     s = s.replace(m.group(0), new, 1)

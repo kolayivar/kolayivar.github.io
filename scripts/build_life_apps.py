@@ -7,7 +7,7 @@ CATS = {"life": (("Günlük Yaşam", "/gunluk-yasam-kategori/"), ("Daily Life", 
         "fin": (("Finans ve Para", "/finans-ve-para/"), ("Finance & Money", "/en/finance-and-money/")),
         "edu": (("Eğitim ve Sınav", "/egitim-ve-sinav/"), ("Education & Exams", "/en/education-and-exams/"))}
 V = "?v=3"
-ENGINE = ["/apps/life-engine.js" + V, "/apps/life-apps.js?v=3"]
+ENGINE = ["/apps/life-engine.js" + V, "/apps/life-apps.js?v=4"]
 CUSTOM = ENGINE + ["/apps/life-custom.js?v=4"]
 H = {"tr": ("Nasıl kullanılır?", "Nasıl çalışır?", "Sınırlar ve gizlilik", "Sık sorulanlar"), "en": ("How to use it", "How it works", "Limits and privacy", "Frequently asked questions")}
 E = lambda s: html.escape(s, quote=True)
@@ -160,7 +160,7 @@ add("yol-trafik-durumu", None, "life", "🚦", CUSTOM,
 def izbus():
     return ('<section id="izbus" class="box iz"><h2>İzmir: durağa yaklaşan otobüsler (canlı)</h2>'
             '<form id="iz-form" class="iz-form" role="search"><label for="iz-q">Durak adı ya da numarası</label><input id="iz-q" autocomplete="off" placeholder="ör. Konak ya da 10086"><button class="btn">Göster</button></form>'
-            '<ul id="iz-res" class="iz-res"></ul><h3 id="iz-title" class="iz-title"></h3><div id="iz-out" aria-live="polite"></div><p id="iz-stamp" class="lv-stamp"></p><p id="iz-stops-meta" class="note"></p></section>')
+            '<ul id="iz-res" class="iz-res"></ul><p id="iz-title" class="iz-title"></p><div id="iz-out" aria-live="polite"></div><p id="iz-stamp" class="lv-stamp"></p><p id="iz-stops-meta" class="note"></p></section>')
 add("toplu-tasima", None, "life", "🚌", CUSTOM,
  dict(title="Toplu Taşıma: İzmir Canlı Otobüs ve Şehirlerin Resmî Sefer Bilgileri | Kolayı Var", h1="Toplu Taşıma Merkezi",
       desc="İzmir'de durağa yaklaşan ESHOT otobüslerini canlı gör; İstanbul, Ankara, İzmir, Bursa ve diğer şehirlerin metro, otobüs, vapur ve tren seferleri için resmî kaynaklar tek yerde.",
@@ -180,7 +180,7 @@ add("spor-merkezi", None, "life", "⚽", ENGINE,
  dict(title="Spor Merkezi: Süper Lig, Basketbol ve Voleybol İçin Resmî Fikstür Kaynakları | Kolayı Var", h1="Spor Merkezi",
       desc="Futbol, basketbol ve voleybolda fikstür, puan durumu ve maç sonuçları için federasyonların ve liglerin resmî sayfaları; takip ettiğin maçları geri sayımla aile takvimine ekleme.",
       lede="Fikstür, puan durumu ve sonuçlar için federasyonların resmî sayfalarına tek yerden ulaş. Canlı skor göstermiyoruz; nedenini aşağıda açıklıyoruz.",
-      main='<div class="hub-alert"><b>Canlı skor neden yok?</b> Süper Lig ve Basketbol Süper Ligi\'nin canlı skorlarını ücretsiz ve izinli sunan bir servis bulunmuyor; mevcut servislerin hepsi ücretli ya da hesap ve gizli anahtar gerektiriyor. Canlıymış gibi görünen tahmini ya da kopyalanmış skor göstermek yerine resmî kaynaklara bağlantı veriyoruz.</div>'
+      main='<div class="hub-alert"><b>Canlı skor neden yok?</b> Süper Lig ve Basketbol Süper Ligi\'nin canlı skorlarını ücretsiz ve izinli sunan bir servis bulunmuyor; mevcut servislerin hepsi ücretli ya da hesap ve gizli anahtar gerektiriyor. Canlıymış gibi görünen tahmini ya da kopyalanmış skor göstermek yerine resmî kaynaklara bağlantı veriyoruz. Premier League, Bundesliga ve Şampiyonlar Ligi tablolarını <a href="/futbol-puan-durumu/">Futbol Puan Durumu</a> sayfasında bulursun.</div>'
            + links([("Futbol", [("Türkiye Futbol Federasyonu", "https://www.tff.org/", "Süper Lig ve alt ligler: fikstür, puan durumu, sonuçlar."), ("UEFA", "https://www.uefa.com/", "Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi.")]),
                     ("Basketbol", [("Türkiye Basketbol Federasyonu", "https://www.tbf.org.tr/", "Basketbol Süper Ligi ve kadın ligleri."), ("EuroLeague", "https://www.euroleaguebasketball.net/", "EuroLeague ve EuroCup.")]),
                     ("Voleybol", [("Türkiye Voleybol Federasyonu", "https://www.tvf.org.tr/", "Sultanlar Ligi ve Efeler Ligi.")])])

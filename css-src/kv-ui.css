@@ -101,4 +101,6 @@ html:root{
   @media(max-width:640px){footer{margin-top:72px!important;padding:44px 0 90px!important}footer .foot-grid{padding:0 16px}.subcat-block{margin-bottom:40px!important}.tool-grid,.related-tools .grid{gap:12px!important}.tool-card,.related-tools .card{padding:16px!important}.related-tools{margin-top:48px!important}.related-tools:not(.wrap *){margin-left:16px!important;margin-right:16px!important}.sr-ans b{font-size:24px}}
   /* telefonda araç başlığı: simge ve ad yan yana, favori düğmesi altta; araç ilk ekranda görünür */
   @media(max-width:640px){.thead .row{display:grid!important;grid-template-columns:50px minmax(0,1fr)!important;gap:12px 14px!important;align-items:center!important}.thead .row .ic{width:50px!important;height:50px!important;margin:0!important}.thead .row h1{font-size:27px!important;line-height:1.12!important;margin:0!important}.thead .row>button{grid-column:2;justify-self:start;margin:0!important;min-height:44px}.thead{padding-top:18px!important;padding-bottom:22px!important}.thead p{margin-top:12px!important}}
+  main>.wrap:first-child:not(:has(.cat-hero,.crumb)){padding-top:28px}
+  main .bd #cal-next{color:#FFE14D!important}
 }

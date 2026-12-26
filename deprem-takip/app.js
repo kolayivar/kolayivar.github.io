@@ -86,7 +86,7 @@
     all.sort(function(a, b){ var x = toDate(a.time_utc), y = toDate(b.time_utc); return (y ? y.getTime() : 0) - (x ? x.getTime() : 0); });
     var filtered = all.filter(function(ev){ return matches(ev, minmag, q); }).slice(0, 150);
     if (!filtered.length) { el.list.innerHTML = '<p class="note">' + T.noMatch + '</p>'; renderMap([]); return; }
-    var html = '<div style="overflow-x:auto;max-width:100%"><table class="data-table"><thead><tr>' + T.th.map(function(h){ return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
+    var html = '<div style="overflow-x:auto;max-width:100%" tabindex="0" role="region" aria-label="Deprem listesi tablosu"><table class="data-table"><thead><tr>' + T.th.map(function(h){ return '<th>' + h + '</th>'; }).join('') + '</tr></thead><tbody>';
     filtered.forEach(function(ev){
       var mag = ev.mag != null ? Number(ev.mag).toFixed(1) : '—';
       html += '<tr><td>' + fmtTime(ev.time_utc) + '</td><td>' + esc(ev.place || '—') + '</td><td><b>' + mag + '</b></td><td>' + (ev.depth_km != null ? esc(ev.depth_km) + ' km' : '—') + '</td><td>' + ev._src + '</td></tr>';
