@@ -5,7 +5,7 @@
   var root = U.root, EN = U.EN, L = U.L, $ = U.$, $$ = U.$$, out = U.out, E = U.E, N = U.N, res = U.res, err = U.err, hint = U.hint, V = U.V, copy = U.copy, save = U.save, click = U.click, live = U.live, id = root.dataset.a30;
   var P = function (v) { return EN ? N(v, 2) : N(v, 2) + " TL"; }, ft = function () { return V().birim === "ft"; }, m2 = function (v) { return ft() ? N(v / .09290304, 0) + " sq ft" : N(v, 1) + " m²"; };
   var disk = function (k) { return EN ? N(k, 1) + "%" : "%" + N(k, 1); }, plur = function (n, a) { return n + " " + a + (n === 1 ? "" : "s"); };
-  var LS = { al: function (k, d) { try { var v = JSON.parse(localStorage.getItem("kv_b30_" + k)); return v == null ? d : v; } catch (e) { return d; } }, yaz: function (k, v) { try { localStorage.setItem("kv_b30_" + k, JSON.stringify(v)); } catch (e) {} } };
+  var LS = { al: function (k, d) { try { var v = JSON.parse(localStorage.getItem("kv_b30_" + (EN ? "en_" : "") + k)); return v == null ? d : v; } catch (e) { return d; } }, yaz: function (k, v) { try { localStorage.setItem("kv_b30_" + (EN ? "en_" : "") + k, JSON.stringify(v)); } catch (e) {} } };
   /* bağlı hesap: sonucu bir sonraki araca taşır (sessionStorage, yalnızca bu sekme) */
   var git = function (url, veri, yazi) { return '<p class="a30-git"><a href="' + url + '" data-tasi="' + E(JSON.stringify(veri)) + '">' + E(yazi) + "</a></p>"; };
   var birimle = function () { var s = $("[name=birim]"); if (!s) return; var y = function () { $$("[data-m]").forEach(function (e) { e.textContent = s.value === "ft" ? e.dataset.ft : e.dataset.m; }); }; s.addEventListener("change", function () { $$("input[data-dm]").forEach(function (e) { e.value = s.value === "ft" ? e.dataset.dft : e.dataset.dm; }); y(); }); y(); };
