@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-26T06:48:29Z",
+ "updated_utc": "2026-12-26T13:53:00Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,414 +9,435 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "TBMM Başkanı Kurtulmuş; Bazı dijital platformların reklam gelirleri milli güvenlik sorunu",
-     "url": "https://www.cnnturk.com/turkiye/tbmm-baskani-kurtulmus-bazi-dijital-platformlarin-reklam-gelirleri-milli-guvenlik-sorunu-3513879",
-     "domain": "cnnturk.com",
-     "date": "20261226T051700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "CAATSA ve F-35 için geri sayım! ABD'de iki ayrı süreç işleyecek",
-     "url": "https://www.star.com.tr/guncel/caatsa-ve-f-35-icin-geri-sayim-abdde-iki-ayri-surec-isleyecek-haber-2062488/",
-     "domain": "star.com.tr",
-     "date": "20261226T051400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İsrail'i endişelendiren Türkiye ihtimali! Kritik noktaya işaret ettiler: 'Sadece 8 tane var'",
-     "url": "https://www.milliyet.com.tr/dunya/son-dakika-israili-endiselendiren-turkiye-ihtimali-kritik-noktaya-isaret-ettiler-sadece-8-tane-var-7827221",
+     "title": "Karnabahar üreticisinin yüzü gülüyor",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/karnabahar-ureticisinin-yuzu-guluyor-7827377",
      "domain": "milliyet.com.tr",
-     "date": "20261226T045600Z",
+     "date": "20261226T124200Z",
      "lang": "Turkish"
     },
     {
-     "title": "Güney Kıbrıs'ta Türkçe selam krizi! İlk kadın rektöre tepki yağdı",
-     "url": "https://www.haberler.com/dunya/guney-kibrista-turkce-selam-krizi-ilk-kadin-20562856-haberi/",
+     "title": "CHP'li Erbay, Sağlık Bakanlığı'nı şeffaf veri paylaşımına çağırdı",
+     "url": "https://www.haberler.com/guncel/chp-li-erbay-saglik-bakanligi-ni-seffaf-veri-20564259-haberi/",
      "domain": "haberler.com",
-     "date": "20261226T045100Z",
+     "date": "20261226T124000Z",
      "lang": "Turkish"
     },
     {
-     "title": "İki bakan imzaladı! 9 kişi ve 11 kuruluş için kritik karar",
-     "url": "https://www.sondakika.com/haber/haber-iki-bakan-imzaladi-9-kisi-ve-11-kurulus-icin-20562855/",
-     "domain": "sondakika.com",
-     "date": "20261226T044500Z",
+     "title": "Kupada da aynı ciddiyet",
+     "url": "https://www.mavikocaeli.com.tr/yazarlar/ugur-uludag/kupada-da-ayni-ciddiyet/4966/",
+     "domain": "mavikocaeli.com.tr",
+     "date": "20261226T123700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Resmi Gazete'de yayımlandı! İzmir'e özel kentsel dönüşüm desteği",
-     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/resmi-gazetede-yayimlandi-izmire-ozel-kentsel-donusum-destegi-7827215",
-     "domain": "milliyet.com.tr",
-     "date": "20261226T043500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kayseri'de 67 yaşındaki kadın evinde oğlu tarafından ölü bulundu",
-     "url": "https://www.star.com.tr/yasam/kayseride-67-yasindaki-kadin-evinde-oglu-tarafindan-olu-bulundu-haber-2062485/",
-     "domain": "star.com.tr",
-     "date": "20261226T043300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Holding patronu örgüt lideri çıktı! Vatandaşlıkları iptal ediliyor",
-     "url": "https://www.haber7.com/guncel/haber/3688054-holding-patronu-orgut-lideri-cikti-vatandasliklari-iptal-ediliyor",
-     "domain": "haber7.com",
-     "date": "20261226T042400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İSTANBUL, İZMİR, ANKARA HAVA DURUMU| Bugün Hava Nasıl Olacak? Meteoroloji ve AKOM Uyardı!",
-     "url": "https://www.cnnturk.com/hava-durumu/istanbul-izmir-ankara-hava-durumu-bugun-hava-nasil-olacak-meteoroloji-ve-akom-uyardi-3513877",
-     "domain": "cnnturk.com",
-     "date": "20261226T042300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Erdoğan'ın ziyareti öncesi büyük müjde! 1 milyon 750 bin TL verilecek",
-     "url": "https://www.sondakika.com/ekonomi/haber-cumhurbaskani-erdoganin-ziyareti-oncesi-izmire-20562851/",
-     "domain": "sondakika.com",
-     "date": "20261226T042200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "200 nüfusla yeni bir il doğuyor! Demir 13 köyü Avrupa devi yaptı: Çevresini geliştiren şehir",
-     "url": "https://www.milliyet.com.tr/gundem/200-nufusla-yeni-bir-il-doguyor-demir-13-koyu-avrupa-devi-yapti-cevresini-gelistiren-sehir-7729608",
-     "domain": "milliyet.com.tr",
-     "date": "20261226T041100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Şener Koltuk, Barbaros Demirbaş, Gökhan Bayramoğlu...",
-     "url": "https://www.ahaber.com.tr/yazarlar/okan-muderrisoglu/2026/12/26/sener-koltuk-barbaros-demirbas-gokhan-bayramoglu",
-     "domain": "ahaber.com.tr",
-     "date": "20261226T040700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hava durumu İstanbul | Meteoroloji saat verdi! Termometre düşüyor... 7 bölgede sağanak",
-     "url": "https://www.haberturk.com/gundem/hava-durumu-istanbul-meteoroloji-saat-verdi-termometre-dusuyor-7-bolgede-saganak-3937927",
-     "domain": "haberturk.com",
-     "date": "20261226T040200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "'BİLGE' ile ulusal yapay zekâ modelleri yarışacak",
-     "url": "https://www.milliyet.com.tr/ekonomi/bilge-ile-ulusal-yapay-zeka-modelleri-yarisacak-7823977",
-     "domain": "milliyet.com.tr",
-     "date": "20261226T040000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye Yüzyılı'nın işaret fişeği KAAN göklerde… - Yazarlar - Hüseyin GÜLERCE",
-     "url": "https://www.star.com.tr/yazar/turkiye-yuzyilinin-isaret-fisegi-kaan-goklerde-yazi-2062439/",
-     "domain": "star.com.tr",
-     "date": "20261226T040000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "KAAN ve makûs seçim - Yazarlar - Hasan Hüseyin ÖZ",
-     "url": "https://www.star.com.tr/yazar/kaan-ve-makus-secim-yazi-2062448/",
-     "domain": "star.com.tr",
-     "date": "20261226T040000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dijitale en üst perdeden ayar - YÜKSEL AYTUĞ",
-     "url": "https://www.sabah.com.tr/yazarlar/gunaydin/aytug/2026/12/26/dijitale-en-ust-perdeden-ayar",
+     "title": "Şehit kardeşi İbrahim Kızıltaş Şanlıurfa'da son yolculuğuna uğurlandı",
+     "url": "https://www.sabah.com.tr/yasam/sehit-kardesi-ibrahim-kiziltas-sanliurfada-son-yolculuguna-ugurlandi-7730059",
      "domain": "sabah.com.tr",
-     "date": "20261226T040000Z",
+     "date": "20261226T123600Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bu maçlar çok şey anlatıyor - MURAT ÖZBOSTAN",
-     "url": "https://www.sabah.com.tr/yazarlar/spor/murat_ozbostan/2026/12/26/bu-maclar-cok-sey-anlatiyor",
-     "domain": "sabah.com.tr",
-     "date": "20261226T040000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İşte 2026'ya damga vuran bomba haberlerim",
-     "url": "https://www.sabah.com.tr/yazarlar/gunaydin/cankurt/2026/12/26/iste-2026ya-damga-vuran-bomba-haberlerim",
-     "domain": "sabah.com.tr",
-     "date": "20261226T040000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "2026'da Türk Dış Politikası: Aynı Anda Birden Fazla Masada",
-     "url": "https://www.sabah.com.tr/yazarlar/perspektif/tunc-demirtas/2026/12/26/2026da-turk-dis-politikasi-ayni-anda-birden-fazla-masada",
-     "domain": "sabah.com.tr",
-     "date": "20261226T040000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursa Orhangazi'de hafif ticari araç tıra arkadan çarptı, 1 sürücü yaralandı",
-     "url": "https://www.haberler.com/3-sayfa/bursa-orhangazi-de-hafif-ticari-arac-tira-arkadan-20562846-haberi/",
+     "title": "İSG sınav sonuçları ne zaman açıklanacak?",
+     "url": "https://www.haberler.com/haber/isg-sinav-sonuclari-ne-zaman-aciklanacak-20564234-haberi/",
      "domain": "haberler.com",
-     "date": "20261226T035800Z",
+     "date": "20261226T122700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Asgari ücret açıklandı, marketler çıldırdı! Maaşa zam gelmeden etiketler fırladı",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3688052-asgari-ucret-aciklandi-marketler-cildirdi-maasa-zam-gelmeden-etiketler-firladi",
+     "title": "Ars Classic Oda Orkestrası, İstanbul'da oto tamir atölyesinde konser verdi",
+     "url": "https://www.haberler.com/guncel/ars-classic-oda-orkestrasi-istanbul-da-oto-tamir-20564228-haberi/",
+     "domain": "haberler.com",
+     "date": "20261226T122500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Acele edin: 2 milyon TL'nin altında araba modelleri geliyor! Dev fırsat...",
+     "url": "https://www.haber7.com/otomobil/haber/3688088-acele-edin-2-milyon-tlnin-altinda-araba-modelleri-geliyor-dev-firsat",
      "domain": "haber7.com",
-     "date": "20261226T034500Z",
+     "date": "20261226T122300Z",
      "lang": "Turkish"
     },
     {
-     "title": "26 Aralık 1978: Mustafa İsmail'in vefatı (Mısırlı Tanınmış Hâfız ve Kāri)",
-     "url": "https://www.yeniakit.com.tr/haber/26-aralik-1978-mustafa-ismailin-vefati-misirli-taninmis-hafiz-ve-k%C4%81ri-2040903.html",
+     "title": "İran Ordusu Sözcüsü, müzakere ve anlaşma konusunun ortadan kalktığını öne sürdü",
+     "url": "https://www.haberler.com/guncel/iran-ordusu-sozcusu-muzakere-ve-anlasma-konusunun-20564223-haberi/",
+     "domain": "haberler.com",
+     "date": "20261226T122200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "AKINCI, ŞAHİN-SOM-B1 Füzesiyle İlk Atış Testini Gerçekleştirdi",
+     "url": "https://www.haberaktuel.com/akinci-sahin-som-b1-fuzesiyle-ilk-atis-testini-gerceklestirdi-3552095",
+     "domain": "haberaktuel.com",
+     "date": "20261226T122200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "KAAN Projesi ile Türkiye'ye Kazanımlar Sağlandı",
+     "url": "https://www.haberaktuel.com/kaan-projesi-ile-turkiyeye-kazanimlar-saglandi-3552097",
+     "domain": "haberaktuel.com",
+     "date": "20261226T122200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ataköy cinayetinde yeni gelişme! 2 kişinin katil zanlısı Çeşme'de yakalandı: 3 şüpheli Gayrettepe'ye getirildi",
+     "url": "https://www.sabah.com.tr/yasam/atakoy-cinayetinde-yeni-gelisme-2-kisinin-katil-zanlisi-cesmede-yakalandi-3-supheli-gayrettepeye-getirildi-7730057",
+     "domain": "sabah.com.tr",
+     "date": "20261226T122000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "MİT ve Emniyetten Tacik kara para baronuna şafak baskını",
+     "url": "https://www.sabah.com.tr/yasam/mit-ve-emniyetten-tacik-kara-para-baronuna-safak-baskini-7730058",
+     "domain": "sabah.com.tr",
+     "date": "20261226T121900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Liste açıklandı: Zehra Güneş'e dünya ikinciliği!",
+     "url": "https://www.star.com.tr/spor/liste-aciklandi-zehra-gunese-dunya-ikinciligi-haber-2062560/",
+     "domain": "star.com.tr",
+     "date": "20261226T121800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fiyatları makbuzla şişirdiler: FETÖ'nün ekonomik tetikçisi HAKMAR'ın sahiplerine dava",
+     "url": "https://www.haber7.com/guncel/haber/3688173-fiyatlari-makbuzla-sisirdiler-fetonun-ekonomik-tetikcisi-hakmarin-sahiplerine-dava",
+     "domain": "haber7.com",
+     "date": "20261226T121400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konya haberleri Konya Bilim Merkezi 667 bin bilim meraklısını ağırladı",
+     "url": "https://www.haber7.com/konya/3688172-konya-bilim-merkezi-667-bin-bilim-meraklisini-agirladi",
+     "domain": "haber7.com",
+     "date": "20261226T121300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Denizli'de korkunç olay: Boş araziden yanmış ceset çıktı",
+     "url": "https://www.star.com.tr/guncel/denizlide-korkunc-olay-bos-araziden-yanmis-ceset-cikti-haber-2062559/",
+     "domain": "star.com.tr",
+     "date": "20261226T121300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yavaş sözünü tutmadı, bekleme süresi 58 dakikaya çıktı... Ankaralının bir saatte bir otobüs isyanı!",
+     "url": "https://www.yeniakit.com.tr/haber/yavas-sozunu-tutmadi-bekleme-suresi-58-dakikaya-cikti-ankaralinin-bir-saatte-bir-otobus-isyani-2040988.html",
      "domain": "yeniakit.com.tr",
-     "date": "20261226T033300Z",
+     "date": "20261226T121300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Terörün finans kaynaklarına darbe! 20 kişi ve kuruluşun mal varlığı donduruldu",
-     "url": "https://www.yeniakit.com.tr/haber/terorun-finans-kaynaklarina-darbe-20-kisi-ve-kurulusun-mal-varligi-donduruldu-2040930.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261226T032500Z",
+     "title": "Bakan Tekin: Son 3 yılda İzmir'de yapılan 155 okulun açılışını yapıyoruz",
+     "url": "https://www.star.com.tr/egitim/bakan-tekin-son-3-yilda-izmirde-yapilan-155-okulun-acilisini-yapiyoruz-haber-2062558/",
+     "domain": "star.com.tr",
+     "date": "20261226T121100Z",
      "lang": "Turkish"
     },
     {
-     "title": "26 Aralık 2026 gazete manşetleri: Gazeteler bugün hangi haberleri manşete taşıdı?",
-     "url": "https://www.haberay.com.tr/26-aralik-2026-gazete-mansetleri-gazeteler-bugun-hangi-haberleri-mansete-tasidi-1354h",
+     "title": "Konya'nın eşsiz değerleri Harun'la Şen Yollar'da!",
+     "url": "https://www.haber7.com/medya/haber/3688171-konyanin-essiz-degerleri-harunla-sen-yollarda",
+     "domain": "haber7.com",
+     "date": "20261226T120800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Harput'tan Amerika'ya uzanan göçün izleri kitapta",
+     "url": "https://www.haberay.com.tr/harputtan-amerikaya-uzanan-gocun-izleri-kitapta-1378h",
      "domain": "haberay.com.tr",
-     "date": "20261226T030700Z",
+     "date": "20261226T120700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Aşı için geç kaldım demeyin!",
-     "url": "https://www.yeniakit.com.tr/haber/asi-icin-gec-kaldim-demeyin-2040926.html",
+     "title": "Süper Lig'de İlk Yarıda 9 Teknik Direktör Değişti",
+     "url": "https://www.haberaktuel.com/super-ligde-ilk-yarida-9-teknik-direktor-degisti-3552084",
+     "domain": "haberaktuel.com",
+     "date": "20261226T120300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "SON DAKİKA HABER | Sosyal medya husumetini canlarıyla ödediler! Çifte cinayette flaş gelişme",
+     "url": "https://www.haberturk.com/gundem/son-dakika-haber-sosyal-medya-husumetini-canlariyla-odediler-cifte-cinayette-flas-gelisme-3938023",
+     "domain": "haberturk.com",
+     "date": "20261226T120200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Boş arazide sır vaka: Yanmış halde ölü bulundu",
+     "url": "https://www.aksam.com.tr/guncel/bos-arazide-sir-vaka-yanmis-halde-olu-bulundu/haber-1725561",
+     "domain": "aksam.com.tr",
+     "date": "20261226T120100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Çorum Belediye Başkanı Aşgın: Motivasyonumuz Allah rızası: Şehitlerimizin başucuna en büyük bayrağımızı diktik!",
+     "url": "https://www.yeniakit.com.tr/haber/corum-belediye-baskani-asgin-motivasyonumuz-allah-rizasi-sehitlerimizin-basucuna-en-buyuk-bayragimizi-diktik-2040987.html",
      "domain": "yeniakit.com.tr",
-     "date": "20261226T025200Z",
+     "date": "20261226T120100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Yunanistan bile hayran kaldı, muhalif medya üç maymunu oynadı! KAAN Ege'de alarm çaldırdı",
-     "url": "https://www.ahaber.com.tr/ozel-haberler/2026/12/26/yunanistan-bile-hayran-kaldi-muhalif-medya-uc-maymunu-oynadi",
-     "domain": "ahaber.com.tr",
-     "date": "20261226T011700Z",
+     "title": "Bayraktar AKINCI'nın taarruz seçeneği 25'e ulaştı! ŞAHİN-SOM-B1 ile ilk atışta tam isabet",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/akincidan-gokyuzunde-yeni-guc-gosterisi-sahin-som-b1-ile-ilk-atista-tam-isabet-7827367",
+     "domain": "milliyet.com.tr",
+     "date": "20261226T115900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "81 ilin tatlı haritası çıkarıldı: Memleketinizin en meşhur tatlısı hangisi?",
+     "url": "https://www.sabah.com.tr/yasam/81-ilin-tatli-haritasi-cikarildi-memleketinizin-en-meshur-tatlisi-hangisi-7730053",
+     "domain": "sabah.com.tr",
+     "date": "20261226T115800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kullanılmış çay poşetini çöpe atan baksın! İşte değerlendirmenin yolları!",
+     "url": "https://www.star.com.tr/ekstra/kullanilmis-cay-posetini-cope-atan-baksin-iste-degerlendirmenin-yollari-haber-2062554/",
+     "domain": "star.com.tr",
+     "date": "20261226T115100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin enerji rotası belli oldu! Bakan Bayraktar'dan tam bağımsızlık mesajı",
+     "url": "https://www.posta.com.tr/ekonomi/turkiyenin-enerji-rotasi-belli-oldu-bakan-bayraktardan-tam-bagimsizlik-mesaji-3080840",
+     "domain": "posta.com.tr",
+     "date": "20261226T114900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Zehra Güneş'e büyük onur! Yılın en iyi ikinci oyuncusu seçildi",
+     "url": "https://www.hurriyet.com.tr/sporarena/zehra-gunese-buyuk-onur-yilin-en-iyi-ikinci-oyuncusu-secildi-43427895",
+     "domain": "hurriyet.com.tr",
+     "date": "20261226T114800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yarısı Bizden İzmir'e geliyor",
+     "url": "https://www.haberturk.com/ekonomi/yarisi-bizden-izmir-e-geliyor-3938024",
+     "domain": "haberturk.com",
+     "date": "20261226T114600Z",
      "lang": "Turkish"
     }
    ],
-   "count": 27,
-   "fetched_utc": "2026-12-26T06:48:29Z"
+   "count": 30,
+   "fetched_utc": "2026-12-26T13:53:00Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
-     "title": "Philadelphia restaurant serves up traditional Pennsylvania Dutch dishes",
-     "url": "https://www.whro.org/2026-12-25/philadelphia-restaurant-serves-up-traditional-pennsylvania-dutch-dishes",
-     "domain": "whro.org",
-     "date": "20261225T120000Z",
+     "title": "SRK  King  faces legal notice over fight scene featuring women dressed as  Maa Durga  ",
+     "url": "http://www.indiagazette.com/news/279525507/srk-king-faces-legal-notice-over-fight-scene-featuring-women-dressed-as-maa-durga",
+     "domain": "indiagazette.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "13 arrested in Jerusalem as anti - government protests sweep Israel",
-     "url": "https://www.clevelandjewishnews.com/jns/13-arrested-in-jerusalem-as-anti-government-protests-sweep-israel/article_2c4c7e6e-9007-5892-b9e4-3a4b6e074d20.html",
-     "domain": "clevelandjewishnews.com",
-     "date": "20261225T120000Z",
+     "title": "Is a Cuba Invasion Imminent ? New Warship Sighting Hints Something Big Is Going Down . ",
+     "url": "https://redstate.com/kyle-becker/2026/12/25/is-a-cuba-invasion-imminent-new-warship-sighting-hints-something-big-is-going-down-n2210891",
+     "domain": "redstate.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Flu - hit Queen missing as royals attend Christmas Day church service",
-     "url": "https://www.southwalesargus.co.uk/news/national/26847405.flu-hit-queen-missing-royals-attend-christmas-day-church-service/",
-     "domain": "southwalesargus.co.uk",
-     "date": "20261225T120000Z",
+     "title": "How Italy Operation Red Deer is bringing a  special  species back from the brink of extinction | Italy",
+     "url": "https://www.theguardian.com/environment/2026/dec/26/italy-how-operation-red-deer-bringing-back-endemic-species-rewilding-aoe",
+     "domain": "theguardian.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Good governance key to translating policies into tangible outcomes : DoPT Secretary Rachna Shah",
-     "url": "http://www.calcuttanews.net/news/279524546/good-governance-key-to-translating-policies-into-tangible-outcomes-dopt-secretary-rachna-shah",
-     "domain": "calcuttanews.net",
-     "date": "20261225T120000Z",
+     "title": "Top 10 Stories of 2026 : Griffin sentenced to life for Strussion murders",
+     "url": "https://www.timesleaderonline.com/news/local-news/2026/12/top-10-stories-of-2026-griffin-sentenced-to-life-for-strussion-murders/",
+     "domain": "timesleaderonline.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "When Jilin turns white for the 2027 Changchun Winter Universiade",
-     "url": "http://en.people.cn/n3/2026/1225/c90000-20533283.html",
-     "domain": "en.people.cn",
-     "date": "20261225T120000Z",
+     "title": "New Cellphone And Electronic Device Restrictions Take Effect January 5 At Trion High School",
+     "url": "https://chattooga1180.com/new-cellphone-and-electronic-device-restrictions-take-effect-january-5-at-trion-high-school/",
+     "domain": "chattooga1180.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Sasquatch meets Psycho Mike : Mystery Wrestling likes to keep the audience guessing - Medicine Hat NewsMedicine Hat News",
-     "url": "https://medicinehatnews.com/news/national-news/2026/12/25/sasquatch-meets-psycho-mike-mystery-wrestling-likes-to-keep-the-audience-guessing/",
-     "domain": "medicinehatnews.com",
-     "date": "20261225T120000Z",
+     "title": "In Syria Idlib , a Christmas mass signals a village comeback after years of dispossession | World News",
+     "url": "http://www.thegazette.com/news/world/in-syria-s-idlib-a-christmas-mass-signals-a-village-s-comeback-after-years-of/article_b883fe3f-9264-519c-bbd1-729d87ca99e7.html",
+     "domain": "thegazette.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Amsterdam court bans Meta smart glasses over privacy concerns – The New Statesman :: Ghana Oldest Mainstream Newspaper since 1949",
-     "url": "https://thestatesmanonline.com/amsterdam-court-bans-meta-smart-glasses-over-privacy-concerns/",
-     "domain": "thestatesmanonline.com",
-     "date": "20261225T120000Z",
+     "title": "At least 14 die in retirement home fire in Brazil",
+     "url": "https://www.theguardian.com/world/2026/dec/26/deadly-retirement-home-fire-brazil",
+     "domain": "theguardian.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Hackers using AI target weakest systems , Cloudflare warns",
-     "url": "http://www.calcuttanews.net/news/279521515/hackers-using-ai-target-weakest-systems-cloudflare-warns",
-     "domain": "calcuttanews.net",
-     "date": "20261225T120000Z",
+     "title": "Essex village offers Boxing Day walk by historic viaduct | Clacton and Frinton Gazette",
+     "url": "https://www.clactonandfrintongazette.co.uk/news/26835588.essex-village-offers-boxing-day-walk-historic-viaduct/",
+     "domain": "clactonandfrintongazette.co.uk",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "  Not a single self - respecting woman will vote for Congress : BJP Ram Kadam hits back at Rahul Gandhi over  gaddar  remark",
-     "url": "http://www.calcuttanews.net/news/279524480/not-a-single-self-respecting-woman-will-vote-for-congress-bjp-ram-kadam-hits-back-at-rahul-gandhi-over-gaddar-remark",
-     "domain": "calcuttanews.net",
-     "date": "20261225T120000Z",
+     "title": "Coinbase confirms corporate cash stolen via platform bug",
+     "url": "https://www.forexcrunch.com/blog/2026/12/26/coinbase-corporate-cash-stolen-platform-bug/",
+     "domain": "forexcrunch.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "CSB Bank Ltd updates on cyber incident",
-     "url": "https://www.equitybulls.com/news/381237/csb-bank-ltd-updates-cyber-incident",
-     "domain": "equitybulls.com",
-     "date": "20261225T120000Z",
+     "title": "LG Manoj Sinha Expresses Anguish Over Ramban Accident , Directs Best Medical Care For Injured",
+     "url": "https://www.dailyexcelsior.com/lg-manoj-sinha-expresses-anguish-over-ramban-accident-directs-best-medical-care-for-injured/",
+     "domain": "dailyexcelsior.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Bishkek museum presents exhibition exploring everyday objects and family traditions",
-     "url": "https://akipress.com/news:938682:Bishkek_museum_presents_exhibition_exploring_everyday_objects_and_family_traditions/",
-     "domain": "akipress.com",
-     "date": "20261225T120000Z",
+     "title": "Whirring , flapping fans at an Indiana museum evoke summer memories and a bygone era",
+     "url": "https://www.journalgazette.net/living/whirring-flapping-fans-at-an-indiana-museum-evoke-summer-memories-and-a-bygone-era/article_773cf96d-0a10-5e56-ab86-175f5a08ae21.html",
+     "domain": "journalgazette.net",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "From gospel and bluegrass to country and neo soul . This is what Christmastime sounds like in Nashville",
-     "url": "https://www.kjzz.org/npr-top-stories/2026-12-25/from-gospel-and-bluegrass-to-country-and-neo-soul-this-is-what-christmastime-sounds-like-in-nashville",
-     "domain": "kjzz.org",
-     "date": "20261225T120000Z",
+     "title": "One day in burning Britain : inside the wildfire crisis that took hold this summer",
+     "url": "https://www.theguardian.com/world/2026/dec/26/wildfires-britain-new-normal",
+     "domain": "theguardian.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Tragedy in Pogradec : Elderly man found dead in his home",
-     "url": "https://albeu.com/english/tragedy-in-pogradec-elderly-man-found-dead-in-his-home/1154223/",
-     "domain": "albeu.com",
-     "date": "20261225T120000Z",
+     "title": "Ulverston shop uses first year to ask for high street help",
+     "url": "https://www.thewestmorlandgazette.co.uk/news/26809239.ulverston-shop-uses-first-year-ask-high-street-help/",
+     "domain": "thewestmorlandgazette.co.uk",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Kunming enters best season of year to observe black - headed gulls",
-     "url": "https://en.people.cn/n3/2026/1225/c90000-20533155.html",
-     "domain": "en.people.cn",
-     "date": "20261225T120000Z",
-     "lang": "English"
-    },
-    {
-     "title": "  Increased Tax Benefit : IRS Raises 2027 Deduction but $200 , 000 Earners Could Still Be Worse Off",
-     "url": "https://www.ibtimes.co.uk/increased-tax-benefits-irs-raises-2027-deduction-200000-earners-could-still-worse-off-1840840",
-     "domain": "ibtimes.co.uk",
-     "date": "20261225T120000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Dad not allowed board flight to £4k Xmas Thailand holiday as passport  too dirty  ",
-     "url": "https://www.dailystar.co.uk/news/latest-news/dad-not-allowed-board-flight-38012471",
-     "domain": "dailystar.co.uk",
-     "date": "20261225T120000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump Bows to DC Reality : Ill Sign the Chips Bill",
-     "url": "https://www.newser.com/story/402279/trump-bows-to-dc-reality-ill-sign-the-chips-bill.html",
-     "domain": "newser.com",
-     "date": "20261225T120000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Mariah Carey Co - Writer Thought Her Christmas Hit Sounded Like Someone Doing Vocal Scales at First",
-     "url": "https://www.ibtimes.co.uk/mariah-carey-all-i-want-christmas-song-story-1840850",
-     "domain": "ibtimes.co.uk",
-     "date": "20261225T120000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Journalism Or Political Vendetta ? The Unprofessionalism Of Digging Up A Politician Past At Opponent Behest – Ghanamma . com",
-     "url": "https://www.ghanamma.com/2026/12/25/journalism-or-political-vendetta-the-unprofessionalism-of-digging-up-a-politicians-past-at-opponents-behest-2/",
+     "title": "Kpandai : Chiefs and residents demand roads , hospital , electricity , water projects at town hall meeting – Ghanamma . com",
+     "url": "https://www.ghanamma.com/2026/12/26/kpandai-chiefs-and-residents-demand-roads-hospital-electricity-water-projects-at-town-hall-meeting-65/",
      "domain": "ghanamma.com",
-     "date": "20261225T120000Z",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Flu - hit Queen missing as royals attend Christmas Day church service",
-     "url": "https://www.braintreeandwithamtimes.co.uk/news/national/26847405.flu-hit-queen-missing-royals-attend-christmas-day-church-service/",
+     "title": "Utkarsh Small Finance Bank to Transfer ₹246 Crore Stressed MFI Loan Portfolio to an ARC",
+     "url": "https://www.equitybulls.com/news/381271/utkarsh-small-finance-bank-transfer-246-crore-stressed",
+     "domain": "equitybulls.com",
+     "date": "20261226T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Take our Coronation Street quiz and test your soap knowledge | Braintree and Witham Times",
+     "url": "https://www.braintreeandwithamtimes.co.uk/news/national/uk-today/26806886.take-coronation-street-quiz-test-soap-knowledge/",
      "domain": "braintreeandwithamtimes.co.uk",
-     "date": "20261225T120000Z",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Sudarshan Chemical Approves ₹210 Crore Buyback at Up to ₹1 , 250 per Share",
-     "url": "https://www.equitybulls.com/news/381251/sudarshan-chemical-approves-210-crore-buyback-up-1",
-     "domain": "equitybulls.com",
-     "date": "20261225T120000Z",
+     "title": "Knick Christmas Day loss ironically proves why it not time for panic yet",
+     "url": "https://dailyknicks.com/knicks-christmas-loss-proves-not-panic",
+     "domain": "dailyknicks.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "The magic of 90s Christmas : When joy needed no audience",
-     "url": "https://www.indianweekender.co.nz/columns/the-magic-of-90s-christmas-when-joy-needed-no-audience",
-     "domain": "indianweekender.co.nz",
-     "date": "20261225T120000Z",
+     "title": "Indian - style Christmas leftovers : Maunika Gowardhan recipes for roast potato and spinach stir - fry , turkey biryani and curried garlic roast spuds | Food",
+     "url": "https://www.theguardian.com/food/2026/dec/26/roast-potato-stir-fry-curry-spiced-roast-potato-and-turkey-biryani-recipes-maunika-gowardhan",
+     "domain": "theguardian.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Kernex Microsystems Wins ₹7 . 07 Crore Arbitral Award Against Konkan Railway",
-     "url": "https://www.equitybulls.com/news/381227/kernex-microsystems-wins-7-07-crore-arbitral-award",
-     "domain": "equitybulls.com",
-     "date": "20261225T120000Z",
+     "title": "Sloppy Floyd State Park To Ring In 2027 With New Year Eve And First Day Hikes",
+     "url": "https://chattooga1180.com/sloppy-floyd-state-park-to-ring-in-2027-with-new-years-eve-and-first-day-hikes/",
+     "domain": "chattooga1180.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "  Models are now smarter than people : Sam Altman sounds alarm as fears grow AI will spiral out of control",
-     "url": "https://www.the-independent.com/tech/sam-altman-openai-ai-regulation-b3108350.html",
-     "domain": "the-independent.com",
-     "date": "20261225T120000Z",
+     "title": "South Cumbria areas where populations are ageing fastest revealed",
+     "url": "https://www.thewestmorlandgazette.co.uk/news/26840510.south-cumbria-areas-populations-ageing-fastest-revealed/",
+     "domain": "thewestmorlandgazette.co.uk",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Newport leisure centre to use AI to help detect drowning",
-     "url": "https://www.southwalesargus.co.uk/news/26836919.newport-leisure-centre-use-ai-help-detect-drowning/",
-     "domain": "southwalesargus.co.uk",
-     "date": "20261225T120000Z",
+     "title": "Beyond tariffs : India next seafood revolution starts at the pond",
+     "url": "https://www.thehindubusinessline.com/economy/agri-business/beyond-tariffs-indias-next-seafood-revolution-starts-at-the-pond/article71856663.ece",
+     "domain": "thehindubusinessline.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Minister imposes curfew and weapons ban in Bunkpurugu – The New Statesman :: Ghana Oldest Mainstream Newspaper since 1949",
-     "url": "https://thestatesmanonline.com/minister-imposes-curfew-and-weapons-ban-in-bunkpurugu/",
-     "domain": "thestatesmanonline.com",
-     "date": "20261225T120000Z",
+     "title": "A salt marsh in Surry is washing away",
+     "url": "https://www.bangordailynews.com/2026/12/26/hancock/hancock-environment/surry-maine-emerton-brook-salt-marsh-joam40zk0w/",
+     "domain": "bangordailynews.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Man Stabbed and Thrown Down Stairs After Asking Friend to Repay Debt in Dematagoda",
-     "url": "https://www.lankanewspapers.com/2026/12/25/man-stabbed-and-thrown-down-stairs-after-asking-friend-to-repay-debt-in-dematagoda",
-     "domain": "lankanewspapers.com",
-     "date": "20261225T120000Z",
+     "title": "SA public service : New laws raise bar on accountability",
+     "url": "https://www.dailymaverick.co.za/article/2026-12-26-three-new-laws-put-sas-public-service-to-the-accountability-test/",
+     "domain": "dailymaverick.co.za",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "A Russian woman city walk in  ancient Minnan  - People Daily Online",
-     "url": "http://en.people.cn/n3/2026/1225/c90000-20533249.html",
-     "domain": "en.people.cn",
-     "date": "20261225T120000Z",
+     "title": "Lake District bingo night to be held for two charities | The Westmorland Gazette",
+     "url": "https://www.thewestmorlandgazette.co.uk/news/26827656.lake-district-bingo-night-held-two-charities/",
+     "domain": "thewestmorlandgazette.co.uk",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Chandrababu Naidu launches two indigenous near - space platforms by Red Balloon Aerospace in Andhra Pradesh",
-     "url": "https://www.moneycontrol.com/news/india/chandrababu-naidu-launches-two-indigenous-near-space-platforms-by-red-balloon-aerospace-in-andhra-pradesh-14111404.html",
-     "domain": "moneycontrol.com",
-     "date": "20261225T120000Z",
+     "title": "India fiscal deficit seen narrowing to 4 - 4 . 1 % in FY28 , debt ratio to fall",
+     "url": "http://www.indiagazette.com/news/279525508/india-fiscal-deficit-seen-narrowing-to-4-41-in-fy28-debt-ratio-to-fall",
+     "domain": "indiagazette.com",
+     "date": "20261226T063000Z",
      "lang": "English"
     },
     {
-     "title": "Ircon International Ltd approves interim dividend of Rs . 2",
-     "url": "https://www.equitybulls.com/news/381252/ircon-international-ltd-approves-interim-dividend-rs-2",
-     "domain": "equitybulls.com",
-     "date": "20261225T120000Z",
+     "title": "Wall Street banks forecast gold 2027 rebound after sell - off , FT reports · Digg",
+     "url": "https://digg.com/world-business/p1i9qpfx",
+     "domain": "digg.com",
+     "date": "20261226T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Inside story of Jack Moylan unimaginable 2026 : Tough love , country music , carbs and YouTube",
+     "url": "https://www.the42.ie:443/jack-moylan-ireland-7267049-Dec2026/",
+     "domain": "the42.ie",
+     "date": "20261226T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Warning for anyone on sertraline , escitalopram , fluoxetine and duloxetine",
+     "url": "https://www.dailypost.co.uk/news/health/warning-anyone-sertraline-escitalopram-fluoxetine-35096158",
+     "domain": "dailypost.co.uk",
+     "date": "20261226T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Nigeria Stampede : 19 Dead at Christmas Charity Event",
+     "url": "https://www.rozanaspokesman.com/news/world/261226/nigeria-stampede-kills-at-least-19-at-christmas-charity-event.html",
+     "domain": "rozanaspokesman.com",
+     "date": "20261226T063000Z",
+     "lang": "English"
+    },
+    {
+     "title": "RIGHT SPEAK : How The Trump Admin Can Crack Down Further On Food Stamp Fraud : Ending BBCE Tightens the Front Door ; the Trump Administration Still Needs an Enforcement Plan to Lock the Back",
+     "url": "http://www.rightspeak.net/2026/12/how-trump-admin-can-crack-down-further.html",
+     "domain": "rightspeak.net",
+     "date": "20261226T063000Z",
      "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-26T00:42:01Z"
+   "fetched_utc": "2026-12-26T13:53:00Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
