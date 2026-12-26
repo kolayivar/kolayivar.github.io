@@ -71,6 +71,23 @@
     setInterval(function () { if (acik && document.visibilityState === "visible") yolla("ping"); }, 60000);
     addEventListener("pagehide", function () { if (acik && izin()) yolla("bye"); }); addEventListener("pageshow", function (e) { if (e.persisted) { acik = false; bak(); } });
   }
+  /* Temel istatistik: cihaza hiçbir şey yazmaz, kimlik üretmez; sunucu yalnızca günlük toplamları artırır.
+     "Yalnızca gerekli" diyen, sayılmak istemeyen ya da takip koruması sinyali açık ziyaretçide hiç çalışmaz. Yenileme ve geri tuşu yeni görüntüleme sayılmaz. */
+  function temel(ep) {
+    var K = window.kvSayim; if (!K || !K.temel) return; var dur = false;
+    var izin = function () { return !dur && K.temel() && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1" && !navigator.webdriver; };
+    var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type || "navigate", ref = "", ac = nav === "navigate"; try { ref = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ""; } catch (e) {}
+    var kay = !ref ? "dogrudan" : /(^|\.)google\./.test(ref) || ref === "com.google.android.googlequicksearchbox" ? "google" : /(^|\.)(bing|yandex|duckduckgo|ecosia|yahoo|brave|startpage|qwant|baidu)\./.test(ref) ? "arama" : /(^|\.)(chatgpt|openai|claude|perplexity|gemini|copilot)\./.test(ref) ? "yapay" : /(^|\.)(facebook|instagram|twitter|x|t|youtube|linkedin|lnkd|reddit|pinterest|tiktok|whatsapp|telegram|threads)\.(com|co|net|org|me|in)$/.test(ref) ? "sosyal" : "site";
+    var yolla = function (b, son) { if (!izin()) return; b.p = location.pathname; var j = JSON.stringify(b);
+      try { if (son && navigator.sendBeacon) { navigator.sendBeacon(ep + "/t", j); return; } fetch(ep + "/t", { method: "POST", body: j, headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit", referrerPolicy: "origin" }).then(function (r) { if (r.status === 202) dur = true; }).catch(function () {}); } catch (e) {} };
+    var bas = document.visibilityState === "visible" ? Date.now() : 0, ilk = ac, kul = 0;
+    if (ac) yolla({ t: "ac", z: ref === location.hostname ? 0 : 1, c: matchMedia("(max-width:900px)").matches ? "m" : "d", r: kay }); else yolla({ t: "bak" });
+    var cik = function () { if (!bas) return; var s = Math.round((Date.now() - bas) / 1000); bas = 0; yolla({ t: "cik", s: s, f: ilk ? 1 : 0, e: kul === 1 ? 1 : 0 }, true); ilk = false; if (kul === 1) kul = 2; };
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") cik(); else if (!bas) bas = Date.now(); }); addEventListener("pagehide", cik); addEventListener("pageshow", function (e) { if (e.persisted && !bas) bas = Date.now(); });
+    var et = function (e) { if (!kul && e.isTrusted && e.target.closest && e.target.closest("main") && (e.type === "input" || e.type === "change" || e.target.closest("button:not(.kv-fav-btn):not(.ez-toggle):not(.ez-read)"))) kul = 1; };
+    ["input", "change", "click"].forEach(function (t) { document.addEventListener(t, et, true); });
+    setInterval(function () { if (document.visibilityState === "visible") yolla({ t: "bak" }); }, 60000);
+  }
   function admin() {
     fetch("/data/admin-config.json", { cache: "no-cache" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (c) {
       var ep = c && c.endpoint; if (!ep || !/^https:\/\/[a-z0-9.-]+$/i.test(ep)) return;
@@ -85,6 +102,7 @@
         }
         if (pc.featured && pc.featured.length) { document.dispatchEvent(new CustomEvent("kv-featured", { detail: pc.featured })); }
       }).catch(function () {});
+      temel(ep);
       sayac(ep);
     }).catch(function () {});
   }

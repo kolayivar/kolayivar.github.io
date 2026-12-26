@@ -78,7 +78,7 @@
   /* ---- gündem: dosyanın değil, her başlığın kendi saati denetlenir ---- */
   var nt = function (s) { var m = String(s).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z?$/); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) : ms(s); };
   function news() { return json("/data/news.json").then(function (d) { var max = 6 * HOUR, exp = until(ms(d.updated_utc), max), c = {}, oldest = exp;
-    Object.keys(d.categories).forEach(function (k) { var a = (d.categories[k].articles || []).filter(function (x) { var t = nt(x.date); return web(x.url) && t > Date.now() - max && t < Date.now() + 30 * MIN; }).map(function (x) { oldest = Math.min(oldest, nt(x.date) + max); return { title: clean(x.title), url: web(x.url), domain: clean(x.domain), date: x.date, lang: x.lang }; }); if (a.length >= (k === "turkiye" ? 3 : 1)) c[k] = { label: d.categories[k].label, articles: a, count: a.length }; });
+    Object.keys(d.categories).forEach(function (k) { var max = /^(turkiye|dunya)$/.test(k) ? 6 * HOUR : 24 * HOUR, a = (d.categories[k].articles || []).filter(function (x) { var t = nt(x.date); return web(x.url) && t > Date.now() - max && t < Date.now() + 30 * MIN; }).map(function (x) { if (/^(turkiye|dunya)$/.test(k)) oldest = Math.min(oldest, nt(x.date) + max); return { title: clean(x.title), url: web(x.url), domain: clean(x.domain), date: x.date, lang: x.lang }; }); if (a.length >= 3) c[k] = { label: d.categories[k].label, articles: a, count: a.length }; });
     must(c.turkiye || c.dunya, "boş"); d.categories = c; return { exp: oldest, v: d }; }); }
 
   /* ---- ücretsiz oyunlar: kampanya hâlâ sürüyor mu diye CheapShark'a doğrudan sorulur ---- */

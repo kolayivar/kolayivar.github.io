@@ -87,11 +87,11 @@ META.update({
   "NOAA verisiyle güncel Kp indeksini, uzay havasını ve kuzey ışığı ihtimalini gör. Ölçüm saati her değerin yanında yazar."
  ],
  "hava-durumu": [
-  "Hava Durumu: 81 İl İçin Bugün, Saatlik ve 5 Günlük Tahmin | Kolayı Var",
+  "Hava Durumu: 81 İl, Saatlik ve 5 Günlük Tahmin | Kolayı Var",
   "İstanbul, Ankara, İzmir, Batman ve 81 ilin tamamı için saatlik ve 5 günlük hava durumu: sıcaklık, yağış, rüzgâr ve nem. Şehrine dokun, hemen gör."
  ],
  "doviz-kuru": [
-  "Döviz Çevirici ve Döviz Kuru: Dolar, Euro, Sterlin / TL | Kolayı Var",
+  "Döviz Kuru ve Çevirici: Dolar, Euro, Sterlin | Kolayı Var",
   "Dolar, euro ve sterlini Türk lirasına çevir, kur tarihini gör. Kurlar Avrupa Merkez Bankası’nın iş günlerinde yayımladığı referans değerleridir."
  ],
  "deprem-takip": [

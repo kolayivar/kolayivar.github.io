@@ -3,7 +3,7 @@
 araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
 --reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(__file__).resolve().parent.parent; V = "1"
+R = pathlib.Path(__file__).resolve().parent.parent; V = "3"
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
 slug = lambda u: u.strip("/").split("/")[-1]
 ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{n}"/></svg>'
@@ -13,7 +13,7 @@ def reset(s, home=False):
     s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)
     s = s.replace(PNG, "").replace("/apple-touch-icon.png?v=2", "/apple-touch-icon.png")
     m = re.search(r'<!--live-->(.+?)<!--/live-->', s, re.S)   # ana sayfanın canlı kartları kategori içinden eski yerine
-    if m and home: s = s.replace(m[0], '', 1); i = s.index('<div class="home-section hd-sec'); s = s[:i] + m[1] + '\n' + s[i:]
+    if m and home: s = s.replace(m[0], '', 1); i = s.find('<div class="home-section hd-sec'); i = i if i >= 0 else s.index('<div class="home-section home-explore'); s = s[:i] + m[1] + '\n' + s[i:]
     s = re.sub(r"<!--ui-->.*?<!--/ui-->", "", s, flags=re.S)
     s = re.sub(r'(<(?:div|span) class="(?:tc-ic [a-z]+|ic|cs-ic)"(?: aria-hidden="true")?) data-e="([^"]*)">.*?</svg>', lambda m: f"{m[1]}>{html.unescape(m[2])}", s, flags=re.S)
     return s.replace('<a class="nav-today" href="/bugun/">Bugün</a>', '<a class="nav-today" href="/bugun/">🎁 Bugün</a>')
@@ -36,8 +36,14 @@ def apply(s, u):
         i = s.index('<nav class="main-nav">'); j = s.index("</nav>", i) + 6
         s = s[:i] + a + s[i:j].replace('<nav class="main-nav">', '<nav class="main-nav" id="kvNav">', 1) + b + s[j:]
     s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
-    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=4", s)
+    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=5", s)
     return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
+def ana(s):
+    """Her sayfada tek bir <main>: üreticiler ekleyip kaldırsa da son hâl aynıdır."""
+    s = s.replace('<main data-ana>\n', "").replace("</main><!--ana-->\n", "")
+    if "<main" in s or 'class="mobile-panel' not in s: return s
+    m = s.index('class="mobile-panel'); k = [x for x in (s.find('<section class="cal-hero', m), s.find('<div class="wrap', m)) if x > 0]; j = s.rfind("<footer")
+    return s[:min(k)] + "<main data-ana>\n" + s[min(k):j] + "</main><!--ana-->\n" + s[j:] if k and j > min(k) else s
 def main():
     rs = "--reset" in sys.argv; n = 0
     for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.html"], cwd=R, capture_output=True, text=True).stdout.split():
@@ -47,6 +53,7 @@ def main():
         o = p.read_text(encoding="utf-8")
         if "kiv-theme.css" not in o: continue
         s = reset(o, rs).replace('<nav class="main-nav" id="kvNav">', '<nav class="main-nav">')
+        s = ana(s) if not rs else s.replace('<main data-ana>\n', "").replace("</main><!--ana-->\n", "")
         if not rs: s = apply(s, "/" + f.replace("index.html", ""))
         if s != o: p.write_text(s, encoding="utf-8"); n += 1
     for l in ("tr", "en"):   # arama sonuçlarındaki kesik açıklamalar

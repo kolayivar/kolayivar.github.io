@@ -15,20 +15,21 @@ ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg
 slug = lambda u: u.strip("/").split("/")[-1]
 strip = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
 from apply_cms import COLORS
-ORDER = ["you", "cats", "todo", "live", "per", "explore"]
+ORDER = ["you", "cats", "live", "explore"]   # "todo" ve "per" kategorilerdeki araçları tekrar ediyordu
 C = [("fin", "/finans-ve-para/", "/en/finance-and-money/", "coins"), ("edu", "/egitim-ve-sinav/", "/en/education-and-exams/", "school"), ("life", "/gunluk-yasam-kategori/", "/en/daily-life/", "home"),
      ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/", "file-text"), ("calc", "/hesaplama-araclari/", "/en/calculators/", "calculator"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/", "device-laptop"), ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/", "puzzle")]
 HUB = [("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"), ("air", "/cevre-ve-hava-kalitesi/", "/en/environment-and-air-quality/"), ("news", "/dunya-gundemi-kategori/", "/en/world-news-category/"), ("space", "/uzay-ve-bilim/", "/en/space-and-science/")]
-F = {"tr": {"fin": "brutten-nete-maas-hesaplama kredi-hesaplama kdv-hesaplama kidem-tazminati-hesaplama altin-fiyatlari", "calc": "yuzde-hesaplama yas-hesaplama birim-cevirici indirim-hesaplama vucut-kitle-indeksi-hesaplama iki-tarih-arasi-gun-hesaplama metrekare-hesaplama desi-hesaplama",
-            "edu": "yks-puan-hesaplama sinav-takvimi kpss-puan-hesaplama kpss-onlisans-puan-hesaplama lgs-puan-hesaplama kelime-kartlari", "pdf": "pdf-birlestirme pdf-sikistirma pdf-word-cevirme belge-tarayici resimden-yaziya-ocr",
-            "life": [("Sabah", "sun", "hava-durumu bugun-ne-giysem benim-gunum"), ("Gün içinde", "clock", "namaz-vakitleri toplu-tasima e-devlet-kisayollari"), ("Akşam", "moon", "bugun-ne-yesem haftalik-yemek-plani film-secici")],
-            "tech": "cv-hazirlama qr-kod-olusturucu internet-hiz-testi sifre-olusturucu kelime-sayaci kamera-mikrofon-testi", "game": "gunun-kelimesi zihin-arenasi gunun-quiz hizli-matematik-meydan-okumasi gunluk-sudoku ucretsiz-oyunlar"},
-     "en": {"fin": "vat-calculator loan-calculator exchange-rate envelope-budget gold-prices", "calc": "percentage-calculator age-calculator unit-converter discount-calculator bmi-calculator days-between-dates square-meter-calculator calorie-calculator",
-            "edu": "gpa-calculator study-hub flashcards class-timetable study-planner practice-question-tracker", "pdf": "merge-pdf compress-pdf pdf-to-word document-scanner image-to-text-ocr",
-            "life": [("Morning", "sun", "weather what-to-wear my-day"), ("During the day", "clock", "shopping-list medication-schedule family-calendar"), ("Evening", "moon", "meal-planner chore-rota pantry-tracker")],
-            "tech": "resume-builder qr-code-generator internet-speed-test password-generator word-counter camera-microphone-test", "game": "free-games zodiac-sign-calculator random-draw"}}
-W = {"tr": dict(h="Kategoriler", p="Aradığın iş hangi başlıktaysa oradan başla. Her kategorinin en çok kullanılanları önde, tamamı bir dokunuş altında.", all="{} aracı gör", fold="Bu kategorideki bütün araçlar ({})", jump="Kategoriye git", hub="Canlı veriler", hubp="Altın, döviz, hava, deprem ve uzay havası. Yalnızca güncel veri görünür; kaynağı ve saati yanında yazar.", hall="Bütün canlı veriler", hu="/canli-veriler/", dir="Bütün araçların listesi", du="/araclar/", play="Bugünün bütün içerikleri", pu="/bugun/", new="Yeni eklenenler"),
-     "en": dict(h="Categories", p="Start from the heading your job belongs to. The most used tools come first; the rest are one tap away.", all="All {} tools", fold="Every tool in this category ({})", jump="Jump to a category", hub="Live data", hubp="Gold, currency, weather, earthquakes and space weather. Only current data appears, with its source and time.", hall="All live data", hu="/en/live-data/", dir="List of all tools", du="/en/tools/", play="", pu="", new="Newly added")}
+KISA = json.loads((R / "scripts/home-short.json").read_text(encoding="utf-8"))   # ana sayfa kartları: tek satıra sığan açıklama
+F = {"tr": {"fin": "brutten-nete-maas-hesaplama kredi-hesaplama mevduat-faizi-hesaplama kidem-tazminati-hesaplama issizlik-maasi-hesaplama altin-fiyatlari doviz-kuru kredi-karti-asgari-odeme-hesaplama", "edu": "yks-puan-hesaplama kpss-puan-hesaplama lgs-puan-hesaplama sinav-takvimi kelime-kartlari universite-ortalama-hesaplama",
+            "life": "hava-durumu namaz-vakitleri bugun-ne-giysem zamanlayici-kronometre haftalik-yemek-plani futbol-puan-durumu", "pdf": "pdf-birlestirme pdf-imzalama pdf-sikistirma pdf-word-cevirme vesikalik-fotograf-yapma belge-tarayici",
+            "calc": "yuzde-hesaplama yas-hesaplama birim-cevirici indirim-hesaplama vucut-kitle-indeksi-hesaplama ebob-ekok-hesaplama", "tech": "cv-hazirlama qr-kod-olusturucu klavye-hiz-testi ekran-kaydedici sifre-olusturucu internet-hiz-testi",
+            "game": "gunun-kelimesi carkifelek zihin-arenasi gunluk-sudoku gunun-quiz ucretsiz-oyunlar"},
+     "en": {"fin": "loan-calculator compound-interest-calculator exchange-rate number-to-words budget-tracker gold-prices iban-checker vat-calculator", "edu": "gpa-calculator final-grade-calculator flashcards study-planner class-timetable study-hub",
+            "life": "weather online-timer sleep-calculator what-to-wear football-standings meal-planner", "pdf": "merge-pdf sign-pdf compress-pdf pdf-to-word passport-photo-maker document-scanner",
+            "calc": "percentage-calculator age-calculator unit-converter fraction-calculator bmi-calculator days-between-dates", "tech": "resume-builder qr-code-generator typing-speed-test screen-recorder json-formatter password-generator",
+            "game": "wheel-spinner free-games zodiac-sign-calculator random-draw"}}
+W = {"tr": dict(h="Kategoriler", p="Bir araca dokun, hemen kullan. Her kategorinin tamamı bir dokunuş altında.", all="{} aracı gör", fold="Bu kategorideki bütün araçlar ({})", jump="Kategoriye git", hub="Canlı veriler", hubp="Altın, döviz, hava, deprem ve uzay havası. Yalnızca güncel veri görünür; kaynağı ve saati yanında yazar.", hall="Bütün canlı veriler", hu="/canli-veriler/", dir="Bütün araçların listesi", du="/araclar/", play="Bugünün bütün içerikleri", pu="/bugun/", new="Yeni eklenenler"),
+     "en": dict(h="Categories", p="Tap a tool and start using it. Every category opens in full with one tap.", all="All {} tools", fold="Every tool in this category ({})", jump="Jump to a category", hub="Live data", hubp="Gold, currency, weather, earthquakes and space weather. Only current data appears, with its source and time.", hall="All live data", hu="/en/live-data/", dir="List of all tools", du="/en/tools/", play="", pu="", new="Newly added")}
 
 
 FLOW = {"tr": [("PDF + PDF", "PDF"), ("PDF", "Küçük PDF"), ("PDF", "Word"), ("Kamera", "PDF"), ("Fotoğraf", "Metin")], "en": [("PDF + PDF", "PDF"), ("PDF", "Smaller PDF"), ("PDF", "Word"), ("Camera", "PDF"), ("Photo", "Text")]}
@@ -59,25 +60,19 @@ def bands(l):
         name, lede, gs = info(u); T = {slug(t[0]): t for _, ts in gs for t in ts}; n = len(T); TO = {x["path"] for x in CMS.get("tools", []) if isinstance(x, dict) and x.get("descr")}
         pick = lambda q: [T[x] for x in q.split() if x in T]
         desc = lambda t: t[2] if t[0] in TO or t[0] not in DESC else DESC[t[0]]
-        card = lambda t, d=True: f'<a class="kb-c" href="{t[0]}"><span class="kb-i">{ico(IC.get(slug(t[0]), ic))}</span><span class="kb-t"><b>{E(short(t[1]))}{tg(t)}</b>{f"<small>{E(first(desc(t)))}</small>" if d else ""}</span></a>'
-        if k == "life": f = "".join(f'<section class="kb-part"><h4>{ico(pi)}{E(pn)}</h4>{"".join(card(t) for t in pick(q))}</section>' for pn, pi, q in F[l][k])
-        elif k == "pdf": f = "".join(f'<a class="kb-c" href="{t[0]}"><span class="kb-flw" aria-hidden="true"><i>{x}</i>{ico("arrow-right")}<i>{y}</i></span><span class="kb-t"><b>{E(short(t[1]))}{tg(t)}</b><small>{E(first(desc(t)))}</small></span></a>' for t, (x, y) in zip(pick(F[l][k]), FLOW[l]))
-        else: f = "".join(card(t, k != "calc") for t in pick(F[l][k]))
-        if k == "fin": f = KDV[l] + f'<div class="kb-list">{f}</div>'
-        if k == "edu" and l == "tr": f = f'<div class="kb-ex" id="kb-ex" hidden></div>{f}'
-        more = "".join(f'<section><h4>{E(gt if gt not in ("Tüm Araçlar", "All Tools") else name)}</h4><ul>' + "".join(f'<li><a href="{t[0]}">{E(t[1])}</a>{tg(t)}</li>' for t in ts) + "</ul></section>" for gt, ts in gs)
-        extra = f'<a class="kb-all kb-alt" href="{w["pu"]}">{w["play"]}</a>' if k == "game" and w["play"] else ""
-        jump.append((ov.get("ord") or (i + 1) * 10, f'<a class="hc-{k}" href="#kat-{k}">{ico(ic)}{E(name)}</a>'))
+        ls = pick(F[l][k]); ls += [t for t in T.values() if t not in ls][:max(0, 6 - len(ls))]   # yayından kaldırılan aracın yeri boş kalmaz
+        card = lambda t: f'<a class="kc-c" href="{t[0]}"><span class="kc-i">{ico(IC.get(slug(t[0]), ic))}</span><span class="kc-t"><b>{E(short(t[1]))}{tg(t)}</b><small>{E(KISA[l].get(slug(t[0])) if t[0] not in TO and slug(t[0]) in KISA[l] else first(desc(t)))}</small></span><span class="kc-go" aria-hidden="true">{ico("chevron-right")}</span></a>'
+        extra = KDV[l] if k == "fin" else '<div class="kb-ex" id="kb-ex" hidden></div>' if k == "edu" and l == "tr" else f'<a class="kc-alt" href="{w["pu"]}">{w["play"]}{ico("arrow-right")}</a>' if k == "game" and w["play"] else ""
+        jump.append((ov.get("ord") or (i + 1) * 10, f'<a class="hc-{k}" href="#kat-{k}">{ico(ic)}<span>{E(name)}</span></a>'))
         tone = COLORS.get(ov.get("color")); st = f' style="--cat:{tone[0]};--cat-tint:{tone[1]}"' if tone else ""
-        out.append((ov.get("ord") or (i + 1) * 10, f'<section class="kb kb-{k} hc-{k}{" kb-tone" if tone else ""}"{st} id="kat-{k}" aria-labelledby="kb-{k}"><div class="kb-h"><span class="kb-ic">{ico(ic)}</span><div><h3 id="kb-{k}"><a href="{u}">{E(name)}</a></h3><p>{E(lede)}</p></div><div class="kb-act">{extra}<a class="kb-all" href="{u}">{w["all"].format(n)}{ico("arrow-right")}</a></div></div><div class="kb-f">{f}</div>'
-                    f'<details class="kb-more"><summary>{w["fold"].format(n)}{ico("chevron-down")}</summary><div class="kb-g">{more}</div></details></section>'))
+        out.append((ov.get("ord") or (i + 1) * 10, f'<section class="kc kc-{k} hc-{k}"{st} id="kat-{k}" aria-labelledby="kc-{k}"><div class="kc-p"><div class="kc-h"><span class="kc-ic">{ico(ic)}</span><h3 id="kc-{k}"><a href="{u}">{E(name)}</a></h3></div><p>{E(lede)}</p>{extra}<a class="kc-all" href="{u}">{w["all"].format(n)}{ico("arrow-right")}</a></div><div class="kc-g">{"".join(card(t) for t in ls[:8 if k == "fin" else 6])}</div></section>'))
     hubs = ""
     for k, a, b in HUB:
         u = a if l == "tr" else b
         if (R / u.strip("/") / "index.html").exists() and not OV.get(u, {}).get("hidden"):
             name, lede, gs = info(u); t = [t for _, ts in gs for t in ts]
             hubs += f'<section class="hc-{k}"><h4><a href="{u}">{E(name)}</a></h4>' + "".join(f'<a class="kb-go" href="{x[0]}">{E(short(x[1]))}{ico("chevron-right")}</a>' for x in t) + "</section>"
-    jump.append((900, f'<a class="hc-live" href="#kat-live">{ico("activity")}{w["hub"]}</a>'))
+    jump.append((900, f'<a class="hc-live" href="#kat-live">{ico("activity")}<span>{w["hub"]}</span></a>'))
     out.append((900, f'<section class="kb kb-live hc-live" id="kat-live" aria-labelledby="kb-live"><div class="kb-h"><span class="kb-ic">{ico("activity")}</span><div><h3 id="kb-live"><a href="{w["hu"]}">{w["hub"]}</a></h3><p>{w["hubp"]}</p></div><div class="kb-act"><a class="kb-all" href="{w["hu"]}">{w["hall"]}{ico("arrow-right")}</a></div></div><!--live--><div class="kb-hubs">{hubs}</div></section>'))
     srt = lambda x: "".join(y for _, y in sorted(x, key=lambda z: z[0]))
     return f'<div class="home-section home-categories" id="kategoriler"><section class="sec-head"><div><h2>{w["h"]}</h2><p>{w["p"]}</p></div><a class="hs-cta" href="{w["du"]}">{w["dir"]}</a></section><nav class="kb-jump" aria-label="{w["jump"]}">{srt(jump)}</nav><div class="kb-flow">{srt(out)}</div></div>\n'
@@ -93,7 +88,7 @@ def cut(s, cls):
         if not d: e = m.start() + x.end() + 1; return s[:m.start()] + s[e:].lstrip("\n"), s[m.start():e]
 
 
-w_new = {"tr": ("Yeni eklenenler", "Her gün işine yarayacak son araçlar."), "en": ("Newly added", "The latest tools for every day.")}
+w_new = {"tr": ("Yeni eklenenler", "Aralık 2026’da eklenen araçlardan öne çıkanlar."), "en": ("Newly added", "Highlights from the tools added in December 2026.")}
 LIVE = {"gold": "coin", "fx": "currency-dollar", "weather": "cloud", "games": "device-gamepad-2", "eq": "activity-heartbeat", "news": "news", "space": "planet"}
 WHO = {"ogrenci": "school", "calisan": "briefcase", "aile": "home", "ileri": "accessible"}
 def icons(s):
@@ -103,6 +98,16 @@ def icons(s):
     return re.sub(r'(class="today-data-card (\w+)".*?<span class="tdc-ic">)[^<]+(</span>)', lambda m: m[1] + ico(LIVE[m[2]]) + m[3], s, flags=re.S)
 
 
+def _yeni(l):
+    import build_a30_apps as A; G = {v[0 if l == "tr" else 1][1]: k for k, v in A.CATS.items()}; say = {}; o = []
+    sec = "vesikalik-fotograf-yapma pdf-imzalama issizlik-maasi-hesaplama klavye-hiz-testi carkifelek futbol-puan-durumu ekran-kaydedici sayiyi-yaziya-cevirme iban-dogrulama" if l == "tr" else "sign-pdf passport-photo-maker typing-speed-test screen-recorder wheel-spinner fraction-calculator online-timer json-formatter football-standings"
+    P = {p["slug"].split("/")[-1]: p for p in A.PAGES if p["lang"] == l}
+    for x in sec.split():
+        p = P[x]; u = "/" + p["slug"] + "/"
+        if (R / p["slug"] / "index.html").exists(): o.append(f'<a class="kc-c hc-{G[p["cat"][1]]}" href="{u}"><span class="kc-i">{ico(IC[x])}</span><span class="kc-t"><b>{E(p["h1"])}</b><small>{E(KISA[l].get(x) or p["lede"].split(";")[0].rstrip("."))}</small></span><span class="kc-go" aria-hidden="true">{ico("chevron-right")}</span></a>')
+    return o
+import sys as _s; _s.path.insert(0, str(R / "scripts"))
+YENI = {x: _yeni(x) for x in ("tr", "en")}
 def main():
     for rel, l in (("index.html", "tr"), ("en/index.html", "en")):
         f = R / rel; s = f.read_text(encoding="utf-8"); B = {}
@@ -115,11 +120,10 @@ def main():
             ex = re.sub(r'(?:<h3 class="ex-h">.*?</h3>)?<ul class="ex-new"[^>]*>.*?</ul>', "", ex, flags=re.S); i = ex.rindex("</div></div>"); ex = ex[:i] + f'</div><h3 class="ex-h">{"Yeni: her gün için" if l == "tr" else "New: for every day"}</h3><ul class="ex-new">{"".join(li(x) for x in add)}</ul></div>' + ex[i + 12:]
         s, B["you"] = cut(s, "hs-you")
         while (x := cut(s, "hs-you"))[1]: s = x[0]
-        c = (CMS.get("home") or {}).get(l) or {}; blk = dict(you=B["you"], cats=bands(l), todo=B["hd-sec"], live=B["home-live"], per=B["hs-per"], explore=ex)
+        c = (CMS.get("home") or {}).get(l) or {}; blk = dict(you=B["you"], cats=bands(l), live=B["home-live"], explore=ex)
         if "live" not in (c.get("hidden") or []):
             lv = re.sub(r'<section class="sec-head">.*?</section>\n?', "", blk["live"], count=1, flags=re.S); blk["cats"] = blk["cats"].replace("<!--live-->", "<!--live-->" + lv + "<!--/live-->", 1); blk["live"] = ""
-        nw = re.search(r'<ul class="ex-new"[^>]*>.*?</ul>', blk["explore"], re.S)   # Keşfet: tekrar eden üç sütun yerine yalnızca yeni eklenenler (hepsi kategorilerde de var)
-        if nw: blk["explore"] = f'<div class="home-section home-explore"><section class="sec-head"><div><h2>{w_new[l][0]}</h2><p>{w_new[l][1]}</p></div></section><p class="hc-pick" id="hc-pick" hidden></p>{nw[0]}</div>\n'
+        yeni = YENI[l]; blk["explore"] = f'<div class="home-section home-explore"><section class="sec-head"><div><h2>{w_new[l][0]}</h2><p>{w_new[l][1]}</p></div><a class="hs-cta" href="{W[l]["du"]}">{W[l]["dir"]}</a></section><p class="hc-pick" id="hc-pick" hidden></p><div class="kc-g kc-g3">' + "".join(yeni) + "</div></div>\n"
         order = [k for k in c.get("order") or [] if k in ORDER]; order += [k for k in ORDER if k not in order]; off = set(c.get("hidden") or [])
         # gizlenen bölüm silinmez, yalnızca görünmez: sonraki kurulum ve sayfa betikleri onu bulabilsin
         hid = lambda x: re.sub(r'^(\s*<div class="[^"]*")', r"\1 hidden", x, count=1)
@@ -129,7 +133,7 @@ def main():
         if clean(c.get("lede"), 240): s = re.sub(r'(<p class="cal-lede">)[^<]*', lambda m: m[1] + E(clean(c["lede"], 240)), s, count=1)
         pop = [u for u in c.get("popular") or [] if re.fullmatch(r"/([a-z0-9-]+/)+", str(u)) and (R / u.strip("/") / "index.html").exists()][:5]
         if pop: s = re.sub(r'(<nav class="cal-popular"[^>]*><span>[^<]*</span>).*?</nav>', lambda m: m[1] + "".join(f'<a href="{u}">{E(re.sub(r" *[(].*", "", strip(re.search(r"<h1[^>]*>(.*?)</h1>", (R / u.strip("/") / "index.html").read_text(encoding="utf-8"), re.S)[1])))}</a>' for u in pop) + "</nav>", s, count=1, flags=re.S)
-        s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=3">\n</head>', 1)
+        s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=4">\n</head>', 1)
         s = icons(s); s = re.sub(r"\n{3,}", "\n\n", s); s = re.sub(r"\n+<!--hs-->", "\n<!--hs-->", s)
         f.write_text(s, encoding="utf-8"); print(rel, {k: len(v) for k, v in B.items()})
 if __name__ == "__main__": main()

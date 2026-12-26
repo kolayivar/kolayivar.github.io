@@ -5,11 +5,12 @@ import os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT); sys.path.insert(0, "scripts")
 from build_pro_apps import PAGES as PRO0
 from build_life_apps import PAGES as LIFE
-PRO = PRO0 + LIFE
+from build_a30_apps import PAGES as A30
+PRO = PRO0 + LIFE + A30
 CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
-          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu"}
-NEWSET = {"/" + p["slug"] + "/" for p in PRO}
-LIVE = {"/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
+          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu", "/hesaplama-araclari/": "calc", "/en/calculators/": "calc", "/oyunlar-ve-eglence/": "game", "/en/games-and-entertainment/": "game"}
+NEWSET = {"/" + p["slug"] + "/" for p in A30}
+LIVE = {"/futbol-puan-durumu/", "/en/football-standings/", "/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
 # sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
 G = {
  "dosya-ve-pdf-araclari": [("PDF düzenleme ve dönüştürme", ["/pdf-birlestirme/", "/pdf-bolme/", "/pdf-dondurme/", "/pdf-sikistirma/", "/pdf-jpg-cevirme/", "/jpg-pdf-cevirme/", "/pdf-word-cevirme/", "/word-pdf-cevirme/"]),
@@ -41,6 +42,33 @@ G["en/daily-life"] = [("Every day", ["/en/my-day/", "/en/what-to-wear/", "/en/ea
                       ("Car and career", ["/en/car-maintenance/", "/en/career-hub/"])] + G["en/daily-life"]
 G["egitim-ve-sinav"] = [("Takvim ve fırsatlar", ["/sinav-takvimi/", "/resmi-tatiller/", "/burs-staj-firsatlari/"]), ("Takip", ["/ders-calisma-merkezi/"])]
 G["en/education-and-exams"] = G["en/education-and-exams"][:1] + [(G["en/education-and-exams"][1][0], ["/en/study-hub/"] + G["en/education-and-exams"][1][1])]
+def _ek(sayfa, *gr): G[sayfa] = [(b, h) for b, h in gr] + G.get(sayfa, [])
+_ek("finans-ve-para", ("Banka, kredi ve kart", ["/mevduat-faizi-hesaplama/", "/kredi-karti-asgari-odeme-hesaplama/", "/kredi-erken-kapama-hesaplama/", "/iban-dogrulama/", "/sayiyi-yaziya-cevirme/"]), ("İş, vergi ve ev giderleri", ["/issizlik-maasi-hesaplama/", "/serbest-meslek-makbuzu-hesaplama/", "/tapu-harci-hesaplama/", "/elektrik-tuketimi-hesaplama/", "/zekat-hesaplama/"]))
+_ek("en/finance-and-money", ("Banking", ["/en/iban-checker/", "/en/number-to-words/"]))
+_ek("hesaplama-araclari", ("Matematik", ["/ebob-ekok-hesaplama/", "/kesir-hesaplama/", "/standart-sapma-hesaplama/"]), ("Vücut ve takvim", ["/vucut-yag-orani-hesaplama/", "/kan-grubu-hesaplama/", "/hicri-takvim-cevirme/"]))
+_ek("en/calculators", ("Maths", ["/en/gcf-lcm-calculator/", "/en/fraction-calculator/", "/en/standard-deviation-calculator/"]), ("Body and calendar", ["/en/body-fat-calculator/", "/en/blood-type-calculator/", "/en/hijri-date-converter/"]))
+_ek("teknoloji-ve-metin-araclari", ("Yazı ve dönüştürme", ["/klavye-hiz-testi/", "/metin-karsilastirma/", "/json-duzenleyici/", "/mors-alfabesi-ceviri/", "/romen-rakami-cevirme/"]), ("Kayıt", ["/ses-kaydedici/", "/ekran-kaydedici/"]))
+_ek("en/tech-and-text-tools", ("Typing and converting", ["/en/typing-speed-test/", "/en/text-compare/", "/en/json-formatter/", "/en/morse-code-translator/", "/en/roman-numeral-converter/"]), ("Recording", ["/en/voice-recorder/", "/en/screen-recorder/"]))
+G["dosya-ve-pdf-araclari"][0][1].extend(["/pdf-imzalama/", "/pdf-sayfa-silme/"]); G["en/pdf-and-file-tools"][0][1].extend(["/en/sign-pdf/", "/en/delete-pdf-pages/"])
+G["dosya-ve-pdf-araclari"][2][1].insert(0, "/vesikalik-fotograf-yapma/"); G["en/pdf-and-file-tools"][2][1].insert(0, "/en/passport-photo-maker/")
+_ek("gunluk-yasam-kategori", ("Zaman, uyku ve spor", ["/zamanlayici-kronometre/", "/uyku-saati-hesaplama/", "/yumurtlama-hesaplama/", "/futbol-puan-durumu/"]))
+_ek("en/daily-life", ("Time, sleep and sport", ["/en/online-timer/", "/en/sleep-calculator/", "/en/ovulation-calculator/", "/en/football-standings/"]))
+_ek("oyunlar-ve-eglence", ("Karar ver", ["/carkifelek/"])); _ek("en/games-and-entertainment", ("Decide", ["/en/wheel-spinner/"]))
+# Az araçlı ya da birbirine yakın gruplar tek başlıkta toplanır; TASI tek tek aracı doğru gruba alır.
+BIRLES = {"finans-ve-para": {"Vergi &amp; Fiyat": "Alışveriş ve fiyat", "Kredi &amp; Yatırım": "Kredi, banka ve yatırım", "Banka, kredi ve kart": "Kredi, banka ve yatırım", "Maaş &amp; İşçilik Hakları": "Maaş, iş ve vergi", "İş, vergi ve ev giderleri": "Maaş, iş ve vergi", "Döviz &amp; Bütçe": "Döviz, altın ve bütçe", "Bütçe ve ödeme takibi": "Döviz, altın ve bütçe"},
+ "hesaplama-araclari": {"Sağlık": "Sağlık ve vücut", "Vücut ve takvim": "Sağlık ve vücut"}, "dosya-ve-pdf-araclari": {"Ses": "Tarama, yazı ve ses", "Tarama ve yazı tanıma": "Tarama, yazı ve ses"}, "oyunlar-ve-eglence": {"Karar ver": "Eğlence ve arkadaşlarla"},
+ "gunluk-yasam-kategori": {"Etkinlik, hediye ve el işi": "Keyif, etkinlik ve el işi", "Hava, keyif ve yaratıcılık": "Keyif, etkinlik ve el işi", "Zaman, uyku ve spor": "Planlama, zaman ve uyku", "Planlama ve takip": "Planlama, zaman ve uyku"},
+ "teknoloji-ve-metin-araclari": {"Kayıt": "Cihaz, kayıt ve bağlantı", "Bağlantı ve cihaz testleri": "Cihaz, kayıt ve bağlantı", "Metin ve belge": "Metin, belge ve dönüştürme", "Yazı ve dönüştürme": "Metin, belge ve dönüştürme"},
+ "en/finance-and-money": {"Tax &amp; Price": "Shopping and prices", "Credit &amp; Investing": "Loans, banking and savings", "Banking": "Loans, banking and savings", "Currency &amp; Budget": "Currency, gold and budgets", "Budgets and payments": "Currency, gold and budgets"},
+ "en/calculators": {"Health": "Health and body", "Body and calendar": "Health and body"}, "en/pdf-and-file-tools": {"Audio": "Scanning, text and audio", "Scanning and text recognition": "Scanning, text and audio"},
+ "en/games-and-entertainment": {"Decide": "Games and fun", "More tools": "Games and fun"}, "en/daily-life": {"Planning": "Planning, time and sleep", "Time, sleep and sport": "Planning, time and sleep", "Weather": "Every day", "Events and crafts": "Kitchen, events and crafts", "Kitchen and style": "Kitchen, events and crafts"},
+ "en/tech-and-text-tools": {"Recording": "Devices, recording and connection", "Connection and device tests": "Devices, recording and connection", "Text and documents": "Text, documents and converting", "Typing and converting": "Text, documents and converting"}}
+TASI = {"/hicri-takvim-cevirme/": "Tarih &amp; Zaman", "/en/hijri-date-converter/": "Date &amp; Time", "/futbol-puan-durumu/": "Keyif, etkinlik ve el işi", "/zekat-hesaplama/": "Döviz, altın ve bütçe", "/elektrik-tuketimi-hesaplama/": "Döviz, altın ve bütçe"}
+def topla(page, allg):
+    b = BIRLES.get(page, {}); out = {}
+    for t, it in allg:
+        for c in it: out.setdefault(TASI.get(re.search(r'href="([^"]+)"', c).group(1), b.get(t, b.get(t.replace("&amp;", "&"), t))), []).append(c)
+    return list(out.items())
 NEWW = {"tr": "Yeni", "en": "New"}; LIVEW = {"tr": "Canlı", "en": "Live"}
 def card(p, ck):
     d = p["desc"] if len(p["desc"]) <= 120 else p["desc"][:118].rsplit(" ", 1)[0] + "…"
@@ -82,7 +110,7 @@ for page, groups in G.items():
         allg = newgroups
     if rest:
         allg.append(("Diğer araçlar" if lang == "tr" else "More tools", rest))
-    allg = [(t, it) for t, it in allg if it]
+    allg = topla(page, [(t, it) for t, it in allg if it])
     def badge(c):
         h = re.search(r'href="([^"]+)"', c).group(1); c = re.sub(r'\s*<span class="tc-badge[^"]*">[^<]*</span>', "", c)
         if h in NEWSET: c = c.replace("</b>", f' <span class="tc-badge new">{NEWW[lang]}</span></b>', 1)
