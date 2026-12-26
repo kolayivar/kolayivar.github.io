@@ -79,7 +79,7 @@ BIRLES = {"finans-ve-para": {"Vergi &amp; Fiyat": "Alışveriş ve fiyat", "Kred
  "en/calculators": {"Health": "Health and body", "Body and calendar": "Health and body"}, "en/pdf-and-file-tools": {"Audio": "Scanning, text and audio", "Scanning and text recognition": "Scanning, text and audio"},
  "en/games-and-entertainment": {"Decide": "Games and fun", "More tools": "Games and fun"}, "en/daily-life": {"Planning": "Planning, time and sleep", "Time, sleep and sport": "Planning, time and sleep", "Weather": "Every day", "Events and crafts": "Kitchen, events and crafts", "Kitchen and style": "Kitchen, events and crafts"},
  "en/tech-and-text-tools": {"Recording": "Devices, recording and connection", "Connection and device tests": "Devices, recording and connection", "Text and documents": "Text, documents and converting", "Typing and converting": "Text, documents and converting"}}
-TASI = {"/hicri-takvim-cevirme/": "Tarih &amp; Zaman", "/en/hijri-date-converter/": "Date &amp; Time", "/futbol-puan-durumu/": "Keyif, etkinlik ve el işi", "/zekat-hesaplama/": "Döviz, altın ve bütçe", "/elektrik-tuketimi-hesaplama/": "Döviz, altın ve bütçe"}
+TASI = {"/hicri-takvim-cevirme/": "Tarih &amp; Zaman", "/en/hijri-date-converter/": "Date &amp; Time", "/futbol-puan-durumu/": "Keyif, etkinlik ve el işi", "/zekat-hesaplama/": "Döviz, altın ve bütçe", "/elektrik-tuketimi-hesaplama/": "Ev düzeni ve faturalar"}
 def topla(page, allg):
     b = BIRLES.get(page, {}); out = {}
     for t, it in allg:

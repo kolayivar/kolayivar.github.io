@@ -35,7 +35,7 @@ META = {
     "desi-hesaplama": (None,
         "Paketinizin en, boy ve yüksekliğini girin; kargo desisini ve gerçek ağırlıkla karşılaştırarak ücretlendirmeye esas ağırlığı anında hesaplayın."),
     "en/calculators": (None,
-        "Free everyday calculators for health, dates and time, and unit conversion: BMI, age, days between dates, percentages and more. No sign-up."),
+        "Free everyday calculators for percentages, age, dates, fractions, shoe and ring sizes and unit conversion. No sign-up."),
     "en/finance-and-money": (None,
         "Free calculators for VAT, loans, compound interest, salary raises, overtime and live exchange rates. Everything runs in your browser."),
     "en/games-and-entertainment": (None,
@@ -55,8 +55,8 @@ META.update({
   "YKS, KPSS lisans ve önlisans, LGS, ALES net ve puan hesaplama, not ortalaması, sınav takvimi, çalışma planı ve kelime kartları. Kayıt gerekmez."
  ],
  "hesaplama-araclari": [
-  "Hesaplama Araçları: Yüzde, Yaş, Tarih, VKİ | Kolayı Var",
-  "Yüzde, yaş, iki tarih arası gün, vücut kitle indeksi, metrekare, desi ve birim çevirme hesapları. Sonucu tarayıcında anında gör, kayıt gerekmez."
+  "Hesaplama Araçları: Yüzde, Yaş, Tarih, Birim | Kolayı Var",
+  "Yüzde, yaş, tarihe gün ekleme, desi, ayakkabı numarası, yüzük ölçüsü, kesir ve birim çevirme hesapları. Sonucu tarayıcında anında gör, kayıt gerekmez."
  ],
  "dosya-ve-pdf-araclari": [
   "PDF Araçları: Birleştir, Böl, Sıkıştır, Word’e Çevir | Kolayı Var",
@@ -74,9 +74,25 @@ META.update({
   "Ücretsiz Günlük Oyunlar: Sudoku, Kelime, Bilgi | Kolayı Var",
   "Günün sudokusu, kelime bulmacası, bilgi yarışması, hafıza ve refleks oyunları. Her gün yenilenir, tarayıcıda açılır, kayıt gerekmez."
  ],
+ "ev-ve-mutfak": [
+  "Ev ve Mutfak Hesapları: Boya, Fayans, Klima, Tarif | Kolayı Var",
+  "Odaya kaç litre boya, kaç fayans, kaç BTU klima gerekir? Pilav ve kahve ölçüsü, tarif ölçekleme, haftalık yemek planı ve fatura takibi."
+ ],
+ "en/home-and-kitchen": [
+  "Home & Kitchen Calculators: Paint, Tiles, AC, Recipes | Kolayı Var",
+  "How much paint, how many tiles, what size air conditioner? Plus rice and coffee ratios, recipe scaling, meal planning and meter readings."
+ ],
+ "saglik-ve-yasam": [
+  "Sağlık Hesaplama: VKİ, Nabız, Gebelik, Uyku | Kolayı Var",
+  "Vücut kitle indeksi, ideal kilo, nabız aralığı, gebelik haftası, uyku saati, nefes egzersizi ve ilaç saatleri. Bilgilerin cihazından çıkmaz."
+ ],
+ "en/health-and-wellness": [
+  "Health Calculators: BMI, Heart Rate, Sleep | Kolayı Var",
+  "BMI, healthy weight, heart rate zones, due date, sleep times, breathing exercises and a medication schedule. Your details stay on your device."
+ ],
  "afet-ve-deprem": [
-  "Son Depremler ve Afet Bilgisi: Türkiye ve Dünya | Kolayı Var",
-  "Türkiye’deki ve dünyadaki son depremleri büyüklük, yer ve saatiyle listele. Kaynaklar AFAD, EMSC ve USGS; her kayıtta kaynağı yazar."
+  "Deprem Çantası, Hazırlık ve Son Depremler | Kolayı Var",
+  "Deprem öncesinde, sırasında ve sonrasında yapılacaklar, deprem çantası listesi ve toplanma alanı bilgisi. Son depremleri aynı yerden izle."
  ],
  "hava-durumu": [
   "Hava Durumu: 81 İl, Saatlik ve 5 Günlük Tahmin | Kolayı Var",
@@ -127,7 +143,7 @@ META.update({
   "JPG, PNG ve WebP fotoğraflarını tek PDF dosyasında birleştir, sırasını ve sayfa boyutunu seç. Fotoğrafların cihazından çıkmaz."
  ],
  "en/calculators": [
-  "Free Calculators: Percentage, Age, BMI, Dates | Kolayı Var",
+  "Free Calculators: Percentage, Age, Dates, Units | Kolayı Var",
   None
  ],
  "en/finance-and-money": [

@@ -19,11 +19,10 @@ def main():
                 seen, body = set(), ""
                 for c in cats:
                     p = rd(c); n = html.unescape(re.sub("<[^>]+>", "", re.search(r"<h1[^>]*>(.*?)</h1>", p, re.S)[1])); k = (re.search(r'class="cat-show (\w+)', p) or [0, "calc"])[1]; cards = []
-                    for m in re.finditer(r'<a class="tool-card".*?</a>', p, re.S):
-                        x = re.search(r'href="([^"]+)"', m[0])[1]
-                        if x not in seen: seen.add(x); cards.append(m[0])
-                    if cards: body += f'<div class="subcat-block {k}"><h2 data-n="{len(cards)} {"araç" if l == "tr" else "tools"}"><a href="{c}">{E(n)}</a></h2><div class="tool-grid">{"".join(cards)}</div></div>'
-                lead = "Bütün ücretsiz araçlar, kategorilere göre sıralı." if l == "tr" else "Every free tool, sorted by category."
+                    for m in re.finditer(r'<a class="tool-card" href="([^"]+)".*?<b>(.*?)</b>', p, re.S):
+                        if m[1] not in seen: seen.add(m[1]); cards.append(f'<li><a href="{m[1]}">{re.sub(chr(32) + "*<span.*?</span>", "", m[2])}</a></li>')
+                    if cards: body += f'<div class="subcat-block {k}"><h2 data-n="{len(cards)} {"araç" if l == "tr" else "tools"}"><a href="{c}">{E(n)}</a></h2><ul class="dir-l">{"".join(cards)}</ul></div>'
+                lead = f"Kolayı Var’daki {len(seen)} aracın tamamı, kategorilere göre. Adını biliyorsan yukarıdaki aramayı kullan; açıklamalarını okumak için kategori başlığına dokun." if l == "tr" else f"All {len(seen)} tools on Kolayı Var, by category. Know the name? Use the search above. Tap a category heading to read what each tool does."
             else:
                 lead = "Altın, döviz, hava, deprem, trafik ve gündem. Her birinin kaynağı ve saati yanında." if l == "tr" else "Gold, currency, weather, earthquakes, traffic and headlines, each with its source and time."
                 th = ("Veri", "Kaynak", "Yenilenme", "Verinin zamanı") if l == "tr" else ("Data", "Source", "Update frequency", "Data time")

@@ -18,6 +18,7 @@ python3 scripts/home_showcase.py                  # ana sayfa: senin için, yeni
 python3 scripts/sync_counts.py                   # menü sayıları, dosya sürümleri, araç dizini
 python3 scripts/home_bands.py                    # dikey kategori bölümleri, bölüm sırası
 python3 scripts/live_pages.py                    # tüm araçlar dizini ve canlı veriler
+python3 scripts/kategori_rehberi.py              # kategori rehberleri, canlı sayfa açıklamaları, çözülmüş örnekler
 python3 scripts/polish.py                         # ortak tasarım katmanı: menü, ikonlar, tam açıklamalar
 python3 scripts/seo_report.py                    # panelin okuduğu arama raporu
 npx -y lightningcss-cli@1.28.2 --minify css-src/kiv-theme.css -o kiv-theme.css
