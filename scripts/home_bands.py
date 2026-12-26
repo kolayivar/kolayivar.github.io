@@ -37,7 +37,7 @@ def kdv(l):
     """Finans bölümünün örnek hesabı: aynı KDV formülü (kdv-hesaplama sayfasıyla aynı), kiv-home.js çalıştırır."""
     a = dict(h="KDV'yi burada hesapla", t="Tutar", inc="KDV dahil", tax="KDV", u="/kdv-hesaplama/", m="KDV hariç fiyat ve diğer oranlar", c="TL") if l == "tr" else dict(h="Work out VAT here", t="Amount", inc="Including VAT", tax="VAT", u="/en/vat-calculator/", m="Prices before VAT and other rates", c="")
     r = "".join(f'<label><input type="radio" name="kb-r" value="{x}"{" checked" if x == 20 else ""}><span>{"%" if l == "tr" else ""}{x}{"" if l == "tr" else "%"}</span></label>' for x in (1, 10, 20))
-    return f'<form class="kb-kdv" id="kb-kdv" onsubmit="return false"><h4>{a["h"]}</h4><label class="kb-amt"><span>{a["t"]}</span><input type="text" inputmode="decimal" id="kb-a" value="{"1.500" if l == "tr" else "1,500"}" autocomplete="off"></label><div class="kb-rates" role="radiogroup" aria-label="{a["tax"]}">{r}</div><output for="kb-a"><span>{a["inc"]}</span><b id="kb-o"></b><small id="kb-t" data-l="{a["tax"]}"></small></output><a href="{a["u"]}">{a["m"]}{ico("arrow-right")}</a></form>'
+    return f'<form class="kb-kdv" id="kb-kdv" onsubmit="return false"><h4>{a["h"]}</h4><label class="kb-amt"><span>{a["t"]}</span><input type="text" inputmode="decimal" id="kb-a" aria-label="{a["t"]}" value="{"1.500" if l == "tr" else "1,500"}" autocomplete="off"></label><div class="kb-rates" role="radiogroup" aria-label="{a["tax"]}">{r}</div><output for="kb-a"><span>{a["inc"]}</span><b id="kb-o"></b><small id="kb-t" data-l="{a["tax"]}"></small></output><a href="{a["u"]}">{a["m"]}{ico("arrow-right")}</a></form>'
 KDV = {x: kdv(x) for x in ("tr", "en")}
 
 
