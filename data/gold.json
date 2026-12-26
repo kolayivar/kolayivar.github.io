@@ -1,18 +1,18 @@
 {
- "updated_utc": "2026-12-25T23:03:42Z",
- "rate_date": "2026-12-25 19:02:40",
+ "updated_utc": "2026-12-26T20:58:30Z",
+ "rate_date": "2026-12-26 17:51:15",
  "items": {
   "gram": {
    "label_tr": "Gram Altın",
    "label_en": "Gram Gold",
-   "buy": 6034.97,
-   "sell": 6036.07
+   "buy": 6034.77,
+   "sell": 6035.87
   },
   "kulce": {
    "label_tr": "Gram Has Altın (Külçe referansı)",
    "label_en": "Gram Fine Gold (bullion reference)",
-   "buy": 6004.8,
-   "sell": 6005.89
+   "buy": 6004.6,
+   "sell": 6005.69
   },
   "bilezik22": {
    "label_tr": "22 Ayar Bilezik",
