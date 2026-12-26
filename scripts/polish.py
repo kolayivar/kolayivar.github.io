@@ -36,7 +36,7 @@ def apply(s, u):
         i = s.index('<nav class="main-nav">'); j = s.index("</nav>", i) + 6
         s = s[:i] + a + s[i:j].replace('<nav class="main-nav">', '<nav class="main-nav" id="kvNav">', 1) + b + s[j:]
     s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
-    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=4", s)
+    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=5", s)
     return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
 def ana(s):
     """Her sayfada tek bir <main>: üreticiler ekleyip kaldırsa da son hâl aynıdır."""
