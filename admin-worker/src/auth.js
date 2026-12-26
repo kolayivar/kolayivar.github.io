@@ -1,5 +1,5 @@
 /* Yönetici girişi, parola yoktur. Geçiş anahtarı (parmak izi, yüz, ekran kilidi) passkey.js'tedir; ilk kurulumu ve yedeği e-posta kodudur:
- *  A) E-posta kodu: yalnızca ADMIN_EMAILS'teki adrese 6 haneli, 10 dakika geçerli, tek kullanımlık kod gider (Resend).
+ *  A) E-posta kodu: yalnızca ADMIN_EMAILS'teki adrese 8 haneli, 10 dakika geçerli, tek kullanımlık kod gider (Resend).
  *     Kod ve oturum anahtarı veritabanında karma olarak durur; 5 yanlış denemede kod yanar.
  *  B) Cloudflare Access: ACCESS_TEAM ve ACCESS_AUD tanımlıysa yalnızca Access'in imzalı kimliği kabul edilir.
  * Hiçbiri yapılandırılmadıysa panel kapalıdır. */
@@ -24,6 +24,8 @@ export async function who(req, env) {
   const role = await roleOf(env, s.email); if (!role) return { ok: false, why: "Bu hesap yönetici değil." };
   return { ok: true, email: s.email, role, sid: await sha(t) };
 }
+/* Eşit olasılıklı rakamlar: 250 ve üstü bayt atılır. 8 hane, adresi bilen birinin art arda kod isteyip denemesini anlamsız kılar. */
+export const rakam = (n) => { let s = ""; while (s.length < n) for (const b of crypto.getRandomValues(new Uint8Array(16))) if (b < 250 && s.length < n) s += b % 10; return s; };
 export async function requestCode(req, env, body) {
   const ip = req.headers.get("cf-connecting-ip") || "", email = clip(body.email, 200).trim().toLowerCase();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { status: 400, body: { error: "Geçerli bir e-posta yaz." } };
@@ -33,9 +35,9 @@ export async function requestCode(req, env, body) {
   const generic = { status: 200, headers, body: { ok: true, message: "Adres yetkiliyse kod gönderildi. 10 dakika geçerli." } };
   if (!await roleOf(env, email)) { await logIn(req, env, email, false, "Yetkisiz adres kod istedi"); return generic; }
   if (await limited(env, "otp-mail:" + email, 6, 900)) return generic;
-  const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0"), salt = rand(12);
+  const code = rakam(8), salt = rand(12);
   await run(env, "INSERT INTO otp (rid, email, salt, code_h, exp, created) VALUES (?,?,?,?,?,?)", await sha(rid), email, salt, await sha(salt + code), now() + OTP_MIN * 60e3, now());
-  const r = await sendMail(env, email, "Kolayı Var yönetim giriş kodu: " + code, `Giriş kodun: ${code}\n\nKod 10 dakika geçerlidir ve yalnızca kodu istediğin tarayıcıda çalışır.\nBu girişi sen istemediysen bir şey yapman gerekmez.`);
+  const r = await sendMail(env, email, "Kolayı Var yönetim giriş kodu", `Giriş kodun: ${code.slice(0, 4)} ${code.slice(4)}\n\nKod 10 dakika geçerlidir ve yalnızca kodu istediğin tarayıcıda çalışır.\nBu girişi sen istemediysen bir şey yapman gerekmez.`);
   if (!r.ok) { await audit(env, "sistem", "giriş kodu gönderilemedi", r.why); return { status: 502, body: { error: "Kod gönderilemedi: e-posta servisi yanıt vermedi. Biraz sonra yeniden dene." } }; }
   return generic;
 }
@@ -43,16 +45,17 @@ export async function verifyCode(req, env, body) {
   const ip = req.headers.get("cf-connecting-ip") || "", rid = cookie(req, RID), code = clip(body.code, 12).replace(/\D/g, "");
   const bad = { status: 401, body: { error: "Kod hatalı ya da süresi dolmuş. Yeni kod isteyebilirsin." } };
   if (await limited(env, "ver-ip:" + ip, 20, 900)) return { status: 429, body: { error: "Çok fazla deneme. 15 dakika sonra yeniden dene." } };
-  if (!rid || code.length !== 6) return bad;
+  if (!rid || code.length !== 8) return bad;
   const id = await sha(rid);   // önce deneme sayılır, sonra karşılaştırılır: eşzamanlı denemeler sınırı aşamaz
   const [o] = await all(env, "UPDATE otp SET tries = tries + 1 WHERE rid = ? AND exp > ? AND tries < 5 RETURNING email, salt, code_h", id, now());
   if (!o || !same(await sha(o.salt + code), o.code_h) || !await roleOf(env, o.email)) { await logIn(req, env, o ? o.email : "", false, o ? "Yanlış kod" : "Süresi dolmuş ya da kilitlenmiş kod"); return bad; }
   const used = await all(env, "DELETE FROM otp WHERE rid = ? RETURNING rid", id); if (!used.length) return bad;   // tek kullanımlık
   return oturumAc(req, env, o.email, "E-posta koduyla");
 }
-export async function oturumAc(req, env, email, nasil) {
+export async function oturumAc(req, env, email, nasil, pk = null) {
+  const eski = cookie(req, COOKIE); if (eski) await run(env, "DELETE FROM sessions WHERE id_h = ?", await sha(eski));   // yeni girişte bu tarayıcının önceki oturumu kapanır
   const tok = rand(32), H = (await sys(env)).hours || SES_H;
-  await run(env, "INSERT INTO sessions (id_h, email, created, exp, ua) VALUES (?,?,?,?,?)", await sha(tok), email, now(), now() + H * 3600e3, clip(req.headers.get("user-agent"), 120));
+  await run(env, "INSERT INTO sessions (id_h, email, created, exp, ua, pk) VALUES (?,?,?,?,?,?)", await sha(tok), email, now(), now() + H * 3600e3, clip(req.headers.get("user-agent"), 120), pk);
   await audit(env, email, "giriş", nasil); await logIn(req, env, email, true, nasil);
   return { status: 200, headers: { "set-cookie": setC(COOKIE, tok, H * 3600) }, body: { ok: true } };
 }

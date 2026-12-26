@@ -20,7 +20,7 @@ def req(m, p, body=None, h=None, jar=None, raw=False):
     return r.status, d, r.headers
 A = {"origin": "http://localhost:8787", "x-kv-admin": "1", "content-type": "application/json"}
 mail = lambda: [json.loads(l) for l in open("/tmp/mail.jsonl")] if __import__("os").path.exists("/tmp/mail.jsonl") else []
-code = lambda: re.search(r"\d{6}", mail()[-1]["text"])[0]
+code = lambda: re.search(r"\d{4} \d{4}", mail()[-1]["text"])[0].replace(" ", "")
 jar = {}
 # --- giriş ---
 t("kimliksiz API 401", req("GET", "/admin/api/overview")[0] == 401)
@@ -33,7 +33,7 @@ t("yetkisiz adrese kod gitmez, yanıt aynıdır", s1 == 200 and len(mail()) == n
 s2, b2, h2 = req("POST", "/admin/auth/request", {"email": "Yonetici@ornek.com"}, A, jar)
 t("yetkili adrese kod gider", s2 == 200 and len(mail()) == n + 1 and b1 == b2)
 t("istek çerezi HttpOnly+Secure+Strict", all(x in h2["set-cookie"] for x in ("HttpOnly", "Secure", "SameSite=Strict")))
-c = code(); wrong = str((int(c) + 1) % 1000000).zfill(6)
+c = code(); wrong = str((int(c) + 1) % 100000000).zfill(8)
 t("başka tarayıcıda doğru kod geçmez", req("POST", "/admin/auth/verify", {"code": c}, A, {})[0] == 401)
 t("yanlış kod 401", req("POST", "/admin/auth/verify", {"code": wrong}, A, jar)[0] == 401)
 for _ in range(4): req("POST", "/admin/auth/verify", {"code": wrong}, A, jar)
