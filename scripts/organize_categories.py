@@ -6,10 +6,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROO
 from build_pro_apps import PAGES as PRO0
 from build_life_apps import PAGES as LIFE
 from build_a30_apps import PAGES as A30
-PRO = PRO0 + LIFE + A30
+from build_b30_apps import PAGES as B30
+from tasinan import uygula
+PRO = uygula(PRO0 + LIFE + A30 + B30)
 CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
-          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu", "/hesaplama-araclari/": "calc", "/en/calculators/": "calc", "/oyunlar-ve-eglence/": "game", "/en/games-and-entertainment/": "game"}
-NEWSET = {"/" + p["slug"] + "/" for p in A30}
+          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu", "/hesaplama-araclari/": "calc", "/en/calculators/": "calc", "/oyunlar-ve-eglence/": "game", "/en/games-and-entertainment/": "game", "/ev-ve-mutfak/": "ev", "/en/home-and-kitchen/": "ev", "/saglik-ve-yasam/": "sag", "/en/health-and-wellness/": "sag"}
+NEWSET = {"/" + p["slug"] + "/" for p in B30}
 LIVE = {"/futbol-puan-durumu/", "/en/football-standings/", "/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
 # sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
 G = {
@@ -54,6 +56,20 @@ G["dosya-ve-pdf-araclari"][2][1].insert(0, "/vesikalik-fotograf-yapma/"); G["en/
 _ek("gunluk-yasam-kategori", ("Zaman, uyku ve spor", ["/zamanlayici-kronometre/", "/uyku-saati-hesaplama/", "/yumurtlama-hesaplama/", "/futbol-puan-durumu/"]))
 _ek("en/daily-life", ("Time, sleep and sport", ["/en/online-timer/", "/en/sleep-calculator/", "/en/ovulation-calculator/", "/en/football-standings/"]))
 _ek("oyunlar-ve-eglence", ("Karar ver", ["/carkifelek/"])); _ek("en/games-and-entertainment", ("Decide", ["/en/wheel-spinner/"]))
+G["ev-ve-mutfak"] = [("Tadilat ve ölçü", ["/boya-hesaplama/", "/fayans-hesaplama/", "/duvar-kagidi-hesaplama/", "/klima-btu-hesaplama/"]), ("Yemek ve mutfak", ["/pilav-su-orani/", "/kahve-olcusu/"])]
+G["en/home-and-kitchen"] = [("Decorating and measuring", ["/en/paint-calculator/", "/en/tile-calculator/", "/en/wallpaper-calculator/", "/en/ac-btu-calculator/"]), ("Cooking", ["/en/rice-water-ratio/", "/en/coffee-ratio-calculator/"])]
+G["saglik-ve-yasam"] = [("Vücut ölçüleri", ["/nabiz-araligi-hesaplama/"]), ("Uyku, nefes ve ilaç", ["/nefes-egzersizi/"])]
+G["en/health-and-wellness"] = [("Body measurements", ["/en/heart-rate-zone-calculator/"]), ("Sleep, breathing and medicine", ["/en/breathing-exercise/"])]
+_ek("finans-ve-para", ("Döviz, altın ve bütçe", ["/borc-kapatma-plani/"]), ("Kredi &amp; Yatırım", ["/reel-getiri-hesaplama/"]), ("Maaş &amp; İşçilik Hakları", ["/saatlik-ucret-hesaplama/"]), ("Alışveriş ve fiyat", ["/elektrikli-arac-sarj-maliyeti/"]))
+_ek("en/finance-and-money", ("Currency, gold and budgets", ["/en/debt-payoff-calculator/"]), ("Loans, banking and savings", ["/en/real-return-calculator/"]), ("Salary &amp; Labor Rights", ["/en/salary-to-hourly-calculator/"]), ("Shopping and prices", ["/en/ev-charging-cost-calculator/"]))
+_ek("hesaplama-araclari", ("Ölçü &amp; Dönüştürme", ["/ayakkabi-numarasi-cevirme/", "/yuzuk-olcusu-hesaplama/"]), ("Tarih &amp; Zaman", ["/tarihe-gun-ekleme/"]))
+_ek("en/calculators", ("Measure &amp; Convert", ["/en/shoe-size-converter/", "/en/ring-size-converter/"]), ("Date &amp; Time", ["/en/add-days-to-date/"]))
+_ek("dosya-ve-pdf-araclari", ("Fotoğraf ve görsel", ["/resim-birlestirme/"])); _ek("en/pdf-and-file-tools", ("Photos and images", ["/en/image-merger/"]))
+_ek("dosya-ve-pdf-araclari", ("PDF düzenleme ve dönüştürme", ["/pdf-sayfa-numarasi-ekleme/", "/pdf-filigran-ekleme/"])); _ek("en/pdf-and-file-tools", ("Edit and convert PDFs", ["/en/add-page-numbers-to-pdf/", "/en/watermark-pdf/"]))
+_ek("teknoloji-ve-metin-araclari", ("Kod, renk ve tasarım", ["/resimden-renk-bulma/", "/mail-imzasi-olusturma/"]), ("Metin ve belge", ["/yaziyi-sese-cevirme/", "/istifa-dilekcesi-olusturma/", "/unix-zaman-cevirme/"]), ("Kayıt", ["/metronom/", "/desibel-olcer/"]))
+_ek("en/tech-and-text-tools", ("Codes, colour and design", ["/en/color-picker-from-image/", "/en/email-signature-generator/"]), ("Text and documents", ["/en/text-to-speech/", "/en/resignation-letter-generator/", "/en/unix-timestamp-converter/"]), ("Recording", ["/en/metronome/", "/en/decibel-meter/"]))
+_ek("egitim-ve-sinav", ("Takip", ["/kaynakca-olusturma/", "/carpim-tablosu/", "/sinif-oturma-plani/"])); _ek("en/education-and-exams", ("Study tools", ["/en/citation-generator/", "/en/times-table-practice/", "/en/seating-chart-maker/"]))
+_ek("gunluk-yasam-kategori", ("Planlama ve takip", ["/yazdirilabilir-takvim/", "/bavul-hazirlama-listesi/"])); _ek("en/daily-life", ("Planning", ["/en/printable-calendar/", "/en/packing-list-generator/"]))
 # Az araçlı ya da birbirine yakın gruplar tek başlıkta toplanır; TASI tek tek aracı doğru gruba alır.
 BIRLES = {"finans-ve-para": {"Vergi &amp; Fiyat": "Alışveriş ve fiyat", "Kredi &amp; Yatırım": "Kredi, banka ve yatırım", "Banka, kredi ve kart": "Kredi, banka ve yatırım", "Maaş &amp; İşçilik Hakları": "Maaş, iş ve vergi", "İş, vergi ve ev giderleri": "Maaş, iş ve vergi", "Döviz &amp; Bütçe": "Döviz, altın ve bütçe", "Bütçe ve ödeme takibi": "Döviz, altın ve bütçe"},
  "hesaplama-araclari": {"Sağlık": "Sağlık ve vücut", "Vücut ve takvim": "Sağlık ve vücut"}, "dosya-ve-pdf-araclari": {"Ses": "Tarama, yazı ve ses", "Tarama ve yazı tanıma": "Tarama, yazı ve ses"}, "oyunlar-ve-eglence": {"Karar ver": "Eğlence ve arkadaşlarla"},
@@ -103,7 +119,7 @@ for page, groups in G.items():
         merged = []
         for t, items in keep:
             extra = [g for g in newgroups if g[0] == t]
-            merged.append((t, items + (extra[0][1] if extra else [])))
+            merged.append((t, items + [c for g in extra for c in g[1]]))
         merged += [g for g in newgroups if g[0] not in dict(keep)]
         allg = merged
     else:
@@ -129,7 +145,7 @@ for page, groups in G.items():
     open(f, "w", encoding="utf-8").write(s)
     print(f"{page}: {before} -> {n} kart, gruplar: {[t for t, _ in allg]}")
 # canlı etiketi diğer kategori sayfalarındaki kartlara da
-for page in ["afet-ve-deprem", "en/disaster-and-earthquake"]:
+for page in ["afet-ve-deprem", "en/disaster-and-earthquake", "ev-ve-mutfak", "en/home-and-kitchen"]:
     f = page + "/index.html"
     if not os.path.exists(f): continue
     s = open(f, encoding="utf-8").read(); lang = "en" if page.startswith("en/") else "tr"

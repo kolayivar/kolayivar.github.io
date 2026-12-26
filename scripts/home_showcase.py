@@ -43,7 +43,7 @@ H = {"tr": dict(h1="Bugün neyi kolaylaştıralım?", lede="Maaştan sınav puan
                 do="Got something to do?", dop="You don't need to know the tool's name; pick the job.")}
 CATS = [("fin", "/finans-ve-para/", "/en/finance-and-money/"), ("calc", "/hesaplama-araclari/", "/en/calculators/"), ("edu", "/egitim-ve-sinav/", "/en/education-and-exams/"),
         ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/"), ("life", "/gunluk-yasam-kategori/", "/en/daily-life/"),
-        ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/"), ("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"),]
+        ("ev", "/ev-ve-mutfak/", "/en/home-and-kitchen/"), ("sag", "/saglik-ve-yasam/", "/en/health-and-wellness/"), ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/"), ("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/"),]
 PICK = {"tr": {"fin": ["/brutten-nete-maas-hesaplama/", "/kdv-hesaplama/", "/kredi-hesaplama/", "/altin-fiyatlari/"], "calc": ["/yuzde-hesaplama/", "/yas-hesaplama/", "/birim-cevirici/"], "edu": ["/sinav-takvimi/", "/yks-puan-hesaplama/", "/kpss-puan-hesaplama/"],
                "pdf": ["/pdf-birlestirme/", "/pdf-sikistirma/", "/resimden-yaziya-ocr/"], "life": ["/benim-gunum/", "/namaz-vakitleri/", "/hava-durumu/", "/e-devlet-kisayollari/"], "tech": ["/cv-hazirlama/", "/qr-kod-olusturucu/", "/internet-hiz-testi/"], "game": ["/gunun-kelimesi/", "/gunluk-sudoku/", "/ucretsiz-oyunlar/"]},
         "en": {"fin": ["/en/vat-calculator/", "/en/loan-calculator/", "/en/envelope-budget/", "/en/exchange-rate/"], "calc": ["/en/percentage-calculator/", "/en/age-calculator/", "/en/bmi-calculator/"], "edu": ["/en/gpa-calculator/", "/en/study-hub/", "/en/flashcards/"],
@@ -83,7 +83,7 @@ def hero(l):
     t = H[l]; n = total(l)
     cells = "".join(f'<div class="bd-c" id="bd-{k}" data-state="load"><a href="{u}"><span class="bd-n">{E(nm)}</span><b class="bd-v">—</b><span class="bd-s">{t["load"]}</span><span class="bd-t">&nbsp;</span></a>'
                     + (f'<label class="bd-cl"><span class="sr-only">{t["city"]}</span><select id="bd-city"></select></label>' if k == "wx" else "") + "</div>" for k, nm, u in t["cells"])
-    IC = json.loads((ROOT / "scripts/icons-map.json").read_text(encoding="utf-8")); ico = lambda x: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{x}"/></svg>'
+    IC = json.loads((ROOT / "scripts/icons-map.json").read_text(encoding="utf-8")); ico = lambda x: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#{x}"/></svg>'
     leaf = ("<script>(function(){var d=new Date(),e=document.getElementById('bd-day');if(e)e.textContent=d.toLocaleDateString('" + ("tr-TR" if l == "tr" else "en-GB") + "',{weekday:'long',day:'numeric',month:'long'});})();</script>")
     return (f'<!--hero--><section class="cal-hero kh"><div class="wrap kh-in"><h1 class="cal-title">{E(t["h1"])}</h1><p class="cal-lede">{E(t["lede"].format(n))}</p>'
             f'<div class="kh-s"><div class="search-row" role="search">{ico("search")}<label class="sr-only" for="home-q">{t["lab"]}</label><input id="home-q" type="text" placeholder="{E(t["ph"])}" autocomplete="off" enterkeyhint="search"><button class="search-go">{t["go"]}</button></div></div>'

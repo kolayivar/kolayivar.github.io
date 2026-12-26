@@ -3,13 +3,14 @@
 araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
 --reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(__file__).resolve().parent.parent; V = "3"
+R = pathlib.Path(__file__).resolve().parent.parent; V = "4"
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
 slug = lambda u: u.strip("/").split("/")[-1]
-ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=1#{n}"/></svg>'
+ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#{n}"/></svg>'
 CARD = r'<a class="(?:tool-card|card|cs-card)" href="([^"]+)">'
 PNG = '\n<link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">'
 def reset(s, home=False):
+    s = re.sub(r'<script src="/kv-sonuc\.js[^>]*></script>\n?', "", s)
     s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)
     s = s.replace(PNG, "").replace("/apple-touch-icon.png?v=2", "/apple-touch-icon.png")
     m = re.search(r'<!--live-->(.+?)<!--/live-->', s, re.S)   # ana sayfanın canlı kartları kategori içinden eski yerine
@@ -36,7 +37,8 @@ def apply(s, u):
         i = s.index('<nav class="main-nav">'); j = s.index("</nav>", i) + 6
         s = s[:i] + a + s[i:j].replace('<nav class="main-nav">', '<nav class="main-nav" id="kvNav">', 1) + b + s[j:]
     s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
-    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=5", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=5", s)
+    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=6", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=6", s)
+    if 'id="result"' in s or "data-a30=" in s: s = s.replace("</body>", f'<script src="/kv-sonuc.js?v={V}" defer></script>\n</body>', 1)
     return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
 def ana(s):
     """Her sayfada tek bir <main>: üreticiler ekleyip kaldırsa da son hâl aynıdır."""

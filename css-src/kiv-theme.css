@@ -712,24 +712,16 @@ a.daily-card:hover .dc-title{color:var(--t-red)!important;text-decoration:underl
 
 /* ===== v3.5 — kategori renk kimlikleri (tek kaynak: --cat / --cat-tint) ===== */
 :root{--cat:#1B2430;--cat-tint:#EEF0EC}
-.cat-hero.fin,.cat-band.fin,.subcat-block.fin,.tc-ic.fin,.mt-ic.fin,.hc-fin,main:has(.crumb a[href="/finans-ve-para/"]),main:has(.crumb a[href="/en/finance-and-money/"]),.cat-finance{--cat:#0B7250;--cat-tint:#E4F3EC}
-.cat-hero.calc,.cat-band.calc,.subcat-block.calc,.tc-ic.calc,.mt-ic.calc,.hc-calc,main:has(.crumb a[href="/hesaplama-araclari/"]),main:has(.crumb a[href="/en/calculators/"]),.cat-tools,.cat-health,.cat-math,.cat-date{--cat:#1E5BB8;--cat-tint:#E6EEFA}
-.cat-hero.edu,.cat-band.edu,.subcat-block.edu,.tc-ic.edu,.mt-ic.edu,.hc-edu,main:has(.crumb a[href="/egitim-ve-sinav/"]),main:has(.crumb a[href="/en/education-and-exams/"]),.cat-edu{--cat:#6B3CC0;--cat-tint:#EFE9FA}
-.cat-hero.pdf,.cat-band.pdf,.subcat-block.pdf,.tc-ic.pdf,.mt-ic.pdf,.hc-pdf,main:has(.crumb a[href="/dosya-ve-pdf-araclari/"]),main:has(.crumb a[href="/en/pdf-and-file-tools/"]),.cat-pdf{--cat:#A84B0C;--cat-tint:#FBEEE2}
-.cat-hero.game,.cat-band.game,.subcat-block.game,.tc-ic.game,.mt-ic.game,.hc-game,main:has(.crumb a[href="/oyunlar-ve-eglence/"]),main:has(.crumb a[href="/en/games-and-entertainment/"]){--cat:#A8246F;--cat-tint:#F9E7F1}
-.cat-hero.life,.cat-band.life,.subcat-block.life,.tc-ic.life,.mt-ic.life,.hc-life,main:has(.crumb a[href="/gunluk-yasam-kategori/"]),main:has(.crumb a[href="/en/daily-life/"]),.cat-other{--cat:#0B7383;--cat-tint:#E2F2F4}
-.cat-hero.tech,.cat-band.tech,.subcat-block.tech,.tc-ic.tech,.mt-ic.tech,.hc-tech,main:has(.crumb a[href="/teknoloji-ve-metin-araclari/"]),main:has(.crumb a[href="/en/tech-and-text-tools/"]),.cat-text{--cat:#3A47B0;--cat-tint:#E9EBF8}
-.cat-hero.eq,.cat-band.eq,.subcat-block.eq,.tc-ic.eq,.mt-ic.eq,.hc-eq,main:has(.crumb a[href="/afet-ve-deprem/"]),main:has(.crumb a[href="/en/disaster-and-earthquake/"]){--cat:#B3232A;--cat-tint:#FAE8E8}
-.cat-hero.air,.cat-band.air,.subcat-block.air,.tc-ic.air,.mt-ic.air,.hc-air,main:has(.crumb a[href="/cevre-ve-hava-kalitesi/"]),main:has(.crumb a[href="/en/environment-and-air-quality/"]){--cat:#2A7430;--cat-tint:#E8F3E8}
-.cat-hero.news,.cat-band.news,.subcat-block.news,.tc-ic.news,.mt-ic.news,.hc-news,main:has(.crumb a[href="/dunya-gundemi-kategori/"]),main:has(.crumb a[href="/en/world-news-category/"]){--cat:#334155;--cat-tint:#ECEEF2}
-.cat-hero.space,.cat-band.space,.subcat-block.space,.tc-ic.space,.mt-ic.space,.hc-space,main:has(.crumb a[href="/uzay-ve-bilim/"]),main:has(.crumb a[href="/en/space-and-science/"]){--cat:#2B3490;--cat-tint:#E8E9F6}
-.main-nav .nav-item:nth-child(1){--cat:#0B7250}
-.main-nav .nav-item:nth-child(2){--cat:#1E5BB8}
-.main-nav .nav-item:nth-child(3){--cat:#6B3CC0}
-.main-nav .nav-item:nth-child(4){--cat:#A84B0C}
-.main-nav .nav-item:nth-child(5){--cat:#A8246F}
-.main-nav .nav-item:nth-child(6){--cat:#0B7383}
-.main-nav .nav-item:nth-child(7){--cat:#3A47B0}
+.cat-hero.fin,.cat-band.fin,.subcat-block.fin,.tc-ic.fin,.mt-ic.fin,.hc-fin,main:has(.crumb a[href="/finans-ve-para/"]),main:has(.crumb a[href="/en/finance-and-money/"]),.cat-finance{--cat:#077A4B;--cat-tint:#E3F6EC}
+.cat-hero.calc,.cat-band.calc,.subcat-block.calc,.tc-ic.calc,.mt-ic.calc,.hc-calc,main:has(.crumb a[href="/hesaplama-araclari/"]),main:has(.crumb a[href="/en/calculators/"]),.cat-tools,.cat-health,.cat-math,.cat-date{--cat:#1859E6;--cat-tint:#E6EFFF}
+.cat-hero.edu,.cat-band.edu,.subcat-block.edu,.tc-ic.edu,.mt-ic.edu,.hc-edu,main:has(.crumb a[href="/egitim-ve-sinav/"]),main:has(.crumb a[href="/en/education-and-exams/"]),.cat-edu{--cat:#6D3BEA;--cat-tint:#F0EAFE}
+.cat-hero.pdf,.cat-band.pdf,.subcat-block.pdf,.tc-ic.pdf,.mt-ic.pdf,.hc-pdf,main:has(.crumb a[href="/dosya-ve-pdf-araclari/"]),main:has(.crumb a[href="/en/pdf-and-file-tools/"]),.cat-pdf{--cat:#B83A07;--cat-tint:#FFEDE3}
+.cat-hero.game,.cat-band.game,.subcat-block.game,.tc-ic.game,.mt-ic.game,.hc-game,main:has(.crumb a[href="/oyunlar-ve-eglence/"]),main:has(.crumb a[href="/en/games-and-entertainment/"]){--cat:#BA1A83;--cat-tint:#FCE7F4}
+.cat-hero.life,.cat-band.life,.subcat-block.life,.tc-ic.life,.mt-ic.life,.hc-life,main:has(.crumb a[href="/gunluk-yasam-kategori/"]),main:has(.crumb a[href="/en/daily-life/"]),.cat-other{--cat:#935600;--cat-tint:#FFF3DC}
+.cat-hero.tech,.cat-band.tech,.subcat-block.tech,.tc-ic.tech,.mt-ic.tech,.hc-tech,main:has(.crumb a[href="/teknoloji-ve-metin-araclari/"]),main:has(.crumb a[href="/en/tech-and-text-tools/"]),.cat-text{--cat:#3F5474;--cat-tint:#E9EEF6}
+.cat-hero.ev,.cat-band.ev,.subcat-block.ev,.tc-ic.ev,.mt-ic.ev,.hc-ev,main:has(.crumb a[href="/ev-ve-mutfak/"]),main:has(.crumb a[href="/en/home-and-kitchen/"]){--cat:#007283;--cat-tint:#DFF5F8}
+.cat-hero.sag,.cat-band.sag,.subcat-block.sag,.tc-ic.sag,.mt-ic.sag,.hc-sag,main:has(.crumb a[href="/saglik-ve-yasam/"]),main:has(.crumb a[href="/en/health-and-wellness/"]){--cat:#C41C42;--cat-tint:#FDE8ED}
+.cat-hero.eq,.cat-band.eq,.subcat-block.eq,.tc-ic.eq,.mt-ic.eq,.hc-eq,main:has(.crumb a[href="/afet-ve-deprem/"]),main:has(.crumb a[href="/en/disaster-and-earthquake/"]){--cat:#C21A21;--cat-tint:#FDEBEC}
 /* araç sayfası başlığı */
 main:has(.crumb) .thead{background:var(--cat-tint)!important;box-shadow:0 0 0 100vmax var(--cat-tint);clip-path:inset(0 -100vmax);border-top:0!important}
 main:has(.crumb) .thead .ic{background:#fff!important;border:2px solid var(--cat)!important}
@@ -1361,7 +1353,8 @@ html.kv-easy .thead *,html.kv-easy .cat-hero *{color:#fff!important}
 .kv-ann button{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;min-width:40px;min-height:40px}
 
 /* v8.1 — Kategori vitrinleri */
-.cat-show.fin{--cat:#0B7250;--cat-tint:#E4F3EC}.cat-show.calc{--cat:#1E5BB8;--cat-tint:#E6EEFA}.cat-show.edu{--cat:#6B3CC0;--cat-tint:#EFE9FA}.cat-show.pdf{--cat:#A84B0C;--cat-tint:#FBEEE2}.cat-show.game{--cat:#A8246F;--cat-tint:#F9E7F1}.cat-show.life{--cat:#0B7383;--cat-tint:#E2F2F4}.cat-show.tech{--cat:#3A47B0;--cat-tint:#E9EBF8}.cat-show.eq{--cat:#B3232A;--cat-tint:#FAE8E8}.cat-show.air{--cat:#2A7430;--cat-tint:#E8F3E8}.cat-show.news{--cat:#334155;--cat-tint:#ECEEF2}.cat-show.space{--cat:#2B3490;--cat-tint:#E8E9F6}
+
+.cat-show.fin,.cat-show.edu,.cat-show.life,.cat-show.ev,.hm-ev{--cat:#007283;--cat-tint:#DFF5F8}.cat-show.sag,.hm-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.cat-show.pdf,.cat-show.calc,.cat-show.tech,.cat-show.game,.cat-show.live,.hm-live{--cat:#C21A21;--cat-tint:#FDEBEC}.cat-show.eq,
 .cat-show{position:relative;background:var(--cat);color:#fff;margin:0 0 8px;padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px);overflow:hidden;isolation:isolate}
 .cat-show::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:radial-gradient(circle at 1px 1px,#fff 1.2px,transparent 1.3px);background-size:22px 22px}
 .cat-show::after{content:"";position:absolute;z-index:-1;right:-12%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}
@@ -1492,7 +1485,7 @@ html[lang=en] .hs-n::after{content:"New"}
 .hm li a{display:flex;align-items:center;min-height:40px;padding:7px 13px;background:#fff;color:var(--t-ink);border-radius:5px;font-weight:650;font-size:15px;line-height:1.2;text-decoration:none}
 .hm li a:hover{background:var(--t-mark);color:var(--t-ink)}
 .hm-sm ul{display:none}
-.hm-fin{--cat:#0B7250;--cat-tint:#E4F3EC}.hm-calc{--cat:#1E5BB8;--cat-tint:#E6EEFA}.hm-edu{--cat:#6B3CC0;--cat-tint:#EFE9FA}.hm-pdf{--cat:#A84B0C;--cat-tint:#FBEEE2}.hm-game{--cat:#A8246F;--cat-tint:#F9E7F1}.hm-life{--cat:#0B7383;--cat-tint:#E2F2F4}.hm-tech{--cat:#3A47B0;--cat-tint:#E9EBF8}.hm-eq{--cat:#B3232A;--cat-tint:#FAE8E8}.hm-air{--cat:#2A7430;--cat-tint:#E8F3E8}.hm-news{--cat:#334155;--cat-tint:#ECEEF2}.hm-space{--cat:#2B3490;--cat-tint:#E8E9F6}
+
 /* iş listesi */
 .hd-list{list-style:none;margin:2px 0 0;padding:0;columns:2;column-gap:40px}
 .hd-list li{break-inside:avoid;border-bottom:1px solid var(--t-rule)}

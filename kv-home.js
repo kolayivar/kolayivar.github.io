@@ -13,7 +13,7 @@
   var hrs = function (d) { return (Date.now() - new Date(d).getTime()) / 36e5; };
   var el = function (t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   var utc = function (s) { s = String(s).replace(" ", "T"); return /Z|[+-]\d\d:?\d\d$/.test(s) ? s : s + "Z"; };
-  var icon = function (n) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "/brand/icons.svg?v=1#" + n); s.appendChild(u); return s; };
+  var icon = function (n) { var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), u = document.createElementNS("http://www.w3.org/2000/svg", "use"); s.setAttribute("class", "i"); s.setAttribute("aria-hidden", "true"); u.setAttribute("href", "/brand/icons.svg?v=2#" + n); s.appendChild(u); return s; };
   function city() { var c = get("kv_city_v1", "İstanbul"); return CITIES.filter(function (x) { return x[0] === c; })[0] || CITIES.filter(function (x) { return x[0] === "İstanbul"; })[0]; }
 
   /* ---- kaynaklar: güncellik katmanından (kiv-source.js) gelir; güncel değilse null ---- */

@@ -5,7 +5,7 @@ import glob, html, json, pathlib, re, sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from apply_cms import clean
-VER = {"kiv-theme.css": "9.0.0", "kiv-search.js": "4"}
+VER = {"kiv-theme.css": "9.1.0", "kiv-search.js": "4"}
 strip = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
 pages = [f for f in glob.glob(str(ROOT / "**/index.html"), recursive=True) if "/node_modules/" not in f and "/scripts/" not in f]
 src = {f: open(f, encoding="utf-8").read() for f in pages}

@@ -5,7 +5,7 @@ E = lambda s: html.escape(str(s), quote=True)
 CATS = {"fin": (("Finans ve Para", "/finans-ve-para/"), ("Finance & Money", "/en/finance-and-money/")), "calc": (("Hesaplama Araçları", "/hesaplama-araclari/"), ("Calculators", "/en/calculators/")),
         "tech": (("Teknoloji ve Metin Araçları", "/teknoloji-ve-metin-araclari/"), ("Tech & Text Tools", "/en/tech-and-text-tools/")), "pdf": (("Dosya ve PDF Araçları", "/dosya-ve-pdf-araclari/"), ("PDF & File Tools", "/en/pdf-and-file-tools/")),
         "life": (("Günlük Yaşam", "/gunluk-yasam-kategori/"), ("Daily Life", "/en/daily-life/")), "game": (("Oyunlar ve Eğlence", "/oyunlar-ve-eglence/"), ("Games & Entertainment", "/en/games-and-entertainment/"))}
-V = "2"; JS = [f"/apps/a30-core.js?v={V}", f"/apps/a30.js?v={V}"]; PDFJS = ["/lib/pdf-lib.min.js", "/lib/pdf.js"]
+V = "20261229"; JS = [f"/apps/a30-core.js?v={V}", f"/apps/a30.js?v={V}"]; PDFJS = ["/lib/pdf-lib.min.js", "/lib/pdf.js"]
 H = {"tr": ("Nasıl kullanılır?", "Nasıl hesaplanır?", "Bilmen gerekenler", "Sık sorulanlar"), "en": ("How to use it", "How it works", "Good to know", "Frequently asked questions")}
 PAGES = []; ICONS = {}
 
