@@ -281,7 +281,7 @@ def q2(l):
             + f("qt2-no", t[2], '<input id="qt2-no">') + f("qt2-date", t[3], '<input id="qt2-date" type="date">') + f("qt2-valid", t[4], '<input id="qt2-valid" inputmode="numeric">') + f("qt2-cur", t[5], '<select id="qt2-cur"><option>₺</option><option>$</option><option>€</option><option>£</option></select>') + f("qt2-vat", t[6], '<input id="qt2-vat" inputmode="decimal">')
             + f'</div><h2 class="sp-sub">{t[7]}</h2><div id="qt2-items"></div><button type="button" class="btn ghost sm" id="qt2-add">{t[8]}</button><div class="field wide"><label for="qt2-note">{t[9]}</label><textarea id="qt2-note" rows="3"></textarea></div>'
             + f'<button type="button" class="btn" id="qt2-print">{t[10]}</button></form></div><div class="qt2-wrap"><div id="qt2-doc" class="qt2-doc"></div></div></div>')
-add("q2", "teklif-olusturucu", "en/quote-maker", "fin", "🧾", ["kv-store.js", "shop-tools.js"],
+add("q2", "teklif-olusturucu", "en/quote-maker", "fin", "🧾", ["kv-store.js", "/apps/shop-tools.js?v=3"],
  dict(title="Fiyat Teklifi Hazırlama: Ücretsiz Teklif Formu (PDF) | Kolayı Var", h1="Teklif ve Fiyat Belgesi Oluşturucu",
       desc="Kalemleri, KDV'yi ve geçerlilik süresini gir; düzenli bir fiyat teklifini anında hazırla ve PDF olarak kaydet. Esnaf ve serbest çalışanlar için ücretsiz.",
       lede="Esnaf, serbest çalışan ve küçük işletmeler için düzenli bir fiyat teklifi hazırla; ara toplam, KDV ve genel toplam otomatik hesaplansın.", main=q2("tr"),
@@ -301,7 +301,7 @@ add("q2", "teklif-olusturucu", "en/quote-maker", "fin", "🧾", ["kv-store.js", 
 def up(l):
     t = {"tr": ("Ürünleri gir: fiyat, paket miktarı ve birim. Çoklu paketlerde son kutuya paket sayısını yaz.", "Ürün ekle"), "en": ("Enter products: price, pack amount and unit. For multipacks, put the number of packs in the last box.", "Add product")}[l]
     return f'<div class="box"><p class="note">{t[0]}</p><div id="up-rows" class="up-rows"></div><button type="button" class="btn ghost sm" id="up-add">{t[1]}</button><div id="up-out" aria-live="polite"></div></div>'
-add("up", "birim-fiyat-karsilastirma", "en/unit-price-comparison", "fin", "⚖️", ["kv-store.js", "shop-tools.js"],
+add("up", "birim-fiyat-karsilastirma", "en/unit-price-comparison", "fin", "⚖️", ["kv-store.js", "/apps/shop-tools.js?v=3"],
  dict(title="Birim Fiyat Hesaplama: Hangi Paket Daha Ucuz? | Kolayı Var", h1="Market Birim Fiyat Karşılaştırıcı",
       desc="Farklı gramaj ve litredeki ürünlerin kilogram, litre ya da adet fiyatını hesapla; hangi paketin gerçekten daha ucuz olduğunu yüzde farkıyla gör.",
       lede="Büyük paket her zaman daha ucuz değildir. Ürünlerin kilo, litre ya da adet başı fiyatını karşılaştır, en ekonomik olanı gör.", main=up("tr"),
@@ -321,7 +321,7 @@ add("up", "birim-fiyat-karsilastirma", "en/unit-price-comparison", "fin", "⚖�
 def bk(l):
     t = {"tr": ("Ürün ekle", "Market ekle", "Fiyatları temizle", "Ürünlerini ve her marketteki fiyatı gir; toplamlar ve en ucuz sepet anında hesaplanır."), "en": ("Add item", "Add store", "Clear prices", "Enter your items and each store's price; totals and the cheapest basket update instantly.")}[l]
     return (f'<div class="box"><p class="note">{t[3]}</p><div class="tt-wrap"><table id="bk-table" class="bk-table"></table></div><div class="sp-actions"><button type="button" class="btn ghost sm" id="bk-item">{t[0]}</button><button type="button" class="btn ghost sm" id="bk-store">{t[1]}</button><button type="button" class="btn ghost sm" id="bk-clear">{t[2]}</button></div><div id="bk-out" class="kv-panel" aria-live="polite"></div></div>')
-add("bk", "sepet-karsilastirma", "en/basket-comparison", "fin", "🛒", ["kv-store.js", "shop-tools.js"],
+add("bk", "sepet-karsilastirma", "en/basket-comparison", "fin", "🛒", ["kv-store.js", "/apps/shop-tools.js?v=3"],
  dict(title="Market Sepeti Karşılaştırma: Hangi Market Daha Ucuz? | Kolayı Var", h1="Alışveriş Sepeti Karşılaştırma",
       desc="Alışveriş listenin her marketteki toplamını karşılaştır; en ucuz sepeti ve her ürünü en ucuz yerden alırsan ödeyeceğin tutarı gör. Veriler cihazında kalır.",
       lede="Aynı alışveriş listesinin farklı marketlerde kaç tuttuğunu karşılaştır. Eksik fiyatlar ayrıca işaretlenir, böylece yanlış karşılaştırma yapmazsın.", main=bk("tr"),
@@ -368,7 +368,7 @@ def pm(l):
          "en": ("Product cost", "Selling price incl. VAT", "VAT rate (%)", "Marketplace / payment fee (%)", "Shipping and packing (per unit)", "Monthly fixed costs", "Units sold per month", "Target net margin (%)")}[l]
     ids = ["cost", "price", "vat", "com", "ship", "fixed", "qty", "target"]; vals = ["120", "299", "20", "15", "25", "8000", "150", "20"]
     return f'<div class="box"><form id="pm-form" class="fields">' + "".join(f(f"pm-{i}", t[k], f'<input id="pm-{i}" inputmode="decimal" value="{vals[k]}">') for k, i in enumerate(ids)) + '</form><div id="pm-out" aria-live="polite"></div></div>'
-add("pm", "kar-maliyet-analizi", "en/profit-margin-calculator", "fin", "📈", ["kv-store.js", "shop-tools.js"],
+add("pm", "kar-maliyet-analizi", "en/profit-margin-calculator", "fin", "📈", ["kv-store.js", "/apps/shop-tools.js?v=3"],
  dict(title="Kâr Marjı ve Maliyet Hesaplama: Başa Baş Noktası | Kolayı Var", h1="İşletme Kâr ve Maliyet Analizörü",
       desc="KDV, pazaryeri komisyonu ve kargo dahil birim kârını, net kâr marjını, başa baş satış adedini ve hedef marj için gereken fiyatı hesapla.",
       lede="Bir ürünü sattığında gerçekte ne kadar kazandığını gör: KDV, komisyon, kargo ve sabit giderler düşüldükten sonra birim kâr, marj ve başa baş noktası.", main=pm("tr"),

@@ -107,4 +107,5 @@ html:root{
   .thead .row:has(>.ic):not(:has(.kv-fav-btn))::after{content:"";display:block;height:44px;width:136px;flex:none}
   @media(max-width:640px){.thead .row:has(>.ic):not(:has(.kv-fav-btn))::after{grid-column:2;width:auto}}
   #fxc:empty{min-height:237px}@media(max-width:640px){#fxc:empty{min-height:345px}}
+  .hub-alert a{text-decoration:underline!important;text-underline-offset:3px}
 }
