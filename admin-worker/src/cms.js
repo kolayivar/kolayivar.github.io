@@ -44,7 +44,7 @@ export function vPage(b, cats) {
   return { page: p };
 }
 export const vTool = (b) => ({ path: cleanPath(b.path), title: line(b.title, 70), descr: line(b.descr, 200), badge: ["", "new", "none"].includes(b.badge) ? b.badge : "", hidden: b.hidden ? 1 : 0 });
-export const COLORS = ["yesil", "petrol", "mavi", "gece", "mor", "pembe", "kirmizi", "turuncu"];
+export const COLORS = ["yesil", "petrol", "mavi", "gece", "mor", "pembe", "kirmizi", "turuncu", "sari"];
 export const vCat = (b) => ({ path: cleanPath(b.path), name: line(b.name, 50), lede: line(b.lede, 240), ord: Number.isInteger(+b.ord) && +b.ord > 0 && +b.ord < 100 ? +b.ord : null, color: COLORS.includes(b.color) ? b.color : "", hidden: b.hidden ? 1 : 0 });
 
 export const vSeo = (b) => ({ path: b.path === "/" ? "/" : cleanPath(b.path), title: line(b.title, 70), descr: line(b.descr, 170) });
