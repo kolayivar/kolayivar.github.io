@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-25T20:42:51Z",
+ "updated_utc": "2026-12-26T00:42:01Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,218 +9,197 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Edirne Uzunköprü'de ses taklidiyle 115 bin lira dolandırılan kişi jandarmaya başvurdu",
-     "url": "https://www.haberler.com/guncel/edirne-uzunkopru-de-ses-taklidiyle-115-bin-lira-20562629-haberi/",
-     "domain": "haberler.com",
-     "date": "20261225T192600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Para milli sporcular 2026'nın ilk 11 ayında uluslararası arenada 693 madalya kazandı",
-     "url": "https://www.haberler.com/spor/para-milli-sporcular-2026-nin-ilk-11-ayinda-20562625-haberi/",
-     "domain": "haberler.com",
-     "date": "20261225T192200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ankara'da suç örgütü soruşturmasında 144 kişi tutuklandı, 106 şirkete kayyum atandı",
-     "url": "https://www.haberler.com/guncel/ankara-da-suc-orgutu-sorusturmasinda-144-kisi-20562623-haberi/",
-     "domain": "haberler.com",
-     "date": "20261225T192200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Elazığ'da polis kent genelinde asayiş denetimi yaptı, araçlar durduruldu",
-     "url": "https://www.haberler.com/guncel/elazig-da-polis-kent-genelinde-asayis-denetimi-20562614-haberi/",
-     "domain": "haberler.com",
-     "date": "20261225T192000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kadir İnanır'ın mirası aileyi karıştırdı! 12 mirasçıdan vasiyetnamenin iptali için dava",
-     "url": "https://www.milliyet.com.tr/magazin/kadir-inanirin-mirasi-aileyi-karistirdi-12-mirascidan-vasiyetnamenin-iptali-icin-dava-7817202",
-     "domain": "milliyet.com.tr",
-     "date": "20261225T191700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Kurum'dan Gaziantep Kuzeyşehir'deki afet konutlarına ilişkin paylaşım",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3688028-bakan-kurumdan-gaziantep-kuzeysehirdeki-afet-konutlarina-iliskin-paylasim",
+     "title": "Bakan Gürlek: Yolsuzlukla mücadele bizim kırmızı çizgimizdir",
+     "url": "https://www.haber7.com/guncel/haber/3688046-bakan-gurlek-yolsuzlukla-mucadele-bizim-kirmizi-cizgimizdir",
      "domain": "haber7.com",
-     "date": "20261225T190900Z",
+     "date": "20261225T231600Z",
      "lang": "Turkish"
     },
     {
-     "title": "Limana sığınan kuğuyu tüfekle vurup öldürdüler",
-     "url": "https://www.yeniakit.com.tr/haber/limana-siginan-kuguyu-tufekle-vurup-oldurduler-2040909.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261225T185600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Diyarbakır Bağlar'da 7 katlı binada çıkan yangında 40 kişi tahliye edildi",
-     "url": "https://www.sondakika.com/guncel/haber-diyarbakir-da-apartmanin-5-inci-katinda-cikan-20562582/",
-     "domain": "sondakika.com",
-     "date": "20261225T185400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bolat'tan Made in EU mesajı: AB ile ticaret ortaklığımızı korumak için gerekeni yapacağız",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3688025-bolattan-made-in-eu-mesaji-ab-ile-ticaret-ortakligimizi-korumak-icin-gerekeni-yapacagiz",
-     "domain": "haber7.com",
-     "date": "20261225T184800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bahçeşehir Koleji sahasında Trabzonspor'u mağlup etti!",
-     "url": "https://www.fotomac.com.tr/basketbol/2026/12/25/bahcesehir-koleji-sahasinda-trabzonsporu-maglup-etti",
-     "domain": "fotomac.com.tr",
-     "date": "20261225T184800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türk satrancı, yeni antrenörü Ramesh ile ''büyük hamle'' yapacak",
-     "url": "https://www.star.com.tr/spor/turk-satranci-yeni-antrenoru-ramesh-ile-buyuk-hamle-yapacak-haber-2062442/",
-     "domain": "star.com.tr",
-     "date": "20261225T184700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mersin'de soba faciası: Aynı aileden 4 kişi hayatını kaybetti",
-     "url": "https://www.haber7.com/guncel/haber/3688024-mersinde-soba-faciasi-ayni-aileden-4-kisi-hayatini-kaybetti",
-     "domain": "haber7.com",
-     "date": "20261225T184100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Juventus resmen biletini kesti... Beşiktaş'a Zhegrova müjdesi",
-     "url": "https://www.star.com.tr/spor/juventus-resmen-biletini-kesti-besiktasa-zhegrova-mujdesi-haber-2062441/",
-     "domain": "star.com.tr",
-     "date": "20261225T184000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İsrail'de gündem KIZILELMA: Türkiye eşsiz bir başarıya imza attı",
-     "url": "https://www.star.com.tr/savunma/israilde-gundem-kizilelma-turkiye-essiz-bir-basariya-imza-atti-haber-2062440/",
-     "domain": "star.com.tr",
-     "date": "20261225T183800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yarın havalar nasıl olacak? Meteoroloji'den sağanak uyarısı geldi! İşte il il hava durumu tahminleri",
-     "url": "https://www.cnnturk.com/turkiye/yarin-havalar-nasil-olacak-meteorolojiden-saganak-uyarisi-geldi-iste-il-il-hava-durumu-tahminleri-3513392",
-     "domain": "cnnturk.com",
-     "date": "20261225T183700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Esenyurt'ta okuduğu lisenin 3 katındaki penceresinden düşen öğrenci hayatını kaybetti",
-     "url": "https://www.yeniakit.com.tr/haber/esenyurtta-okudugu-lisenin-3-katindaki-penceresinden-dusen-ogrenci-hayatini-kaybetti-2040908.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261225T183300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "KAAN'ın tarihi uçuşundan özel anlar paylaşıldı: Gökyüzüne yeni imzalar atıyoruz",
-     "url": "https://www.milliyet.com.tr/gundem/kaanin-yeni-ucusundaki-ozel-anlar-paylasildi-gokyuzune-yeni-imzalar-atiyoruz-7814498",
-     "domain": "milliyet.com.tr",
-     "date": "20261225T182800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Bolat, Türkiye'nin yıllıklandırılmış mal ihracatının 287 milyar dolara ulaştığını açıkladı",
-     "url": "https://www.haberturk.com/ekonomi/bakan-bolat-turkiye-nin-yilliklandirilmis-mal-ihracatinin-287-milyar-dolara-ulastigini-acikladi-3937898",
+     "title": "Diyarbakır'da bina yangını: 7 kişi dumandan etkilendi",
+     "url": "https://www.haberturk.com/gundem/diyarbakir-da-bina-yangini-7-kisi-dumandan-etkilendi-3937920",
      "domain": "haberturk.com",
-     "date": "20261225T182800Z",
+     "date": "20261225T224300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Başkan Tugay, Yeni Partililerin ipliğini pazara çıkardı: Kurtulduğum için seviniyorum",
-     "url": "https://www.star.com.tr/politika/baskan-tugay-yeni-partililerin-ipligini-pazara-cikardi-kurtuldugum-icin-seviniyorum-haber-2062437/",
-     "domain": "star.com.tr",
-     "date": "20261225T182400Z",
+     "title": "İnegöl'de baraj uyarısı! Doluluk yüzde 90'a ulaştı",
+     "url": "https://www.milliyet.com.tr/gundem/inegolde-baraj-uyarisi-doluluk-yuzde-90a-ulasti-7826820",
+     "domain": "milliyet.com.tr",
+     "date": "20261225T223400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Galatasaray'da Dursun Özbek'ten Victor Osimhen ve transfer açıklaması!",
-     "url": "https://www.hurriyet.com.tr/sporarena/galatasarayda-dursun-ozbekten-victor-osimhen-ve-transfer-aciklamasi-43427301",
+     "title": "Saraybosna'da 2 Türk'ün öldüğü restoran yangını! Müşteriler nehre atlayarak kaçtı",
+     "url": "https://www.haberler.com/dunya/saraybosnada-2-turkun-oldugu-restoran-yangini-20562786-haberi/",
+     "domain": "haberler.com",
+     "date": "20261225T221300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Şirinevler elektrik kesintisi: Şirinevler'de elektrikler ne zaman gelecek (CK BOĞAZİÇİ ELEKTRİK KESİNTİSİ)?",
+     "url": "https://www.haberler.com/haber/sirinevler-elektrik-kesintisi-sirinevlerde-20562784-haberi/",
+     "domain": "haberler.com",
+     "date": "20261225T220900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "2026'yı Bakan Ersoy'dan dinledim: Turizmde rekorların sırrı: 'Kırmızı, mavi ve sarı kuyruk' | Fatih ÇEKİRGE Köşe Yazısı",
+     "url": "https://www.hurriyet.com.tr/yazarlar/fatih-cekirge/2026yi-bakan-ersoydan-dinledim-turizmde-rekorlarin-sirri-kirmizi-mavi-ve-sari-kuyruk-43427418",
      "domain": "hurriyet.com.tr",
-     "date": "20261225T182300Z",
+     "date": "20261225T220300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Kılıçdaroğlu, Vahap Seçer'i cezaevinde ziyaret etti",
-     "url": "https://www.haberturk.com/gundem/kilicdaroglu-vahap-secer-i-cezaevinde-ziyaret-etti-3937897",
+     "title": "Aydın'da pikabın çarptığı genç kız yaşamını yitirdi",
+     "url": "https://www.haberturk.com/gundem/aydin-da-pikabin-carptigi-genc-kiz-yasamini-yitirdi-3937919",
      "domain": "haberturk.com",
-     "date": "20261225T182200Z",
+     "date": "20261225T215900Z",
      "lang": "Turkish"
     },
     {
-     "title": "Misafirliğe gittiği evde öldürülmüştü: Silah doğrultup fotoğrafını çekmişler",
-     "url": "https://www.sondakika.com/3-sayfa/haber-ece-naz-macit-dosyasinda-silah-dogrultulmus-20562541/",
-     "domain": "sondakika.com",
-     "date": "20261225T182100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İzmir Büyükşehir Belediye Başkanı Tugay, Bakan ve Özkan'ın açıklamalarını yanıtladı",
-     "url": "https://www.haberturk.com/gundem/izmir-buyuksehir-belediye-baskani-tugay-bakan-ve-ozkan-in-aciklamalarini-yanitladi-3937896",
-     "domain": "haberturk.com",
-     "date": "20261225T181700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Çocuklar Duymasın'ın Meltem'i Pınar Altuğ üzücü haberi duyurdu! Böyle veda etti: 'Seni çok sevdim'",
-     "url": "https://www.cnnturk.com/magazin/cocuklar-duymasinin-meltemi-pinar-altug-uzucu-haberi-duyurdu-boyle-veda-etti-seni-cok-sevdim-3513390",
-     "domain": "cnnturk.com",
-     "date": "20261225T181700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "TUSAŞ'tan KAAN-1'in ilk uçuşuna ilişkin yeni görüntüler!",
-     "url": "https://www.ahaber.com.tr/gundem/2026/12/25/tusastan-kaan-1in-ilk-ucusuna-iliskin-yeni-goruntuler",
-     "domain": "ahaber.com.tr",
-     "date": "20261225T181300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Tekin'den PISA açıklaması: Japonya heyeti randevu aldı",
-     "url": "https://www.posta.com.tr/gundem/bakan-tekinden-pisa-aciklamasi-japonya-heyeti-randevu-aldi-3080719",
-     "domain": "posta.com.tr",
-     "date": "20261225T181100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Nazilli'de narkotikten operasyon: 984 gram zehir ele geçirildi, 2 şüpheli tutuklandı!",
-     "url": "https://www.haber7.com/3sayfa/haber/3688013-nazillide-narkotikten-operasyon-984-gram-zehir-ele-gecirildi-2-supheli-tutuklandi",
+     "title": "KAAN komşunun aklını başından aldı: Türkiye yeni bir aşamaya geçti",
+     "url": "https://ekonomi.haber7.com/ekonomi/haber/3687998-kaan-komsunun-aklini-basindan-aldi-turkiye-yeni-bir-asamaya-gecti",
      "domain": "haber7.com",
-     "date": "20261225T180900Z",
+     "date": "20261225T215900Z",
      "lang": "Turkish"
     },
     {
-     "title": "Özgür Özel'den Mansur Yavaş'ın adaylığına ilişkin dikkat çeken sözler: Millet çağırırsa kaçılmaz",
-     "url": "https://www.sondakika.com/haber/haber-ozgur-ozelden-mansur-yavasin-adayligina-iliskin-20562514/",
-     "domain": "sondakika.com",
-     "date": "20261225T180400Z",
+     "title": "Peru'da toprak kayması felaketi! Can kaybı giderek artıyor: Ölü sayısı 73'e yükseldi",
+     "url": "https://www.sabah.com.tr/dunya/peruda-toprak-kaymasi-felaketi-can-kaybi-giderek-artiyor-olu-sayisi-73e-yukseldi-7729732",
+     "domain": "sabah.com.tr",
+     "date": "20261225T215800Z",
      "lang": "Turkish"
     },
     {
-     "title": "Özgür Özel, KAAN'ın ilk prototip uçuşu dolayısıyla Mehmet Demiroğlu'nu kutladı",
-     "url": "https://www.haberturk.com/gundem/ozgur-ozel-kaan-in-ilk-prototip-ucusu-dolayisiyla-mehmet-demiroglu-nu-kutladi-3937895",
+     "title": "Filistin Filmleri Festivali İstanbul'da sona erdi, birincilik Omar Saleh'in oldu",
+     "url": "https://www.haberler.com/guncel/filistin-filmleri-festivali-istanbul-da-sona-erdi-20562777-haberi/",
+     "domain": "haberler.com",
+     "date": "20261225T215500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "HAMAL DİZİSİ KONUSU VE OYUNCULARI: Hamal dizisi ne zaman başlıyor? Hamal dizisi konusu nedir, oyuncuları kimler?",
+     "url": "https://www.cnnturk.com/magazin/hamal-dizisi-konusu-ve-oyunculari-hamal-dizisi-ne-zaman-basliyor-hamal-dizisi-konusu-nedir-oyunculari-kimler-3513410",
+     "domain": "cnnturk.com",
+     "date": "20261225T215200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Mersin'de yürek yakan soba faciası! Aynı aileden 4 kişi ve muhabbet kuşu ölü bulundu",
+     "url": "https://www.yeniakit.com.tr/haber/mersinde-yurek-yakan-soba-faciasi-ayni-aileden-4-kisi-ve-muhabbet-kusu-olu-bulundu-2040922.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261225T215200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İzmir'de kentsel dönüşüm için 1 milyon 750 bin TL'lik destek",
+     "url": "https://www.haberler.com/haberler/izmirde-kentsel-donusum-icin-1-milyon-750-bin-20562773-haberi/",
+     "domain": "haberler.com",
+     "date": "20261225T215000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İzmir'de akılalmaz yöntem! Uyuşturucu sevkiyatında güvercin kullandılar",
+     "url": "https://www.aksam.com.tr/guncel/izmirde-akilalmaz-yontem-uyusturucu-sevkiyatinda-guvercin-kullandilar/haber-1725448",
+     "domain": "aksam.com.tr",
+     "date": "20261225T214000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "23 Temmuz Erzurum Kongresi başlıyor -1-",
+     "url": "https://www.yenimesaj.com.tr/23-temmuz-erzurum-kongresi-basliyor-1-H1624941.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261225T213200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "KAAN'ın baş test pilotu Gökhan Bayramoğlu'nun gökyüzüne uzanan hikayesi",
+     "url": "https://www.haber7.com/guncel/haber/3688042-kaanin-bas-test-pilotu-gokhan-bayramoglunun-gokyuzune-uzanan-hikayesi",
+     "domain": "haber7.com",
+     "date": "20261225T213100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İBB soruşturmasında yeni gelişme: 14 şüpheli tutuklandı",
+     "url": "https://www.yenimesaj.com.tr/ibb-sorusturmasinda-yeni-gelisme-14-supheli-tutuklandi-H1624960.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261225T213000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Deprem konutlarında yeni hayat! Bakan Kurum paylaştı, hak sahipleri anlattı: \"Kocaman bir şehir yapmışlar\"",
+     "url": "https://www.ahaber.com.tr/gundem/2026/12/25/deprem-konutlarinda-yeni-yasam-kocaman-bir-sehir-yapmislar",
+     "domain": "ahaber.com.tr",
+     "date": "20261225T212200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Giresun'da korkutan trafik kazası! AK Parti Milletvekili Nazım Elmas'ın aracı motosikletle çarpıştı",
+     "url": "https://www.yeniakit.com.tr/haber/giresunda-korkutan-trafik-kazasi-ak-parti-milletvekili-nazim-elmasin-araci-motosikletle-carpisti-2040920.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261225T211500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İsrail'i ret, Amerikancılığı kabul mü ediyorsunuz?",
+     "url": "https://www.yenimesaj.com.tr/israili-ret-amerikanciligi-kabul-mu-ediyorsunuz-H1624942.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261225T210000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ateş çemberinde tavizle denge olmaz!",
+     "url": "https://www.yenimesaj.com.tr/ates-cemberinde-tavizle-denge-olmaz-H1624936.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20261225T210000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Gürlek'ten İmamoğlu'na diploma göndermesi! \"16 defa ziyaret var, belge yok\"",
+     "url": "https://www.aksam.com.tr/guncel/bakan-gurlekten-imamogluna-diploma-gondermesi-16-defa-ziyaret-var-belge-yok/haber-1725442",
+     "domain": "aksam.com.tr",
+     "date": "20261225T205800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa'da hafif ticari araç TIR'a arkadan çarptı: 1 yaralı",
+     "url": "https://www.dha.com.tr/gundem/bursada-hafif-ticari-arac-tira-arkadan-carpti-1-yarali-3007331",
+     "domain": "dha.com.tr",
+     "date": "20261225T204200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kadınlar Basketbol Türkiye Kupası finalinde Fenerbahçe - Galatasaray derbisi",
+     "url": "https://www.fanatik.com.tr/basketbol/kadinlar-basketbol-turkiye-kupasi-finalinde-fenerbahce-galatasaray-derbisi-2649622",
+     "domain": "fanatik.com.tr",
+     "date": "20261225T200200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin PISA başarısı dünyaya örnek oldu! Bakan Yusuf Tekin: \"Japonya heyeti randevu aldı\"",
+     "url": "https://www.ahaber.com.tr/gundem/2026/12/25/pisa-basarisi-dunyanin-gundeminde-japonyadan-mebe-randevu",
+     "domain": "ahaber.com.tr",
+     "date": "20261225T193100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ZTK SON 16 TURU MAÇ TARİHLERİ | Türkiye Kupası son 16 turu maçları ne zaman, Fenerbahçe, Galatasaray, Beşiktaş, Trabzonspor kiminle eşleşti?",
+     "url": "https://www.haberturk.com/bilgi/foto/eslesmeler-belli-oldu-gozler-ztk-son-16-turu-mac-takviminde-turkiye-kupasi-son-turu-maclari-ne-zaman-3937877",
      "domain": "haberturk.com",
-     "date": "20261225T180400Z",
+     "date": "20261225T191500Z",
      "lang": "Turkish"
     },
     {
-     "title": "İmamoğlu'nun diploma davasında dikkat çeken görüntü: Dilek İmamoğlu bizzat karşıladı",
-     "url": "https://www.sondakika.com/guncel/haber-faruk-acar-konsolosluk-temsilcilerini-karsilayan-20562512/",
-     "domain": "sondakika.com",
-     "date": "20261225T180300Z",
+     "title": "Ece Naz Macit cinayetinde kan donduran detaylar! Silah doğrultup fotoğrafını çekmişler: Tırnağından erkek DNA'sı çıktı",
+     "url": "https://www.ahaber.com.tr/yasam/2026/12/25/ece-naz-macit-cinayetinde-kan-donduran-fotograf-ortaya-cikti",
+     "domain": "ahaber.com.tr",
+     "date": "20261225T185900Z",
      "lang": "Turkish"
     }
    ],
-   "count": 30,
-   "fetched_utc": "2026-12-25T20:42:51Z"
+   "count": 27,
+   "fetched_utc": "2026-12-26T00:42:01Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -437,7 +416,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T15:16:13Z"
+   "fetched_utc": "2026-12-26T00:42:01Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -871,7 +850,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T15:16:13Z"
+   "fetched_utc": "2026-12-26T00:42:01Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -1088,7 +1067,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-25T15:16:13Z"
+   "fetched_utc": "2026-12-26T00:42:01Z"
   },
   "cevre": {
    "label": "Çevre",
