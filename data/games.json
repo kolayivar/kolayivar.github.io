@@ -1,8 +1,38 @@
 {
-  "updated_utc": "2026-12-25T19:51:25Z",
+  "updated_utc": "2026-12-26T18:52:39Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
+    {
+      "title": "UNBEATABLE",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "27.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240620/edfd3b280a3327c98115f2a2b0167ec2b5f840e7/capsule_231x87.jpg?t=1795793628",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=EehG58d9A6HZoUzW4rtx17jiQC%2B2YAGWdLj%2BL5Q%2BSjE%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Together After Dark",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "2.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2708790/b159def02fbf4dc16c7f8da3d324443911a3700c/capsule_231x87.jpg?t=1775309343",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=Bd3jnETmJJx6uoXgpFHzYvZSXEvC5NjekI7EbCcNcRc%3D",
+      "dealRating": "8.8"
+    },
+    {
+      "title": "The Seven Enchantments",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "9.99",
+      "savings": 100.0,
+      "thumb": "https://cdn1.epicgames.com/spt-assets/c23df622f73f46e1bbb20bd5e9bfe734/the-seven-enchantments-12dk5.png",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=Hk2BSgpXDEPF41s7mYOvVvIqSj8i4Q34b9%2BQwFfKhwE%3D",
+      "dealRating": "9.4"
+    },
     {
       "title": "Train Sim World 7: Metrolink Holiday Train Pack",
       "store": "Epic Games Store",
@@ -11,7 +41,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/offer/58eb386001624553a5c2c6fdd9b47fd5/EGS_TrainSimWorld7MetrolinkHolidayTrainPack_DovetailGames_DLC_S2_1200x1600-731889299e8045eea823973a6de48cca",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=5%2BMc7IHXNKt6mnRKhhenVWkbEAKOiY33%2FWuhd7HWyjw%3D",
-      "dealRating": "8.2"
+      "dealRating": "8.1"
     },
     {
       "title": "Courier of the Dead",
@@ -21,7 +51,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/d7fd6e5b2a3d47afb250e5ae7028105e/courier-of-the-dead-19k5w.png",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=Okz1GxxPj6RxykhoDzTgY%2Bq%2Fm3%2B1lxYANYA%2FoxX9Zgg%3D",
-      "dealRating": "9.7"
+      "dealRating": "9.5"
     },
     {
       "title": "Bunnyhop",
@@ -31,7 +61,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/e28462dbf32e4750b6e0682e49435c2c/bunnyhop-ls3fy.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=FJoR7btl%2Fq4Rnr3MqslNGDgn1eueozeJ0J9lE4lsVps%3D",
-      "dealRating": "9.1"
+      "dealRating": "9.0"
     },
     {
       "title": "Wondering Heart",
@@ -41,7 +71,7 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/4b4d027289464943a73640029c3a2423/wondering-heart-1q1ft.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=FgI2tN0xeo9le0BSrNFtUxFArDMdd73lvsK%2BOBjmbTM%3D",
-      "dealRating": "9.0"
+      "dealRating": "8.8"
     },
     {
       "title": "Pinlody Midnight Gold",
@@ -51,10 +81,20 @@
       "savings": 100.0,
       "thumb": "https://cdn1.epicgames.com/spt-assets/9659ffacb4dd49aa8b8a3c53be68a6fc/pinlody-sy7sw.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=QabMy1%2BlvMq4S5CaCFewJAUzS82sNZBR1BaSq0tpAH4%3D",
-      "dealRating": "9.0"
+      "dealRating": "8.9"
     }
   ],
   "hot_deals": [
+    {
+      "title": "UNBEATABLE",
+      "store": "Epic Games Store",
+      "salePrice": "0.00",
+      "normalPrice": "27.99",
+      "savings": 100.0,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240620/edfd3b280a3327c98115f2a2b0167ec2b5f840e7/capsule_231x87.jpg?t=1795793628",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=EehG58d9A6HZoUzW4rtx17jiQC%2B2YAGWdLj%2BL5Q%2BSjE%3D",
+      "dealRating": "10.0"
+    },
     {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "IndieGala",
@@ -68,9 +108,9 @@
     {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "GameBillet",
-      "salePrice": "2.83",
+      "salePrice": "2.89",
       "normalPrice": "69.99",
-      "savings": 96.0,
+      "savings": 95.9,
       "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=m%2FsKq5YJtafrqXCHu2VvhFiT76qQsq8SFeS4CsVQzjg%3D",
       "dealRating": "10.0"
@@ -106,6 +146,16 @@
       "dealRating": "10.0"
     },
     {
+      "title": "Marvels Midnight Suns Digital Edition",
+      "store": "GameBillet",
+      "salePrice": "6.78",
+      "normalPrice": "79.99",
+      "savings": 91.5,
+      "thumb": "https://sttc.gamersgate.com/images/product/marvels-midnight-suns-digitalplus-edition-steam/cover-180-1a15a6.jpg",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=Rq5q1q7w6jdc8AR9z%2FSNQVM8OFID3tMIxpIEHwLU9SI%3D",
+      "dealRating": "10.0"
+    },
+    {
       "title": "Warhammer Age of Sigmar: Realms of Ruin Deluxe Edition",
       "store": "GameBillet",
       "salePrice": "7.00",
@@ -133,26 +183,6 @@
       "savings": 95.0,
       "thumb": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Suicide Squad: Kill the Justice League",
-      "store": "GreenManGaming",
-      "salePrice": "2.91",
-      "normalPrice": "69.99",
-      "savings": 95.8,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
-      "dealRating": "10.0"
-    },
-    {
-      "title": "Strange Brigade - Deluxe Edition",
-      "store": "GamersGate",
-      "salePrice": "8.00",
-      "normalPrice": "79.99",
-      "savings": 90.0,
-      "thumb": "https://sttc.gamersgate.com/images/product/strange-brigade-deluxe-edition/cover-180-0ff6d5.jpg",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=ut1jqPlDrAYP%2BfA%2BWwDTf7DX%2B69aQWre5UlfuOLtLwE%3D",
       "dealRating": "10.0"
     }
   ]
