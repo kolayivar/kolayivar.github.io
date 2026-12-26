@@ -107,7 +107,7 @@ def swap(old, new):
     return f"<!--cms:o:{base64.b64encode(old.encode()).decode()}-->{new}<!--/cms:o-->"
 
 
-COLORS = {"yesil": ("#0B7250", "#E4F3EC"), "petrol": ("#0B7383", "#E2F2F4"), "mavi": ("#1E5BB8", "#E6EEFA"), "gece": ("#3A47B0", "#E9EBF8"), "mor": ("#6B3CC0", "#EFE9FA"), "pembe": ("#A8246F", "#F9E7F1"), "kirmizi": ("#B3232A", "#FAE8E8"), "turuncu": ("#A84B0C", "#FBEEE2")}
+COLORS = {"yesil": ("#077A4B", "#E3F6EC"), "petrol": ("#007283", "#DFF5F8"), "mavi": ("#1859E6", "#E6EFFF"), "gece": ("#3F5474", "#E9EEF6"), "mor": ("#6D3BEA", "#F0EAFE"), "pembe": ("#BA1A83", "#FCE7F4"), "kirmizi": ("#C41C42", "#FDE8ED"), "turuncu": ("#B83A07", "#FFEDE3"), "sari": ("#935600", "#FFF3DC")}
 
 
 def main():

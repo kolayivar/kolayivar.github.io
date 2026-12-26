@@ -80,7 +80,7 @@ export async function listSources(env) {
 /* Panelin "bu cihazdan dene" ölçümü yalnızca bu adreslere bağlanabilir (içerik güvenlik kuralı). */
 export const TRY_HOSTS = [...new Set(SOURCES.filter((s) => s.via === "browser").map((s) => new URL(s.ws || s.url).origin))].join(" ");
 /* GitHub görevlerinin gerçek çalışma geçmişi: herkese açık GitHub API'si, 20 dakikada bir okunur. */
-const TASKS = { "update-earthquakes.yml": "Deprem dosyası (AFAD)", "update-news.yml": "Gündem (GDELT)", "update-fx.yml": "Döviz", "update-gold.yml": "Altın", "update-games.yml": "Ücretsiz oyunlar", "update-opendata.yml": "İzmir durakları", "deploy-admin.yml": "Panel dağıtımı", "sync-content.yml": "İçerik yayını" };
+const TASKS = { "update-earthquakes.yml": "Deprem dosyası (AFAD)", "update-news.yml": "Gündem (GDELT)", "update-fx.yml": "Döviz", "update-games.yml": "Ücretsiz oyunlar", "update-opendata.yml": "İzmir durakları", "deploy-admin.yml": "Panel dağıtımı", "sync-content.yml": "İçerik yayını" };
 let RUNS = null;
 export function sumRuns(list, t = now()) {
   return Object.entries(TASKS).map(([wf, name]) => {

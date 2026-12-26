@@ -94,7 +94,7 @@ t("yedek alma", W("POST", "backups", {})[0] == 200); bid = G("backups")[1][0]["i
 t("sayfa silme", W("DELETE", f"pages/{pid}")[0] == 200 and len(G("pages")[1]) == 1); s, d, _ = W("POST", "restore", {"id": bid}); t("geri yükleme", s == 200 and len(G("pages")[1]) == 2 and len(G("backups")[1]) == 2, d)
 bad = json.loads(json.dumps(bk)); bad["pages"][0]["slug"] = "../../x"; s, d, _ = W("POST", "restore", {"data": bad}); t("bozuk yedek reddedilir, veri korunur", s == 400 and len(G("pages")[1]) == 2); t("yabancı dosya reddedilir", W("POST", "restore", {"data": {"a": 1}})[0] == 400)
 # --- kaynaklar ---
-s, d, _ = W("POST", "sources/check", {}); src = {x["id"]: x for x in d["sources"]}; t("kaynak denetimi: dosyalar gerçek zamanlı ölçülür", s == 200 and src["gold"]["data_time"] and src["gold"]["state"] in ("ok", "stale"), d if s != 200 else src["gold"]); t("İBB: başarısız kaynak kesinti görünür", src["traffic"]["state"] in ("down", "timeout", "blocked")); t("durum kayıtları", len(d["log"]) == len(src))
+s, d, _ = W("POST", "sources/check", {}); src = {x["id"]: x for x in d["sources"]}; t("kaynak denetimi: dosyalar gerçek zamanlı ölçülür", s == 200 and src["news"]["data_time"] and src["news"]["state"] in ("ok", "stale"), d if s != 200 else src["news"]); t("İBB: başarısız kaynak kesinti görünür", src["traffic"]["state"] in ("down", "timeout", "blocked")); t("durum kayıtları", len(d["log"]) == len(src))
 print("     durumlar:", {k: v["state"] for k, v in src.items()})
 s, _, _ = req("GET", "/__scheduled?cron=*/30+*+*+*+*"); s, _, _ = req("GET", "/__scheduled?cron=*/30+*+*+*+*"); al = [m for m in mail() if "kaynağı sorunu" in m["subject"]]; t("iki başarısız ölçümde tek uyarı e-postası", len(al) == 1, len(al))
 t("işlem geçmişi", {"giriş", "sayfa ekleme", "yedekten geri yükleme", "görsel yükleme"} <= {x["action"] for x in G("audit")[1]}); t("bozuk JSON 400", req("PUT", "/admin/api/config", "{", A, jar, True)[0] == 400); t("bilinmeyen uç 404", G("yok")[0] == 404)
@@ -117,7 +117,7 @@ an = {"on": True, "text": "Eski", "from": "2020-01-01", "to": "2020-02-01"}; W("
 for q in ("overview", "olcum", "olcum/aktif", "sources", "tasks", "users", "backups", "system", "audit", "config", "seo", "revisions", "pages", "images"):
     r0 = req("GET", "/admin/api/" + q); t("girişsiz kapalı: " + q, r0[0] == 401 and "Giriş" in json.dumps(r0[1], ensure_ascii=False), r0[0])
 tk = G("tasks"); t("görev durumu uydurulmaz", tk[0] == 200 and (tk[1].get("err") or tk[1]["tasks"]), tk)
-t("kaynak yenileme: anahtar yoksa görev bağlantısı", (lambda r: r[0] == 409 and "update-gold.yml" in r[1]["manual"])(W("POST", "sources/refresh", {"id": "gold"}))); t("doğrudan kaynakta yenileme 400", W("POST", "sources/refresh", {"id": "met"})[0] == 400)
+t("kaynak yenileme: anahtar yoksa görev bağlantısı", (lambda r: r[0] == 409 and "update-news.yml" in r[1]["manual"])(W("POST", "sources/refresh", {"id": "news"}))); t("doğrudan kaynakta yenileme 400", W("POST", "sources/refresh", {"id": "met"})[0] == 400)
 # --- yetkiler ---
 t("hesap ekleme", W("PUT", "users", {"email": "Editor@ornek.com", "role": "editor"})[0] == 200 and W("PUT", "users", {"email": "izle@ornek.com", "role": "viewer"})[0] == 200); t("sahip hesabı değiştirilemez", W("PUT", "users", {"email": "yonetici@ornek.com", "role": "viewer"})[0] == 400); t("geçersiz yetki 400", W("PUT", "users", {"email": "a@b.co", "role": "owner"})[0] == 400)
 def login(e): q = {}; req("POST", "/admin/auth/request", {"email": e}, {**A, "cf-connecting-ip": e}, q); req("POST", "/admin/auth/verify", {"code": code()}, A, q); return q

@@ -7,7 +7,9 @@ sm = set(re.findall(r"<loc>" + re.escape(B) + r"([^<]*)</loc>", (R / "sitemap.xm
 g = lambda p, s: (html.unescape(m[1]) if (m := re.search(p, s)) else "")
 pages, broken, imgs, seen = [], [], [], {}
 for u, f in sorted(files.items()):
-    s = f.read_text(encoding="utf-8"); i = []; b = re.sub(r"<script.*?</script>", "", s, flags=re.S)
+    s = f.read_text(encoding="utf-8")
+    if 'http-equiv="refresh"' in s: continue   # taşınmış adres: yönlendirir, denetlenecek içerik değildir
+    i = []; b = re.sub(r"<script.*?</script>", "", s, flags=re.S)
     t, d, c = g(r"<title>([^<]*)", s), g(r'<meta name="description" content="([^"]*)', s), g(r'<link rel="canonical" href="([^"]*)', s); ni = bool(re.search(r'name="robots" content="[^"]*noindex', s))
     if not t: i.append("başlık yok")
     elif len(t) > 70: i.append("başlık uzun")
