@@ -104,6 +104,7 @@ def main():
     any_ok = False
     # Türkiye her zaman önce; kalanlar en uzun süredir yenilenmeyenden başlar. Sınıra takılan bölüm sonraki çalışmada öne geçer.
     seen = lambda slug: ((old.get("categories") or {}).get(slug) or {}).get("fetched_utc", "")
+    en = gdelt_ham.bolumler(yaz=summary) or {}
     for slug, label, queries in sorted(CATS, key=lambda c: (c[0] != "turkiye", seen(c[0]))):
         arts = None
         if slug == "turkiye":   # önce ham dosyalar: istek sınırı yok. Okunamazsa arama servisine düşülür
@@ -112,6 +113,10 @@ def main():
                 results[slug] = {"label": label, "articles": ham, "count": len(ham), "fetched_utc": now}
                 any_ok = any_ok or bool(ham)
                 continue
+        if len(en.get(slug, [])) >= 5:   # İngilizce bölümler de önce ham dosyadan; arama servisi yalnızca yetersiz kalana sorulur
+            results[slug] = {"label": label, "articles": en[slug], "count": len(en[slug]), "fetched_utc": now}
+            any_ok = True
+            continue
         for q in queries:
             arts = gdelt_query(q, 30)
             if arts or arts is None:   # hata aldıysa başka sorgu denemek sınırı büyütür

@@ -67,11 +67,11 @@ def sec(satirlar, simdi, en_cok=30, site_basi=4):
     return out, neden
 
 
-def coz(ham):
+def coz(ham, isaret="srclc:tur"):
     with zipfile.ZipFile(io.BytesIO(ham)) as z:   # ZIP kendi sağlama toplamını denetler; yarım inen dosya hata verir
         i = z.infolist()[0]
         if i.file_size > EN_COK * 2: raise ValueError("dosya beklenenden büyük")
-        return [l.split("\t") for l in z.read(i).decode("utf-8", "replace").split("\n") if "srclc:tur" in l]
+        return [l.split("\t") for l in z.read(i).decode("utf-8", "replace").split("\n") if l and (not isaret or isaret in l)]
 
 
 def indir(url, sure=60):
@@ -79,6 +79,76 @@ def indir(url, sure=60):
         b = r.read(EN_COK + 1)
     if len(b) > EN_COK: raise ValueError("dosya beklenenden büyük")
     return b
+
+
+# ---- İngilizce bölümler: konu, güvenilir yayıncının kendi adres bölümünden okunur (…/technology/…); tema tahmini yapılmaz ----
+EN_YAYIN = set("""bbc.com bbc.co.uk reuters.com apnews.com theguardian.com aljazeera.com cnn.com cbsnews.com nbcnews.com abcnews.go.com npr.org france24.com dw.com euronews.com news.sky.com independent.co.uk
+cnbc.com cbc.ca abc.net.au straitstimes.com channelnewsasia.com thehindu.com japantimes.co.jp scmp.com upi.com politico.eu time.com usatoday.com irishtimes.com rte.ie thenationalnews.com arabnews.com rnz.co.nz globalnews.ca
+arstechnica.com theverge.com wired.com techcrunch.com engadget.com zdnet.com phys.org techxplore.com medicalxpress.com sciencedaily.com newscientist.com livescience.com space.com scientificamerican.com eurekalert.org
+espn.com espn.co.uk skysports.com marketwatch.com fortune.com business-standard.com insideclimatenews.org carbonbrief.org mongabay.com news.mongabay.com statnews.com healthline.com""".split())
+HEP = {"teknoloji": "arstechnica.com theverge.com wired.com techcrunch.com engadget.com zdnet.com techxplore.com", "bilim": "phys.org sciencedaily.com newscientist.com livescience.com space.com scientificamerican.com eurekalert.org",
+       "saglik": "medicalxpress.com statnews.com healthline.com", "cevre": "insideclimatenews.org carbonbrief.org mongabay.com news.mongabay.com", "spor": "espn.com espn.co.uk skysports.com", "ekonomi": "marketwatch.com fortune.com cnbc.com business-standard.com"}
+HEP = {d: k for k, v in HEP.items() for d in v.split()}
+BOLUM = [("spor", r"sports?|football|soccer|cricket|tennis|golf|olympics|nba|nfl"), ("cevre", r"environment|climate(-change)?|climate-environment|weather"), ("bilim", r"science|space|science-environment|science_and_environment"), ("teknoloji", r"tech|technology|sci-tech|ai|cybersecurity"),
+         ("saglik", r"health|wellness|medical"), ("ekonomi", r"business|economy|markets?|money|finance"), ("dunya", r"world|international|global|asia|europe|africa|middle-?east|americas|us-news|world-news")]
+AY = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+
+
+def konu(dom, url):
+    if dom in HEP: return HEP[dom]
+    p = [x for x in url.split("/", 3)[-1].lower().split("/")[:-1] if x][:4]
+    for k, r in BOLUM:
+        if any(re.fullmatch(r, x) for x in p): return k
+    return None
+
+
+def satir_en(r, simdi):
+    if len(r) < 27: return None, "biçim"
+    dom, url = r[3].lower(), r[4]
+    if dom not in EN_YAYIN: return None, "yayıncı"
+    if not re.match(r"https?://[^\s\"'<>]+$", url) or re.search(r"/(live|video|videos|gallery|pictures|podcasts?|opinion|commentisfree|commentary|horoscopes?|crosswords?|sponsored|deals|coupons)/", url): return None, "tür"
+    k = konu(dom, url)
+    if not k: return None, "konu yok"
+    ts = alan(r[26], "PAGE_PRECISEPUBTIMESTAMP")
+    try: t = datetime.strptime(ts, "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    except ValueError:   # saat yoksa yalnızca adresinde bugünün ya da dünün tarihi olan haber alınır; zamanı GDELT'in ilk gördüğü andır
+        m = re.search(r"/(20\d\d)[/-](\d\d|[a-z]{3})[/-](\d\d)[/-]", url.lower())
+        if not m: return None, "saat yok"
+        ay = AY.index(m[2]) + 1 if m[2] in AY else int(m[2]) if m[2].isdigit() else 0
+        if (int(m[1]), ay, int(m[3])) not in {(d.year, d.month, d.day) for d in (simdi, simdi - timedelta(hours=8))}: return None, "eski"
+        t = datetime.strptime(r[1], "%Y%m%d%H%M%S").replace(tzinfo=timezone.utc)
+    if not simdi - PENCERE_EN < t <= simdi + timedelta(minutes=5): return None, "eski"
+    b = re.sub(r"\s+[|–-]\s+[^|–-]{2,40}$", "", re.sub(r"\s+", " ", html.unescape(alan(r[26], "PAGE_TITLE")))).strip()
+    if len(b) < 20 or len(b.split()) < 4 or "\ufffd" in b: return None, "başlık"
+    return {"title": b[:220], "url": url, "domain": dom, "date": t.strftime("%Y%m%dT%H%M%SZ"), "lang": "English", "k": k}, None
+
+
+PENCERE_EN = timedelta(hours=12)
+
+
+def bolumler(simdi=None, al=indir, yaz=print, dosya=10):
+    """{bölüm: haberler} ya da hiçbir dosya okunamazsa None."""
+    simdi = simdi or datetime.now(timezone.utc); t = simdi.replace(minute=simdi.minute // 15 * 15, second=0, microsecond=0)
+    out, okunan, hata, neden, gor = {}, 0, 0, {}, set()
+    for i in range(dosya + 8):
+        d = t - timedelta(minutes=15 * i)
+        try: rows = coz(al(KOK + d.strftime("%Y%m%d%H%M00") + ".gkg.csv.zip"), None)
+        except (OSError, ValueError, zipfile.BadZipFile): hata += 1; continue
+        okunan += 1
+        for r in rows:
+            h, n = satir_en(r, simdi)
+            if not h: neden[n] = neden.get(n, 0) + 1; continue
+            iz = re.sub(r"\W+", "", h["title"].lower())[:60]
+            if iz in gor or h["url"] in gor: continue
+            gor |= {iz, h["url"]}; out.setdefault(h.pop("k"), []).append(h)
+        if okunan >= dosya: break
+    if not okunan: yaz("⚠️ GDELT İngilizce ham dosyaları okunamadı"); return None
+    for k in out:
+        say, l = {}, []
+        for h in sorted(out[k], key=lambda x: x["date"], reverse=True):
+            if say.get(h["domain"], 0) < 6: say[h["domain"]] = say.get(h["domain"], 0) + 1; l.append(h)
+        out[k] = l[:30]
+    yaz(f"GDELT ham (İngilizce): {okunan} dosya, bölümler {({k: len(v) for k, v in out.items()})}. Elenen: {neden}. Ulaşılamayan: {hata}"); return out
 
 
 def turkiye(simdi=None, al=indir, yaz=print):
