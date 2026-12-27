@@ -1,17 +1,17 @@
 {
-  "updated_utc": "2026-12-27T11:06:07Z",
+  "updated_utc": "2026-12-27T18:53:15Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
     {
-      "title": "UNBEATABLE",
+      "title": "Monument Valley 3",
       "store": "Epic Games Store",
       "salePrice": "0.00",
-      "normalPrice": "27.99",
+      "normalPrice": "14.99",
       "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240620/edfd3b280a3327c98115f2a2b0167ec2b5f840e7/capsule_231x87.jpg?t=1795793628",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=EehG58d9A6HZoUzW4rtx17jiQC%2B2YAGWdLj%2BL5Q%2BSjE%3D",
-      "dealRating": "10.0"
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3132930/ca817500efa32715861d104e3bcf8f5eb2965ee9/capsule_231x87.jpg?t=1775663813",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=N2UkG8VJ3JOoJPjWYGf9qym9piXmatRmWe064SVlioU%3D",
+      "dealRating": "8.9"
     },
     {
       "title": "Together After Dark",
@@ -85,16 +85,6 @@
     }
   ],
   "hot_deals": [
-    {
-      "title": "UNBEATABLE",
-      "store": "Epic Games Store",
-      "salePrice": "0.00",
-      "normalPrice": "27.99",
-      "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2240620/edfd3b280a3327c98115f2a2b0167ec2b5f840e7/capsule_231x87.jpg?t=1795793628",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=EehG58d9A6HZoUzW4rtx17jiQC%2B2YAGWdLj%2BL5Q%2BSjE%3D",
-      "dealRating": "10.0"
-    },
     {
       "title": "Suicide Squad: Kill the Justice League",
       "store": "IndieGala",
@@ -183,6 +173,16 @@
       "savings": 95.0,
       "thumb": "https://sttc.gamersgate.com/images/product/rims-ultimate-edition/cover-180-18e225.jpg",
       "dealLink": "https://www.cheapshark.com/redirect?dealID=r5WMNvjeIMvCavj0Pe1YLAdiIdKLxN%2FdfvROJbUNLH4%3D",
+      "dealRating": "10.0"
+    },
+    {
+      "title": "Suicide Squad: Kill the Justice League",
+      "store": "GreenManGaming",
+      "salePrice": "2.91",
+      "normalPrice": "69.99",
+      "savings": 95.8,
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/315210/capsule_231x87.jpg?t=1777940046",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=ER%2FfOp0PmIbG%2BkoMMkNkd8JljZgzqnQqdZLU%2Bz1MekQ%3D",
       "dealRating": "10.0"
     }
   ]
