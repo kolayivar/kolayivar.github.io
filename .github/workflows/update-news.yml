@@ -7,6 +7,11 @@ on:
     # taşınmadı: her ziyaretçinin ayrı sorgusu GDELT'in açık servisine
     # gereksiz yük bindirir; tek merkezi çekim daha uygun.
     - cron: "7-52/15 * * * *"
+  # GitHub zamanlanmış görevleri saatlerce geciktirebiliyor: diğer veri görevlerinden biri bitince de çalışır.
+  workflow_run:
+    workflows: ["Deprem verisi güncelle (AFAD)", "Döviz kuru güncelle (Frankfurter)", "Oyun fırsatları güncelle (CheapShark)"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch: {}
 
 permissions:

@@ -73,9 +73,14 @@
 
   /* ---- gündem: dosyanın değil, her başlığın kendi saati denetlenir ---- */
   var nt = function (s) { var m = String(s).match(/^(\d{4})(\d\d)(\d\d)T(\d\d)(\d\d)(\d\d)Z?$/); return m ? Date.UTC(m[1], m[2] - 1, m[3], m[4], m[5], m[6]) : ms(s); };
-  function news() { return json("/data/news.json").then(function (d) { var max = 6 * HOUR, exp = until(ms(d.updated_utc), max), c = {}, oldest = exp;
-    Object.keys(d.categories).forEach(function (k) { var max = /^(turkiye|dunya)$/.test(k) ? 6 * HOUR : 24 * HOUR, a = (d.categories[k].articles || []).filter(function (x) { var t = nt(x.date); return web(x.url) && t > Date.now() - max && t < Date.now() + 30 * MIN; }).map(function (x) { if (/^(turkiye|dunya)$/.test(k)) oldest = Math.min(oldest, nt(x.date) + max); return { title: clean(x.title), url: web(x.url), domain: clean(x.domain), date: x.date, lang: x.lang }; }); if (a.length >= 3) c[k] = { label: d.categories[k].label, articles: a, count: a.length }; });
-    must(c.turkiye || c.dunya, "boş"); d.categories = c; return { exp: oldest, v: d }; }); }
+  /* İki yol birlikte okunur: GitHub görevinin yazdığı dosya ve kendi aktarıcımız (GDELT listesini 15 dakikada bir okur). Biri aksarsa diğeri yeter; ikisinde de her başlık kendi saatine göre elenir. */
+  function news() { var no = function () { return null; }; return Promise.all([json("/data/news.json").catch(no), json(API + "/pub/news").catch(no)]).then(function (r) {
+    r = r.filter(function (d) { return d && d.categories && ms(d.updated_utc) < Date.now() + 10 * MIN; }); must(r.length, "kaynak yok"); var c = {}, exp = Infinity, keys = {}; r.forEach(function (d) { Object.keys(d.categories).forEach(function (k) { keys[k] = d.categories[k].label || keys[k]; }); });
+    Object.keys(keys).forEach(function (k) { var main = /^(turkiye|dunya)$/.test(k), max = main ? 6 * HOUR : 24 * HOUR, seen = {}, say = {}, a = [].concat.apply([], r.map(function (d) { return (d.categories[k] || {}).articles || []; })).filter(function (x) { var t = nt(x.date); return web(x.url) && t > Date.now() - max + 10 * MIN && t < Date.now() + 30 * MIN; })
+      .sort(function (p, q) { return nt(q.date) - nt(p.date); }).filter(function (x) { var u = x.url.replace(/[?#].*$/, ""), b = clean(x.title).toLowerCase().replace(/[^0-9a-zçğıöşü]/g, "").slice(0, 45); if (seen[u] || seen[b] || (main && say[x.domain] >= 6)) return false; seen[u] = seen[b] = 1; say[x.domain] = (say[x.domain] || 0) + 1; return true; }).slice(0, 30)
+      .map(function (x) { return { title: clean(x.title), url: web(x.url), domain: clean(x.domain), date: x.date, lang: x.lang }; });
+      if (a.length >= 3) { c[k] = { label: keys[k], articles: a, count: a.length }; if (main) { exp = Math.min(exp, nt(a[a.length - 1].date) + max); } } });
+    must(c.turkiye || c.dunya, "boş"); var d = r[0], out = {}, at = Math.max.apply(null, r.map(function (x) { return ms(x.updated_utc); })); Object.keys(d).forEach(function (k) { out[k] = d[k]; }); out.updated_utc = new Date(at).toISOString(); out.categories = c; return { exp: exp, v: out }; }); }
 
   /* ---- ücretsiz oyunlar: kampanya hâlâ sürüyor mu diye CheapShark'a doğrudan sorulur ---- */
   function gamesOut(d, t, max) { var f = function (l) { return (l || []).filter(function (x) { return x.title && web(x.dealLink); }); }; d.free_games = f(d.free_games); d.hot_deals = f(d.hot_deals); must(d.free_games.length || d.hot_deals.length, "boş"); return { exp: until(t, max), v: d }; }

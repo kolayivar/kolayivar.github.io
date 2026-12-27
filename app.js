@@ -37,7 +37,9 @@
   const tools = {
     salary(v) {
       const g = v.gross; if (!ok(g) || g <= 0) return null;
-      const MIN = 33030, CAP = 297270, B = [[190000, .15], [400000, .20], [1500000, .27], [5300000, .35], [Infinity, .40]];
+      /* 2027 vergi dilimleri henüz Resmî Gazete'de yok: 2026 tutarları, ilan edilen %27,83 yeniden değerleme oranıyla artırılıp kanundaki gibi aşağı yuvarlandı. Tebliğ çıkınca tahmin: false yapılır. */
+      const Y = { 2026: { min: 33030, cap: 297270, b: [190000, 400000, 1500000, 5300000] }, 2027: { min: 42966, cap: 386694, b: [240000, 500000, 1900000, 6700000], tahmin: true } }[v.year] || null; if (!Y) return null;
+      const MIN = Y.min, CAP = Y.cap, B = [...Y.b, Infinity].map((x, i) => [x, [.15, .20, .27, .35, .40][i]]);
       const tax = m => { let t0 = 0, prev = 0; for (const [lim, r] of B) { if (m <= lim) return t0 + (m - prev) * r; t0 += (lim - prev) * r; prev = lim; } };
       const ret = v.type === 'retired', sgkR = ret ? .075 : .14, unR = ret ? 0 : .01;
       const minBase = MIN * (1 - .15);
@@ -51,7 +53,7 @@
       }
       const m = months[(+v.month || 1) - 1], avg = months.reduce((a, x) => a + x.net, 0) / 12;
       const MN = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-      return { rows: [[`${MN[(+v.month || 1) - 1]} ayı net maaş`, money(m.net) + ' ₺'], ['Yıllık ortalama net', money(avg) + ' ₺'], [ret ? 'SGDP primi (%7,5)' : 'SGK işçi primi (%14)', money(m.sgk) + ' ₺'], ...(ret ? [] : [['İşsizlik sigortası (%1)', money(m.un) + ' ₺']]), ['Gelir vergisi', money(m.gv) + ' ₺'], ['Damga vergisi', money(m.st) + ' ₺'], ['Yıllık toplam net', money(avg * 12) + ' ₺']],
+      return { rows: [[`${MN[(+v.month || 1) - 1]} ayı net maaş`, money(m.net) + ' ₺'], ['Yıllık ortalama net', money(avg) + ' ₺'], [ret ? 'SGDP primi (%7,5)' : 'SGK işçi primi (%14)', money(m.sgk) + ' ₺'], ...(ret ? [] : [['İşsizlik sigortası (%1)', money(m.un) + ' ₺']]), ['Gelir vergisi', money(m.gv) + ' ₺'], ['Damga vergisi', money(m.st) + ' ₺'], ['Yıllık toplam net', money(avg * 12) + ' ₺'], ...(Y.tahmin ? [['Vergi dilimleri', '2027 tahmini']] : []), ...(g < MIN ? [['Uyarı', 'Yazdığın tutar ' + v.year + ' brüt asgari ücretinin (' + money(MIN) + ' ₺) altında']] : [])],
         table: [['Ay', 'Gelir vergisi', 'Net maaş'], ...months.map((x, i) => [MN[i], money(x.gv), money(x.net)])] };
     },
     notice(v) {
@@ -476,6 +478,7 @@
       run();
     }
   });
+  if (form.elements.year && form.dataset.tool === 'salary' && Date.now() >= Date.UTC(2026, 11, 31, 21)) form.elements.year.value = '2027';
   form.addEventListener('submit', e => { e.preventDefault(); run(); });
   if (id !== 'password') form.addEventListener('input', run);
   else form.addEventListener('change', run);

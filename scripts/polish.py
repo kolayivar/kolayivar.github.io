@@ -8,7 +8,7 @@ IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DES
 slug = lambda u: u.strip("/").split("/")[-1]
 ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#{n}"/></svg>'
 CARD = r'<a class="(?:tool-card|card|cs-card)" href="([^"]+)">'
-PNG = '\n<link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">\n<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">'
+PNG = '\n<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">'
 def reset(s, home=False):
     s = re.sub(r'<script src="/kv-sonuc\.js[^>]*></script>\n?', "", s)
     s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)

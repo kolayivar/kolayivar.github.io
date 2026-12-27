@@ -15,13 +15,13 @@ META = {
     "": (None, "Yaklaşık 100 ücretsiz araç: maaş, KDV, kredi, sınav puanı, PDF, hava durumu ve deprem takibi. Kayıt gerekmez, hesaplamalar tarayıcında yapılır."),
     "en": (None, "More than 60 free online tools: percentage, VAT, loan, BMI, grade and PDF tools, plus weather and earthquake tracking. No sign-up; everything runs in your browser."),
     "brutten-nete-maas-hesaplama": (
-        "Brütten Nete Maaş Hesaplama 2026 – 12 Aylık Net Maaş Tablosu",
-        "Brüt maaşınızı girin; 2026 için SGK, işsizlik, kümülatif gelir vergisi ve damga vergisi kesintileriyle 12 aylık brütten nete maaş tablonuzu anında görün."),
+        "Brütten Nete Maaş Hesaplama 2027 – 12 Aylık Net Maaş Tablosu",
+        "Brüt maaşınızı girin; 2027 ve 2026 için SGK, işsizlik, kümülatif gelir vergisi ve damga vergisi kesintileriyle 12 aylık brütten nete maaş tablonuzu anında görün."),
     "kpss-puan-hesaplama": (
         "KPSS Puan Hesaplama 2026 – Tahmini KPSS P3 Puanı (Lisans)",
         "KPSS Genel Yetenek ve Genel Kültür doğru-yanlış sayılarınızı girin; netlerinizi ve geçmiş yıl verilerine dayalı tahmini KPSS P3 (lisans) puan aralığınızı görün."),
     "lgs-net-hesaplama": (
-        "LGS Net Hesaplama 2026 – Ders Ders Net (3 Yanlış 1 Doğru)",
+        "LGS Net Hesaplama 2027 – Ders Ders Net (3 Yanlış 1 Doğru)",
         "LGS doğru ve yanlış sayılarınızı girin; Türkçe, Matematik, Fen, İnkılap, Din ve İngilizce netlerinizi 3 yanlış 1 doğru kuralıyla ders ders hesaplayın."),
     "yks-net-hesaplama": (
         "YKS Net Hesaplama – TYT (120 Soru) ve AYT Net Hesaplayıcı",
@@ -79,7 +79,7 @@ META.update({
   "Odaya kaç litre boya, kaç fayans, kaç BTU klima gerekir? Pilav ve kahve ölçüsü, tarif ölçekleme, haftalık yemek planı ve fatura takibi."
  ],
  "en/home-and-kitchen": [
-  "Home & Kitchen Calculators: Paint, Tiles, AC, Recipes | Kolayı Var",
+  "Home & Kitchen Calculators: Paint, Tiles, AC | Kolayı Var",
   "How much paint, how many tiles, what size air conditioner? Plus rice and coffee ratios, recipe scaling, meal planning and meter readings."
  ],
  "saglik-ve-yasam": [

@@ -180,14 +180,14 @@ add("spor-merkezi", None, "life", "⚽", ENGINE,
  dict(title="Spor Merkezi: Süper Lig, Basketbol ve Voleybol İçin Resmî Fikstür Kaynakları | Kolayı Var", h1="Spor Merkezi",
       desc="Futbol, basketbol ve voleybolda fikstür, puan durumu ve maç sonuçları için federasyonların ve liglerin resmî sayfaları; takip ettiğin maçları geri sayımla aile takvimine ekleme.",
       lede="Fikstür, puan durumu ve sonuçlar için federasyonların resmî sayfalarına tek yerden ulaş. Canlı skor göstermiyoruz; nedenini aşağıda açıklıyoruz.",
-      main='<div class="hub-alert"><b>Canlı skor neden yok?</b> Süper Lig ve Basketbol Süper Ligi\'nin canlı skorlarını ücretsiz ve izinli sunan bir servis bulunmuyor; mevcut servislerin hepsi ücretli ya da hesap ve gizli anahtar gerektiriyor. Canlıymış gibi görünen tahmini ya da kopyalanmış skor göstermek yerine resmî kaynaklara bağlantı veriyoruz. Premier League, Bundesliga ve Şampiyonlar Ligi tablolarını <a href="/futbol-puan-durumu/">Futbol Puan Durumu</a> sayfasında bulursun.</div>'
+      main='<div class="hub-alert"><b>Canlı skor neden yok?</b> Süper Lig ve Basketbol Süper Ligi\'nin canlı skorlarını ücretsiz ve izinli sunan bir servis bulunmuyor; mevcut servislerin hepsi ücretli ya da hesap ve gizli anahtar gerektiriyor. Canlıymış gibi görünen tahmini ya da kopyalanmış skor göstermek yerine resmî kaynaklara bağlantı veriyoruz. <b>Süper Lig, Premier League, La Liga, Serie A, Bundesliga, Ligue 1 ve Şampiyonlar Ligi</b> puan durumunu <a href="/futbol-puan-durumu/">Futbol Puan Durumu</a> sayfasında bulursun.</div>'
            + links([("Futbol", [("Türkiye Futbol Federasyonu", "https://www.tff.org/", "Süper Lig ve alt ligler: fikstür, puan durumu, sonuçlar."), ("UEFA", "https://www.uefa.com/", "Şampiyonlar Ligi, Avrupa Ligi ve Konferans Ligi.")]),
                     ("Basketbol", [("Türkiye Basketbol Federasyonu", "https://www.tbf.org.tr/", "Basketbol Süper Ligi ve kadın ligleri."), ("EuroLeague", "https://www.euroleaguebasketball.net/", "EuroLeague ve EuroCup.")]),
                     ("Voleybol", [("Türkiye Voleybol Federasyonu", "https://www.tvf.org.tr/", "Sultanlar Ligi ve Efeler Ligi.")])])
            + '<p class="note">Takip ettiğin bir maçın tarihini <a href="/aile-takvimi/">Aile Takvimi</a>ne ya da <a href="/geri-sayim/">Geri Sayım</a> aracına ekleyerek hatırlatma alabilirsin.</p>',
       steps=["Takip ettiğin ligin federasyon sayfasını aç.", "Önemli bir maçın tarihini Aile Takvimi'ne ya da Geri Sayım'a ekle.", "Takvim dosyası (.ics) indirerek telefonunun takvimine aktar."],
-      how="Bu sayfa yalnızca resmî kaynaklara yönlendirir; skor verisi işlemez.",
-      lim="Canlı skor, fikstür ve puan durumu verisini ücretsiz ve izinli sağlayan bir kaynak bulunduğunda bu sayfa otomatik veriyle güncellenecek. O zamana kadar resmî siteler esastır.",
+      how="Bu sayfa resmî kaynaklara yönlendirir; skor verisi işlemez. Puan durumları ayrı bir sayfadadır.",
+      lim="Canlı skor ve basketbol ile voleybol tabloları için ücretsiz ve izinli bir kaynak olmadığından resmî siteler esastır.",
       faq=[("Canlı skor eklenecek mi?", "Ücretsiz, anahtarsız ve kullanım izni açık bir veri kaynağı bulunursa eklenecek. Ücretli ya da izinsiz kaynak kullanmıyoruz.")]))
 
 # --- 7) Kesinti merkezi

@@ -40,7 +40,7 @@ def build(s):
         return '<script type="application/ld+json">' + json.dumps(d, ensure_ascii=False) + "</script>"
     s = re.sub(r'<script type="application/ld\+json">(.*?)</script>', ld, s, flags=re.S)
     s = re.sub(r"(<h1>)[^<]*", lambda m: m[1] + H1, s, count=1); s = re.sub(r"(</h1></div>\s*<p>)[^<]*", lambda m: m[1] + D, s, count=1)
-    s = s.replace('data-score="kpss"', 'data-score="kpss93"').replace("/app.js?v=2026-11-16", "/app.js?v=2026-12-25")
+    s = s.replace('data-score="kpss"', 'data-score="kpss93"').replace("/app.js?v=20261231", "/app.js?v=20261231")
     s = re.sub(r"<article>.*?</article>", lambda m: ART, s, count=1, flags=re.S)
     return re.sub(r'<section class="faq">.*?</section>', lambda m: '<section class="faq"><h2>Sıkça Sorulan Sorular</h2>' + "".join(f"<details><summary>{e(q)}</summary><p>{e(a)}</p></details>" for q, a in FAQ) + "</section>", s, count=1, flags=re.S)
 def main():
@@ -56,8 +56,8 @@ def main():
         s = s.replace('</form><p id="weather-status"', '</form><div id="wx-il" class="wx-il"></div><p id="weather-status"', 1)
         s = s.replace("</head>", WX + "</head>", 1)
         s = s.replace("<h2>Tahmini nasıl okuyayım?</h2>", WT + "<h2>Tahmini nasıl okuyayım?</h2>", 1)
-    f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261228", s).replace('role="listbox"></div>', 'role="listbox" aria-label="Şehir önerileri"></div>'), encoding="utf-8")
-    f = R / "en/weather/index.html"; f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261228", f.read_text(encoding="utf-8")).replace('role="listbox"></div>', 'role="listbox" aria-label="City suggestions"></div>'), encoding="utf-8")
+    f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261231", s).replace('role="listbox"></div>', 'role="listbox" aria-label="Şehir önerileri"></div>'), encoding="utf-8")
+    f = R / "en/weather/index.html"; f.write_text(re.sub(r"/hava-durumu/app\.js\?v=\w+", "/hava-durumu/app.js?v=20261231", f.read_text(encoding="utf-8")).replace('role="listbox"></div>', 'role="listbox" aria-label="City suggestions"></div>'), encoding="utf-8")
     for f, en in ((R / "doviz-kuru/index.html", 0), (R / "en/exchange-rate/index.html", 1)):
         s = f.read_text(encoding="utf-8")
         if 'id="fxc"' not in s: s = s.replace('<div id="fx-panel"', FX(en) + '\n<div id="fx-panel"', 1).replace("</body>", FXJ(en) + "\n</body>", 1)
