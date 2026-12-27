@@ -71,3 +71,5 @@
 input[type=color]#a-renk{padding:4px!important;height:50px;cursor:pointer}
 @media(max-width:720px){.b30-satir{grid-template-columns:1fr 1fr;padding:12px;border:1px solid var(--l);border-radius:14px;position:relative}.b30-satir .b30-x{grid-column:2;justify-self:end}.b30-iki{grid-template-columns:minmax(0,1fr)}.b30-renk{grid-template-columns:minmax(0,1fr)}.b30-ornek{min-height:70px}.b30-takvim.yil>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}.b30-takvim table{font-size:12px}.b30-takvim.tek td{height:56px;padding:3px 4px;font-size:14px}.b30-mektup{padding:18px 16px}.b30-bolge th,.b30-bolge td{padding:9px 6px;font-size:14.5px}}
 @media(prefers-reduced-motion:reduce){.b30-daire{transition-duration:.01s!important}}
+
+@media(max-width:480px){.a30-fut table{font-size:14px}.a30-fut th,.a30-fut td{padding:9px 2px}.a30-fut td:nth-child(2){min-width:92px;padding-left:4px;overflow-wrap:anywhere}.a30-fut th:nth-child(2){padding-left:4px}}
