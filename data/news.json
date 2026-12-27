@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T18:53:50Z",
+ "updated_utc": "2026-12-27T19:27:59Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,10 +9,52 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Adana Ceyhan'da darbedilip tabancayla vurulan okul müdür yardımcısı hayatını kaybetti",
-     "url": "https://www.haberler.com/guncel/adana-ceyhan-da-darbedilip-tabancayla-vurulan-okul-20567069-haberi/",
+     "title": "Isparta Sütçüler'de yoğun kar nedeniyle iki köyde eğitime bir gün ara verildi",
+     "url": "https://www.haberler.com/guncel/isparta-sutculer-de-yogun-kar-nedeniyle-iki-koyde-20567092-haberi/",
      "domain": "haberler.com",
-     "date": "20261227T182600Z",
+     "date": "20261227T184700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Manchester United, Nottingham Forest'ı 2-0 yenerek son sıradan kurtuldu",
+     "url": "https://www.haberler.com/spor/manchester-united-nottingham-forest-i-2-0-yenerek-20567090-haberi/",
+     "domain": "haberler.com",
+     "date": "20261227T184400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkşeker 259 sürekli işçi alacak",
+     "url": "https://ekonomi.haber7.com/ekonomi/haber/3688483-turkseker-259-surekli-isci-alacak",
+     "domain": "haber7.com",
+     "date": "20261227T184200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Atların kullanıldığı terapi yöntemine verilen ad hangisidir?",
+     "url": "https://www.haberler.com/haber/atlarin-kullanildigi-terapi-yontemine-verilen-ad-20567085-haberi/",
+     "domain": "haberler.com",
+     "date": "20261227T184100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "HAVA DURUMU TAHMİNLERİ İL İL || Yarın (28 Aralık) hava nasıl olacak? İstanbul'da yağmur devam edecek mi? Meteoroloji'den son dakika kar ve sağanak yağış uyarısı!",
+     "url": "https://www.hurriyet.com.tr/bilgi/hava-durumu-tahminleri-il-il-yarin-28-aralik-hava-nasil-olacak-istanbulda-yagmur-devam-edecek-mi-meteorolojiden-son-dakika-kar-ve-43429002",
+     "domain": "hurriyet.com.tr",
+     "date": "20261227T184000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Tuzla'da, Aslan Park'taki hayvanlar için nakil kararı",
+     "url": "https://www.haberturk.com/gundem/tuzla-da-aslan-park-taki-hayvanlar-icin-nakil-karari-3938218",
+     "domain": "haberturk.com",
+     "date": "20261227T183300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul'da kışın ortasında bikini ve mayolarını giyip denize koştular",
+     "url": "https://www.haberler.com/haberler/istanbulda-kisin-ortasinda-bikini-ve-mayolarini-20567075-haberi/",
+     "domain": "haberler.com",
+     "date": "20261227T183000Z",
      "lang": "Turkish"
     },
     {
@@ -30,31 +72,17 @@
      "lang": "Turkish"
     },
     {
-     "title": "Halter federasyonu 2027 programını açıkladı, milli sporcular kota puanı için yarışacak",
-     "url": "https://www.haberler.com/spor/halter-federasyonu-2027-programini-acikladi-milli-20567059-haberi/",
-     "domain": "haberler.com",
-     "date": "20261227T182000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hamal ne zaman başlayacak, Hamal hangi kanalda yayınlanacak?",
-     "url": "https://www.haberler.com/haber/hamal-ne-zaman-baslayacak-hamal-hangi-kanalda-20567054-haberi/",
-     "domain": "haberler.com",
-     "date": "20261227T181900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ukrayna'dan savaşta bir ilk! Rusya'daki füze fabrikasını kendi balistik füzeleriyle vurdu",
-     "url": "https://www.haberler.com/dunya/ukraynadan-savasta-bir-ilk-rusyadaki-fuze-20567052-haberi/",
-     "domain": "haberler.com",
-     "date": "20261227T181400Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Galatasaray - Fenerbahçe maçı ertelendi",
      "url": "https://www.yeniakit.com.tr/haber/galatasaray-fenerbahce-maci-ertelendi-2041184.html",
      "domain": "yeniakit.com.tr",
      "date": "20261227T180100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye Kupası Finali Ertelendi: Olaylar Sonrası Maç Durduruldu",
+     "url": "https://www.haberaktuel.com/turkiye-kupasi-finali-ertelendi-olaylar-sonrasi-mac-durduruldu-3552687",
+     "domain": "haberaktuel.com",
+     "date": "20261227T175800Z",
      "lang": "Turkish"
     },
     {
@@ -72,10 +100,31 @@
      "lang": "Turkish"
     },
     {
+     "title": "Ulaştırma ve Altyapı Bakanı Uraloğlu'nun kızı dünyaevine girdi",
+     "url": "https://www.haberturk.com/gundem/ulastirma-ve-altyapi-bakani-uraloglu-nun-kizi-dunyaevine-girdi-3938213",
+     "domain": "haberturk.com",
+     "date": "20261227T174800Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Galatasaray-Fenerbahçe derbisinde büyük olaylar! Maç tatil edildi",
      "url": "https://spor.haber7.com/basketbol/haber/3688456-galatasaray-fenerbahce-derbisinde-buyuk-olaylar-mac-tatil-edildi",
      "domain": "haber7.com",
      "date": "20261227T174800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Aydın'da feci olay! Trenin altında kalan genç kadın hayatını kaybetti",
+     "url": "https://www.haber7.com/guncel/haber/3688477-aydinda-feci-olay-trenin-altinda-kalan-genc-kadin-hayatini-kaybetti",
+     "domain": "haber7.com",
+     "date": "20261227T174700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Adana'da okul müdür yardımcısı öldürüldü",
+     "url": "https://www.sabah.com.tr/yasam/adanada-okul-mudur-yardimcisi-olduruldu-7730843",
+     "domain": "sabah.com.tr",
+     "date": "20261227T174400Z",
      "lang": "Turkish"
     },
     {
@@ -93,6 +142,13 @@
      "lang": "Turkish"
     },
     {
+     "title": "Aksaray'da durakta bekleyen komşusunun çocuğunu öldürdü",
+     "url": "https://www.haberturk.com/gundem/aksaray-da-durakta-bekleyen-komsusunun-cocugunu-oldurdu-3938212",
+     "domain": "haberturk.com",
+     "date": "20261227T173800Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Kimsesizliğin ve yalnızlığın acı yüzü! 70 yaşındaki adam konteynerde ölü bulundu",
      "url": "https://www.yeniakit.com.tr/haber/kimsesizligin-ve-yalnizligin-aci-yuzu-70-yasindaki-adam-konteynerde-olu-bulundu-2041182.html",
      "domain": "yeniakit.com.tr",
@@ -100,16 +156,16 @@
      "lang": "Turkish"
     },
     {
-     "title": "Bakan Göktaş paylaştı! 15 yaş altına sanal medya düzenlemesi",
-     "url": "https://www.cnnturk.com/turkiye/bakan-goktas-paylasti-15-yas-altina-sanal-medya-duzenlemesi-3514336",
-     "domain": "cnnturk.com",
+     "title": "Beşiktaş'ta hedef Italiano'nun eski öğrencisi!",
+     "url": "https://www.hurriyet.com.tr/sporarena/besiktasta-hedef-italianonun-eski-ogrencisi-43428984",
+     "domain": "hurriyet.com.tr",
      "date": "20261227T173500Z",
      "lang": "Turkish"
     },
     {
-     "title": "Aydın'da Kahreden Olay: 22 Yaşındaki Genç Kadın Trenin Altında Kaldı!",
-     "url": "https://www.yeniasir.com.tr/ege/aydin/2026/12/27/aydinda-kahreden-olay-22-yasindaki-genc-kadin-trenin-altinda-kaldi",
-     "domain": "yeniasir.com.tr",
+     "title": "Bakan Göktaş paylaştı! 15 yaş altına sanal medya düzenlemesi",
+     "url": "https://www.cnnturk.com/turkiye/bakan-goktas-paylasti-15-yas-altina-sanal-medya-duzenlemesi-3514336",
+     "domain": "cnnturk.com",
      "date": "20261227T173500Z",
      "lang": "Turkish"
     },
@@ -121,16 +177,9 @@
      "lang": "Turkish"
     },
     {
-     "title": "Apartman dairesinde korkunç saldırı! Okul müdür yardımcısı öldürüldü",
-     "url": "https://www.haber7.com/3sayfa/haber/3688476-apartman-dairesinde-korkunc-saldiri-okul-mudur-yardimcisi-olduruldu",
-     "domain": "haber7.com",
-     "date": "20261227T172600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkşeker 259 sürekli işçi alacak",
-     "url": "https://www.yenikonya.com.tr/guncel/turkseker_259_surekli_isci_alacak-1990382",
-     "domain": "yenikonya.com.tr",
+     "title": "Arda Güler'den Kırıkkale FK'lı futbolcuya moral mesajı!",
+     "url": "https://www.hurriyet.com.tr/sporarena/arda-gulerden-kirikkale-fkli-futbolcuya-moral-mesaji-43428986",
+     "domain": "hurriyet.com.tr",
      "date": "20261227T172500Z",
      "lang": "Turkish"
     },
@@ -168,59 +217,10 @@
      "domain": "yenimesaj.com.tr",
      "date": "20261227T171600Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "Aydın'da trenin çarptığı 22 yaşındaki kadın hayatını kaybetti: Metrelerce sürüklendi",
-     "url": "https://www.sondakika.com/3-sayfa/haber-aydin-efeler-de-denizli-izmir-treninin-altinda-20566979/",
-     "domain": "sondakika.com",
-     "date": "20261227T171300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye sınırındaki salgın büyüyor! Can kayıpları arttı, 8 yıldır böylesi yaşanmadı...",
-     "url": "https://www.haber7.com/dunya/haber/3688473-turkiye-sinirindaki-salgin-buyuyor-can-kayiplari-artti-8-yildir-boylesi-yasanmadi",
-     "domain": "haber7.com",
-     "date": "20261227T171000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yarın dışarı çıkacaklar dikkat! O illere çok kuvvetli yağış geliyor! İzmir'de yağış var mı?",
-     "url": "https://www.yeniasir.com.tr/izmir/2026/12/27/son-dakika-yarin-disari-cikacaklar-dikkat-o-illere-kuvvetli-yagis-geliyor-izmirde-yagis-var-mi",
-     "domain": "yeniasir.com.tr",
-     "date": "20261227T170900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yalova'da esrarengiz İHA alarmı! Çok sayıda ekip sevk edildi! Bombayla patlatıldı",
-     "url": "https://www.haber7.com/guncel/haber/3688471-yalovada-esrarengiz-iha-alarmi-cok-sayida-ekip-sevk-edildi-bombayla-patlatildi",
-     "domain": "haber7.com",
-     "date": "20261227T170900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Esenyurt'ta partiler arası buluşma",
-     "url": "https://www.yenimesaj.com.tr/esenyurtta-partiler-arasi-bulusma-H1625091.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261227T170800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Tabanca ile Netanyahu'nun fotoğrafını gösteren öğretmen açığa alındı",
-     "url": "https://www.yenimesaj.com.tr/tabanca-ile-netanyahunun-fotografini-gosteren-ogretmen-aciga-alindi-H1625089.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261227T170100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "BTP Başiskele Teşkilatından Akgüneş Oto Servis'e hayırlı olsun ziyareti",
-     "url": "https://www.yenimesaj.com.tr/btp-basiskele-teskilatindan-akgunes-oto-servise-hayirli-olsun-ziyareti-H1625088.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261227T170100Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -324,10 +324,24 @@
      "lang": "English"
     },
     {
+     "title": "At least 21 killed in Cameroon concert crush",
+     "url": "https://www.rte.ie/news/world/2026/1227/1604122-cameroon-concert-crush/",
+     "domain": "rte.ie",
+     "date": "20261227T153300Z",
+     "lang": "English"
+    },
+    {
      "title": "At least 21 killed in stampede ahead of French rapper Tiakola's concert in Cameroon, authorities say",
      "url": "https://www.nbcnews.com/world/africa/several-killed-stampede-french-rapper-tiakolas-concert-rcna616579",
      "domain": "nbcnews.com",
      "date": "20261227T151800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Strikes in Ukraine kill 12, drone crashes in Moldova",
+     "url": "https://www.rte.ie/news/world/2026/1227/1604118-ukraine-russia/",
+     "domain": "rte.ie",
+     "date": "20261227T150600Z",
      "lang": "English"
     },
     {
@@ -420,17 +434,10 @@
      "domain": "cbc.ca",
      "date": "20261227T014300Z",
      "lang": "English"
-    },
-    {
-     "title": "Pro-Netanyahu protesters clash with Israeli police",
-     "url": "https://www.rte.ie/news/middle-east/2026/1226/1604083-israel-protests-world/",
-     "domain": "rte.ie",
-     "date": "20261226T205000Z",
-     "lang": "English"
     }
    ],
-   "count": 29,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "count": 30,
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -605,7 +612,7 @@
     }
    ],
    "count": 24,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -752,7 +759,7 @@
     }
    ],
    "count": 20,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -794,7 +801,7 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -822,7 +829,7 @@
     }
    ],
    "count": 3,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -836,13 +843,13 @@
     }
    ],
    "count": 1,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-27T18:53:50Z"
+   "fetched_utc": "2026-12-27T19:27:59Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
