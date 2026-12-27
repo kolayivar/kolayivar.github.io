@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-27T19:27:59Z",
+ "updated_utc": "2026-12-27T19:48:02Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,16 +9,51 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Isparta Sütçüler'de yoğun kar nedeniyle iki köyde eğitime bir gün ara verildi",
-     "url": "https://www.haberler.com/guncel/isparta-sutculer-de-yogun-kar-nedeniyle-iki-koyde-20567092-haberi/",
+     "title": "Gazze'deki insanlık dramı Solhan'da sanal gerçeklik gözlükleriyle anlatıldı",
+     "url": "https://www.haberler.com/guncel/gazze-deki-insanlik-drami-solhan-da-sanal-20567126-haberi/",
      "domain": "haberler.com",
-     "date": "20261227T184700Z",
+     "date": "20261227T191200Z",
      "lang": "Turkish"
     },
     {
-     "title": "Manchester United, Nottingham Forest'ı 2-0 yenerek son sıradan kurtuldu",
-     "url": "https://www.haberler.com/spor/manchester-united-nottingham-forest-i-2-0-yenerek-20567090-haberi/",
+     "title": "Galatasaray Fenerbahçe maçında sahaya meşaleleri kim attı, GS FB kadın basketbol maçında ne oldu?",
+     "url": "https://www.haberler.com/haber/galatasaray-fenerbahce-macinda-sahaya-mesaleleri-20567123-haberi/",
      "domain": "haberler.com",
+     "date": "20261227T191200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye dahil 6 ülkeden son dakika Sudan açıklaması!",
+     "url": "https://www.haber7.com/guncel/haber/3688488-turkiye-dahil-6-ulkeden-son-dakika-sudan-aciklamasi",
+     "domain": "haber7.com",
+     "date": "20261227T191100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kayserispor'da Ömer Erdoğan dönemi başladı",
+     "url": "https://www.milliyet.com.tr/skorer/kayserisporda-omer-erdogan-donemi-basladi-7827998",
+     "domain": "milliyet.com.tr",
+     "date": "20261227T191000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Balıkesir Altıeylül'de dere yatağında mahsur kalan 4 kişiyi itfaiye kurtardı",
+     "url": "https://www.haberler.com/guncel/balikesir-altieylul-de-dere-yataginda-mahsur-kalan-20567117-haberi/",
+     "domain": "haberler.com",
+     "date": "20261227T190900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'de kredi kartı ilk kez hangi yıl kullanılmaya başlanmıştır?",
+     "url": "https://www.haberler.com/haber/turkiyede-kredi-karti-ilk-kez-hangi-yil-20567111-haberi/",
+     "domain": "haberler.com",
+     "date": "20261227T190200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yarıda kalan derbi İstanbul'da tamamlanacak!",
+     "url": "https://www.sabah.com.tr/spor/basketbol/2026/12/27/yarida-kalan-derbi-istanbulda-tamamlanacak",
+     "domain": "sabah.com.tr",
      "date": "20261227T184400Z",
      "lang": "Turkish"
     },
@@ -30,17 +65,17 @@
      "lang": "Turkish"
     },
     {
-     "title": "Atların kullanıldığı terapi yöntemine verilen ad hangisidir?",
-     "url": "https://www.haberler.com/haber/atlarin-kullanildigi-terapi-yontemine-verilen-ad-20567085-haberi/",
-     "domain": "haberler.com",
-     "date": "20261227T184100Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "HAVA DURUMU TAHMİNLERİ İL İL || Yarın (28 Aralık) hava nasıl olacak? İstanbul'da yağmur devam edecek mi? Meteoroloji'den son dakika kar ve sağanak yağış uyarısı!",
      "url": "https://www.hurriyet.com.tr/bilgi/hava-durumu-tahminleri-il-il-yarin-28-aralik-hava-nasil-olacak-istanbulda-yagmur-devam-edecek-mi-meteorolojiden-son-dakika-kar-ve-43429002",
      "domain": "hurriyet.com.tr",
      "date": "20261227T184000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin yanı başında salgın alarmı! Hastanelerde doluluk arttı; uzmanlardan kritik uyarı",
+     "url": "https://www.milliyet.com.tr/dunya/turkiyenin-yani-basinda-salgin-alarmi-hastanelerde-doluluk-artti-uzmanlardan-kritik-uyari-7827994",
+     "domain": "milliyet.com.tr",
+     "date": "20261227T183400Z",
      "lang": "Turkish"
     },
     {
@@ -51,9 +86,9 @@
      "lang": "Turkish"
     },
     {
-     "title": "İstanbul'da kışın ortasında bikini ve mayolarını giyip denize koştular",
-     "url": "https://www.haberler.com/haberler/istanbulda-kisin-ortasinda-bikini-ve-mayolarini-20567075-haberi/",
-     "domain": "haberler.com",
+     "title": "Kadınlar Türkiye Kupası Galatasaray-Fenerbahçe finalinde tribünler karıştı! Parke yandı, maç ertelendi",
+     "url": "https://www.milliyet.com.tr/skorer/kadinlar-turkiye-kupasi-fenerbahce-galatasaray-finalinde-tribunler-karisti-parke-yandi-mac-ertelendi-7827970",
+     "domain": "milliyet.com.tr",
      "date": "20261227T183000Z",
      "lang": "Turkish"
     },
@@ -72,10 +107,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Galatasaray - Fenerbahçe maçı ertelendi",
-     "url": "https://www.yeniakit.com.tr/haber/galatasaray-fenerbahce-maci-ertelendi-2041184.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261227T180100Z",
+     "title": "Ukrayna'dan savaşta bir ilk! Rusya'daki füze fabrikasını kendi balistik füzeleriyle vurdu",
+     "url": "https://www.sondakika.com/dunya/haber-ukraynadan-savasta-bir-ilk-rusyadaki-fuze-20567053/",
+     "domain": "sondakika.com",
+     "date": "20261227T181400Z",
      "lang": "Turkish"
     },
     {
@@ -177,54 +212,54 @@
      "lang": "Turkish"
     },
     {
-     "title": "Arda Güler'den Kırıkkale FK'lı futbolcuya moral mesajı!",
-     "url": "https://www.hurriyet.com.tr/sporarena/arda-gulerden-kirikkale-fkli-futbolcuya-moral-mesaji-43428986",
-     "domain": "hurriyet.com.tr",
+     "title": "Galatasaray'da Ismail Jakobs için yeni sözleşme kararı!",
+     "url": "https://www.milliyet.com.tr/skorer/galatasarayda-ismail-jakobs-icin-yeni-sozlesme-karari-7827982",
+     "domain": "milliyet.com.tr",
      "date": "20261227T172500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Galatasaray Çağdaş Faktoring - Fenerbahçe Tarfin derbisinde gerginlik! Final maçına ara verildi",
-     "url": "https://www.cnnturk.com/spor/voleybol/galatasaray-cagdas-faktoring-fenerbahce-tarfin-derbisinde-gerginlik-final-macina-ara-verildi-3514335",
-     "domain": "cnnturk.com",
-     "date": "20261227T172100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Galatasaray-Fenerbahçe derbisinde parkeye atılan meşalelerin ardından işte zeminin son durumu",
-     "url": "https://www.sondakika.com/spor/haber-galatasaray-fenerbahce-derbisinde-parkeye-atilan-20566984/",
-     "domain": "sondakika.com",
-     "date": "20261227T171800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul'da 508 aileye güvenli yuva! \"Önce Allah'a, sonra TOKİ'nin binalarına güveniyoruz\"",
-     "url": "https://www.aksam.com.tr/guncel/istanbulda-508-aileye-guvenli-yuva-once-allaha-sonra-tokinin-binalarina-guveniyoruz/haber-1725812",
-     "domain": "aksam.com.tr",
-     "date": "20261227T171800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Aydın'da acı olay! Seferler durduruldu, yakınları sinir krizi geçirdi",
-     "url": "https://www.star.com.tr/yasam/aydinda-aci-olay-seferler-durduruldu-yakinlari-sinir-krizi-gecirdi-haber-2062795/",
-     "domain": "star.com.tr",
-     "date": "20261227T171700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "BTP Yüreğir'de kapılar vatandaşa açıldı: Teşkilatta üye buluşması",
-     "url": "https://www.yenimesaj.com.tr/btp-yuregirde-kapilar-vatandasa-acildi-teskilatta-uye-bulusmasi-H1625093.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261227T171600Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Russian attacks kill 10 in Ukraine as European countries report drone crashes",
+     "url": "https://www.irishtimes.com/world/europe/2026/12/27/russian-attacks-kill-10-in-ukraine-as-european-countries-report-drone-crashes/",
+     "domain": "irishtimes.com",
+     "date": "20261227T193000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Israel escalates military action in Lebanon with airstrikes aimed at Hezbollah",
+     "url": "https://www.theguardian.com/world/2026/dec/27/israel-escalates-military-action-in-lebanon-with-airstrikes-aimed-at-hezbollah",
+     "domain": "theguardian.com",
+     "date": "20261227T193000Z",
+     "lang": "English"
+    },
+    {
+     "title": "US Democrats, some Republicans warn against Trump attack on Cuba",
+     "url": "https://www.arabnews.com/world/us-democrats-some-republicans-warn-against-trump-attack-on-cuba-3017969",
+     "domain": "arabnews.com",
+     "date": "20261227T191600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Egypt stresses support for efforts to restore stability in Yemen",
+     "url": "https://www.arabnews.com/middle-east/egypt-stresses-support-for-efforts-to-restore-stability-in-yemen-3017967",
+     "domain": "arabnews.com",
+     "date": "20261227T190800Z",
+     "lang": "English"
+    },
+    {
+     "title": "16-year-old girl allegedly killed father, stabbed mother and sister in Christmas Day dispute over a cellphone",
+     "url": "https://www.nbcnews.com/news/us-news/teen-allegedly-killed-father-cellphone-dispute-rcna616599",
+     "domain": "nbcnews.com",
+     "date": "20261227T184100Z",
+     "lang": "English"
+    },
     {
      "title": "Ex-army spokesman named head of communications for Israeli govt",
      "url": "https://www.arabnews.com/middle-east/ex-army-spokesman-named-head-of-communications-for-israeli-govt-3017968",
@@ -247,20 +282,6 @@
      "lang": "English"
     },
     {
-     "title": "Israeli forces kill 4 in Gaza, including girl: civil defense",
-     "url": "https://www.arabnews.com/middle-east/israeli-forces-kill-4-in-gaza-including-girl-civil-defense-3017962",
-     "domain": "arabnews.com",
-     "date": "20261227T173600Z",
-     "lang": "English"
-    },
-    {
-     "title": "Explosive-laden drone hits Iranian Kurdish opposition group camp in Iraq, sources say",
-     "url": "https://www.arabnews.com/middle-east/explosive-laden-drone-hits-iranian-kurdish-opposition-group-camp-in-iraq-sources-say-3017961",
-     "domain": "arabnews.com",
-     "date": "20261227T173000Z",
-     "lang": "English"
-    },
-    {
      "title": "Michigan governor says she would like meet the men who plotted to kidnap her",
      "url": "https://www.theguardian.com/us-news/2026/dec/27/gretchen-whitmer-michigan-governor-kidnap-plot",
      "domain": "theguardian.com",
@@ -270,13 +291,6 @@
     {
      "title": "At least 21 killed in stadium crush before French rapper's Cameroon show",
      "url": "https://www.theguardian.com/world/2026/dec/27/stadium-crush-tiakola-french-rapper-cameroon",
-     "domain": "theguardian.com",
-     "date": "20261227T171500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Colorado authorities arrest 75-year-old man over 1970 murder of teen girl",
-     "url": "https://www.theguardian.com/us-news/2026/dec/27/colorado-arrest-murder-cold-case",
      "domain": "theguardian.com",
      "date": "20261227T171500Z",
      "lang": "English"
@@ -352,13 +366,6 @@
      "lang": "English"
     },
     {
-     "title": "Israel kills Hezbollah commander in Lebanon as Eisenkot faces violent protests,",
-     "url": "https://www.nbcnews.com/world/israel/israel-kills-hezbollah-commander-lebanon-eisenkot-protests-netanyahu-rcna616570",
-     "domain": "nbcnews.com",
-     "date": "20261227T144600Z",
-     "lang": "English"
-    },
-    {
      "title": "Eisenkot to hold emergency meeting after night of violent protests in Israel",
      "url": "https://www.irishtimes.com/world/middle-east/2026/12/27/eisenkot-to-hold-emergency-meeting-after-night-of-violent-protests-in-israel/",
      "domain": "irishtimes.com",
@@ -422,13 +429,6 @@
      "lang": "English"
     },
     {
-     "title": "Israeli strikes in Gaza kill nine, including child, and Hamas says official killed",
-     "url": "https://www.irishtimes.com/world/2026/12/27/israeli-strikes-in-gaza-kill-nine-including-child-and-hamas-says-official-killed/",
-     "domain": "irishtimes.com",
-     "date": "20261227T093000Z",
-     "lang": "English"
-    },
-    {
      "title": "Israeli police report 'severe violence' in clashes with pro-Netanyahu protesters",
      "url": "https://www.cbc.ca/news/world/police-protesters-israel-9.7475171",
      "domain": "cbc.ca",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -612,7 +612,7 @@
     }
    ],
    "count": 24,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -759,7 +759,7 @@
     }
    ],
    "count": 20,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -801,7 +801,7 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -829,7 +829,7 @@
     }
    ],
    "count": 3,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -843,13 +843,13 @@
     }
    ],
    "count": 1,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-27T19:27:59Z"
+   "fetched_utc": "2026-12-27T19:48:02Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
