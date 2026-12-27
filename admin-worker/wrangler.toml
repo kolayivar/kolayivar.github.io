@@ -29,7 +29,7 @@ migrations_dir = "migrations"
 #R2# bucket_name = "kolayivar-images"
 
 [triggers]
-crons = ["*/10 * * * *"]   # kaynak denetimi; 03:00'ten sonra temizlik ve günlük yedek
+crons = ["*/10 * * * *", "4,7,19,22,34,37,49,52 * * * *"]   # 1: kaynak denetimi, 03:00'ten sonra temizlik ve günlük yedek. 2: gündem başlıkları (GDELT)
 
 # Cloudflare istek günlüğü kapalı: açık olsaydı ziyaretçinin IP adresini de içeren başlıklar 7 güne kadar saklanırdı. Hatalar panelin kendi tablosuna yazılır.
 [observability]

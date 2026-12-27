@@ -10,6 +10,7 @@ import { searchData, searchReady } from "./gsc.js";
 import * as O from "./olcum.js";
 import * as T from "./temel.js";
 import * as K from "./passkey.js";
+import { topla, pubHaber } from "./haber.js";
 import { bakim, durum } from "./bakim.js";
 import PANEL_HTML from "./panel/panel.html";
 import LOGIN_HTML from "./panel/login.html";
@@ -151,6 +152,7 @@ export default {
         const r = await T.kaydet(env, b, b.t === "bak" ? "" : await yolBul(env, p), ip, req.cf && req.cf.country); return new Response(null, { status: r === "ok" ? 204 : 202, headers: h });
       }
       if (path === "/pub/eq" && m === "GET") { const h = CORS(env, req); try { const r = new Response((await pubQuakes(env)).body, { headers: { ...h, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=60", vary: "origin" } }); return r; } catch { return j({ error: "Kaynak yanıt vermiyor." }, 502, { ...h, "cache-control": "no-store", vary: "origin" }); } }
+      if (path === "/pub/news" && m === "GET") { const h = CORS(env, req); try { return new Response(await pubHaber(env), { headers: { ...h, "content-type": "application/json; charset=utf-8", "cache-control": "public, max-age=120", vary: "origin" } }); } catch { return j({ error: "Güncel haber yok." }, 503, { ...h, "cache-control": "no-store", vary: "origin" }); } }
       if (path === "/api/public/config" && m === "GET") { const c = await C.getConfig(env), hid = await all(env, "SELECT path FROM tools WHERE hidden=1"); return j({ announce: C.annOn(c.announce, dayOf(now())) ? c.announce : null, featured: c.featured, hidden: hid.map((x) => x.path) }, 200, { ...CORS(env, req), "cache-control": "public, max-age=300", vary: "origin" }); }
       if (path === "/api/public/site.json" && m === "GET") return j(await C.bundle(env), 200, { "cache-control": "no-cache" });
       if (path.startsWith("/img/") && m === "GET") {
@@ -187,6 +189,8 @@ export default {
     }
   },
   async scheduled(evt, env) {
+    /* Haber okuma ayrı saattedir: kaynak denetiminin işlem süresini kullanmaz. */
+    if (String(evt.cron || "").startsWith("4,7,")) { await topla(env).catch((e) => M.logErr(env, "zamanlanmış görev", "gündem", String(e && e.message || e))); return; }
     await checkAll(env).catch(async (e) => { await M.logErr(env, "zamanlanmış görev", "kaynak denetimi", String(e && e.message || e)); }); await bakim(env, evt.scheduledTime || now()).catch((e) => M.logErr(env, "zamanlanmış görev", "bakım", String(e && e.message || e)));
   }
 };
