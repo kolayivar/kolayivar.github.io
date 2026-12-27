@@ -10,12 +10,16 @@ const EK = /\s+[-–|]\s+[^-–|]*(haber|gazete|son dakika|\.com|star|türkiye)[
 const ent = (s) => s.replace(/&(#\d+|#x[\da-f]+|amp|quot|apos|lt|gt|nbsp);/gi, (m, e) => (e[0] === "#" ? String.fromCodePoint(/x/i.test(e[1]) ? parseInt(e.slice(2), 16) : +e.slice(1)) : { amp: "&", quot: '"', apos: "'", lt: "<", gt: ">", nbsp: " " }[e.toLowerCase()]));
 const damga = (t) => new Date(t).toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
 export const dosyaAdi = (t) => damga(t).replace(/\D/g, "").slice(0, 12) + "00";
+const AY = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
+function adresGunu(url, t) { const m = /\/(20\d\d)[/-](\d\d|[a-z]{3})[/-](\d\d)(?=[/-])/.exec(url.toLowerCase()); if (!m) return false; const ay = AY.indexOf(m[2]) + 1 || +m[2]; return [t, t - 3 * H].some((x) => { const d = new Date(x); return d.getUTCFullYear() === +m[1] && d.getUTCMonth() + 1 === ay && d.getUTCDate() === +m[3]; }); }
 /* Liste satırı -> [bölüm, haber] ya da null. Dosyanın dakikasıyla aynı saat, yayıncının saat bildirmediğini gösterir. */
 export function satir(a, dosyaT, t = now()) {
-  const dom = String(a.domain || "").toLowerCase().replace(/^www\./, ""), url = String(a.url || ""), s = Date.parse(a.date), tr = a.lang === "tr" && (dom.endsWith(".tr") || YAYIN.has(dom)), en = EN.has(dom);
+  const dom = String(a.domain || "").toLowerCase().replace(/^www\./, ""), url = String(a.url || ""), tr = a.lang === "tr" && (dom.endsWith(".tr") || YAYIN.has(dom)), en = EN.has(dom);
+  let s = Date.parse(a.date);
   if (!tr && !en || !/^https?:\/\/[^\s"'<>]+$/.test(url) || (tr ? ILAN : TUR).test(url)) return null;
-  if (en && !url.split("/").slice(3, -1).slice(0, 4).some((x) => DUNYA.test(x.toLowerCase()))) return null;
-  if (!Number.isFinite(s) || Math.floor(s / M) === Math.floor(dosyaT / M) || s < t - SINIR || s > t + 5 * M) return null;
+  if (en && !/^https?:\/\/(www\.)?aljazeera\.com\/news\//.test(url) && !url.split("/").slice(3, -1).slice(0, 4).some((x) => DUNYA.test(x.toLowerCase()))) return null;
+  if (!Number.isFinite(s) || Math.floor(s / M) === Math.floor(dosyaT / M)) { if (!adresGunu(url, dosyaT)) return null; s = dosyaT; }   /* saat yoksa yalnızca adresinde o günün tarihi olan haber alınır; saati GDELT'in ilk gördüğü andır */
+  if (s < t - SINIR || s > t + 5 * M) return null;
   let b = ent(String(a.title || "")).replace(/\s+/g, " ").trim(); if (tr) while (EK.test(b) && b.replace(EK, "").length >= 20) b = b.replace(EK, "").trim(); else b = b.replace(/\s+[|–-]\s+[^|–-]{2,40}$/, "").trim();
   const harf = [...b].filter((c) => /\p{L}/u.test(c)); if (b.length < 20 || b.split(" ").length < 4 || b.includes("\ufffd") || /[<>]/.test(b) || harf.filter((c) => c !== c.toLowerCase()).length > .7 * harf.length) return null;
   return [tr ? "turkiye" : "dunya", { title: b.slice(0, 220), url, domain: dom, date: damga(s), lang: tr ? "Turkish" : "English" }];
