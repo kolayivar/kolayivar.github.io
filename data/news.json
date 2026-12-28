@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-28T22:29:07Z",
+ "updated_utc": "2026-12-28T23:50:37Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,10 +9,80 @@
    "label": "Türkiye",
    "articles": [
     {
+     "title": "İsviçre'den Hindistan'a yürüyen iki gezgin, 176 günde Kastamonu Cide'ye ulaştı",
+     "url": "https://www.haberturk.com/yasam/isvicre-den-hindistan-a-yuruyen-iki-gezgin-176-gunde-kastamonu-cide-ye-ulasti-3938518",
+     "domain": "haberturk.com",
+     "date": "20261228T230700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ankara Çevreyolu'nda otomobilde çıkan yangın söndürüldü, araç kullanılamaz hale geldi",
+     "url": "https://www.haberler.com/guncel/ankara-cevreyolu-nda-otomobilde-cikan-yangin-20570532-haberi/",
+     "domain": "haberler.com",
+     "date": "20261228T224100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Krizle başladı krizle bitiyor",
+     "url": "https://www.hurriyet.com.tr/yazarlar/nilgun-tekfidan-gumus/krizle-basladi-krizle-bitiyor-43430127",
+     "domain": "hurriyet.com.tr",
+     "date": "20261228T223500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Survivor 2027'de tarih değişti! Turabi ile Ogeday'ın takımları o akşam karşı karşıya",
+     "url": "https://www.haberler.com/haberler/survivor-2027de-tarih-degisti-turabi-ile-ogedayin-20570524-haberi/",
+     "domain": "haberler.com",
+     "date": "20261228T223400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Muş'ta Fallot Tetralojisi tanılı yenidoğan, ambulans uçakla İstanbul'a ulaştırıldı",
+     "url": "https://www.haberler.com/saglik/mus-ta-fallot-tetralojisi-tanili-yenidogan-20570526-haberi/",
+     "domain": "haberler.com",
+     "date": "20261228T223300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İnegöl'de yanan tek katlı ev kullanılamaz hale geldi, ev 20 yıl önce de yanmıştı",
+     "url": "https://www.haberler.com/3-sayfa/inegol-de-yanan-tek-katli-ev-kullanilamaz-hale-20570522-haberi/",
+     "domain": "haberler.com",
+     "date": "20261228T222900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Uranyumu değil puroyu zenginleştiriyorlar",
+     "url": "https://www.hurriyet.com.tr/yazarlar/ahmet-hakan/uranyumu-degil-puroyu-zenginlestiriyorlar-43430123",
+     "domain": "hurriyet.com.tr",
+     "date": "20261228T222500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "UZAK ŞEHİR 80. BÖLÜM FRAGMANI İZLE: Sinem Ünsal ve Ozan Akbaba'lı Uzak Şehir 80. bölüm fragmanı yayınlandı mı?",
+     "url": "https://www.cnnturk.com/magazin/uzak-sehir-80-bolum-fragmani-izle-sinem-unsal-ve-ozan-akbabali-uzak-sehir-80-bolum-fragmani-yayinlandi-mi-3515098",
+     "domain": "cnnturk.com",
+     "date": "20261228T221800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Sağlık turizminde kurallar değişti! Yetki belgeleri 5 yıl geçerli olacak",
+     "url": "https://www.aksam.com.tr/guncel/saglik-turizminde-kurallar-degisti-yetki-belgeleri-5-yil-gecerli-olacak/haber-1726080",
+     "domain": "aksam.com.tr",
+     "date": "20261228T220200Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "AK Parti'de 12 görevlendirme: Hayati Yazıcı'nın tüm ekibi değişti",
      "url": "https://www.haber7.com/siyaset/haber/3688762-ak-partide-12-gorevlendirme-hayati-yazicinin-tum-ekibi-degisti",
      "domain": "haber7.com",
      "date": "20261228T215500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Sağlık turizminde yönetmelik değişikliği Resmî Gazete'de yayımlandı",
+     "url": "https://www.hurriyet.com.tr/gundem/saglik-turizminde-yonetmelik-degisikligi-resmi-gazetede-yayimlandi-43430119",
+     "domain": "hurriyet.com.tr",
+     "date": "20261228T215300Z",
      "lang": "Turkish"
     },
     {
@@ -23,6 +93,13 @@
      "lang": "Turkish"
     },
     {
+     "title": "Konya'da işçileri taşıyan minibüs takla attı: 1 ölü, 10 yaralı",
+     "url": "https://www.haberturk.com/gundem/konya-da-iscileri-tasiyan-minibus-takla-atti-1-olu-10-yarali-3938513",
+     "domain": "haberturk.com",
+     "date": "20261228T215000Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Sağlığa faydaları ve üretim-tüketim tablosu",
      "url": "https://www.yenimesaj.com.tr/sagliga-faydalari-ve-uretim-tuketim-tablosu-H1625159.htm",
      "domain": "yenimesaj.com.tr",
@@ -30,17 +107,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "İddiaya göre Iğdır'da park halindeki araçlara çarpan otomobildeki 3-4 kişi kaçtı",
-     "url": "https://www.haberler.com/3-sayfa/iddiaya-gore-igdir-da-park-halindeki-araclara-20570498-haberi/",
-     "domain": "haberler.com",
-     "date": "20261228T214100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sağlık tesisleri yeni yönetmelikle ortak denetim sistemine alındı",
-     "url": "https://www.haberler.com/yerel/saglik-tesisleri-yeni-yonetmelikle-ortak-denetim-20570488-haberi/",
-     "domain": "haberler.com",
-     "date": "20261228T213400Z",
+     "title": "Sağlıkta yeni denetim dönemi! Hastanelere risk puanı verilecek",
+     "url": "https://www.sondakika.com/yerel/haber-yeni-denetim-yonetmeligi-resmi-gazete-de-20570489/",
+     "domain": "sondakika.com",
+     "date": "20261228T213700Z",
      "lang": "Turkish"
     },
     {
@@ -51,45 +121,17 @@
      "lang": "Turkish"
     },
     {
-     "title": "Konya'da işçileri taşıyan minibüs takla attı: 1 ölü, 10 yaralı",
-     "url": "https://www.milliyet.com.tr/gundem/konyada-iscileri-tasiyan-minibus-takla-atti-1-olu-10-yarali-7832044",
-     "domain": "milliyet.com.tr",
+     "title": "Balıkesir'de feci kaza! Otomobil tıra çarptı: 1 ölü, 4 yaralı",
+     "url": "https://www.sabah.com.tr/yasam/balikesirde-feci-kaza-otomobil-tira-carpti-1-olu-4-yarali-7731686",
+     "domain": "sabah.com.tr",
      "date": "20261228T212600Z",
      "lang": "Turkish"
     },
     {
-     "title": "İzmir Kiraz'da polis, haklarında kesinleşmiş ceza bulunan 2 hükümlüyü yakaladı",
-     "url": "https://www.haberler.com/guncel/izmir-kiraz-da-polis-haklarinda-kesinlesmis-ceza-20570476-haberi/",
-     "domain": "haberler.com",
-     "date": "20261228T212200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "USHAŞ'ın denetim rolünü güçlendiren sağlık turizmi yönetmeliği yürürlüğe girdi",
-     "url": "https://www.haberler.com/yerel/ushas-in-denetim-rolunu-guclendiren-saglik-turizmi-20570474-haberi/",
-     "domain": "haberler.com",
-     "date": "20261228T211800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ataköy'deki çifte cinayette yeni gelişme: Tutuklu sayısı 12'ye yükseldi!",
-     "url": "https://www.sabah.com.tr/yasam/atakoydeki-cifte-cinayette-yeni-gelisme-tutuklu-sayisi-12ye-yukseldi-7731679",
-     "domain": "sabah.com.tr",
-     "date": "20261228T211700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya'da alkollü sürücü işçi minibüsüne çarptı: Ölü ve yaralılar var",
-     "url": "https://www.star.com.tr/guncel/konyada-alkollu-surucu-isci-minibusune-carpti-olu-ve-yaralilar-var-haber-2063000/",
-     "domain": "star.com.tr",
-     "date": "20261228T211600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sağlık turizminde yeni dönem! Yeni yönetmelik Resmi Gazete'de yayımlandı: İşte tüm değişiklikler",
-     "url": "https://www.ahaber.com.tr/gundem/2026/12/29/saglik-turizminde-yeni-donem-yeni-yonetmelik-resmi-gazetede-yayimlandi-iste-tum-degisiklikler",
-     "domain": "ahaber.com.tr",
-     "date": "20261228T211300Z",
+     "title": "Hakan Bayrakçı tarihi süreci anlattı! ABD'nin Küba ile bitmeyen hesabı ne?",
+     "url": "https://www.cnnturk.com/turkiye/hakan-bayrakci-tarihi-sureci-anlatti-abdnin-kuba-ile-bitmeyen-hesabi-ne-3514981",
+     "domain": "cnnturk.com",
+     "date": "20261228T211200Z",
      "lang": "Turkish"
     },
     {
@@ -100,22 +142,15 @@
      "lang": "Turkish"
     },
     {
-     "title": "Kayseri'de kazaya karışan otomobil kağıt gibi büküldü: 2 yaralı",
-     "url": "https://www.sabah.com.tr/yasam/kayseride-kazaya-karisan-otomobil-kagit-gibi-bukuldu-2-yarali-7731677",
-     "domain": "sabah.com.tr",
-     "date": "20261228T210900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Salt yeni yılda sanatla dolu",
-     "url": "https://www.haberturk.com/kultur-sanat/salt-yeni-yilda-sanatla-dolu-3938511",
+     "title": "Masterchef kim elendi, yarı finalist kim oldu? 28 Aralık 2026 Masterchef Türkiye'de elenen isim açıklandı mı?",
+     "url": "https://www.haberturk.com/bilgi/foto/masterchef-kim-elendi-yari-finalist-kim-oldu-28-aralik-2026-masterchef-turkiye-de-elenen-isim-aciklandi-mi-3938507",
      "domain": "haberturk.com",
-     "date": "20261228T210200Z",
+     "date": "20261228T210400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Duman Şubat ayında sahnede",
-     "url": "https://www.haberturk.com/kultur-sanat/duman-subat-ayinda-sahnede-3938505",
+     "title": "İBB Şehir Tiyatroları'nda 11 oyun var",
+     "url": "https://www.haberturk.com/kultur-sanat/ibb-sehir-tiyatrolari-nda-11-oyun-var-3938509",
      "domain": "haberturk.com",
      "date": "20261228T210100Z",
      "lang": "Turkish"
@@ -125,6 +160,20 @@
      "url": "https://www.yenimesaj.com.tr/abdnin-kuba-saldirisi-guvenlik-icin-mi-madenler-icin-mi-H1625163.htm",
      "domain": "yenimesaj.com.tr",
      "date": "20261228T210000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Esenyurt'ta yıkımı yapılan 11 katlı binanın devrilmesine ilişkin soruşturma başlatıldı",
+     "url": "https://www.dha.com.tr/gundem/esenyurtta-yikimi-yapilan-11-katli-binanin-devrilmesine-iliskin-sorusturma-baslatildi-3008694",
+     "domain": "dha.com.tr",
+     "date": "20261228T205600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Dursun Özbek: En iyisini yapacağımızdan bütün taraftarlarımız emin olsun",
+     "url": "https://www.dha.com.tr/spor/dursun-ozbek-en-iyisini-yapacagimizdan-butun-taraftarlarimiz-emin-olsun-3008693",
+     "domain": "dha.com.tr",
+     "date": "20261228T205500Z",
      "lang": "Turkish"
     },
     {
@@ -142,101 +191,87 @@
      "lang": "Turkish"
     },
     {
-     "title": "Galatasaray Başkanı Dursun Özbek: Bu sene kadın basketbolda çok iddialıyız",
-     "url": "https://www.haberturk.com/spor/galatasaray-baskani-dursun-ozbek-bu-sene-kadin-basketbolda-cok-iddialiyiz-3938508",
-     "domain": "haberturk.com",
+     "title": "Konya'da feci kaza! İki kamyonet çarpıştı: 1 ölü, 6 yaralı",
+     "url": "https://www.yenikonya.com.tr/konya/konya_da_feci_kaza_iki_kamyonet_carpisti_1_olu_6_yarali-1990457",
+     "domain": "yenikonya.com.tr",
      "date": "20261228T204100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Pirincunlu muhallebi: Sırrı bakın ne! Bir püf noktası var: Bir lokma tüketen hemen yapıyor",
-     "url": "https://www.yeniakit.com.tr/haber/pirincunlu-muhallebi-sirri-bakin-ne-bir-puf-noktasi-var-bir-lokma-tuketen-disardan-satin-almiyor-gorenler-yaptilar-2041384.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261228T203800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gençler Masa Tenisi Türkiye Şampiyonası'nda kazananlar belli oldu",
-     "url": "https://www.star.com.tr/spor/gencler-masa-tenisi-turkiye-sampiyonasinda-kazananlar-belli-oldu-haber-2062994/",
-     "domain": "star.com.tr",
-     "date": "20261228T203700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Çaykur Rizespor'dan Mustafa Erhan Hekimoğlu açıklaması!",
-     "url": "https://www.sabah.com.tr/spor/futbol/2026/12/28/caykur-rizespordan-mustafa-erhan-hekimoglu-aciklamasi",
-     "domain": "sabah.com.tr",
-     "date": "20261228T203500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Onana'dan flaş Salah açıklaması! 'Onunla çoğu zaman düşmandık'",
-     "url": "https://www.bursahakimiyet.com.tr/spor/onana-dan-flas-salah-aciklamasi-onunla-cogu-zaman-dusmandik-1784366",
-     "domain": "bursahakimiyet.com.tr",
+     "title": "Siverek'te komşu ailelerin taşlı sopalı kavgası: 1'i polis 5 yaralı",
+     "url": "https://www.posta.com.tr/gundem/siverekte-komsu-ailelerin-tasli-sopali-kavgasi-1i-polis-5-yarali-3081732",
+     "domain": "posta.com.tr",
      "date": "20261228T202400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Galatasaray Başkanı Dursun Özbek'ten şampiyonluk mesajı: Tüm camia el ele vereceğiz",
-     "url": "https://www.milliyet.com.tr/skorer/galatasaray-baskani-dursun-ozbekten-sampiyonluk-mesaji-tum-camia-el-ele-verecegiz-7832035",
-     "domain": "milliyet.com.tr",
-     "date": "20261228T202100Z",
+     "title": "Otomobil ile tırın çarpışması sonucu 4 kişi öldü",
+     "url": "https://www.yenikonya.com.tr/guncel/otomobil_ile_tirin_carpismasi_sonucu_4_kisi_oldu-1990455",
+     "domain": "yenikonya.com.tr",
+     "date": "20261228T195200Z",
      "lang": "Turkish"
     },
     {
-     "title": "Hakkari'de eğitime kar engeli! Valilik tatil kararını duyurdu",
-     "url": "https://www.ahaber.com.tr/yasam/2026/12/28/hakkaride-egitime-kar-engeli-valilik-tatil-kararini-duyurdu",
-     "domain": "ahaber.com.tr",
-     "date": "20261228T201900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hürmüz'de OCEAN FREEDOM hasar gördü, bir denizci yaralandı",
-     "url": "https://www.denizhaber.com/hurmuzde-ocean-freedom-hasar-gordu-bir-denizci-yaralandi/128938",
-     "domain": "denizhaber.com",
-     "date": "20261228T201700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Şanlıurfa'nın Siverek ilçesinde komşu ailelerin kavgasında 1'i polis, 5 kişi yaralandı",
-     "url": "https://www.haberturk.com/gundem/sanliurfa-nin-siverek-ilcesinde-komsu-ailelerin-kavgasinda-1-i-polis-5-kisi-yaralandi-3938503",
-     "domain": "haberturk.com",
-     "date": "20261228T201500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul Esenyurt'ta kontrolden çıkan bina yıkımına ilişkin soruşturma başlatıldı",
-     "url": "https://www.bursahakimiyet.com.tr/gundem/istanbul-esenyurt-ta-kontrolden-cikan-bina-yikimina-iliskin-sorusturma-baslatildi-1784360",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20261228T201400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dursun Özbek: 'Avrupa'da ve Süper Lig'de en iyisini yapacağız!'",
-     "url": "https://www.hurriyet.com.tr/sporarena/dursun-ozbek-avrupada-ve-super-ligde-en-iyisini-yapacagiz-43430085",
-     "domain": "hurriyet.com.tr",
-     "date": "20261228T201300Z",
+     "title": "Kimlik kartı süreniz dolabilir! Bakan Çiftçi uyardı: Son günlere yaklaştık",
+     "url": "https://www.posta.com.tr/gundem/kimlik-karti-sureniz-dolabilir-bakan-ciftci-uyardi-son-gunlere-yaklastik-3081731",
+     "domain": "posta.com.tr",
+     "date": "20261228T194900Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
+     "title": "Trump signs law to boost retirement benefits for combat-injured veterans",
+     "url": "https://www.theguardian.com/us-news/2026/dec/28/trump-veterans-law",
+     "domain": "theguardian.com",
+     "date": "20261228T234500Z",
+     "lang": "English"
+    },
+    {
+     "title": "2026 Year in Review: How Hezbollah's confrontation shifted from Israel to Lebanese state",
+     "url": "https://www.arabnews.com/middle-east/2026-year-in-review-how-hezbollahs-confrontation-shifted-from-israel-to-lebanese-state-3018086",
+     "domain": "arabnews.com",
+     "date": "20261228T224400Z",
+     "lang": "English"
+    },
+    {
+     "title": "Is Damascus International feasible as a backup airport for Beirut?",
+     "url": "https://www.arabnews.com/middle-east/is-damascus-international-feasible-as-a-backup-airport-for-beirut-3018098",
+     "domain": "arabnews.com",
+     "date": "20261228T223600Z",
+     "lang": "English"
+    },
+    {
+     "title": "'Nobody here surrenders, damn it!' Cuban leader says after US attack",
+     "url": "https://www.arabnews.com/world/nobody-here-surrenders-damn-it-cuban-leader-says-after-us-attack-3018105",
+     "domain": "arabnews.com",
+     "date": "20261228T223100Z",
+     "lang": "English"
+    },
+    {
+     "title": "The world's last remaining communist countries",
+     "url": "https://www.arabnews.com/world/the-worlds-last-remaining-communist-countries-3018104",
+     "domain": "arabnews.com",
+     "date": "20261228T221500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ohio mom whose 16 kids were removed from squalid home gives birth to 17th child",
+     "url": "https://www.nbcnews.com/news/us-news/ohio-mom-whose-16-kids-removed-squalid-home-gives-birth-17th-child-rcna616818",
+     "domain": "nbcnews.com",
+     "date": "20261228T214800Z",
+     "lang": "English"
+    },
+    {
      "title": "'You know, we may go all the way': Trump threatens further action on Cuba",
      "url": "https://www.irishtimes.com/world/us/2026/12/28/trump-threatens-further-us-military-action-against-neighbouring-cuba/",
      "domain": "irishtimes.com",
      "date": "20261228T214500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Thousands rally in Europe against US strikes on Cuba",
-     "url": "https://www.arabnews.com/world/thousands-rally-in-europe-against-us-strikes-on-cuba-3018101",
-     "domain": "arabnews.com",
-     "date": "20261228T214300Z",
      "lang": "English"
     },
     {
@@ -254,24 +289,24 @@
      "lang": "English"
     },
     {
-     "title": "Israel to reassess natural gas export policy as local AI energy needs grow",
-     "url": "https://www.arabnews.com/middle-east/israel-to-reassess-natural-gas-export-policy-as-local-ai-energy-needs-grow-3018100",
-     "domain": "arabnews.com",
-     "date": "20261228T205400Z",
+     "title": "Cubans fear U.S. strikes will make life harder as power, water and food shortages worsen",
+     "url": "https://www.nbcnews.com/world/cuba/cubans-fear-us-strikes-will-make-life-harder-power-water-food-shortage-rcna616758",
+     "domain": "nbcnews.com",
+     "date": "20261228T211800Z",
      "lang": "English"
     },
     {
-     "title": "Egyptian FM says country's firms ready to help rebuild Syria",
-     "url": "https://www.arabnews.com/middle-east/egyptian-fm-says-countrys-firms-ready-to-help-rebuild-syria-3018097",
-     "domain": "arabnews.com",
-     "date": "20261228T202400Z",
+     "title": "In Miami, joy over Trump's Cuba strikes mixed with fear for the unknown ahead",
+     "url": "https://www.nbcnews.com/news/us-news/miami-cuba-exiles-castro-trump-airstrike-whats-next-rcna616783",
+     "domain": "nbcnews.com",
+     "date": "20261228T210400Z",
      "lang": "English"
     },
     {
-     "title": "Flight disruptions ripple across the Americas after US attack on Cuba",
-     "url": "https://www.arabnews.com/world/flight-disruptions-ripple-across-the-americas-after-us-attack-on-cuba-3018096",
-     "domain": "arabnews.com",
-     "date": "20261228T201600Z",
+     "title": "Brother of New York man wrongly accused of rape had impersonated him and was the actual suspect, DA says",
+     "url": "https://www.nbcnews.com/news/us-news/brother-new-york-man-wrongly-accused-rape-impersonated-was-actual-susp-rcna616804",
+     "domain": "nbcnews.com",
+     "date": "20261228T205900Z",
      "lang": "English"
     },
     {
@@ -345,13 +380,6 @@
      "lang": "English"
     },
     {
-     "title": "Virginia zoo welcomes birth of baby pygmy hippo",
-     "url": "https://www.theguardian.com/us-news/2026/dec/28/virginia-zoo-welcomes-birth-of-baby-pygmy-hippo",
-     "domain": "theguardian.com",
-     "date": "20261228T183000Z",
-     "lang": "English"
-    },
-    {
      "title": "Trump warns 'we're not finished' after US strikes on Cuba",
      "url": "https://www.independent.co.uk/news/world/americas/trump-cuba-attack-us-havana-b3109198.html",
      "domain": "independent.co.uk",
@@ -401,47 +429,26 @@
      "lang": "English"
     },
     {
-     "title": "Trump calls Taiwan part of China, and is met with pushback by the island",
-     "url": "https://www.nbcnews.com/world/asia/trump-calls-taiwan-part-china-ai-chips-export-controls-rcna616707",
-     "domain": "nbcnews.com",
-     "date": "20261228T123600Z",
-     "lang": "English"
-    },
-    {
      "title": "Ex-PM Hasina delays return to Bangladesh as prosecutor threatens death sentence",
      "url": "https://www.thenationalnews.com/news/asia/2026/12/28/ex-pm-hasina-delays-return-to-bangladesh-as-prosecutor-threatens-death-sentence/",
      "domain": "thenationalnews.com",
      "date": "20261228T123000Z",
      "lang": "English"
-    },
-    {
-     "title": "Heists turn violent as art theft takes on a harder edge",
-     "url": "https://www.thenationalnews.com/news/europe/2026/12/28/heists-turn-violent-as-art-theft-takes-on-a-harder-edge/",
-     "domain": "thenationalnews.com",
-     "date": "20261228T123000Z",
-     "lang": "English"
-    },
-    {
-     "title": "U.S. strikes Cuba and nor'easter threatens year-end travel: Morning Rundown",
-     "url": "https://www.nbcnews.com/news/us-news/us-military-strength-cuba-marco-rubio-big-decision-morning-rundown-rcna616556",
-     "domain": "nbcnews.com",
-     "date": "20261228T120400Z",
-     "lang": "English"
-    },
-    {
-     "title": "U.S. launches military strike on Cuba",
-     "url": "https://www.nbcnews.com/world/latin-america/us-launches-military-strike-cuba-rcna616710",
-     "domain": "nbcnews.com",
-     "date": "20261228T072400Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "Trump admin photos of Cuba drones show little sign of a threat, researchers say",
+     "url": "https://www.nbcnews.com/tech/security/trump-photos-cuba-drone-administration-rcna616742",
+     "domain": "nbcnews.com",
+     "date": "20261228T203500Z",
+     "lang": "English"
+    },
     {
      "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
      "url": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/",
@@ -644,17 +651,10 @@
      "domain": "thehindu.com",
      "date": "20261228T082400Z",
      "lang": "English"
-    },
-    {
-     "title": "Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling",
-     "url": "https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china",
-     "domain": "theguardian.com",
-     "date": "20261228T080000Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -671,6 +671,13 @@
      "url": "https://www.aljazeera.com/economy/2026/12/28/us-markets-dip-amid-geopolitical-tensions-and-cuba-military-strike",
      "domain": "aljazeera.com",
      "date": "20261228T214500Z",
+     "lang": "English"
+    },
+    {
+     "title": "SpiceJet CMD rules out shutdown",
+     "url": "https://www.thehindu.com/business/Industry/spicejet-cmd-rules-out-shutdown/article71865806.ece",
+     "domain": "thehindu.com",
+     "date": "20261228T210400Z",
      "lang": "English"
     },
     {
@@ -800,13 +807,6 @@
      "lang": "English"
     },
     {
-     "title": "Thermal power plants' coal stocks rise to 27.2 MT; critical units decline to 55",
-     "url": "https://www.thehindu.com/business/Economy/thermal-power-plants-coal-stocks-rise-to-272-mt-critical-units-decline-to-55/article71865661.ece",
-     "domain": "thehindu.com",
-     "date": "20261228T161600Z",
-     "lang": "English"
-    },
-    {
      "title": "The US cities where it can take more than 30 years to save for a down payment",
      "url": "https://www.independent.co.uk/us/money/home-down-payment-savings-inflation-b3109170.html",
      "domain": "independent.co.uk",
@@ -871,7 +871,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -976,7 +976,7 @@
     }
    ],
    "count": 14,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1074,7 +1074,7 @@
     }
    ],
    "count": 13,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1095,13 +1095,13 @@
     }
    ],
    "count": 2,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-28T22:29:07Z"
+   "fetched_utc": "2026-12-28T23:50:37Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
