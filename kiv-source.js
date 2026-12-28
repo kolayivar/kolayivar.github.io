@@ -99,7 +99,7 @@
   function space() { return json("https://services.swpc.noaa.gov/json/planetary_k_index_1m.json").then(function (d) { var x = d[d.length - 1], v = parseFloat(x.estimated_kp != null ? x.estimated_kp : x.kp_index); must(v >= 0 && v <= 9, "kp"); var t = ms(x.time_tag); return { exp: until(t, 20 * MIN), v: { kp: v, at: new Date(t).toISOString() } }; }); }
 
   /* [okuyucu, denetleme aralığı]: aralık bizim sorma sıklığımızdır; kaynağın yayın sıklığını değiştirmez */
-  var S = { gold: [gold, MIN], fx: [fx, 15 * MIN], wx: [wx, 10 * MIN], eq: [eq, MIN], news: [news, 5 * MIN], games: [games, 30 * MIN], tr: [tr, 3 * MIN], space: [space, MIN] }, R = {};
+  var AD = { gold: "gold", fx: "fx", wx: "met", games: "games", tr: "traffic", space: "noaa" }, S = { gold: [gold, MIN], fx: [fx, 15 * MIN], wx: [wx, 10 * MIN], eq: [eq, MIN], news: [news, 5 * MIN], games: [games, 30 * MIN], tr: [tr, 3 * MIN], space: [space, MIN] }, R = {};
   function emit(r) { var v = r.v; r.subs.forEach(function (f) { try { f(v, r.at); } catch (e) { if (g.console) console.error("KVSource", e); } }); }
   function load(k) { var r = R[k]; if (r.busy) return; r.busy = true; var n = ++r.seq;
     S[k][0]().then(function (x) { if (n !== r.seq) return; r.fail = 0; r.v = x.v; r.exp = x.exp; r.at = new Date(); r.next = Date.now() + S[k][1]; emit(r); })
@@ -115,7 +115,7 @@
   function card(e, on) { if (!e) return; var c = e.closest(CARD) || e; if (isOff(c) === !on) return; set(c, on);
     var p = c.closest(GROUP); if (p) { var kids = [].slice.call(p.children), live = kids.filter(function (x) { return !isOff(x); }); set(p, live.length > 0); p.classList.toggle("kv-part", live.length < kids.length); var w = p.closest(".bd-wrap"); if (w) set(w, live.length > 0); }
     var h = c.closest(".home-live"); if (h) { var any = [].some.call(h.querySelectorAll(".today-data-card,.crypto-indicator-box"), function (x) { return !isOff(x) && x.childElementCount; }); set(h, any); } }
-  g.KVSource = { card: card, city: city, cities: CITIES, ecbDay: ecbDay,
+  g.KVSource = { sonuc: function () { var o = { ok: [], no: [] }; Object.keys(R).forEach(function (k) { if (AD[k] && navigator.onLine !== false) { if (R[k].v) o.ok.push(AD[k]); else if (R[k].fail) o.no.push(AD[k]); } }); return o; }, card: card, city: city, cities: CITIES, ecbDay: ecbDay,
     sub: function (k, f) { var r = R[k]; if (!r) { r = R[k] = { subs: [], fail: 0, next: 0, seq: 0, v: null }; } r.subs.push(f); if (r.v) f(r.v, r.at); else if (r.fail) f(null); else load(k); },
     reload: function (k) { var r = R[k]; if (r) { r.v = null; r.busy = false; r.fail = 0; load(k); } } };
 })(window);
