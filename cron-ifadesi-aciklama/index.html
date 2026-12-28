@@ -2,7 +2,7 @@
 <html lang="tr">
 <head><script src="/consent.js?v=20270102" defer></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--ui--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><!--/ui--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cron İfadesi Açıklama: Ne Zaman Çalışır? | Kolayı Var</title>
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/kiv-system.css?v=2026-12-21"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/kiv-theme.css?v=11">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Cron İfadesi Açıklayıcı", "url": "https://kolayivar.github.io/cron-ifadesi-aciklama/", "description": "Cron ifadesini Türkçe cümleye çevir ve sonraki beş çalışma zamanını gör. Aralık, adım, liste ve @daily gibi kısaltmaları tanır.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "tr", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kolayivar.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Teknoloji ve Metin Araçları", "item": "https://kolayivar.github.io/teknoloji-ve-metin-araclari/"}, {"@type": "ListItem", "position": 3, "name": "Cron İfadesi Açıklayıcı", "item": "https://kolayivar.github.io/cron-ifadesi-aciklama/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Hem gün hem haftanın günü yazarsam ne olur?", "acceptedAnswer": {"@type": "Answer", "text": "Standart cron’da ikisinden biri tutarsa çalışır. 0 0 13 * 5, ayın 13’ünde ve her cuma çalışır."}}, {"@type": "Question", "name": "Pazar 0 mı, 7 mi?", "acceptedAnswer": {"@type": "Answer", "text": "İkisi de pazardır. Pazartesi 1’dir."}}, {"@type": "Question", "name": "Cron’da her ayın son günü nasıl yazılır?", "acceptedAnswer": {"@type": "Answer", "text": "Standart cron’da bunun işareti yoktur. 28-31 aralığını yazıp komutta ertesi günün 1 olup olmadığını denetlemek gerekir."}}]}</script>
 <link rel="stylesheet" href="/a30.css?v=20270101">
-<link rel="stylesheet" href="/kv-ui.css?v=6">
+<link rel="stylesheet" href="/kv-ui.css?v=7">
 </head>
 <body>
 <header class="site">
@@ -67,7 +67,7 @@
 
 <section class="related-tools"><h2>İlgili araçlar</h2><div class="grid"><a class="card" href="/base64-cevirme/"><span class="ic" data-e="🔡"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#arrows-shuffle"/></svg></span><span><b>Base64 Çevirme</b><small>Metni ya da dosyayı Base64’e çevir, Base64 kodunu metne veya resme geri çöz.</small></span></a><a class="card" href="/csv-json-cevirme/"><span class="ic" data-e="📊"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#table"/></svg></span><span><b>CSV JSON Çevirme</b><small>CSV dosyasını JSON’a, JSON’u CSV’ye çevir. Noktalı virgül ve Türkçe karakterleri tanır, iç içe alanları sütunlara açar.</small></span></a><a class="card" href="/regex-test/"><span class="ic" data-e="🔎"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#search"/></svg></span><span><b>Regex Test Aracı</b><small>Düzenli ifadeni kendi metninde dene; eşleşmeleri, grupları ve değiştirilmiş metni anında gör.</small></span></a><a class="card" href="/resimden-renk-bulma/"><span class="ic" data-e="🎯"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#color-picker"/></svg></span><span><b>Resimden Renk Kodu Bulma</b><small>Bir fotoğrafın ya da ekran görüntüsünün istediğin noktasına dokun; HEX, RGB, HSL ve CMYK renk kodunu al.</small></span></a><a class="card" href="/mail-imzasi-olusturma/"><span class="ic" data-e="✉️"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#at"/></svg></span><span><b>Mail İmzası Oluşturma</b><small>Adını, unvanını ve iletişim bilgilerini yaz; Gmail, Outlook ve Apple Mail’e yapıştırabileceğin düzgün bir e-posta imzası oluştur.</small></span></a><a class="card" href="/qr-kod-olusturucu/"><span class="ic" data-e="🔳"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#qrcode"/></svg></span><span><b>QR Kod Stüdyosu</b><small>Bağlantı, metin, Wi-Fi, telefon, SMS, e-posta ve kartvizit için QR kod oluştur; rengini seç, PNG veya SVG indir.</small></span></a></div><p class="related-all"><a href="/teknoloji-ve-metin-araclari/">Teknoloji ve Metin Araçları kategorisindeki tüm araçlar</a></p></section>
 </main>
-<footer><div class="foot-grid">
+<footer><!--ui--><div class="ft-ust"><div><p class="ft-b">Bize ulaş</p><p>Yanlış bir sonuç mu gördün, aradığın aracı mı bulamadın? Yaz, okuyoruz.</p></div><div class="ft-d"><a class="ft-p" href="mailto:kolayivaroffical@gmail.com"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#mail-opened"/></svg>E-posta gönder</a><a href="/iletisim/">İletişim sayfası</a></div></div><!--/ui--><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Ücretsiz hesaplama ve günlük araçlar platformu. Kayıt yok, ücret yok.</p></div>
 <div><p class="h4">Kategoriler</p><ul><li><a href="/finans-ve-para/">Finans ve Para</a></li><li><a href="/hesaplama-araclari/">Hesaplama Araçları</a></li><li><a href="/egitim-ve-sinav/">Eğitim ve Sınav</a></li><li><a href="/dosya-ve-pdf-araclari/">Dosya ve PDF Araçları</a></li><li><a href="/oyunlar-ve-eglence/">Oyunlar ve Eğlence</a></li><li><a href="/gunluk-yasam-kategori/">Günlük Yaşam</a></li><li><a href="/ev-ve-mutfak/">Ev ve Mutfak</a></li><li><a href="/saglik-ve-yasam/">Sağlık ve Yaşam</a></li><li><a href="/teknoloji-ve-metin-araclari/">Teknoloji ve Metin Araçları</a></li><li><a href="/afet-ve-deprem/">Afet ve Deprem</a></li><li><a href="/dunya-gundemi/">Dünya Gündemi</a></li><li><a href="/uzay-havasi/">Uzay ve Bilim</a></li></ul></div>
 <div><p class="h4">&nbsp;</p><ul><li><a href="/bugun/">Bugün</a></li></ul></div>
@@ -79,10 +79,10 @@
 <script src="/kiv-search.js?v=6" defer></script>
 <script src="/app.js?v=20261231" defer></script>
 <script src="/apps/a30-core.js?v=20261231" defer></script>
-<script src="/apps/a30.js?v=20261231" defer></script>
+<script src="/apps/a30.js?v=20261232" defer></script>
 <script src="/apps/c30-core.js?v=20270101" defer></script>
-<script src="/apps/c30.js?v=20270101" defer></script>
-<script src="/kiv-life.js?v=20270102" defer></script>
-<script src="/kv-sonuc.js?v=6" defer></script>
+<script src="/apps/c30.js?v=20270102" defer></script>
+<script src="/kiv-life.js?v=20270103" defer></script>
+<script src="/kv-sonuc.js?v=7" defer></script>
 </body>
 </html>

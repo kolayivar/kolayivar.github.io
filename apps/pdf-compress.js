@@ -12,7 +12,7 @@
     var btn = this; btn.disabled = true;
     var dpi = +$("#pc-dpi").value, q = +$("#pc-q").value / 100, gray = $("#pc-gray").checked, bar = $("#pc-bar");
     try {
-      var src = await lib().getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+      var src = await lib().getDocument({ isEvalSupported: false, data: new Uint8Array(await file.arrayBuffer()) }).promise;
       var doc = await PDFLib.PDFDocument.create(), n = src.numPages; bar.hidden = false; bar.max = n;
       for (var i = 1; i <= n; i++) {
         $("#pc-msg").textContent = T.page + " " + i + " " + T.of + " " + n; bar.value = i - 1;

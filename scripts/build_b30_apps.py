@@ -2,7 +2,7 @@
 (öneri varlığı ilgiyi gösterir; arama hacmi değildir). Hesaplar apps/b30-core.js, arayüz apps/b30.js içindedir."""
 from build_a30_apps import CATS, H, E, S, fld, sel, rad, area, raw, file, OUT, ICONS, form as _form
 CATS.update({"edu": (("Eğitim ve Sınav", "/egitim-ve-sinav/"), ("Education & Exams", "/en/education-and-exams/")), "ev": (("Ev ve Mutfak", "/ev-ve-mutfak/"), ("Home & Kitchen", "/en/home-and-kitchen/")), "sag": (("Sağlık ve Yaşam", "/saglik-ve-yasam/"), ("Health & Wellness", "/en/health-and-wellness/"))})
-V = "20261231"; JS = [f"/apps/a30-core.js?v={V}", f"/apps/a30.js?v={V}", f"/apps/b30-core.js?v={V}", "/apps/b30.js?v=20261230"]; PDF = ["/lib/pdf-lib.min.js"]
+V = "20261231"; JS = [f"/apps/a30-core.js?v={V}", f"/apps/a30.js?v=20261232", f"/apps/b30-core.js?v={V}", "/apps/b30.js?v=20261230"]; PDF = ["/lib/pdf-lib.min.js"]
 PAGES = []
 def add(key, cat, icon, emoji, main, tr, en, js=None):
     for i, (l, d) in enumerate((("tr", tr), ("en", en))):

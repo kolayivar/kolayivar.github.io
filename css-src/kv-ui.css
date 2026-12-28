@@ -2,7 +2,7 @@
    İlkeler: beyaz ve sakin zemin, tek vurgu rengi (marka kırmızısı), renk yalnızca kategoriyi anlatır,
    metnin altı çizilmez (yalnızca paragraf içindeki bağlantı üzerine gelince), kartlar arasında her yerde aynı boşluk. */
 html:root{
-  --t-paper:#ECEFF4;--t-zemin:#ECEFF4;--t-leaf:#fff;--t-ink:#12161D;--t-lead:#3D4756;--t-rule:#D6DBE3;--t-rule-strong:#AEB6C2;--soft:#E2E7EE;--card-soft:#F1F3F6;--k-r:16px;--k-link:#C21A21;
+  --t-paper:#DDE3EA;--t-zemin:#DDE3EA;--t-leaf:#F6F8FA;--kart:#F6F8FA;--t-ink:#12161D;--t-lead:#3D4756;--t-rule:#C9D1DB;--t-rule-strong:#A3ADBA;--soft:#D3DAE3;--card-soft:#F1F3F6;--k-r:16px;--k-link:#C21A21;
   --shadow-md:none;--maxw:1160px;--maxw-header:1160px;
   body{background:var(--t-zemin)!important;color:var(--t-ink);-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-stretch:100%!important;letter-spacing:-.022em!important;text-wrap:balance}
@@ -139,12 +139,54 @@ html:root{
   .thead h1{color:#fff!important}.thead p,.thead .wrap>p{color:#D5DAE3!important;font-size:19px!important;line-height:1.55!important}
   .thead .crumb,.thead .crumb a{color:#B9C1CE!important}.thead .crumb a:hover{color:#fff!important}
   .thead .kv-fav-btn{background:#232B37!important;color:#fff!important;border:1px solid #465264!important}.thead .kv-fav-btn:hover{background:#323D4D!important}.thead .kv-fav-btn[aria-pressed=true]{background:#FFE14D!important;color:#12161D!important;border-color:#FFE14D!important}
-  .box,.tool-card,.related-tools .card,article,.faq details,.page{background:#fff!important}
+  .box,.tool-card,.related-tools .card,article,.faq details,.page,.kc-c:not(.on),.cs-card,.kr-l li,.subcat-tab:not(.active),.md-card,.lf-kpi,.hub-list li,.c30-stil li,.kb-jump a{background:var(--kart)!important}
+  header.site{background:rgba(246,248,250,.94)!important}
   .box label,.field label{font-size:17px!important}
   .tool-card b,.related-tools .card b,.dir-l a,.kr-l a{color:#0B3A9E!important}.tool-card p,.related-tools .card small{font-size:16px!important}
   .tool-card b{font-size:18px!important}
   .app-page>article,.wrap>article,article{border-radius:20px!important}.faq details{padding:0 18px!important;border:1px solid var(--t-rule)!important;border-radius:14px!important;margin:0 0 8px!important}
-  .kc-c b{color:#0B3A9E!important}.kr-l li{background:#fff}
+  .kc-c b{color:#0B3A9E!important}
 }
 html:root .page a[href*="LICENSE" i],html:root .page li a:not([class]){text-decoration:underline!important;text-underline-offset:3px}
 html:root .about-foot{color:#3D4756!important}
+
+/* ---- altbilgi: ana sayfa ve araç başlıklarıyla aynı koyu bant; üstte iletişim, altta bağlantılar ---- */
+html:root footer:has(.foot-grid){background:#12161D!important;border-top:0!important;padding:0 0 40px!important;color:#D5DAE3}
+html:root{
+  .ft-ust{max-width:1160px;margin:0 auto;padding:44px 24px 36px;box-sizing:content-box;display:flex;gap:28px;align-items:center;justify-content:space-between;border-bottom:1px solid #2C3542}
+  footer .ft-ust p{margin:0!important;color:#D5DAE3!important;font-size:17px!important;line-height:1.5!important;max-width:56ch}
+  footer .ft-ust .ft-b{font-size:28px!important;font-weight:740;letter-spacing:-.02em;color:#fff!important;margin:0 0 4px!important}
+  .ft-d{display:flex;flex-wrap:wrap;gap:10px;flex:none}
+  footer .ft-d a{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 20px;border-radius:12px;border:1px solid #5B6779;color:#fff!important;font:650 16.5px/1 var(--t-font)!important}
+  footer .ft-d a:hover{background:#232B37;color:#fff!important}footer .ft-d a.ft-p{background:#D2232A;border-color:#D2232A}footer .ft-d a.ft-p:hover{background:#B31A20}.ft-d .ki{width:22px;height:22px;fill:none;stroke:currentColor}
+  footer .foot-grid{padding-top:36px!important}
+  footer .foot-grid .logo,footer .foot-grid .logo .accent{color:#fff!important}
+  footer .foot-grid p:not(.h4){font-size:16px!important;line-height:1.5!important;color:#B9C1CE!important;max-width:28ch!important}
+  footer .h4{color:#fff!important;font-size:16px!important}
+  footer li{margin:0!important}footer .foot-grid li a{color:#D5DAE3!important;font-size:16px!important;padding:8px 0}footer .foot-grid li a:hover{color:#fff!important;text-decoration:underline!important}
+  footer p.copy{color:#B9C1CE!important;font-size:15px!important;margin:30px auto 0!important;padding-top:22px!important}
+  footer .kv-consent-tab.kv-tab-foot{display:flex!important;width:max-content;margin:10px 0 0 max(24px,calc((100% - 1160px)/2))!important;background:#232B37!important;color:#fff!important;border:1px solid #465264!important;border-radius:10px!important;font-size:15px!important}
+  footer :focus-visible{outline-color:#FFE14D!important}
+  @media(max-width:900px){.ft-ust{flex-direction:column;align-items:flex-start;gap:18px}}
+  @media(max-width:640px){footer:has(.foot-grid){padding-bottom:96px!important}.ft-ust{padding:32px 16px 28px}.ft-d{width:100%}footer .ft-d a{flex:1 1 100%;justify-content:center}footer .kv-consent-tab.kv-tab-foot{margin-left:16px!important}}
+  /* iletişim sayfası */
+  .ilt-m{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;justify-content:space-between;margin:22px 0 8px;padding:22px 24px;border-radius:16px;background:#12161D}.ilt-m p{margin:0!important}.ilt-m span{display:block;color:#C9D0DB;font-size:15.5px}.ilt-m a{color:#fff!important;font-size:clamp(17px,4.4vw,24px)!important;font-weight:700;overflow-wrap:anywhere}.ilt-m .btn{background:#D2232A!important;color:#fff!important;border:0!important;margin:0!important}
+  .ilt-k{list-style:none;margin:14px 0 0!important;padding:0!important;display:grid;grid-template-columns:1fr 1fr;gap:12px}.ilt-k li{margin:0!important}.ilt-k a{display:grid;grid-template-columns:30px 1fr;gap:2px 14px;height:100%;box-sizing:border-box;padding:18px;border:1px solid var(--t-rule);border-radius:14px;background:#fff;text-decoration:none!important}.ilt-k a:hover{border-color:#12161D}.ilt-k .ki{grid-row:1/3;width:28px;height:28px;color:#C21A21;fill:none;stroke:currentColor}.ilt-k b{color:#0B3A9E;font-size:18px}.ilt-k span{color:#3D4756;font-size:16px;line-height:1.45}
+  @media(max-width:640px){.ilt-k{grid-template-columns:1fr}}
+  .page{padding-top:30px!important;padding-bottom:34px!important;border-radius:20px!important}.page h1{margin-top:0!important}
+}
+html:root body main .page.ilt .ilt-m a{color:#fff!important;text-decoration:none!important}html:root body main .page.ilt .ilt-k a,html:root body main .page.ilt .ilt-k a *{text-decoration:none!important}
+/* oyun sayfaları: bütün genişliğe yayılan ara bölümler ortak genişliğe alınır */
+html:root main:not(.wrap)>:is(.fresh-guide,h2,.fresh-links){max-width:1160px;margin-left:auto!important;margin-right:auto!important;padding-left:24px!important;padding-right:24px!important;box-sizing:content-box}
+@media(max-width:1208px){html:root main:not(.wrap)>:is(.fresh-guide,h2,.fresh-links){box-sizing:border-box;padding-left:16px!important;padding-right:16px!important}}
+html:root body footer:has(.foot-grid){display:block!important;text-align:left!important;width:auto!important;max-width:none!important}
+html:root body footer .foot-grid>div,html:root body footer .ft-ust>div:first-child{display:block!important}html:root body footer .foot-grid .logo{display:flex!important;align-items:center;gap:8px;width:auto}html:root body footer .foot-grid li{display:list-item!important;list-style:none}html:root body footer .ft-d{display:flex!important}
+html:root body footer .foot-grid p,html:root body footer .ft-ust p{margin-left:0!important;margin-right:0!important}
+html:root main .fresh-links{display:flex;flex-wrap:wrap;gap:10px}html:root main .fresh-links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--t-rule-strong);border-radius:11px;background:var(--kart);color:#0B3A9E!important;font-weight:600}
+html:root .hero-lede{margin-left:auto!important;margin-right:auto!important}
+html:root body footer .foot-grid .logo{justify-content:flex-start!important}
+@media(max-width:1208px){html:root body footer :is(.ft-ust,.foot-grid){box-sizing:border-box!important;width:100%!important;max-width:none!important}}
+html:root .hero-copy:has(br){margin-left:auto!important;margin-right:auto!important}
+html:root body footer .foot-grid>div{width:auto!important;min-width:0;order:0!important}
+html:root main .eyebrow{color:#8F141B!important}html:root .thead .eyebrow{color:#FFB4B8!important}
+html:root main .sec-eyebrow,html:root #hc-pick,html:root #hc-pick *{color:#8F141B!important}

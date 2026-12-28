@@ -3,7 +3,7 @@
 araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
 --reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(__file__).resolve().parent.parent; V = "6"
+R = pathlib.Path(__file__).resolve().parent.parent; V = "7"
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
 def _kisa(d):  # kart açıklaması: "…" ile kesmek yerine tam cümle
     c = re.split(r"(?<=[.!?])\s", d); o = c[0]
@@ -47,6 +47,8 @@ def apply(s, u):
     s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
     s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=20270101", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=6", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=7", s)
     if 'class="cat-show' in s and 'class="subcat-block' in s: s = s.replace("</body>", f'<script src="/kv-kat.js?v={V}" defer></script>\n</body>', 1)
+    s = s.replace('<footer><div class="foot-grid">', '<footer>' + ft(en) + '<div class="foot-grid">', 1)
+    s = s.replace('<meta name="viewport"', CSP + '<meta name="viewport"', 1)
     if 'id="result"' in s or "data-a30=" in s: s = s.replace("</body>", f'<script src="/kv-sonuc.js?v={V}" defer></script>\n</body>', 1)
     return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
 def ana(s):
@@ -55,6 +57,12 @@ def ana(s):
     if "<main" in s or 'class="mobile-panel' not in s: return s
     m = s.index('class="mobile-panel'); k = [x for x in (s.find('<section class="cal-hero', m), s.find('<div class="wrap', m)) if x > 0]; j = s.rfind("<footer")
     return s[:min(k)] + "<main data-ana>\n" + s[min(k):j] + "</main><!--ana-->\n" + s[j:] if k and j > min(k) else s
+MAIL = "kolayivaroffical@gmail.com"
+CSP = """<!--ui--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><!--/ui-->"""
+def ft(en):
+    d = lambda a, b: b if en else a
+    return (f'<!--ui--><div class="ft-ust"><div><p class="ft-b">{d("Bize ulaş", "Get in touch")}</p><p>{d("Yanlış bir sonuç mu gördün, aradığın aracı mı bulamadın? Yaz, okuyoruz.", "Seen a wrong result, or missing a tool? Write to us. We read every message.")}</p></div>'
+            f'<div class="ft-d"><a class="ft-p" href="mailto:{MAIL}">{ico("mail-opened")}{d("E-posta gönder", "Send an email")}</a><a href="{d("/iletisim/", "/en/contact/")}">{d("İletişim sayfası", "Contact page")}</a></div></div><!--/ui-->')
 def main():
     rs = "--reset" in sys.argv; n = 0
     for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.html"], cwd=R, capture_output=True, text=True).stdout.split():

@@ -2,7 +2,7 @@
 <html lang="tr">
 <head><script src="/consent.js?v=20270102" defer></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--ui--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><!--/ui--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Canlı Veriler: Altın, Döviz, Hava, Deprem ve Trafik | Kolayı Var</title>
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kolayivar.github.io/og-image.png">
 <link rel="stylesheet" href="/kv-live.css?v=1">
-<link rel="stylesheet" href="/kv-ui.css?v=6">
+<link rel="stylesheet" href="/kv-ui.css?v=7">
 </head>
 <body>
 <header class="site">
@@ -57,7 +57,7 @@
 <main class="wrap dir-page"><div class="crumb"><a href="/">Ana sayfa</a> › Canlı Veriler</div><h1>Canlı Veriler</h1><p class="dir-lead">Altın, döviz, hava, deprem, trafik ve gündem. Her birinin kaynağı ve saati yanında.</p><p class="lv-city"><label for="bd-city">Şehir</label> <select id="bd-city"></select></p><div class="lv-grid live-page"><section class="lv-card"><h2>Altın</h2><div data-kv-gold></div><p><a href="/altin-fiyatlari/">Ayrıntılar</a></p></section><section class="lv-card"><h2>Döviz</h2><div data-kv-fxchart></div><p><a href="/doviz-kuru/">Ayrıntılar</a></p></section><section class="lv-card"><h2>Hava</h2><div data-kv-weather></div><p><a href="/hava-durumu/">Ayrıntılar</a></p></section><section class="lv-card"><h2>İstanbul trafiği</h2><div data-kv-traffic></div><p><a href="/yol-trafik-durumu/">Ayrıntılar</a></p></section><section class="lv-card"><h2>Son depremler</h2><div data-kv-quakes=8></div><p><a href="/deprem-takip/">Ayrıntılar</a></p></section><section class="lv-card"><h2>Gündem</h2><div data-kv-news=8></div><p><a href="/dunya-gundemi/">Ayrıntılar</a></p></section><section class="lv-card"><h2>Uzay havası</h2><div data-kv-space></div><p><a href="/uzay-havasi/">Ayrıntılar</a></p></section><section class="lv-card"><h2>Ücretsiz oyunlar</h2><div data-kv-games></div><p><a href="/ucretsiz-oyunlar/">Ayrıntılar</a></p></section></div><section class="lv-card"><h2>Kaynaklar ve yenilenme sıklığı</h2><div style="overflow-x:auto"><table class="st"><thead><tr><th>Veri</th><th>Kaynak</th><th>Yenilenme</th><th>Verinin zamanı</th></tr></thead><tbody data-kv-status></tbody></table></div></section>
 <!--rehber--><section class="cat-guide kr"><h2>Canlı veriler nasıl çalışır?</h2><p>Bu sayfadaki değerler, sen sayfayı açtığında doğrudan kaynağından gelir. Bir kaynak yanıt vermezse ya da verisi eskiyse kartı göstermeyiz; bu yüzden kart sayısı zaman zaman değişebilir.</p><table><thead><tr><th>Kart</th><th>Ne gösterir?</th><th>Bilmen gereken</th></tr></thead><tbody><tr><td>Altın</td><td>Gram, çeyrek, yarım ve tam altının piyasa değeri</td><td>Ons altın ve dolar kurundan hesaplanır; kuyumcu fiyatında işçilik ve makas farkı olur.</td></tr><tr><td>Döviz</td><td>Avrupa Merkez Bankası referans kuru</td><td>İş günlerinde bir kez yayımlanır; hafta sonu cuma gününün kuru geçerlidir.</td></tr><tr><td>Hava</td><td>Seçtiğin ilin güncel tahmini</td><td>Bölgesel farkları yakalamaz; uyarılar için Meteoroloji’ye bak.</td></tr><tr><td>Depremler</td><td>Türkiye ve çevresindeki son kayıtlar</td><td>İlk büyüklük birkaç dakika içinde düzeltilebilir.</td></tr><tr><td>İstanbul trafiği</td><td>Şehir geneli yoğunluk yüzdesi</td><td>Tek tek yolları göstermez.</td></tr><tr><td>Gündem</td><td>Son saatlerin haber başlıkları</td><td>Metin yayıncının kendi sayfasında açılır.</td></tr></tbody></table><h3>Tarih ve saat neden önemli?</h3><p>Her kartın altında verinin kaynağı ve zamanı yazar. Karar vermeden önce o saate bak: dünün kuru ya da iki saat önceki trafik bugün için yanıltıcı olabilir. Alım satım yapacaksan bankanın ya da kuyumcunun o anki fiyatını sor.</p><p>Daha fazlası için <a href="/altin-fiyatlari/">Altın Fiyatları</a>, <a href="/doviz-kuru/">Döviz Kuru</a>, <a href="/hava-durumu/">Hava durumu</a> ve <a href="/deprem-takip/">Deprem Takip Merkezi</a> sayfalarını aç.</p></section><!--/rehber-->
 </main>
-<footer><div class="foot-grid">
+<footer><!--ui--><div class="ft-ust"><div><p class="ft-b">Bize ulaş</p><p>Yanlış bir sonuç mu gördün, aradığın aracı mı bulamadın? Yaz, okuyoruz.</p></div><div class="ft-d"><a class="ft-p" href="mailto:kolayivaroffical@gmail.com"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#mail-opened"/></svg>E-posta gönder</a><a href="/iletisim/">İletişim sayfası</a></div></div><!--/ui--><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Ücretsiz hesaplama ve günlük araçlar platformu. Kayıt yok, ücret yok.</p></div>
 <div><p class="h4">Kategoriler</p><ul><li><a href="/finans-ve-para/">Finans ve Para</a></li><li><a href="/hesaplama-araclari/">Hesaplama Araçları</a></li><li><a href="/egitim-ve-sinav/">Eğitim ve Sınav</a></li><li><a href="/dosya-ve-pdf-araclari/">Dosya ve PDF Araçları</a></li><li><a href="/oyunlar-ve-eglence/">Oyunlar ve Eğlence</a></li><li><a href="/gunluk-yasam-kategori/">Günlük Yaşam</a></li><li><a href="/ev-ve-mutfak/">Ev ve Mutfak</a></li><li><a href="/saglik-ve-yasam/">Sağlık ve Yaşam</a></li><li><a href="/teknoloji-ve-metin-araclari/">Teknoloji ve Metin Araçları</a></li><li><a href="/afet-ve-deprem/">Afet ve Deprem</a></li><li><a href="/dunya-gundemi/">Dünya Gündemi</a></li><li><a href="/uzay-havasi/">Uzay ve Bilim</a></li></ul></div>
 <div><p class="h4">&nbsp;</p><ul><li><a href="/bugun/">Bugün</a></li></ul></div>
@@ -67,7 +67,7 @@
 <script src="/kiv-tools-data.tr.js?v=7" defer></script>
 <script src="/kiv-nav.js?v=20270101" defer></script>
 <script src="/kiv-search.js?v=6" defer></script>
-<script src="/kiv-life.js?v=20270102" defer></script>
+<script src="/kiv-life.js?v=20270103" defer></script>
 <script src="/kiv-source.js?v=20270101" defer></script>
 <script src="/kv-home.js?v=20261228" defer></script>
 </body>

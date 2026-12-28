@@ -2,7 +2,7 @@
 <html lang="tr">
 <head><script src="/consent.js?v=20270102" defer></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--ui--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><!--/ui--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vücut Kitle İndeksi (VKİ) Hesaplama – BMI Hesaplayıcı</title>
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="/style.css?v=2026-12-16">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Vücut Kitle İndeksi Hesaplama", "url": "https://kolayivar.github.io/vucut-kitle-indeksi-hesaplama/", "description": "Boy ve kilonuzu girerek vücut kitle indeksinizi (VKİ / BMI) ve boyunuza göre normal kilo aralığını öğrenin.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "tr", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Normal VKİ değeri kaçtır?", "acceptedAnswer": {"@type": "Answer", "text": "Yetişkinler için 18,5 ile 24,9 arası normal kabul edilir."}}, {"@type": "Question", "name": "VKİ her zaman doğru mu?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. Kas kütlesini ayırt etmez; genel bir tarama ölçüsüdür, tanı aracı değildir."}}, {"@type": "Question", "name": "VKİ sonucu sağlık durumumu kesin olarak gösterir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Hayır. VKİ yalnızca boy ve kiloya dayanan basit bir tarama ölçüsüdür; kas kütlesi yüksek bir sporcu gerçekte sağlıklı olsa bile VKİ'ye göre \"fazla kilolu\" çıkabilir. Kapsamlı bir değerlendirme için vücut yağ oranı ölçümü ve bir sağlık uzmanının görüşü gerekir."}}, {"@type": "Question", "name": "VKİ yaşa göre değişir mi?", "acceptedAnswer": {"@type": "Answer", "text": "Yetişkinlerde (18 yaş ve üzeri) aynı sınırlar kullanılır. Çocuk ve ergenlerde VKİ, yaşa ve cinsiyete göre persentil tablolarıyla yorumlanır; bu araç yetişkin sınıflandırmasını gösterir. İleri yaşta ideal aralık kişiye göre değişebileceği için doktor değerlendirmesi önemlidir."}}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Ana sayfa", "item": "https://kolayivar.github.io/"}, {"@type": "ListItem", "position": 2, "name": "Vücut Kitle İndeksi Hesaplama", "item": "https://kolayivar.github.io/vucut-kitle-indeksi-hesaplama/"}]}</script>
 <link rel="stylesheet" href="/kiv-system.css?v=2026-12-21"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/kiv-theme.css?v=11">
-<link rel="stylesheet" href="/kv-ui.css?v=6">
+<link rel="stylesheet" href="/kv-ui.css?v=7">
 </head>
 <body>
 <header class="site">
@@ -72,7 +72,7 @@
 
 <section class="related-tools"><h2>İlgili araçlar</h2><div class="grid"><a class="card" href="/ideal-kilo-hesaplama/"><span class="ic" data-e="🎯"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#target"/></svg></span><span><b>İdeal Kilo Hesaplama</b><small>Boyunuza ve cinsiyetinize göre ideal kilonuzu dört farklı formülle ve sağlıklı kilo aralığıyla hesaplayın.</small></span></a><a class="card" href="/vucut-yag-orani-hesaplama/"><span class="ic" data-e="📏"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#ruler-measure"/></svg></span><span><b>Vücut Yağ Oranı Hesaplama</b><small>Bir mezura yeter: birkaç ölçüyle yaklaşık yağ oranını öğren.</small></span></a><a class="card" href="/gunluk-kalori-ihtiyaci-hesaplama/"><span class="ic" data-e="🔥"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#flame"/></svg></span><span><b>Günlük Kalori İhtiyacı Hesaplama</b><small>Yaş, boy, kilo ve aktivite düzeyinize göre bazal metabolizma hızınızı ve günlük kalori ihtiyacınızı hesaplayın.</small></span></a><a class="card" href="/nabiz-araligi-hesaplama/"><span class="ic" data-e="❤️"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#heartbeat"/></svg></span><span><b>Nabız Aralığı Hesaplama</b><small>Yaşına ve dinlenik nabzına göre en yüksek nabzını ve beş antrenman bölgesini hesapla.</small></span></a><a class="card" href="/gebelik-haftasi-hesaplama/"><span class="ic" data-e="🤰"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#baby-carriage"/></svg></span><span><b>Gebelik Haftası ve Doğum Tarihi Hesaplama</b><small>Son adet tarihinizi girerek kaç haftalık hamile olduğunuzu ve tahmini doğum tarihinizi öğrenin.</small></span></a><a class="card" href="/yumurtlama-hesaplama/"><span class="ic" data-e="🌸"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#calendar-event"/></svg></span><span><b>Yumurtlama Dönemi Hesaplama</b><small>Son adetinin ilk gününü seç; önümüzdeki üç döngünün verimli günlerini gör.</small></span></a></div><p class="related-all"><a href="/saglik-ve-yasam/">Sağlık ve Yaşam kategorisindeki tüm araçlar</a></p></section>
 </main>
-<footer><div class="foot-grid">
+<footer><!--ui--><div class="ft-ust"><div><p class="ft-b">Bize ulaş</p><p>Yanlış bir sonuç mu gördün, aradığın aracı mı bulamadın? Yaz, okuyoruz.</p></div><div class="ft-d"><a class="ft-p" href="mailto:kolayivaroffical@gmail.com"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#mail-opened"/></svg>E-posta gönder</a><a href="/iletisim/">İletişim sayfası</a></div></div><!--/ui--><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Ücretsiz hesaplama ve günlük araçlar platformu. Kayıt yok, ücret yok.</p></div>
 <div><p class="h4">Kategoriler</p><ul><li><a href="/finans-ve-para/">Finans ve Para</a></li><li><a href="/hesaplama-araclari/">Hesaplama Araçları</a></li><li><a href="/egitim-ve-sinav/">Eğitim ve Sınav</a></li><li><a href="/dosya-ve-pdf-araclari/">Dosya ve PDF Araçları</a></li><li><a href="/oyunlar-ve-eglence/">Oyunlar ve Eğlence</a></li><li><a href="/gunluk-yasam-kategori/">Günlük Yaşam</a></li><li><a href="/ev-ve-mutfak/">Ev ve Mutfak</a></li><li><a href="/saglik-ve-yasam/">Sağlık ve Yaşam</a></li><li><a href="/teknoloji-ve-metin-araclari/">Teknoloji ve Metin Araçları</a></li><li><a href="/afet-ve-deprem/">Afet ve Deprem</a></li><li><a href="/dunya-gundemi/">Dünya Gündemi</a></li><li><a href="/uzay-havasi/">Uzay ve Bilim</a></li></ul></div>
 <div><p class="h4">&nbsp;</p><ul><li><a href="/bugun/">Bugün</a></li></ul></div>
@@ -83,7 +83,7 @@
 <script src="/kiv-nav.js?v=20270101" defer></script>
 <script src="/kiv-search.js?v=6" defer></script>
 <script src="/app.js?v=20261231" defer></script>
-<script src="/kiv-life.js?v=20270102" defer></script>
-<script src="/kv-sonuc.js?v=6" defer></script>
+<script src="/kiv-life.js?v=20270103" defer></script>
+<script src="/kv-sonuc.js?v=7" defer></script>
 </body>
 </html>

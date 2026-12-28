@@ -2,7 +2,7 @@
 Çekirdek apps/c30-core.js, arayüz apps/c30.js, sınama scripts/test_c30.mjs. Ücretli hizmet, anahtar ya da hesap gerektirmez."""
 import json
 from build_b30_apps import CATS, H, E, S, fld, sel, rad, area, raw, file, OUT, ICONS, chk, d, KON
-V = "20270101"; JS = [f"/apps/a30-core.js?v=20261231", f"/apps/a30.js?v=20261231", f"/apps/c30-core.js?v={V}", f"/apps/c30.js?v={V}"]; PDF = ["/lib/pdf.js", "/lib/pdf-lib.min.js"]; ZIP = ["/lib/jszip.min.js"]
+V = "20270101"; JS = [f"/apps/a30-core.js?v=20261231", f"/apps/a30.js?v=20261232", f"/apps/c30-core.js?v={V}", f"/apps/c30.js?v=20270102"]; PDF = ["/lib/pdf.js", "/lib/pdf-lib.min.js"]; ZIP = ["/lib/jszip.min.js"]
 PAGES = []
 def add(key, cat, icon, emoji, main, tr, en, js=None):
     for i, (l, x) in enumerate((("tr", tr), ("en", en))):

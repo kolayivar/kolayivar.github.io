@@ -114,6 +114,7 @@
       sayac(ep);
     }).catch(function () {});
   }
+  document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("[data-kopya]"); if (!b) return; var y = b.textContent, bit = function (m) { b.textContent = m; setTimeout(function () { b.textContent = y; }, 1800); }; if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.kopya).then(function () { bit(tx("Kopyalandı", "Copied")); }, function () { bit(b.dataset.kopya); }); else bit(b.dataset.kopya); });
   var go = function () { fab(); favBtn(); apply(root.classList.contains("kv-easy")); admin(); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
 })();

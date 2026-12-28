@@ -12,7 +12,7 @@
   async function images(file) {
     if (file.type !== "application/pdf") return [file];
     var P = window.pdfjsLib || window["pdfjs-dist/build/pdf"]; P.GlobalWorkerOptions.workerSrc = "/lib/pdf.worker.js";
-    var src = await P.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise, out = [], n = Math.min(src.numPages, 20);
+    var src = await P.getDocument({ isEvalSupported: false, data: new Uint8Array(await file.arrayBuffer()) }).promise, out = [], n = Math.min(src.numPages, 20);
     for (var i = 1; i <= n; i++) {
       var pg = await src.getPage(i), vp = pg.getViewport({ scale: 2 }), c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
       await pg.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise; out.push(c);

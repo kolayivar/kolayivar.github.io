@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script src="/consent.js?v=20270102" defer></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--ui--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><!--/ui--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CSV to JSON Converter (and JSON to CSV) | Kolayı Var</title>
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
@@ -26,7 +26,7 @@
 <link rel="stylesheet" href="/kiv-system.css?v=2026-12-21"><link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/kiv-theme.css?v=11">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CSV to JSON Converter", "url": "https://kolayivar.github.io/en/csv-to-json/", "description": "Convert CSV to JSON or JSON to CSV. Detects the separator, handles quotes and nested fields, and keeps leading zeros. Nothing is uploaded.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "inLanguage": "en", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://kolayivar.github.io/en/"}, {"@type": "ListItem", "position": 2, "name": "Tech & Text Tools", "item": "https://kolayivar.github.io/en/tech-and-text-tools/"}, {"@type": "ListItem", "position": 3, "name": "CSV to JSON Converter", "item": "https://kolayivar.github.io/en/csv-to-json/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Accents look broken when I open the CSV in Excel.", "acceptedAnswer": {"@type": "Answer", "text": "Leave “Add a mark so Excel reads accents” switched on and download again."}}, {"@type": "Question", "name": "Will leading zeros disappear?", "acceptedAnswer": {"@type": "Answer", "text": "No. Numbers that start with zero or have more than 15 digits stay as text."}}, {"@type": "Question", "name": "What happens to lists inside JSON?", "acceptedAnswer": {"@type": "Answer", "text": "The list is written into one cell as JSON text."}}]}</script>
 <link rel="stylesheet" href="/a30.css?v=20270101">
-<link rel="stylesheet" href="/kv-ui.css?v=6">
+<link rel="stylesheet" href="/kv-ui.css?v=7">
 </head>
 <body>
 <header class="site">
@@ -69,7 +69,7 @@ Ben,Leeds,27</textarea></div><div class="field"><label for="a-yon">Direction</la
 
 <section class="related-tools"><h2>Related tools</h2><div class="grid"><a class="card" href="/en/base64-encoder-decoder/"><span class="ic" data-e="🔡"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#arrows-shuffle"/></svg></span><span><b>Base64 Encoder and Decoder</b><small>Encode text or a file to Base64, or decode Base64 back to text or an image.</small></span></a><a class="card" href="/en/regex-tester/"><span class="ic" data-e="🔎"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#search"/></svg></span><span><b>Regex Tester</b><small>Try a regular expression on your own text and see matches, groups and replaced text at once.</small></span></a><a class="card" href="/en/cron-expression-explainer/"><span class="ic" data-e="⏱️"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#clock-plus"/></svg></span><span><b>Cron Expression Explainer</b><small>Turn a cron expression into a plain sentence and see the next five run times.</small></span></a><a class="card" href="/en/color-picker-from-image/"><span class="ic" data-e="🎯"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#color-picker"/></svg></span><span><b>Color Picker from Image</b><small>Tap any point of a photo or screenshot to get its HEX, RGB, HSL and CMYK colour code.</small></span></a><a class="card" href="/en/email-signature-generator/"><span class="ic" data-e="✉️"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#at"/></svg></span><span><b>Email Signature Generator</b><small>Create a clean email signature with your name, title and contact details and paste it into Gmail, Outlook or Apple Mail.</small></span></a><a class="card" href="/en/qr-code-generator/"><span class="ic" data-e="🔳"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#qrcode"/></svg></span><span><b>QR Code Studio</b><small>Create QR codes for links, text, Wi-Fi, phone, SMS, email and contact cards; pick colours and download PNG or SVG.</small></span></a></div><p class="related-all"><a href="/en/tech-and-text-tools/">All Tech &amp; Text Tools tools</a></p></section>
 </main>
-<footer><div class="foot-grid">
+<footer><!--ui--><div class="ft-ust"><div><p class="ft-b">Get in touch</p><p>Seen a wrong result, or missing a tool? Write to us. We read every message.</p></div><div class="ft-d"><a class="ft-p" href="mailto:kolayivaroffical@gmail.com"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#mail-opened"/></svg>Send an email</a><a href="/en/contact/">Contact page</a></div></div><!--/ui--><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Free calculators and everyday tools. No sign-up, no cost.</p></div>
 <div><p class="h4">Categories</p><ul><li><a href="/en/finance-and-money/">Finance &amp; Money</a></li><li><a href="/en/calculators/">Calculators</a></li><li><a href="/en/education-and-exams/">Education &amp; Exams</a></li><li><a href="/en/pdf-and-file-tools/">PDF &amp; File Tools</a></li><li><a href="/en/games-and-entertainment/">Games &amp; Entertainment</a></li><li><a href="/en/daily-life/">Daily Life</a></li><li><a href="/en/home-and-kitchen/">Home &amp; Kitchen</a></li><li><a href="/en/health-and-wellness/">Health &amp; Wellness</a></li><li><a href="/en/tech-and-text-tools/">Tech &amp; Text Tools</a></li><li><a href="/en/disaster-and-earthquake/">Disaster &amp; Earthquake</a></li><li><a href="/en/world-news/">World News</a></li><li><a href="/en/space-weather/">Space &amp; Science</a></li></ul></div>
 <div><p class="h4">&nbsp;</p><ul></ul></div>
@@ -81,10 +81,10 @@ Ben,Leeds,27</textarea></div><div class="field"><label for="a-yon">Direction</la
 <script src="/kiv-search.js?v=6" defer></script>
 <script src="/app.js?v=20261231" defer></script>
 <script src="/apps/a30-core.js?v=20261231" defer></script>
-<script src="/apps/a30.js?v=20261231" defer></script>
+<script src="/apps/a30.js?v=20261232" defer></script>
 <script src="/apps/c30-core.js?v=20270101" defer></script>
-<script src="/apps/c30.js?v=20270101" defer></script>
-<script src="/kiv-life.js?v=20270102" defer></script>
-<script src="/kv-sonuc.js?v=6" defer></script>
+<script src="/apps/c30.js?v=20270102" defer></script>
+<script src="/kiv-life.js?v=20270103" defer></script>
+<script src="/kv-sonuc.js?v=7" defer></script>
 </body>
 </html>

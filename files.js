@@ -168,7 +168,7 @@
       return [[jpegsToPdf(imgs, v.size), files.length === 1 ? base(files[0].name) + '.pdf' : t('gorseller.pdf', 'images.pdf'), t(`${imgs.length} sayfa`, `${imgs.length} pages`)]];
     },
     async pdf2img(v) {
-      const lib = pdfjs(), f = files[0], pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise, sc = +v.quality || 2, out = [];
+      const lib = pdfjs(), f = files[0], pdf = await lib.getDocument({ isEvalSupported: false, data: await f.arrayBuffer() }).promise, sc = +v.quality || 2, out = [];
       for (let i = 1; i <= pdf.numPages; i++) {
         status(t(`Sayfa ${i}/${pdf.numPages} dönüştürülüyor…`, `Converting page ${i}/${pdf.numPages}…`));
         const pg = await pdf.getPage(i), vp = pg.getViewport({ scale: sc }), c = document.createElement('canvas');
@@ -182,7 +182,7 @@
       return [[await z.generateAsync({ type: 'blob' }), base(f.name) + '-jpg.zip', t(`${out.length} görsel (ZIP)`, `${out.length} images (ZIP)`)]];
     },
     async pdf2word() {
-      const lib = pdfjs(), f = files[0], pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise, paras = [];
+      const lib = pdfjs(), f = files[0], pdf = await lib.getDocument({ isEvalSupported: false, data: await f.arrayBuffer() }).promise, paras = [];
       for (let i = 1; i <= pdf.numPages; i++) {
         status(t(`Sayfa ${i}/${pdf.numPages} okunuyor…`, `Reading page ${i}/${pdf.numPages}…`));
         const tc = await (await pdf.getPage(i)).getTextContent(); let line = '', lastY = null; const lines = [];
@@ -217,7 +217,7 @@
       if (r.word) {
         out.innerHTML = `<div class="done"><p><b>${t('Belge hazır ✓', 'Document ready ✓')}</b> ${t('Aşağıdaki butona basın ve açılan pencerede <b>Hedef: PDF olarak kaydet</b> seçin.', 'Click the button below and choose <b>Save as PDF</b> as the destination.')}</p>` +
           (r.imgs ? `<p class="hint warn">${t('Not: Belgedeki resimler bu sürümde PDF\'e aktarılmaz.', 'Note: images in the document are not included in this version.')}</p>` : '') +
-          `<button type="button" class="btn" id="printpdf">⬇ ${t('PDF olarak kaydet', 'Save as PDF')}</button><iframe class="preview" title="preview"></iframe></div>`;
+          `<button type="button" class="btn" id="printpdf">⬇ ${t('PDF olarak kaydet', 'Save as PDF')}</button><iframe class="preview" title="preview" sandbox="allow-same-origin allow-modals"></iframe></div>`;
         const fr = out.querySelector('iframe'); fr.srcdoc = r.word;
         out.querySelector('#printpdf').onclick = () => fr.contentWindow.print();
       } else {

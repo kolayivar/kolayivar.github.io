@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script src="/consent.js?v=20270102" defer></script>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!--ui--><meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'"><!--/ui--><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Live Data: Gold, Currency, Weather and Earthquakes | Kolayı Var</title>
 <link rel="icon" type="image/png" sizes="96x96" href="/brand/favicon-96.png">
 <link rel="icon" type="image/png" sizes="48x48" href="/brand/favicon-48.png">
@@ -25,7 +25,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kolayivar.github.io/og-image.png">
 <link rel="stylesheet" href="/kv-live.css?v=1">
-<link rel="stylesheet" href="/kv-ui.css?v=6">
+<link rel="stylesheet" href="/kv-ui.css?v=7">
 </head>
 <body>
 <header class="site">
@@ -57,7 +57,7 @@
 <main class="wrap dir-page"><div class="crumb"><a href="/en/">Home</a> › Live Data</div><h1>Live Data</h1><p class="dir-lead">Gold, currency, weather, earthquakes, traffic and headlines, each with its source and time.</p><p class="lv-city"><label for="bd-city">City</label> <select id="bd-city"></select></p><div class="lv-grid live-page"><section class="lv-card"><h2>Gold</h2><div data-kv-gold></div><p><a href="/en/gold-prices/">Details</a></p></section><section class="lv-card"><h2>Exchange rate</h2><div data-kv-fxchart></div><p><a href="/en/exchange-rate/">Details</a></p></section><section class="lv-card"><h2>Weather</h2><div data-kv-weather></div><p><a href="/en/weather/">Details</a></p></section><section class="lv-card"><h2>Istanbul traffic</h2><div data-kv-traffic></div></section><section class="lv-card"><h2>Latest earthquakes</h2><div data-kv-quakes=8></div><p><a href="/en/earthquake-tracker/">Details</a></p></section><section class="lv-card"><h2>Headlines</h2><div data-kv-news=8></div><p><a href="/en/world-news/">Details</a></p></section><section class="lv-card"><h2>Space weather</h2><div data-kv-space></div><p><a href="/en/space-weather/">Details</a></p></section><section class="lv-card"><h2>Free games</h2><div data-kv-games></div><p><a href="/en/free-games/">Details</a></p></section></div><section class="lv-card"><h2>Sources and update frequency</h2><div style="overflow-x:auto"><table class="st"><thead><tr><th>Data</th><th>Source</th><th>Update frequency</th><th>Data time</th></tr></thead><tbody data-kv-status></tbody></table></div></section>
 <!--rehber--><section class="cat-guide kr"><h2>How the live data works</h2><p>Values on this page come straight from their source when you open it. If a source does not answer or its data is out of date, we hide the card, so the number of cards can change.</p><table><thead><tr><th>Card</th><th>What it shows</th><th>Good to know</th></tr></thead><tbody><tr><td>Gold</td><td>Market value of gold per gram and Turkish gold coins</td><td>Worked out from the ounce price and the dollar rate; jewellers add a margin.</td></tr><tr><td>Exchange rate</td><td>European Central Bank reference rate</td><td>Published once each working day, so weekends show Friday’s rate.</td></tr><tr><td>Weather</td><td>Forecast for the city you choose</td><td>It cannot capture very local differences.</td></tr><tr><td>Earthquakes</td><td>Latest records in and around Türkiye</td><td>The first magnitude may be revised within minutes.</td></tr><tr><td>Istanbul traffic</td><td>City-wide congestion as a percentage</td><td>It does not show single roads.</td></tr><tr><td>Headlines</td><td>News headlines from the last hours</td><td>The full story opens on the publisher’s site.</td></tr></tbody></table><h3>Why we print the time</h3><p>Each card shows where the value comes from and when it was published. Check that time before you decide anything: yesterday’s rate or traffic from two hours ago can mislead you. Before you trade, ask your bank or dealer for the current price.</p><p>See more on <a href="/en/gold-prices/">Gold Prices</a>, <a href="/en/exchange-rate/">Exchange Rate</a>, <a href="/en/weather/">What&#x27;s the weather in your city?</a> and <a href="/en/earthquake-tracker/">Earthquake Tracker</a>.</p></section><!--/rehber-->
 </main>
-<footer><div class="foot-grid">
+<footer><!--ui--><div class="ft-ust"><div><p class="ft-b">Get in touch</p><p>Seen a wrong result, or missing a tool? Write to us. We read every message.</p></div><div class="ft-d"><a class="ft-p" href="mailto:kolayivaroffical@gmail.com"><svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#mail-opened"/></svg>Send an email</a><a href="/en/contact/">Contact page</a></div></div><!--/ui--><div class="foot-grid">
 <div><div class="logo" style="margin-bottom:8px"><span class="logo-mark"><img src="/brand/icon.svg" width="28" height="28" alt=""></span>Kolayı <span class="accent">Var</span></div><p style="font-size:12.5px;color:var(--ink-soft);max-width:260px">Free calculators and everyday tools. No sign-up, no cost.</p></div>
 <div><p class="h4">Categories</p><ul><li><a href="/en/finance-and-money/">Finance &amp; Money</a></li><li><a href="/en/calculators/">Calculators</a></li><li><a href="/en/education-and-exams/">Education &amp; Exams</a></li><li><a href="/en/pdf-and-file-tools/">PDF &amp; File Tools</a></li><li><a href="/en/games-and-entertainment/">Games &amp; Entertainment</a></li><li><a href="/en/daily-life/">Daily Life</a></li><li><a href="/en/home-and-kitchen/">Home &amp; Kitchen</a></li><li><a href="/en/health-and-wellness/">Health &amp; Wellness</a></li><li><a href="/en/tech-and-text-tools/">Tech &amp; Text Tools</a></li><li><a href="/en/disaster-and-earthquake/">Disaster &amp; Earthquake</a></li><li><a href="/en/world-news/">World News</a></li><li><a href="/en/space-weather/">Space &amp; Science</a></li></ul></div>
 <div><p class="h4">&nbsp;</p><ul></ul></div>
@@ -67,7 +67,7 @@
 <script src="/kiv-tools-data.en.js?v=7" defer></script>
 <script src="/kiv-nav.js?v=20270101" defer></script>
 <script src="/kiv-search.js?v=6" defer></script>
-<script src="/kiv-life.js?v=20270102" defer></script>
+<script src="/kiv-life.js?v=20270103" defer></script>
 <script src="/kiv-source.js?v=20270101" defer></script>
 <script src="/kv-home.js?v=20261228" defer></script>
 </body>
