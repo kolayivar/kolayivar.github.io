@@ -45,6 +45,16 @@ export async function kaydet(env, b, yol, arac, { ip, ua, ulke, org }) {
   if (ac || s || e) st.push(q("INSERT INTO z_sayfa (h,yol,n,sn,arac) VALUES (?,?,?,?,?) ON CONFLICT(h,yol) DO UPDATE SET n=n+excluded.n, sn=sn+excluded.sn, arac=MAX(arac,excluded.arac)", h, yol, ac ? 1 : 0, s, e));
   await env.DB.batch(st); return "ok";
 }
+/* ---- isimsiz adet: "Yalnızca gerekli" diyen ya da takip koruması açık olan ziyaretçi ----
+ * Kapı sayacı gibi yalnızca artırır: IP'den kod üretilmez, oturum tutulmaz, iki istek birbirine bağlanmaz. Bu yüzden kişi değil geliş sayılır.
+ * b: { a: sayfa açıldı, y: dışarıdan geliş, n: sekme açık (dakikada bir), s: etkin saniye, e: araç kullanıldı } */
+export async function isimsiz(env, b, yol, arac, ua, org) {
+  if (botAdi(ua, b.w === 1, org)) return "bot"; const ts = now(), g = dayOf(ts), s = Math.min(300, Math.max(0, Math.round(+b.s || 0))), a = b.a === 1 ? 1 : 0, y = a && b.y === 1 ? 1 : 0, st = [];
+  const E = (tur, k, n, sn = 0) => st.push(env.DB.prepare("INSERT INTO z_gun (gun,sinif,tur,k,n,s) VALUES (?,'a',?,?,?,?) ON CONFLICT(gun,sinif,tur,k) DO UPDATE SET n=n+excluded.n, s=s+excluded.s").bind(g, tur, k, n, sn));
+  if (y || s) E("top", "oturum", y, s); if (a) E("top", "pv", 1); if (a || s) E("sayfa", yol, a, s); if (y) E("saat", String(hourOf(ts)), 1); if (b.e === 1 && arac) { E("top", "kullanim", 1); E("arac", yol, 1); }
+  if (b.n === 1) st.push(env.DB.prepare("INSERT INTO temel_an (dilim, n) VALUES (?,1) ON CONFLICT(dilim) DO UPDATE SET n=n+1").bind(Math.floor(ts / 1e4)));
+  if (!st.length) return "yok"; const bt = await all(env, "INSERT INTO temel_butce (gun, yazma) VALUES (?,?) ON CONFLICT(gun) DO UPDATE SET yazma=yazma+excluded.yazma WHERE yazma < ? RETURNING yazma", g, st.length, YAZMA); if (!bt.length) return "gunluk-sinir"; await env.DB.batch(st); return "ok";
+}
 /* Panele giren cihaz: açık oturumu ve o günün sonraki ziyaretleri "senin ziyaretin" sayılır. */
 const BEN = new Set();
 export async function benim(env, ip, ua) { if (!ip) return; const g = dayOf(now()), h = await kod(env, ip, ua, g); if (BEN.has(h)) return; await env.DB.batch([env.DB.prepare("INSERT INTO z_ben (h,gun) VALUES (?,?) ON CONFLICT(h) DO NOTHING").bind(h, g), env.DB.prepare("UPDATE z_oturum SET sinif='m' WHERE h=?").bind(h)]); if (BEN.size > 50) BEN.clear(); BEN.add(h); }
@@ -77,31 +87,38 @@ export async function kapat(env, t = now(), h = null) {
   return l.length;
 }
 /* Son 90 saniyede görünür olan sekmesi bulunan oturumlar: kişi başına bir kez. */
-export async function aktif(env) { const o = { g: 0, e: 0, b: 0, m: 0 }; for (const r of await all(env, "SELECT sinif, etk, COUNT(*) n FROM z_oturum WHERE gor > ? GROUP BY sinif, etk", now() - 90e3)) o[sinifOf(r)] += r.n; return o; }
+export async function aktif(env) { const o = { g: 0, e: 0, b: 0, m: 0, a: (await all(env, "SELECT COALESCE(SUM(n),0) n FROM temel_an WHERE dilim > ?", Math.floor(now() / 1e4) - 6))[0].n }; for (const r of await all(env, "SELECT sinif, etk, COUNT(*) n FROM z_oturum WHERE gor > ? GROUP BY sinif, etk", now() - 90e3)) o[sinifOf(r)] += r.n; return o; }
 
 /* ---- rapor ---- */
 const TARIH = /^20\d\d-\d\d-\d\d$/;
 export function aralik(bas, son, bugun = dayOf(now())) { if (!TARIH.test(son || "") || !(son <= bugun)) son = bugun; if (!TARIH.test(bas || "") || !(Date.parse(bas) <= Date.parse(son))) bas = once(son, 6); const enc = once(son, 399); if (bas < enc) bas = enc; return { bas, son, n: Math.round((Date.parse(son) - Date.parse(bas)) / GUN) + 1 }; }
 export async function ozet(env, bas0, son0) {
   const bugun = dayOf(now()), { bas, son, n } = aralik(bas0, son0, bugun), pb = once(bas, n), ps = once(bas, 1), hf = haftaOf(bugun), ay = ayOf(bugun), hf1 = haftaOf(once(bugun, 7)), ay1 = ayOf(once(bugun.slice(0, 8) + "01", 1));
-  const [top, liste, acik, asayfa, goren, hll, ak, bt, ilk] = await Promise.all([
+  const [top, liste, acik, asayfa, goren, hll, ak, bt, ilk, hep, tumAcik, tumGoren, isz] = await Promise.all([
     all(env, "SELECT gun, sinif, k, n, s FROM z_gun WHERE tur='top' AND gun BETWEEN ? AND ?", pb, son), all(env, "SELECT sinif, tur, k, SUM(n) n, SUM(s) s FROM z_gun WHERE tur<>'top' AND gun BETWEEN ? AND ? GROUP BY sinif, tur, k", bas, son),
-    all(env, "SELECT * FROM z_oturum WHERE gun BETWEEN ? AND ?", bas, son), all(env, "SELECT h, yol, n, sn, arac FROM z_sayfa"), all(env, "SELECT gun, h, s FROM z_goren WHERE gun BETWEEN ? AND ?", bas, son), all(env, "SELECT donem, v FROM z_hll WHERE donem IN (?,?,?,?)", hf, ay, hf1, ay1), aktif(env), all(env, "SELECT yazma FROM temel_butce WHERE gun=?", bugun), all(env, "SELECT MIN(gun) g FROM (SELECT MIN(gun) gun FROM z_gun UNION ALL SELECT MIN(gun) FROM z_oturum)")]);
-  const D = {}, gunu = (g) => (D[g] = D[g] || { g: {}, e: {}, b: {}, m: {} }), art = (g, c, k, a, s = 0) => { const x = gunu(g)[c]; x[k] = (x[k] || 0) + a; if (k === "oturum") x.sn = (x.sn || 0) + s; }, L = {}, lis = (c, tur, k, a, s) => { const y = ((L[c] = L[c] || {})[tur] = L[c][tur] || {}), v = (y[k] = y[k] || [0, 0]); v[0] += a; v[1] += s; };
-  for (const r of top) art(r.gun, r.sinif, r.k, r.n, r.s); for (const r of liste) lis(r.sinif, r.tur, r.k, r.n, r.s);
+    all(env, "SELECT * FROM z_oturum WHERE gun BETWEEN ? AND ?", bas, son), all(env, "SELECT h, yol, n, sn, arac FROM z_sayfa"), all(env, "SELECT gun, h, s FROM z_goren WHERE gun BETWEEN ? AND ?", bas, son), all(env, "SELECT donem, v FROM z_hll WHERE donem IN (?,?,?,?)", hf, ay, hf1, ay1), aktif(env), all(env, "SELECT yazma FROM temel_butce WHERE gun=?", bugun), all(env, "SELECT MIN(gun) g FROM (SELECT MIN(gun) gun FROM z_gun UNION ALL SELECT MIN(gun) FROM z_oturum)"),
+    all(env, "SELECT sinif, k, SUM(n) n FROM z_gun WHERE tur='top' AND sinif IN ('g','a') GROUP BY sinif, k"), all(env, "SELECT gun, h, sinif, etk FROM z_oturum"), all(env, "SELECT gun, h, s FROM z_goren"), all(env, "SELECT gun, n FROM z_gun WHERE sinif='a' AND tur='top' AND k='oturum' AND gun >= ?", hf.slice(1) < ay.slice(1) + "-01" ? hf.slice(1) : ay.slice(1) + "-01")]);
+  const D = {}, gunu = (g) => (D[g] = D[g] || { g: {}, e: {}, b: {}, m: {}, a: {} }), art = (g, c, k, a, s = 0) => { const x = gunu(g)[c]; x[k] = (x[k] || 0) + a; if (k === "oturum") x.sn = (x.sn || 0) + s; }, L = {}, lis = (c, tur, k, a, s) => { const y = ((L[c] = L[c] || {})[tur] = L[c][tur] || {}), v = (y[k] = y[k] || [0, 0]); v[0] += a; v[1] += s; };
+  for (const r of top) art(r.gun, r.sinif, r.k, r.n, r.s); for (const r of liste) lis(r.sinif === "a" ? "g" : r.sinif, r.tur, r.k, r.n, r.s);
   const S = {}; for (const r of asayfa) (S[r.h] = S[r.h] || []).push(r); const gor = {}; for (const r of goren) (gor[r.gun] = gor[r.gun] || {})[r.h] = r.s;
   for (const o of acik) { topla(o, S[o.h] || [], (g, c, tur, k, a, s) => (tur === "top" ? art(g, c, k, a, s) : lis(c, tur, k, a, s))); const x = (gor[o.gun] = gor[o.gun] || {}), y = SIRA[sinifOf(o)]; x[o.h] = y === 0 ? 0 : Math.max(x[o.h] ?? 1, y); }
   for (const g in gor) for (const h in gor[g]) art(g, SINIF[gor[g][h]], "tekil", 1);
-  const birles = (b, s) => { const t = { g: {}, e: {}, b: {}, m: {} }; for (let g = b; g <= s; g = once(g, -1)) if (D[g]) for (const c in t) for (const k in D[g][c]) t[c][k] = (t[c][k] || 0) + D[g][c][k]; const f = (c) => { const x = t[c], o = x.oturum || 0; return { tekil: x.tekil || 0, oturum: o, pv: x.pv || 0, kullanim: x.kullanim || 0, sure: o ? Math.round((x.sn || 0) / o) : null }; }; return { g: f("g"), e: f("e"), b: f("b"), m: f("m") }; };
+  const birles = (b, s) => { const t = { g: {}, e: {}, b: {}, m: {}, a: {} }; for (let g = b; g <= s; g = once(g, -1)) if (D[g]) for (const c in t) for (const k in D[g][c]) t[c][k] = (t[c][k] || 0) + D[g][c][k]; const f = (c) => { const x = t[c], o = x.oturum || 0; return { tekil: x.tekil || 0, oturum: o, pv: x.pv || 0, kullanim: x.kullanim || 0, sure: o ? Math.round((x.sn || 0) / o) : null }; }; const g = f("g"), a = f("a"), o2 = g.oturum + a.oturum;
+    /* g: kodla sayılan gerçek ziyaretçi + isimsiz geliş; a: bunun isimsiz kısmı; kodlu: isimsizler hariç */
+    return { g: { tekil: g.tekil + a.oturum, oturum: o2, pv: g.pv + a.pv, kullanim: g.kullanim + a.kullanim, sure: o2 ? Math.round(((t.g.sn || 0) + (t.a.sn || 0)) / o2) : null }, a, kodlu: g, e: f("e"), b: f("b"), m: f("m") }; };
   const sirala = (c, tur, lim) => Object.entries((L[c] || {})[tur] || {}).map(([k, v]) => ({ k, n: v[0], s: v[1] })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n || (a.k < b.k ? -1 : 1)).slice(0, lim), T = (d) => tahmin(hll.filter((x) => x.donem === d).map((x) => x.v));
   /* açık gerçek oturumlar henüz haftalık ve aylık özete işlenmedi; birleşik tahmine kayıt yazmadan eklenir */
   const U = async (d, i) => { const r = new Map((await all(env, "SELECT goz, v FROM z_hll WHERE donem=?", d)).map((x) => [x.goz, x.v])); for (const o of acik) if (sinifOf(o) === "g") { const a = JSON.parse(o.ayr).g; if (a) r.set(a[i][0], Math.max(r.get(a[i][0]) || 0, a[i][1])); } return tahmin([...r.values()]); };
   const saat = sirala("g", "saat", 24), oncekiTam = !!(ilk[0] && ilk[0].g && ilk[0].g <= pb), us = sirala("g", "ulke", 80), buyuk = us.filter((x) => x.k !== "?" && x.n >= 3).slice(0, 12), diger = us.reduce((a, x) => a + x.n, 0) - buyuk.reduce((a, x) => a + x.n, 0);
   const as = sirala("g", "aracsay", 9), arOt = as.filter((x) => x.k !== "0").reduce((a, x) => a + x.n, 0), top1 = birles(bas, son);
-  return { bas, son, n, bugun, toplam: top1, onceki: oncekiTam ? birles(pb, ps) : null, aktif: ak, hafta: await U(hf, 0), ay: await U(ay, 1), hafta1: T(hf1) || null, ay1: T(ay1) || null,
-    gunler: Array.from({ length: n }, (_, i) => { const g = once(son, n - 1 - i), x = birles(g, g); return { gun: g, gercek: x.g.tekil, oturum: x.g.oturum, pv: x.g.pv, sure: x.g.sure, kullanim: x.g.kullanim, etkilesimsiz: x.e.oturum, bot: x.b.oturum, ben: x.m.oturum }; }),
+  /* hepsi: ölçüm başından bugüne. Her günün kişileri toplanır; başka gün yeniden gelen kişi yeniden sayılır, çünkü günler birbirine bağlanmaz */
+  const hp = (c, k) => (hep.find((r) => r.sinif === c && r.k === k) || { n: 0 }).n, ac2 = {}; for (const r of tumGoren) ac2[r.gun + r.h] = r.s; for (const o of tumAcik) { const k = o.gun + o.h, y = SIRA[sinifOf(o)]; ac2[k] = y === 0 || ac2[k] === 0 ? 0 : Math.max(ac2[k] || 1, y); }
+  const hepsi = { kisi: hp("g", "tekil") + hp("a", "oturum") + Object.values(ac2).filter((x) => x === 3).length, ilk: ilk[0] ? ilk[0].g : null }, isT = (d) => isz.filter((r) => r.gun >= d).reduce((a, r) => a + r.n, 0);
+  const bg = bugun >= bas && bugun <= son ? birles(bugun, bugun) : (await ozet(env, bugun, bugun)).toplam;
+  return { bas, son, n, bugun, toplam: top1, hepsi, bugunku: bg.g, onceki: oncekiTam ? birles(pb, ps) : null, aktif: ak, hafta: (await U(hf, 0)) + isT(hf.slice(1)), ay: (await U(ay, 1)) + isT(ay.slice(1) + "-01"), hafta1: T(hf1) || null, ay1: T(ay1) || null,
+    gunler: Array.from({ length: n }, (_, i) => { const g = once(son, n - 1 - i), x = birles(g, g); return { gun: g, gercek: x.g.tekil, isimsiz: x.a.oturum, oturum: x.g.oturum, pv: x.g.pv, sure: x.g.sure, kullanim: x.g.kullanim, etkilesimsiz: x.e.oturum, bot: x.b.oturum, ben: x.m.oturum }; }),
     saatler: Array.from({ length: 24 }, (_, h) => (saat.find((x) => +x.k === h) || { n: 0 }).n), sayfalar: sirala("g", "sayfa", 20), araclar: sirala("g", "arac", 20), giris: sirala("g", "giris", 10), kaynak: sirala("g", "kaynak", 10), gelen: sirala("g", "gelen", 15), cihaz: sirala("g", "cihaz", 5), ulke: diger ? [...buyuk, { k: "Diğer", n: diger }] : buyuk, botlar: sirala("b", "bot", 15),
-    aracsay: as, aracOturum: arOt, aracOrt: arOt ? Math.round(top1.g.kullanim / arOt * 10) / 10 : null, ilk: ilk[0] ? ilk[0].g : null, sinir: !!(bt[0] && bt[0].yazma >= YAZMA), at: now() };
+    aracsay: as, aracOturum: arOt, aracOrt: arOt ? Math.round(top1.kodlu.kullanim / arOt * 10) / 10 : null, ilk: ilk[0] ? ilk[0].g : null, sinir: !!(bt[0] && bt[0].yazma >= YAZMA), at: now() };
 }
 /* ---- ziyaretçi tarayıcısının kaynak sonucu ---- */
 export async function kaynakBildir(env, k, izinli) {

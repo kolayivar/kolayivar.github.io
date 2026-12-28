@@ -87,3 +87,5 @@ input,select,textarea{background:#12161C!important}input[type=checkbox]{accent-c
 @media(max-width:900px){.kim{grid-template-columns:1fr 1fr}.kim div:nth-child(3){border-left:0}.kim div:nth-child(n+3){border-top:1px solid var(--rule)}}
 @media(max-width:640px){.bilgi{margin-top:-10px;font-size:15px;padding:12px 14px}.ozet{font-size:18px}.gun{font-size:14.5px}.gun .az{display:none}}
 .kg{--c:var(--ok)}.ke{--c:var(--mark)}.kb{--c:var(--red)}.km{--c:var(--veri)}
+
+.kpi.ana{margin-bottom:26px}.kpi.ana b{font-size:46px}.kpi.ana .sr b{font-size:36px;line-height:1.4}.kpi .top{border-color:var(--rule2)}@media(max-width:700px){.kpi.ana b{font-size:36px}.kpi.ana .sr b{font-size:25px;line-height:1.65}}

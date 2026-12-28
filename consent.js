@@ -8,17 +8,17 @@
   const SAYIM_KEY = 'kv_sayim_izni_v1', SAYIM_METIN = 1;
   const en = document.documentElement.lang === 'en';
   const copy = en ? {
-    title: 'Your privacy choices', kisa: 'We count visits without cookies, as daily totals. Google Analytics and our own detailed visit counter run only if you allow them. The site works the same whatever you choose.', ayrinti: 'What each choice means', body: 'We count visits without cookies and without writing anything to your device; only daily totals are kept. Optional Google Analytics helps us understand which tools are useful. If you choose “Necessary only”, both stop. Advertising is currently disabled. You can change your analytics choice at any time.',
+    title: 'Your privacy choices', kisa: 'We count visits without cookies, as daily totals. Google Analytics and our own detailed visit counter run only if you allow them; with “Necessary only” we add just an anonymous “+1”. The site works the same whatever you choose.', ayrinti: 'What each choice means', body: 'We count visits without cookies and without writing anything to your device; only daily totals are kept. Optional Google Analytics helps us understand which tools are useful. If you choose “Necessary only”, analytics stops and only anonymous numbers are added: that a page was opened and for how long. No code is made for you and nothing links your pages together. Advertising is currently disabled. You can change your analytics choice at any time.',
     necessary: 'Necessary only', stats: 'Allow analytics', settings: 'Cookie settings', close: 'Close',
     heading: 'Optional technologies', analytics: 'Analytics: page and feature usage measurements, approximate city. Calculator inputs and files are not collected.', save: 'Save choices',
-    basic: 'Visit totals: pages and tools opened, active time, device class, country and the site you came from are added to daily totals. To tell one visit from another and people from bots, our server turns your IP address and browser type into a temporary code that is deleted the next day; the IP address itself is not saved. Nothing is stored on your device. Untick this if you do not want to be counted.',
+    basic: 'Visit totals: pages and tools opened, active time, device class, country and the site you came from are added to daily totals. To tell one visit from another and people from bots, our server turns your IP address and browser type into a temporary code that is deleted the next day; the IP address itself is not saved. Nothing is stored on your device. If you untick this, no code is made and only an anonymous “+1” is added for each page.',
     countBtn: 'Allow visit counting only', countBody: ' Our own visit counter has a separate permission.',
     count: 'Visit counting: the page you open and the time you spend are added to totals only. Your tab keeps a temporary random number and your browser keeps the day of your last visit. Location, device, name and email are not recorded. Your IP address reaches Cloudflare, which runs the counter, when you connect.'
   } : {
-    title: 'Gizlilik tercihin', kisa: 'Ziyaretleri çerezsiz, günlük toplam olarak sayarız. Google Analytics ve ayrıntılı ziyaret sayacımız yalnızca izin verirsen çalışır. Hangisini seçersen seç site aynı çalışır.', ayrinti: 'Seçenekler ne anlama geliyor?', body: 'Ziyaretleri çerez kullanmadan ve cihazına bir şey yazmadan sayarız; yalnızca günlük toplamlar kalır. İsteğe bağlı Google Analytics, hangi araçların yararlı olduğunu anlamamıza yardımcı olur. “Yalnızca gerekli” dersen ikisi de durur. Reklamlar şu anda etkin değil. Analitik tercihini istediğin zaman değiştirebilirsin.',
+    title: 'Gizlilik tercihin', kisa: 'Ziyaretleri çerezsiz, günlük toplam olarak sayarız. Google Analytics ve ayrıntılı ziyaret sayacımız yalnızca izin verirsen çalışır; “Yalnızca gerekli” dersen yalnızca isimsiz “+1” ekleriz. Hangisini seçersen seç site aynı çalışır.', ayrinti: 'Seçenekler ne anlama geliyor?', body: 'Ziyaretleri çerez kullanmadan ve cihazına bir şey yazmadan sayarız; yalnızca günlük toplamlar kalır. İsteğe bağlı Google Analytics, hangi araçların yararlı olduğunu anlamamıza yardımcı olur. “Yalnızca gerekli” dersen analitik durur; yalnızca bir sayfanın açıldığı ve ne kadar açık kaldığı isimsiz sayılara eklenir. Senin için kod üretilmez, açtığın sayfalar birbirine bağlanmaz. Reklamlar şu anda etkin değil. Analitik tercihini istediğin zaman değiştirebilirsin.',
     necessary: 'Yalnızca gerekli', stats: 'Analitiğe izin ver', settings: 'Çerez ayarları', close: 'Kapat',
     heading: 'İsteğe bağlı teknolojiler', analytics: 'Analitik: sayfa ve özellik kullanım ölçümleri, yaklaşık şehir. Hesaplama girdileri ve dosyalar toplanmaz.', save: 'Tercihleri kaydet',
-    basic: 'Ziyaret toplamları: açılan sayfa ve araçlar, etkin süre, cihaz türü, ülke ve geldiğin site günlük toplamlara eklenir. Bir ziyareti diğerinden, insanı bottan ayırabilmek için sunucumuz IP adresin ile tarayıcı türünden ertesi gün silinen geçici bir kod üretir; IP adresinin kendisi kaydedilmez. Cihazına hiçbir şey yazılmaz. Sayılmak istemiyorsan işareti kaldır.',
+    basic: 'Ziyaret toplamları: açılan sayfa ve araçlar, etkin süre, cihaz türü, ülke ve geldiğin site günlük toplamlara eklenir. Bir ziyareti diğerinden, insanı bottan ayırabilmek için sunucumuz IP adresin ile tarayıcı türünden ertesi gün silinen geçici bir kod üretir; IP adresinin kendisi kaydedilmez. Cihazına hiçbir şey yazılmaz. İşareti kaldırırsan kod üretilmez; açtığın her sayfa için yalnızca isimsiz “+1” eklenir.',
     countBtn: 'Yalnızca ziyaret sayımına izin ver', countBody: ' Kendi ziyaret sayacımızın izni bundan ayrıdır.',
     count: 'Ziyaret sayımı: açtığın sayfa ve sitede geçirdiğin süre yalnızca toplam sayılara eklenir. Sekmende geçici rastgele bir numara, tarayıcında son ziyaret günün tutulur. Konum, cihaz, ad ve e-posta kaydedilmez. IP adresin bağlantı sırasında sayacın çalıştığı Cloudflare’e ulaşır.'
   };
@@ -61,9 +61,11 @@
     } catch (_) { try { localStorage.removeItem(SAYIM_KEY); } catch (_) {} }
     document.dispatchEvent(new CustomEvent('kv-sayim'));
   }
-  /* Temel istatistik (çerezsiz toplam sayılar) izin gerektirmez ama ret her zaman geçerlidir: "Yalnızca gerekli" diyen ya da kutuyu kapatan sayılmaz. */
+  /* Temel istatistik (çerezsiz toplam sayılar) izin gerektirmez ama reddeden için geçici kod da üretilmez: yalnızca isimsiz adet gider (isimsiz). */
   function temelAcik() { try { const c = JSON.parse(localStorage.getItem(KEY)); if (!c) return true; return typeof c.temel === 'boolean' ? c.temel : !!c.analytics || sayimIzni(); } catch (_) { return false; } }
-  window.kvSayim = {izin: sayimIzni, temel: temelAcik, KEY: SAYIM_KEY};
+  /* İsimsiz adet, yalnızca bunu anlatan metni (4. sürüm) görenlerde gider. Eski metinle "sayılmazsın" denenler yeni metni görene kadar hiç sayılmaz. */
+  function isimsiz() { try { const c = JSON.parse(localStorage.getItem(KEY)); return !c || c.metin >= 4; } catch (_) { return false; } }
+  window.kvSayim = {izin: sayimIzni, temel: temelAcik, isimsiz: isimsiz, KEY: SAYIM_KEY};
 
   function openPanel(saved) {
     let wrap = document.getElementById('kv-consent');
@@ -89,11 +91,13 @@
     }
     wrap.querySelector('#kv-close').onclick = () => { wrap.hidden = true; if (!saved) { try { sessionStorage.setItem('kv_onay_kapandi', '1'); } catch (_) {} openTab(); } };
   }
-  /* metin: kullanıcının gördüğü izin metninin sürümü. 2 = ziyaret sayacını da anlatan metin, 3 = yalnızca Google Analytics. */
-  function save(choice) { try { localStorage.setItem(KEY, JSON.stringify({...choice, metin:3, savedAt:new Date().toISOString()})); } catch (_) {} apply(choice); openTab(); document.getElementById('kv-consent').hidden = true; }
+  /* metin: kullanıcının gördüğü izin metninin sürümü. 2 = ziyaret sayacını da anlatan metin, 3 = çerezsiz toplamlar, 4 = reddedende isimsiz adet. */
+  function save(choice) { try { localStorage.setItem(KEY, JSON.stringify({...choice, metin:4, savedAt:new Date().toISOString()})); } catch (_) {} apply(choice); openTab(); document.getElementById('kv-consent').hidden = true; }
   function openTab() {
     let tab = document.getElementById('kv-consent-tab'); if (!tab) { tab = document.createElement('button'); tab.id = 'kv-consent-tab'; tab.className = 'kv-consent-tab'; tab.textContent = copy.settings; tab.onclick = () => openPanel(true); const ft = document.querySelector('footer .copy'); if (ft) { tab.classList.add('kv-tab-foot'); ft.insertAdjacentElement('afterend', tab); } else document.body.appendChild(tab); }
   }
   let saved; try { saved = JSON.parse(localStorage.getItem(KEY)); } catch (_) {}
-  if (saved) { apply(saved); openTab(); } else { let kapandi = false; try { kapandi = sessionStorage.getItem('kv_onay_kapandi') === '1'; } catch (_) {} if (kapandi) openTab(); else openPanel(false); }
+  const sinyal = navigator.globalPrivacyControl || navigator.doNotTrack === '1', yenile = !!saved && !(saved.metin >= 4) && (!temelAcik() || sinyal);
+  if (saved) apply(saved);
+  if (saved && !yenile) openTab(); else { let kapandi = false; try { kapandi = sessionStorage.getItem('kv_onay_kapandi') === '1'; } catch (_) {} if (kapandi) openTab(); else openPanel(false); }
 })();

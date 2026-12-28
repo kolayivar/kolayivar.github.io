@@ -2,9 +2,9 @@
    İlkeler: beyaz ve sakin zemin, tek vurgu rengi (marka kırmızısı), renk yalnızca kategoriyi anlatır,
    metnin altı çizilmez (yalnızca paragraf içindeki bağlantı üzerine gelince), kartlar arasında her yerde aynı boşluk. */
 html:root{
-  --t-paper:#F7F8FA;--t-leaf:#fff;--t-ink:#12161D;--t-lead:#566070;--t-rule:#E5E8ED;--t-rule-strong:#C3C9D2;--soft:#EEF1F5;--card-soft:#F1F3F6;--k-r:16px;--k-link:#C21A21;
+  --t-paper:#ECEFF4;--t-zemin:#ECEFF4;--t-leaf:#fff;--t-ink:#12161D;--t-lead:#3D4756;--t-rule:#D6DBE3;--t-rule-strong:#AEB6C2;--soft:#E2E7EE;--card-soft:#F1F3F6;--k-r:16px;--k-link:#C21A21;
   --shadow-md:none;--maxw:1160px;--maxw-header:1160px;
-  body{background:#fff!important;color:var(--t-ink);-webkit-font-smoothing:antialiased}
+  body{background:var(--t-zemin)!important;color:var(--t-ink);-webkit-font-smoothing:antialiased}
   h1,h2,h3{font-stretch:100%!important;letter-spacing:-.022em!important;text-wrap:balance}
   h1{font-weight:750!important;letter-spacing:-.03em!important}
   p{text-wrap:pretty}
@@ -129,3 +129,22 @@ html:root{
 @media(max-width:640px){.kat-ara{max-width:none}.cat-show .cs-art{position:absolute;right:14px;top:18px;width:84px!important;max-width:84px!important;opacity:.95;margin:0!important}.cat-show .cs-spot-grid{gap:8px}.subcat-block .tool-card{padding-right:36px!important}.subcat-block .tool-card::after{right:16px;top:24px}}
 
 .tool-card b,.cs-card b{font-family:var(--t-font)!important}
+
+/* ---- 29 Aralık: belirgin görünüm artık bütün sitenin varsayılanı. Zemin göz yormayan açık gri, kartlar beyaz, yazılar daha büyük ve koyu,
+   araç başlığı ana sayfayla aynı koyu bant, araç adları lacivert. "Aa" düğmesi yazıyı bir kademe daha büyütür. ---- */
+html:root{
+  main p,main li,main td,main label,main .note,.faq p{font-size:max(1em,17px)}
+  article p,article li,.faq p,.page p,.page li{font-size:18px!important;line-height:1.7!important;color:#1C2430!important}
+  .thead{background:#12161D!important;color:#fff!important;padding-top:36px!important;padding-bottom:40px!important}
+  .thead h1{color:#fff!important}.thead p,.thead .wrap>p{color:#D5DAE3!important;font-size:19px!important;line-height:1.55!important}
+  .thead .crumb,.thead .crumb a{color:#B9C1CE!important}.thead .crumb a:hover{color:#fff!important}
+  .thead .kv-fav-btn{background:#232B37!important;color:#fff!important;border:1px solid #465264!important}.thead .kv-fav-btn:hover{background:#323D4D!important}.thead .kv-fav-btn[aria-pressed=true]{background:#FFE14D!important;color:#12161D!important;border-color:#FFE14D!important}
+  .box,.tool-card,.related-tools .card,article,.faq details,.page{background:#fff!important}
+  .box label,.field label{font-size:17px!important}
+  .tool-card b,.related-tools .card b,.dir-l a,.kr-l a{color:#0B3A9E!important}.tool-card p,.related-tools .card small{font-size:16px!important}
+  .tool-card b{font-size:18px!important}
+  .app-page>article,.wrap>article,article{border-radius:20px!important}.faq details{padding:0 18px!important;border:1px solid var(--t-rule)!important;border-radius:14px!important;margin:0 0 8px!important}
+  .kc-c b{color:#0B3A9E!important}.kr-l li{background:#fff}
+}
+html:root .page a[href*="LICENSE" i],html:root .page li a:not([class]){text-decoration:underline!important;text-underline-offset:3px}
+html:root .about-foot{color:#3D4756!important}

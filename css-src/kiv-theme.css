@@ -1338,16 +1338,13 @@ b.ok{color:var(--t-ok)}
 .ez-tile span{font-size:36px}.ez-tile:hover,.ez-tile:focus-visible{background:var(--t-mark)}
 /* Kolay görünüm: site geneli */
 html.kv-easy{font-size:125%}
-html.kv-easy body{font-size:1.18rem!important;line-height:1.75!important;background:#fff!important;color:#000!important;letter-spacing:.01em}
-html.kv-easy p,html.kv-easy li,html.kv-easy td,html.kv-easy label,html.kv-easy small,html.kv-easy .lf-sub,html.kv-easy .note{color:#000!important;font-size:max(1em,17px)!important}
+html.kv-easy body{font-size:1.18rem!important;line-height:1.75!important;letter-spacing:.01em}
+html.kv-easy p,html.kv-easy li,html.kv-easy td,html.kv-easy label,html.kv-easy small,html.kv-easy .lf-sub,html.kv-easy .note{font-size:max(1em,17px)!important}
 html.kv-easy a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
-html.kv-easy a:not(.btn):not(.ez-tile):not(.tool-card){color:#0033A0!important}
 html.kv-easy button,html.kv-easy .btn,html.kv-easy input,html.kv-easy select,html.kv-easy textarea{min-height:52px!important;font-size:18px!important}
 html.kv-easy :focus-visible{outline:4px solid #000!important;outline-offset:3px!important;box-shadow:0 0 0 7px #FFE14D!important}
 html.kv-easy .box,html.kv-easy .md-card,html.kv-easy .hub-list li,html.kv-easy .lf-kpi,html.kv-easy .tool-card{border:2px solid #000!important;background:#fff!important;box-shadow:none!important}
 html.kv-easy *,html.kv-easy *::before,html.kv-easy *::after{animation:none!important;transition:none!important}
-html.kv-easy .thead,html.kv-easy .cat-hero{background:#000!important;color:#fff!important}
-html.kv-easy .thead *,html.kv-easy .cat-hero *{color:#fff!important}
 .kv-ann{display:flex;align-items:center;justify-content:center;gap:12px;padding:10px 16px;background:#1d3550;color:#fff;font-weight:600;text-align:center}
 .kv-ann.warn{background:#7a5a06}.kv-ann.ok{background:#0b5a37}.kv-ann a{color:#fff;text-decoration:underline}
 .kv-ann button{background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;min-width:40px;min-height:40px}

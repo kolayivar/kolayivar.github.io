@@ -30,7 +30,7 @@
   function fab() {
     if (document.getElementById("kv-easy-fab")) return;
     var b = document.createElement("button"); b.type = "button"; b.id = "kv-easy-fab"; b.className = "kv-easy-fab";
-    b.setAttribute("aria-label", tx("Kolay görünüm: büyük yazı ve yüksek kontrast", "Easy view: large text and high contrast")); b.setAttribute("aria-pressed", String(root.classList.contains("kv-easy")));
+    b.setAttribute("aria-label", tx("Yazıları daha da büyüt", "Make text even larger")); b.setAttribute("aria-pressed", String(root.classList.contains("kv-easy")));
     b.title = tx("Kolay görünüm", "Easy view"); b.textContent = "Aa"; document.body.appendChild(b);
   }
   /* favoriler: araç sayfalarında başlığın yanına */
@@ -71,8 +71,8 @@
     setInterval(function () { if (acik && document.visibilityState === "visible") yolla("ping"); }, 60000);
     addEventListener("pagehide", function () { if (acik && izin()) yolla("bye"); }); addEventListener("pageshow", function (e) { if (e.persisted) { acik = false; bak(); } });
   }
-  /* Ziyaret ölçümü: cihaza hiçbir şey yazmaz, kimlik üretmez. "Yalnızca gerekli" diyen, sayılmak istemeyen ya da takip koruması
-     sinyali açık ziyaretçide hiç çalışmaz. Yenileme ve geri tuşu yeni görüntüleme sayılmaz. Süre, sekme görünürken ve son hareketten
+  /* Ziyaret ölçümü: cihaza hiçbir şey yazmaz, kimlik üretmez. "Yalnızca gerekli" diyen ya da takip koruması
+     sinyali açık ziyaretçide yalnızca isimsiz adet gider (t: "say"): sayfa, süre ve dışarıdan geliş; sunucu kod üretmez, hiçbir şeyi birbirine bağlamaz. Yenileme ve geri tuşu yeni görüntüleme sayılmaz. Süre, sekme görünürken ve son hareketten
      sonraki 30 saniye içinde işler; başından kalkılan sayfa süreyi artırmaz. */
   function temel(ep) {
     var K = window.kvSayim, D = document, dur = false, BENIM = false; if (!K || !K.temel) return;
@@ -80,8 +80,9 @@
     var izin = function () { return !dur && K.temel() && !navigator.globalPrivacyControl && navigator.doNotTrack !== "1"; };
     var nav = (performance.getEntriesByType && performance.getEntriesByType("navigation")[0] || {}).type || "navigate", ref = ""; try { ref = D.referrer ? new URL(D.referrer).hostname.toLowerCase() : ""; } catch (e) {}
     var ic = ref === location.hostname, kay = !ref || ic ? "dogrudan" : /(^|\.)google\./.test(ref) || ref === "com.google.android.googlequicksearchbox" ? "google" : /(^|\.)(bing|yandex|duckduckgo|ecosia|yahoo|brave|startpage|qwant|baidu)\./.test(ref) ? "arama" : /(^|\.)(chatgpt|openai|claude|perplexity|gemini|copilot)\./.test(ref) ? "yapay" : /(^|\.)(facebook|instagram|twitter|x|t|youtube|linkedin|lnkd|reddit|pinterest|tiktok|whatsapp|telegram|threads)\.(com|co|net|org|me|in)$/.test(ref) ? "sosyal" : "site";
-    var yolla = function (b, son) { if (!izin()) return; b.p = location.pathname; if (navigator.webdriver) b.w = 1; if (BENIM) b.m = 1; if (etk) b.i = 1; b.r = kay; if (ref && !ic) b.h = ref; b.c = matchMedia("(max-width:900px)").matches ? "m" : "d"; var j = JSON.stringify(b);
-      try { if (son && navigator.sendBeacon) { navigator.sendBeacon(ep + "/t", j); return; } fetch(ep + "/t", { method: "POST", body: j, headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit", referrerPolicy: "origin" }).then(function (r) { if (r.status === 202 && b.t === "ac") dur = true; }).catch(function () {}); } catch (e) {} };
+    var isimsiz = function () { return !dur && !BENIM && K.isimsiz && K.isimsiz(); };
+    var yolla = function (b, son) { var tam = izin(); if (!tam && (!isimsiz() || b.t === "kay")) return; if (!tam) { var q = { t: "say" }; if (b.t === "ac") { q.a = 1; if (!ic) q.y = 1; } if (b.t !== "cik") q.n = 1; if (b.s) q.s = b.s; if (b.e) q.e = 1; b = q; } b.p = location.pathname; if (navigator.webdriver) b.w = 1; if (tam) { if (BENIM) b.m = 1; if (etk) b.i = 1; b.r = kay; if (ref && !ic) b.h = ref; b.c = matchMedia("(max-width:900px)").matches ? "m" : "d"; } var j = JSON.stringify(b);
+      try { if (son && navigator.sendBeacon) { navigator.sendBeacon(ep + "/t", j); return; } fetch(ep + "/t", { method: "POST", body: j, headers: { "content-type": "text/plain" }, keepalive: true, credentials: "omit", referrerPolicy: "origin" }).then(function (r) { if (r.status === 202 && (b.t === "ac" || b.a)) dur = true; }).catch(function () {}); } catch (e) {} };
     var gor = D.visibilityState === "visible", son = Date.now(), har = son, sn = 0, etk = 0, kul = 0, BOS = 3e4;
     var isle = function () { var t = Date.now(), b = Math.min(t, har + BOS); if (gor && b > son) sn += b - son; son = t; }, al = function () { isle(); var s = Math.round(sn / 1000); sn -= s * 1000; return s; };
     var hareket = function (e) { if (!e.isTrusted) return; var t = Date.now(); if (etk && t - har < 1000) return; isle(); har = t; etk = 1; };
