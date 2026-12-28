@@ -7,11 +7,12 @@ from build_pro_apps import PAGES as PRO0
 from build_life_apps import PAGES as LIFE
 from build_a30_apps import PAGES as A30
 from build_b30_apps import PAGES as B30
+from build_c30_apps import PAGES as C30
 from tasinan import uygula
-PRO = uygula(PRO0 + LIFE + A30 + B30)
+PRO = uygula(PRO0 + LIFE + A30 + B30 + C30)
 CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
           "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu", "/hesaplama-araclari/": "calc", "/en/calculators/": "calc", "/oyunlar-ve-eglence/": "game", "/en/games-and-entertainment/": "game", "/ev-ve-mutfak/": "ev", "/en/home-and-kitchen/": "ev", "/saglik-ve-yasam/": "sag", "/en/health-and-wellness/": "sag"}
-NEWSET = {"/" + p["slug"] + "/" for p in B30}
+NEWSET = {"/" + p["slug"] + "/" for p in C30}
 LIVE = {"/futbol-puan-durumu/", "/en/football-standings/", "/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
 # sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
 G = {
@@ -70,6 +71,14 @@ _ek("teknoloji-ve-metin-araclari", ("Kod, renk ve tasarım", ["/resimden-renk-bu
 _ek("en/tech-and-text-tools", ("Codes, colour and design", ["/en/color-picker-from-image/", "/en/email-signature-generator/"]), ("Text and documents", ["/en/text-to-speech/", "/en/resignation-letter-generator/", "/en/unix-timestamp-converter/"]), ("Recording", ["/en/metronome/", "/en/decibel-meter/"]))
 _ek("egitim-ve-sinav", ("Takip", ["/kaynakca-olusturma/", "/carpim-tablosu/", "/sinif-oturma-plani/"])); _ek("en/education-and-exams", ("Study tools", ["/en/citation-generator/", "/en/times-table-practice/", "/en/seating-chart-maker/"]))
 _ek("gunluk-yasam-kategori", ("Planlama ve takip", ["/yazdirilabilir-takvim/", "/bavul-hazirlama-listesi/"])); _ek("en/daily-life", ("Planning", ["/en/printable-calendar/", "/en/packing-list-generator/"]))
+# 29 Aralık 2026 paketi
+_ek("dosya-ve-pdf-araclari", ("Fotoğraf ve görsel", ["/fotograf-konum-bilgisi-silme/", "/resim-sansurleme/", "/yuvarlak-profil-resmi/", "/resim-bolme/", "/gif-yapma/", "/favicon-olusturucu/"]), ("PDF düzenleme ve dönüştürme", ["/pdf-sayfa-siralama/", "/zip-acma/"]))
+_ek("en/pdf-and-file-tools", ("Photos and images", ["/en/remove-photo-location/", "/en/blur-image/", "/en/circle-crop-image/", "/en/image-splitter/", "/en/gif-maker/", "/en/favicon-generator/"]), ("Edit and convert PDFs", ["/en/reorder-pdf-pages/", "/en/zip-file-opener/"]))
+_ek("teknoloji-ve-metin-araclari", ("İnternet ve güvenlik", ["/supheli-link-kontrolu/", "/sifre-gucu-testi/", "/link-temizleyici/", "/whatsapp-mesaj-linki/", "/dosya-dogrulama/"]), ("Yazı araçları", ["/sekilli-yazi/", "/sembol-kopyala/", "/metin-temizleyici/", "/satir-siralama/", "/markdown-html-cevirme/"]), ("Geliştirici araçları", ["/base64-cevirme/", "/csv-json-cevirme/", "/regex-test/", "/cron-ifadesi-aciklama/"]), ("Bağlantı ve cihaz testleri", ["/ekran-testi/"]))
+_ek("en/tech-and-text-tools", ("Internet and security", ["/en/suspicious-link-checker/", "/en/password-strength-checker/", "/en/url-cleaner/", "/en/whatsapp-link-generator/", "/en/file-hash-checker/"]), ("Writing tools", ["/en/fancy-text-generator/", "/en/copy-paste-symbols/", "/en/text-cleaner/", "/en/sort-lines/", "/en/markdown-to-html/"]), ("Developer tools", ["/en/base64-encoder-decoder/", "/en/csv-to-json/", "/en/regex-tester/", "/en/cron-expression-explainer/"]), ("Connection and device tests", ["/en/screen-test/"]))
+_ek("gunluk-yasam-kategori", ("Planlama ve takip", ["/oncelik-matrisi/", "/kanban-panosu/", "/takvim-daveti-olusturma/", "/beyaz-gurultu/"])); _ek("en/daily-life", ("Planning", ["/en/eisenhower-matrix/", "/en/kanban-board/", "/en/calendar-invite-maker/", "/en/white-noise/"]))
+_ek("egitim-ve-sinav", ("Takip", ["/periyodik-tablo/", "/kareli-kagit-yazdir/"])); _ek("en/education-and-exams", ("Study tools", ["/en/periodic-table/", "/en/printable-graph-paper/"]))
+_ek("hesaplama-araclari", ("Ölçü &amp; Dönüştürme", ["/online-cetvel/"])); _ek("en/calculators", ("Measure &amp; Convert", ["/en/online-ruler/"]))
 # Az araçlı ya da birbirine yakın gruplar tek başlıkta toplanır; TASI tek tek aracı doğru gruba alır.
 BIRLES = {"finans-ve-para": {"Vergi &amp; Fiyat": "Alışveriş ve fiyat", "Kredi &amp; Yatırım": "Kredi, banka ve yatırım", "Banka, kredi ve kart": "Kredi, banka ve yatırım", "Maaş &amp; İşçilik Hakları": "Maaş, iş ve vergi", "İş, vergi ve ev giderleri": "Maaş, iş ve vergi", "Döviz &amp; Bütçe": "Döviz, altın ve bütçe", "Bütçe ve ödeme takibi": "Döviz, altın ve bütçe"},
  "hesaplama-araclari": {"Sağlık": "Sağlık ve vücut", "Vücut ve takvim": "Sağlık ve vücut"}, "dosya-ve-pdf-araclari": {"Ses": "Tarama, yazı ve ses", "Tarama ve yazı tanıma": "Tarama, yazı ve ses"}, "oyunlar-ve-eglence": {"Karar ver": "Eğlence ve arkadaşlarla"},

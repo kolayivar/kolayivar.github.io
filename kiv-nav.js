@@ -83,3 +83,15 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   });
 });
+
+// Gece yarısı: tarihe bağlı sayfalar açık kalmışsa yeni günle bir kez yenilenir. Kayıtlar cihazda durduğu için bir şey kaybolmaz;
+// yarım yazılmış form varken ya da son iki dakikada sayfa kullanılıyorsa beklenir.
+(function () {
+  var S = ' sinav-takvimi resmi-tatiller benim-gunum gunluk-plan gunluk-yasam bugun gunun-kelimesi gunun-quiz gunluk-sudoku zihin-arenasi odeme-takvimi abonelik-takibi aile-takvimi ev-isleri-cizelgesi ev-stok-skt-takibi ilac-saatleri arac-bakim-takibi birikim-meydan-okumasi mesai-vardiya-takvimi sinav-calisma-planlayici ders-programi soru-takip kelime-kartlari haftalik-yemek-plani tarihe-gun-ekleme yas-hesaplama gebelik-haftasi-hesaplama my-day family-calendar payment-calendar subscription-tracker chore-rota pantry-tracker medication-schedule car-maintenance shift-tracker study-planner class-timetable practice-question-tracker flashcards meal-planner add-days-to-date age-calculator pregnancy-due-date-calculator ';
+  var ad = location.pathname.replace(/\/$/, '').split('/').pop(); if (S.indexOf(' ' + ad + ' ') < 0) return;
+  var gun = function () { var d = new Date(); return d.toDateString() + new Date(+d + 108e5).toISOString().slice(0, 10); }, ilk = gun(), son = Date.now(), kirli = false;
+  ['pointerdown', 'keydown', 'scroll'].forEach(function (t) { addEventListener(t, function () { son = Date.now(); }, { passive: true }); });
+  document.addEventListener('input', function () { kirli = true; }); document.addEventListener('submit', function () { kirli = false; });
+  var bak = function (geldi) { if (gun() !== ilk && !kirli && (geldi || Date.now() - son > 12e4)) location.reload(); };
+  setInterval(bak, 2e4, false); document.addEventListener('visibilitychange', function () { if (!document.hidden) bak(true); });
+})();

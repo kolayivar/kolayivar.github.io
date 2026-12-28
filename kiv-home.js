@@ -32,13 +32,15 @@
   }
   var SY = { clearsky: ["Açık", "Clear"], fair: ["Az bulutlu", "Fair"], partlycloudy: ["Parçalı bulutlu", "Partly cloudy"], cloudy: ["Bulutlu", "Cloudy"], fog: ["Sisli", "Fog"] };
   function sky(c) { c = String(c || "").replace(/_.*/, ""); if (SY[c]) return tx(SY[c][0], SY[c][1]); if (/thunder/.test(c)) return tx("Gök gürültülü", "Thunder"); if (/sleet/.test(c)) return tx("Karla karışık yağmur", "Sleet"); if (/snow/.test(c)) return tx("Kar yağışlı", "Snow"); if (/rain/.test(c)) return tx("Yağmurlu", "Rain"); return ""; }
-  /* ---- takvim yaprağı: sıradaki resmî tatil ---- */
+  /* ---- takvim yaprağı: bugün, sıradaki resmî tatil ve sınav. Günler Türkiye saatine göre sayılır, gece yarısı kendiliğinden yenilenir. ---- */
+  var bugun = function () { return new Date(Date.now() + 108e5).toISOString().slice(0, 10); }, kala = function (g) { return Math.round((Date.parse(g) - Date.parse(bugun())) / 864e5); }, gunS = function (n) { return n === 0 ? tx("bugün", "today") : n === 1 ? tx("yarın", "tomorrow") : n + tx(" gün", " days"); };
+  function yaz(el, ad, n) { if (!el) return; el.textContent = ""; var b = document.createElement("b"); b.textContent = gunS(n); el.appendChild(document.createTextNode(ad + " ")); el.appendChild(b); }
   function nextDay() {
-    var el = $("#cal-next"); if (!el) return; var t = new Date(); t.setHours(0, 0, 0, 0);
-    var h = HOL.filter(function (x) { return x[2] === 1 && new Date(x[0] + "T00:00:00") >= t; })[0]; if (!h) return;
-    var n = Math.round((new Date(h[0] + "T00:00:00") - t) / 864e5), name = h[1].replace(/ 1\. gün|, day 1/, "");
-    el.textContent = n === 0 ? tx("Bugün ", "Today: ") + name : EN ? n + (n === 1 ? " day" : " days") + " to " + name : name + ": " + n + " gün";
-    el.hidden = false;
+    var g = bugun(), d = new Date(g + "T12:00:00Z"), f = function (o) { o.timeZone = "UTC"; return d.toLocaleDateString(LOC, o); }; if (!$("#yp-g")) return;
+    $("#yp-ay").textContent = f({ month: "long", year: "numeric" }); $("#yp-g").textContent = d.getUTCDate(); $("#yp-h").textContent = f({ weekday: "long" });
+    var h = HOL.filter(function (x) { return x[2] === 1 && x[0] >= g; })[0]; if (h) yaz($("#cal-next"), h[1].replace(/ 1\. gün|, day 1/, ""), kala(h[0])); else $("#cal-next").parentNode.hidden = true;
+    if (EN) $("#yp-2").textContent = Math.round((Date.parse(g) - Date.parse(g.slice(0, 4) + "-01-01")) / 864e5) + 1 + " of " + (+g.slice(0, 4) % 4 ? 365 : 366);
+    else { var x = EX.filter(function (q) { return q[1] >= g; })[0]; if (x) yaz($("#yp-2"), x[0], kala(x[1])); else $("#yp-2").parentNode.hidden = true; }
   }
   /* ---- senin için ---- */
   var ok = function (u) { return typeof u === "string" && /^\/[a-z0-9\-\/]*$/i.test(u) && (EN ? u.indexOf("/en/") === 0 : u.indexOf("/en/") !== 0); };
@@ -62,9 +64,9 @@
   }
   var EX = [["MSÜ", "2027-03-20"], ["ALES/1", "2027-04-18"], ["YKS", "2027-06-19"], ["DGS", "2027-07-18"], ["KPSS Lisans", "2027-09-12"], ["ALES/3", "2027-11-28"]];   /* ÖSYM 2027 takvimi; tamamı /sinav-takvimi/ sayfasında */
   function exams() {
-    var z = $("#kb-ex"); if (!z) return; var t = new Date(); t.setHours(0, 0, 0, 0);
-    EX.map(function (x) { return [x[0], x[1], Math.round((new Date(x[1] + "T00:00:00") - t) / 864e5)]; }).filter(function (x) { return x[2] >= 0; }).slice(0, 4).forEach(function (x) {
-      var a = document.createElement("a"), b = document.createElement("b"), n = document.createElement("span"), d = document.createElement("small"); a.href = "/sinav-takvimi/"; b.textContent = x[0]; n.textContent = x[2] === 0 ? "bugün" : x[2] + " gün"; d.textContent = new Date(x[1] + "T12:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }); a.appendChild(b); a.appendChild(n); a.appendChild(d); z.appendChild(a); });
+    var z = $("#kb-ex"); if (!z) return; z.textContent = "";
+    EX.filter(function (x) { return kala(x[1]) >= 0; }).slice(0, 4).forEach(function (x) {
+      var a = document.createElement("a"), b = document.createElement("b"), n = document.createElement("span"), d = document.createElement("small"); a.href = "/sinav-takvimi/"; b.textContent = x[0]; n.textContent = gunS(kala(x[1])); d.textContent = new Date(x[1] + "T12:00:00").toLocaleDateString(LOC, { day: "numeric", month: "long", year: "numeric" }); a.appendChild(b); a.appendChild(n); a.appendChild(d); z.appendChild(a); });
     z.hidden = !z.children.length;
   }
   kdv(); exams();
@@ -72,6 +74,6 @@
   var sel = $("#bd-city");
   if (sel) { CITIES.forEach(function (c) { var o = document.createElement("option"); o.textContent = c[0]; sel.appendChild(o); }); sel.value = city()[0];
     sel.addEventListener("change", function () { try { localStorage.setItem("kv_city_v1", JSON.stringify(sel.value)); } catch (e) {} S.reload("wx"); document.dispatchEvent(new Event("kv-city")); }); }
-  nextDay(); you();
+  nextDay(); you(); var GUN = bugun(); setInterval(function () { if (bugun() !== GUN) { GUN = bugun(); nextDay(); exams(); } }, 15e3); document.addEventListener("visibilitychange", function () { if (!document.hidden) { nextDay(); exams(); GUN = bugun(); } });
   start();
 })();

@@ -1354,7 +1354,7 @@ html.kv-easy .thead *,html.kv-easy .cat-hero *{color:#fff!important}
 
 /* v8.1 — Kategori vitrinleri */
 
-.cat-show.fin,.cat-show.edu,.cat-show.life,.cat-show.ev,.hm-ev{--cat:#007283;--cat-tint:#DFF5F8}.cat-show.sag,.hm-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.cat-show.pdf,.cat-show.calc,.cat-show.tech,.cat-show.game,.cat-show.live,.hm-live{--cat:#C21A21;--cat-tint:#FDEBEC}.cat-show.eq,
+.cat-show.fin{--cat:#077A4B;--cat-tint:#E3F6EC}.cat-show.edu{--cat:#6D3BEA;--cat-tint:#F0EAFE}.cat-show.life{--cat:#8A5000;--cat-tint:#FFF3DC}.cat-show.ev,.hm-ev{--cat:#007283;--cat-tint:#DFF5F8}.cat-show.sag,.hm-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.cat-show.pdf{--cat:#B23806;--cat-tint:#FFEDE3}.cat-show.calc{--cat:#1859E6;--cat-tint:#E6EFFF}.cat-show.tech{--cat:#3F5474;--cat-tint:#E9EEF6}.cat-show.game{--cat:#BA1A83;--cat-tint:#FCE7F4}.cat-show.live,.hm-live{--cat:#C21A21;--cat-tint:#FDEBEC}.cat-show.eq,
 .cat-show{position:relative;background:var(--cat);color:#fff;margin:0 0 8px;padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px);overflow:hidden;isolation:isolate}
 .cat-show::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:radial-gradient(circle at 1px 1px,#fff 1.2px,transparent 1.3px);background-size:22px 22px}
 .cat-show::after{content:"";position:absolute;z-index:-1;right:-12%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}

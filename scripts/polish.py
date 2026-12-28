@@ -3,14 +3,22 @@
 araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
 --reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(__file__).resolve().parent.parent; V = "4"
+R = pathlib.Path(__file__).resolve().parent.parent; V = "5"
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
+def _kisa(d):  # kart açıklaması: "…" ile kesmek yerine tam cümle
+    c = re.split(r"(?<=[.!?])\s", d); o = c[0]
+    for x in c[1:]:
+        if len(o) >= 70 or len(o) + len(x) > 150: break
+        o += " " + x
+    return o
+import build_new_apps as _B
+for _p in _B.PAGES: DESC.setdefault("/" + _p["slug"] + "/", _kisa(_p["desc"]))
 slug = lambda u: u.strip("/").split("/")[-1]
 ico = lambda n: f'<svg class="ki" aria-hidden="true"><use href="/brand/icons.svg?v=2#{n}"/></svg>'
 CARD = r'<a class="(?:tool-card|card|cs-card)" href="([^"]+)">'
 PNG = '\n<link rel="icon" type="image/png" sizes="192x192" href="/app-icon-192.png">'
 def reset(s, home=False):
-    s = re.sub(r'<script src="/kv-sonuc\.js[^>]*></script>\n?', "", s)
+    s = re.sub(r'<script src="/kv-(?:sonuc|kat)\.js[^>]*></script>\n?', "", s)
     s = re.sub(r'<link rel="stylesheet" href="/kv-ui\.css[^>]*>\n?', "", s)
     s = s.replace(PNG, "").replace("/apple-touch-icon.png?v=2", "/apple-touch-icon.png")
     m = re.search(r'<!--live-->(.+?)<!--/live-->', s, re.S)   # ana sayfanın canlı kartları kategori içinden eski yerine
@@ -37,7 +45,8 @@ def apply(s, u):
         i = s.index('<nav class="main-nav">'); j = s.index("</nav>", i) + 6
         s = s[:i] + a + s[i:j].replace('<nav class="main-nav">', '<nav class="main-nav" id="kvNav">', 1) + b + s[j:]
     s = re.sub(r'(<button class="icon-btn search-desktop"[^>]*>.*?</svg>)(</button>)', lambda m: m[1] + f'<!--ui--><span>{l("Araç ara", "Search tools")}</span><kbd>/</kbd><!--/ui-->' + m[2], s, count=1, flags=re.S)
-    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=4", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=6", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=6", s)
+    s = re.sub(r"/kiv-nav\.js\?v=\d+", "/kiv-nav.js?v=20270101", s); s = re.sub(r"/kiv-search\.js\?v=\d+", "/kiv-search.js?v=6", s); s = re.sub(r"/kiv-tools-data\.(tr|en)\.js\?v=\d+", r"/kiv-tools-data.\1.js?v=7", s)
+    if 'class="cat-show' in s and 'class="subcat-block' in s: s = s.replace("</body>", f'<script src="/kv-kat.js?v={V}" defer></script>\n</body>', 1)
     if 'id="result"' in s or "data-a30=" in s: s = s.replace("</body>", f'<script src="/kv-sonuc.js?v={V}" defer></script>\n</body>', 1)
     return s.replace("</head>", f'<link rel="stylesheet" href="/kv-ui.css?v={V}">\n</head>', 1)
 def ana(s):

@@ -88,7 +88,7 @@ def cut(s, cls):
         if not d: e = m.start() + x.end() + 1; return s[:m.start()] + s[e:].lstrip("\n"), s[m.start():e]
 
 
-w_new = {"tr": ("Yeni eklenenler", "27 Aralık 2026’da eklenen 30 araçtan öne çıkanlar."), "en": ("Newly added", "Highlights from the 30 tools added on 27 December 2026.")}
+w_new = {"tr": ("Yeni eklenenler", "29 Aralık 2026’da eklenen 30 araçtan öne çıkanlar."), "en": ("Newly added", "Highlights from the 30 tools added on 29 December 2026.")}
 LIVE = {"gold": "coin", "fx": "currency-dollar", "weather": "cloud", "games": "device-gamepad-2", "eq": "activity-heartbeat", "news": "news", "space": "planet"}
 WHO = {"ogrenci": "school", "calisan": "briefcase", "aile": "home", "ileri": "accessible"}
 def icons(s):
@@ -99,8 +99,8 @@ def icons(s):
 
 
 def _yeni(l):
-    import build_b30_apps as A; G = {v[0 if l == "tr" else 1][1]: k for k, v in A.CATS.items()}; say = {}; o = []
-    sec = "boya-hesaplama kaynakca-olusturma yazdirilabilir-takvim borc-kapatma-plani resim-birlestirme istifa-dilekcesi-olusturma klima-btu-hesaplama carpim-tablosu yaziyi-sese-cevirme" if l == "tr" else "paint-calculator citation-generator printable-calendar debt-payoff-calculator image-merger resignation-letter-generator ev-charging-cost-calculator times-table-practice text-to-speech"
+    import build_c30_apps as A; G = {v[0 if l == "tr" else 1][1]: k for k, v in A.CATS.items()}; say = {}; o = []
+    sec = "supheli-link-kontrolu fotograf-konum-bilgisi-silme sekilli-yazi periyodik-tablo resim-sansurleme gif-yapma whatsapp-mesaj-linki kanban-panosu beyaz-gurultu" if l == "tr" else "suspicious-link-checker remove-photo-location fancy-text-generator periodic-table blur-image gif-maker whatsapp-link-generator kanban-board white-noise"
     P = {p["slug"].split("/")[-1]: p for p in A.PAGES if p["lang"] == l}
     for x in sec.split():
         p = P[x]; u = "/" + p["slug"] + "/"
@@ -133,7 +133,7 @@ def main():
         if clean(c.get("lede"), 240): s = re.sub(r'(<p class="cal-lede">)[^<]*', lambda m: m[1] + E(clean(c["lede"], 240)), s, count=1)
         pop = [u for u in c.get("popular") or [] if re.fullmatch(r"/([a-z0-9-]+/)+", str(u)) and (R / u.strip("/") / "index.html").exists()][:5]
         if pop: s = re.sub(r'(<nav class="cal-popular"[^>]*><span>[^<]*</span>).*?</nav>', lambda m: m[1] + "".join(f'<a href="{u}">{E(re.sub(r" *[(].*", "", strip(re.search(r"<h1[^>]*>(.*?)</h1>", (R / u.strip("/") / "index.html").read_text(encoding="utf-8"), re.S)[1])))}</a>' for u in pop) + "</nav>", s, count=1, flags=re.S)
-        s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=5">\n</head>', 1)
+        s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=20270101">\n</head>', 1)
         s = icons(s); s = re.sub(r"\n{3,}", "\n\n", s); s = re.sub(r"\n+<!--hs-->", "\n<!--hs-->", s)
         f.write_text(s, encoding="utf-8"); print(rel, {k: len(v) for k, v in B.items()})
 if __name__ == "__main__": main()

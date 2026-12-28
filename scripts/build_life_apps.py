@@ -8,7 +8,7 @@ CATS = {"life": (("Günlük Yaşam", "/gunluk-yasam-kategori/"), ("Daily Life", 
         "edu": (("Eğitim ve Sınav", "/egitim-ve-sinav/"), ("Education & Exams", "/en/education-and-exams/"))}
 V = "?v=3"
 ENGINE = ["/apps/life-engine.js" + V, "/apps/life-apps.js?v=4"]
-CUSTOM = ENGINE + ["/apps/life-custom.js?v=20261228"]
+CUSTOM = ENGINE + ["/apps/life-custom.js?v=20270101"]
 H = {"tr": ("Nasıl kullanılır?", "Nasıl çalışır?", "Sınırlar ve gizlilik", "Sık sorulanlar"), "en": ("How to use it", "How it works", "Limits and privacy", "Frequently asked questions")}
 E = lambda s: html.escape(s, quote=True)
 

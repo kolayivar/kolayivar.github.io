@@ -50,10 +50,11 @@
       var p = parts(parse(c) - new Date());
       el.textContent = p.h + " " + T.h + " " + p.m + " " + T.m + " " + p.s + " " + T.s;
     });
-    var first = list[0];
-    if (first && K.today(parse(first)) !== lastDay) { lastDay = K.today(); render(); }
+    /* gün sayısı değişince ya da süre dolunca kartlar yeniden çizilir; her saniye çizmek düğmelerin odağını bozuyordu */
+    if (izi() !== lastDay) { lastDay = izi(); render(); var u = $("#cd-shared ul"); if (shared && u) u.innerHTML = card(shared, 0, true); }
   }
-  var lastDay = K.today();
+  function izi() { return K.today() + list.concat(shared || []).map(function (c) { var m = parse(c) - new Date(); return (m < 0 ? "g" : "k") + parts(m).d; }).join(); }
+  var shared = null, lastDay = "";
   $("#cd-form").addEventListener("submit", function (e) {
     e.preventDefault();
     var name = $("#cd-name").value.trim(), date = $("#cd-date").value;
@@ -70,7 +71,6 @@
     }
   });
   /* Paylaşılan bağlantı: #["ad","2027-06-20","10:15","🎓"] */
-  var shared = null;
   try {
     var h = decodeURIComponent(location.hash.slice(1));
     if (h.charAt(0) === "[") { var a = JSON.parse(h); if (typeof a[0] === "string" && /^\d{4}-\d{2}-\d{2}$/.test(a[1])) shared = { name: a[0].slice(0, 80), date: a[1], time: /^\d{2}:\d{2}$/.test(a[2] || "") ? a[2] : "", emoji: String(a[3] || "").slice(0, 4) }; }

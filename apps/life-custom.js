@@ -85,10 +85,13 @@
   }
 
   /* ================= 1) Benim Günüm ================= */
+  /* Türkiye saati: sınav, tatil ve namaz günleri cihazın saat diliminden bağımsızdır (yerel alanları İstanbul'u gösteren tarih) */
+  function ist() { var d = new Date(); return new Date(d.getTime() + d.getTimezoneOffset() * 6e4 + 108e5); }
+  function prKey(c) { return "kv_live_pr_" + c[0] + "_" + ist().toDateString(); }
   function myDay() {
     var root = $("#myday"); if (!root) return;
     var PREF = "kv_myday_prefs_v1", prefs = get(PREF, { cards: { weather: true, prayer: true, upcoming: true, favs: true, note: true, outfit: true } });
-    citySelect("md-city", function (c) { w.setKey("kv_live_wx_" + c[0]); p.setKey("kv_live_pr_" + c[0] + "_" + new Date().toDateString()); });
+    citySelect("md-city", function (c) { w.setKey("kv_live_wx_" + c[0]); p.setKey(prKey(c)); });
     var hello = new Date().getHours(); $("#md-hello").textContent = hello < 5 ? tx("İyi geceler", "Good night") : hello < 12 ? tx("Günaydın", "Good morning") : hello < 18 ? tx("İyi günler", "Good afternoon") : tx("İyi akşamlar", "Good evening");
     $("#md-date").textContent = new Date().toLocaleDateString(EN ? "en-GB" : "tr-TR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     /* kart görünürlüğü */
@@ -103,10 +106,10 @@
       onData: function (d, m) { gone(["weather", "outfit"], false); var s = sym(d.sym); $("#md-wx").innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">' + s[0] + "</span><b>" + Math.round(d.t) + "°</b><span>" + esc(s[1]) + "</span></div><p>" + tx("Önümüzdeki 12 saat: ", "Next 12 hours: ") + Math.round(d.min) + "° / " + Math.round(d.max) + "° · " + tx("yağış ", "rain ") + d.rain12 + " mm · " + tx("rüzgâr ", "wind ") + Math.round(d.wind * 3.6) + tx(" km/sa", " km/h") + "</p>"; stamp($("#md-wx-st"), m, "MET Norway"); outfit(d, $("#md-outfit")); },
       onState: function () { gone(["weather", "outfit"], true); } });
     /* namaz */
-    var p = live({ key: "kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(function () { return city(); })],
+    var p = live({ key: prKey(city()), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(function () { return city(); })],
       onData: function (d, m) { gone(["prayer"], false); renderNext($("#md-prayer"), d); stamp($("#md-pr-st"), m, "AlAdhan · " + tx("Diyanet yöntemi", "Diyanet method")); },
       onState: function () { gone(["prayer"], true); } });
-    setInterval(function () { var c = get("kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), null); if (c) renderNext($("#md-prayer"), c.d); }, 30000);
+    var pk = prKey(city()); setInterval(function () { var k = prKey(city()); if (k !== pk) { pk = k; p.setKey(k); return; } var c = get(k, null); if (c) renderNext($("#md-prayer"), c.d); }, 30000);
     /* yaklaşanlar: tüm yaşam araçlarından */
     var up = [];
     if (window.LIFE) Object.keys(LIFE.REG).forEach(function (k) { up = up.concat(LIFE.upcoming(LIFE.REG[k], null, 14)); });
@@ -135,17 +138,17 @@
     };
   }
   function nextPrayer(d) {
-    var now = new Date(), nk = hm(now);
+    var now = ist(), nk = pad(now.getHours()) + ":" + pad(now.getMinutes());
     for (var i = 0; i < PN.length; i++) if (d[PN[i][0]] > nk) return { i: i, name: PN[i][1], at: d[PN[i][0]] };
     return { i: 0, name: PN[0][1], at: d.Fajr, tomorrow: true };
   }
-  function untilStr(at, tomorrow) { var p = at.split(":"), now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (tomorrow ? 1 : 0), +p[0], +p[1]); var m = Math.max(0, Math.round((t - now) / 60000)); return (m >= 60 ? Math.floor(m / 60) + tx(" sa ", " h ") : "") + (m % 60) + tx(" dk", " min"); }
+  function untilStr(at, tomorrow) { var p = at.split(":"), now = ist(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (tomorrow ? 1 : 0), +p[0], +p[1]); var m = Math.max(0, Math.round((t - now) / 60000)); return (m >= 60 ? Math.floor(m / 60) + tx(" sa ", " h ") : "") + (m % 60) + tx(" dk", " min"); }
   function renderNext(el, d) { if (!el || !d) return; var n = nextPrayer(d); el.innerHTML = '<div class="md-big"><span class="md-ico" aria-hidden="true">🕌</span><b>' + n.at + "</b><span>" + esc(n.name) + (n.tomorrow ? tx(" (yarın)", " (tomorrow)") : "") + "</span></div><p>" + tx("Kalan: ", "In ") + untilStr(n.at, n.tomorrow) + "</p>"; }
   function prayer() {
     var root = $("#prayer"); if (!root) return;
     var notifyOn = get("kv_prayer_notify_v1", false), notified = {};
-    citySelect("pr-city", function (c) { lv.setKey("kv_live_pr_" + c[0] + "_" + new Date().toDateString()); month(); });
-    var lv = live({ key: "kv_live_pr_" + city()[0] + "_" + new Date().toDateString(), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(city)],
+    citySelect("pr-city", function (c) { lv.setKey(prKey(c)); month(); });
+    var lv = live({ key: prKey(city()), ttl: 6 * 36e5, refresh: 6 * 36e5, fetchers: [prayerFetcher(city)],
       onData: function (d, m) { gizle($("#pr-today"), false); draw(d); stamp($("#pr-stamp"), m, "AlAdhan API · " + tx("Diyanet İşleri Başkanlığı hesaplama yöntemi", "Diyanet calculation method")); },
       onState: function () { gizle($("#pr-today"), true); } });
     var cur = null;
@@ -155,14 +158,16 @@
         '<ol class="pr-times">' + PN.map(function (p, i) { return '<li class="' + (i === n.i && !n.tomorrow ? "on" : "") + '"><span>' + p[1] + "</span><b>" + d[p[0]] + "</b></li>"; }).join("") + "</ol>" +
         '<p class="note">' + esc(d.date) + " · " + tx("Hicri: ", "Hijri: ") + esc(d.hijri) + "</p>";
     }
+    var pk = prKey(city());
     setInterval(function () {
+      if (prKey(city()) !== pk) { pk = prKey(city()); notified = {}; lv.setKey(pk); month(); return; }
       if (!cur) return; draw(cur);
-      if (notifyOn && "Notification" in window && Notification.permission === "granted") { var n = nextPrayer(cur), left = untilStr(n.at, n.tomorrow); var mins = (function () { var p = n.at.split(":"), now = new Date(); return (+p[0] * 60 + +p[1]) - (now.getHours() * 60 + now.getMinutes()); })(); if (mins === 10 && !notified[n.at]) { notified[n.at] = 1; try { new Notification(tx("10 dakika sonra ", "In 10 minutes: ") + n.name, { body: city()[0] + " · " + n.at }); } catch (e) {} } }
+      if (notifyOn && "Notification" in window && Notification.permission === "granted") { var n = nextPrayer(cur), left = untilStr(n.at, n.tomorrow); var mins = (function () { var p = n.at.split(":"), now = ist(); return (+p[0] * 60 + +p[1]) - (now.getHours() * 60 + now.getMinutes()); })(); if (mins === 10 && !notified[n.at]) { notified[n.at] = 1; try { new Notification(tx("10 dakika sonra ", "In 10 minutes: ") + n.name, { body: city()[0] + " · " + n.at }); } catch (e) {} } }
     }, 30000);
     var nb = $("#pr-notify");
     if (nb) { nb.checked = notifyOn; nb.addEventListener("change", function () { notifyOn = nb.checked; set("kv_prayer_notify_v1", notifyOn); if (notifyOn && "Notification" in window && Notification.permission !== "granted") Notification.requestPermission(); }); }
     function month() {
-      var c = city(), now = new Date(), key = "kv_live_prm_" + c[0] + "_" + now.getFullYear() + "_" + (now.getMonth() + 1), cached = get(key, null), out = $("#pr-month");
+      var c = city(), now = ist(), key = "kv_live_prm_" + c[0] + "_" + now.getFullYear() + "_" + (now.getMonth() + 1), cached = get(key, null), out = $("#pr-month");
       var draw2 = function (rows) { out.innerHTML = '<table class="pr-tab"><thead><tr><th>' + tx("Gün", "Day") + "</th>" + PN.map(function (p) { return "<th>" + p[1] + "</th>"; }).join("") + "</tr></thead><tbody>" + rows.map(function (r) { var isT = +r.d === now.getDate(); return "<tr" + (isT ? ' class="on"' : "") + "><td>" + r.d + "</td>" + PN.map(function (p) { return "<td>" + r[p[0]] + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
       if (cached) { draw2(cached); return; }
       out.innerHTML = '<p class="note">' + tx("Aylık takvim yükleniyor…", "Loading the monthly calendar…") + "</p>";
@@ -219,7 +224,7 @@
     ["2027-07-15", tx("Demokrasi ve Millî Birlik Günü", "Democracy and National Unity Day"), 1], ["2027-08-30", tx("Zafer Bayramı", "Victory Day"), 1], ["2027-10-28", tx("Cumhuriyet Bayramı arefesi (yarım gün)", "Eve of Republic Day (half day)"), 0.5], ["2027-10-29", tx("Cumhuriyet Bayramı", "Republic Day"), 1]];
   function holidays() {
     var root = $("#holidays"); if (!root) return;
-    var D = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }, today = new Date(); today.setHours(0, 0, 0, 0);
+    var D = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }, today = ist(); today.setHours(0, 0, 0, 0);
     var isOff = function (d) { var k = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()), h = HOL.filter(function (x) { return x[0] === k; })[0]; return d.getDay() === 0 || d.getDay() === 6 || (h && h[2] === 1); };
     var wd = function (d) { return d.toLocaleDateString(EN ? "en-GB" : "tr-TR", { weekday: "long" }); };
     var fd = function (d) { return d.toLocaleDateString(EN ? "en-GB" : "tr-TR", { day: "numeric", month: "long" }); };
@@ -259,7 +264,7 @@
   var EXG = { lise: tx("Lise ve üniversiteye giriş", "University entrance"), onlisans: tx("Ön lisans", "Associate degree"), lisans: tx("Lisans ve kamu", "Graduate and public sector"), dil: tx("Yabancı dil", "Language"), meb: tx("Öğretmenlik (MEB)", "Teaching (MEB)"), saglik: tx("Sağlıkta uzmanlık", "Medical specialty") };
   function exams() {
     var root = $("#exams"); if (!root) return;
-    var today = new Date(); today.setHours(0, 0, 0, 0); var D = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
+    var today = ist(); today.setHours(0, 0, 0, 0); var D = function (s) { var p = s.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); };
     var fd = function (s) { return D(s).toLocaleDateString(EN ? "en-GB" : "tr-TR", { day: "numeric", month: "short" }); };
     var dd = function (s) { return Math.round((D(s) - today) / 864e5); };
     var MY = "kv_exams_mine_v1", mine = get(MY, []), grp = "";
@@ -283,9 +288,8 @@
   /* ================= 6) Ders çalışma merkezi ================= */
   function study() {
     var root = $("#study"); if (!root) return;
-    var K = "kv_study_hub_v1", st = get(K, { goal: 120, subjects: [], log: [] }), todayK = new Date().toISOString().slice(0, 10);
+    var K = "kv_study_hub_v1", st = get(K, { goal: 120, subjects: [], log: [] });
     var localDay = function (d) { d = d || new Date(); return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); };
-    todayK = localDay();
     var save = function () { set(K, st); };
     var running = null, tick = null;
     var sel = $("#st-sub"), goal = $("#st-goal");
@@ -296,12 +300,12 @@
     function fmt(s) { return pad(Math.floor(s / 3600)) + ":" + pad(Math.floor(s % 3600 / 60)) + ":" + pad(s % 60); }
     btn.addEventListener("click", function () {
       if (!running) { running = { t: Date.now(), sub: sel.value }; set("kv_study_running_v1", running); btn.textContent = tx("Bitir ve kaydet", "Stop and save"); btn.classList.add("on"); tick = setInterval(function () { clock.textContent = fmt(Math.round((Date.now() - running.t) / 1000)); }, 1000); }
-      else { var min = Math.round((Date.now() - running.t) / 60000); if (min >= 1) { st.log.push({ d: todayK, s: running.sub, m: min }); save(); } running = null; localStorage.removeItem("kv_study_running_v1"); clearInterval(tick); clock.textContent = "00:00:00"; btn.textContent = tx("Çalışmaya başla", "Start studying"); btn.classList.remove("on"); draw(); }
+      else { var min = Math.round((Date.now() - running.t) / 60000); if (min >= 1) { st.log.push({ d: localDay(), s: running.sub, m: min }); save(); } running = null; localStorage.removeItem("kv_study_running_v1"); clearInterval(tick); clock.textContent = "00:00:00"; btn.textContent = tx("Çalışmaya başla", "Start studying"); btn.classList.remove("on"); draw(); }
     });
     var was = get("kv_study_running_v1", null); if (was) { running = was; sel.value = was.sub; btn.textContent = tx("Bitir ve kaydet", "Stop and save"); btn.classList.add("on"); tick = setInterval(function () { clock.textContent = fmt(Math.round((Date.now() - running.t) / 1000)); }, 1000); }
-    $("#st-manual").addEventListener("submit", function (e) { e.preventDefault(); var m = Math.round(+$("#st-min").value); if (m > 0) { st.log.push({ d: todayK, s: sel.value, m: m }); save(); $("#st-min").value = ""; draw(); } });
+    $("#st-manual").addEventListener("submit", function (e) { e.preventDefault(); var m = Math.round(+$("#st-min").value); if (m > 0) { st.log.push({ d: localDay(), s: sel.value, m: m }); save(); $("#st-min").value = ""; draw(); } });
     function draw() {
-      var tmin = 0, bySub = {}; st.log.filter(function (l) { return l.d === todayK; }).forEach(function (l) { tmin += l.m; bySub[l.s] = (bySub[l.s] || 0) + l.m; });
+      var tmin = 0, bySub = {}; st.log.filter(function (l) { return l.d === localDay(); }).forEach(function (l) { tmin += l.m; bySub[l.s] = (bySub[l.s] || 0) + l.m; });
       var pct = Math.min(100, Math.round(tmin / st.goal * 100));
       /* seri: hedefin en az yarısına ulaşılan ardışık günler */
       var days = {}; st.log.forEach(function (l) { days[l.d] = (days[l.d] || 0) + l.m; });
@@ -311,7 +315,7 @@
       var w = []; for (var i = 6; i >= 0; i--) { var x = new Date(); x.setDate(x.getDate() - i); w.push([x, days[localDay(x)] || 0]); }
       var mx = Math.max(st.goal, Math.max.apply(null, w.map(function (z) { return z[1]; })));
       /* soru takipçisinden bugünkü sorular (varsa) */
-      var q = get("kv_questions_v1", null), qToday = 0; try { (q && (q.entries || q.log || q.items || []) || []).forEach(function (e) { if ((e.date || e.d) === todayK) qToday += +(e.total || e.count || ((+e.correct || 0) + (+e.wrong || 0) + (+e.empty || 0)) || 0); }); } catch (e2) {}
+      var q = get("kv_questions_v1", null), qToday = 0; try { (q && (q.entries || q.log || q.items || []) || []).forEach(function (e) { if ((e.date || e.d) === localDay()) qToday += +(e.total || e.count || ((+e.correct || 0) + (+e.wrong || 0) + (+e.empty || 0)) || 0); }); } catch (e2) {}
       $("#st-today").innerHTML = '<div class="st-ring" style="--p:' + pct + '"><b>' + tmin + "</b><span>/ " + st.goal + tx(" dk", " min") + "</span></div>" +
         '<div class="lf-kpis"><div class="lf-kpi"><span>' + tx("Seri", "Streak") + "</span><b>" + streak + tx(" gün", " days") + "</b><small>" + tx("Hedefin en az yarısına ulaşılan ardışık günler", "Days in a row with at least half your goal") + "</small></div>" +
         (qToday ? '<div class="lf-kpi"><span>' + tx("Bugün çözülen soru", "Questions today") + "</span><b>" + qToday + '</b><small><a href="/soru-takip/">' + tx("Soru takipçisi", "Question tracker") + "</a></small></div>" : "") + "</div>" +
