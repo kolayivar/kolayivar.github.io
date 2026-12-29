@@ -53,7 +53,18 @@
   "whatsapp-mesaj-linki": "Numarayı kaydetmeden mesaj at",
   "kanban-panosu": "İşlerini kartlarla takip et",
   "beyaz-gurultu": "Uyku ve odaklanma için sesler",
-  "yazdirilabilir-takvim": "Resmî tatilli, yazdırmaya hazır"
+  "yazdirilabilir-takvim": "Resmî tatilli, yazdırmaya hazır",
+  "pazaryeri-komisyon-hesaplama": "Komisyon ve kargodan sonra kalan kârı gör",
+  "roas-hesaplama": "Reklamın kâr ettiriyor mu, gör",
+  "urun-fotografi-boyutlandirma": "Fotoğrafları topluca aynı boyuta getir",
+  "kargo-etiketi-olusturucu": "Adresi yaz, etiketi yazdır",
+  "online-not-defteri": "Aç ve yaz, kendiliğinden kaydolur",
+  "yilan-oyunu": "Eski telefonlardaki klasik oyun",
+  "resim-formati-cevirme": "WebP, PNG ve SVG’yi JPG yap",
+  "online-imza-olusturma": "İmzanı çiz, saydam PNG indir",
+  "sosyal-medya-gorsel-boyutlandirma": "Gönderi, hikâye ve kapak boyutları",
+  "sigara-birakma-sayaci": "Kaç gün oldu, ne kadar biriktirdin?",
+  "mayin-tarlasi": "İlk dokunuş her zaman güvenli"
  },
  "en": {
   "loan-calculator": "See your payment and total cost",
@@ -106,6 +117,17 @@
   "gif-maker": "Turn pictures into a GIF",
   "whatsapp-link-generator": "Message without saving a number",
   "kanban-board": "Track your work on cards",
-  "white-noise": "Sounds for sleep and focus"
+  "white-noise": "Sounds for sleep and focus",
+  "marketplace-fee-calculator": "See your profit after fees and shipping",
+  "roas-calculator": "See whether your ads make money",
+  "product-photo-resizer": "Make every photo the same size",
+  "shipping-label-maker": "Type the address and print",
+  "online-notepad": "Open it and write, it saves itself",
+  "snake-game": "The classic from old phones",
+  "image-converter": "Turn WebP, PNG and SVG into JPG",
+  "signature-maker": "Draw it, download a clear PNG",
+  "social-media-image-resizer": "Post, story and cover sizes",
+  "quit-smoking-tracker": "Days, money and health so far",
+  "minesweeper": "Your first tap is always safe"
  }
 }

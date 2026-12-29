@@ -133,7 +133,7 @@ html:root{
 /* ---- 29 Aralık: belirgin görünüm artık bütün sitenin varsayılanı. Zemin göz yormayan açık gri, kartlar beyaz, yazılar daha büyük ve koyu,
    araç başlığı ana sayfayla aynı koyu bant, araç adları lacivert. "Aa" düğmesi yazıyı bir kademe daha büyütür. ---- */
 html:root{
-  main p,main li,main td,main label,main .note,.faq p{font-size:max(1em,17px)}
+  main p:not(:where(.a30-big,.a30-clock,.a30-done,.a30-txt,.b30-bpm,.b30-okunan,.d30-dk,.d30-dr,.md-hello,.st-clock,.breath-timer,.dr-quick,.cc-big,.kc-out,.dir-lead,.cs-lede,.cal-lede)),main li,main td,main label,main .note,.faq p{font-size:max(1em,17px)}
   article p,article li,.faq p,.page p,.page li{font-size:18px!important;line-height:1.7!important;color:#1C2430!important}
   .thead{background:#12161D!important;color:#fff!important;padding-top:36px!important;padding-bottom:40px!important}
   .thead h1{color:#fff!important}.thead p,.thead .wrap>p{color:#D5DAE3!important;font-size:19px!important;line-height:1.55!important}

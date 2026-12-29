@@ -228,7 +228,7 @@ def build(p):
     s = re.sub(r"<main>.*</main>", lambda m: main, s, count=1, flags=re.S)
     js = p["js"] if isinstance(p["js"], list) else [p["js"]]
     s = s.replace("</body>", "".join((f'<script src="{j}" defer></script>\n' if j.startswith("/") else f'<script src="/apps/{j}?v={3 if j in ('countdown.js', 'ocr.js', 'pdf-compress.js') else 2}" defer></script>\n') for j in js) + "</body>", 1)
-    if p.get("a30"): s = s.replace("</head>", '<link rel="stylesheet" href="/a30.css?v=20270101">\n</head>', 1)
+    if p.get("a30"): s = s.replace("</head>", '<link rel="stylesheet" href="/a30.css?v=20270104">\n</head>', 1)
     if p.get("tronly"):  # yalnızca Türkçe sayfa: karşı dil bağlantıları kaldırılır, dil düğmesi İngilizce ana sayfaya gider
         s = re.sub(r'<link rel="alternate" hreflang="[^"]+" href="[^"]*">\n?', "", s)
     out = os.path.join(ROOT, p["slug"], "index.html")
@@ -236,7 +236,7 @@ def build(p):
     open(out, "w", encoding="utf-8").write(s)
     return p["slug"]
 
-for _m in ("build_daily_apps", "build_pro_apps", "build_life_apps", "build_a30_apps", "build_b30_apps", "build_c30_apps"):
+for _m in ("build_daily_apps", "build_pro_apps", "build_life_apps", "build_a30_apps", "build_b30_apps", "build_c30_apps", "build_d30_apps"):
     try:
         PAGES += __import__(_m).PAGES
     except ImportError:

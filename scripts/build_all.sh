@@ -5,6 +5,7 @@ cd "$(dirname "$0")/.."
 python3 scripts/polish.py --reset >/dev/null      # ortak tasarım katmanını geri al
 python3 scripts/apply_cms.py --reset >/dev/null   # önce panel eklerini geri al, özgün sayfalar üzerinde çalış
 python3 scripts/build_new_apps.py >/dev/null      # uygulama sayfaları (kdv/vat şablonundan)
+python3 scripts/kategori_ekle.py                  # E-ticaret kategorisi: sayfa ve menü
 python3 scripts/register_new_apps.py              # menü, arama, sitemap
 python3 scripts/extra_pages.py                    # KPSS önlisans (P93)
 python3 scripts/organize_categories.py >/dev/null # kategori grupları, Yeni/Canlı etiketleri

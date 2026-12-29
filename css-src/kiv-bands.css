@@ -54,10 +54,10 @@ html:root{
   .home-section>.sec-head p{margin:10px 0 0!important;font-size:18px!important;color:var(--t-lead)!important;max-width:62ch}
   .hs-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:11px;background:var(--soft);font-weight:650;font-size:15.5px;color:var(--t-ink)!important;white-space:nowrap}.hs-cta:hover{background:#E1E6ED}
   .home-categories>.sec-head{margin-bottom:22px!important}
-  .kb-jump{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;margin:0 0 32px}
-  .kb-jump a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:14px 6px 12px;border:1px solid var(--t-rule);border-radius:14px;background:#fff;color:var(--t-ink)!important;font-weight:620;font-size:13.5px;line-height:1.25;text-align:center}.kb-jump a:hover{border-color:var(--cat);background:var(--cat-tint)}.kb-jump .ki{width:28px;height:28px;color:var(--cat)}
+  .kb-jump{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin:0 0 32px}
+  .kb-jump a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:10px;padding:14px 4px 12px;border:1px solid var(--t-rule);border-radius:14px;background:#fff;color:var(--t-ink)!important;font-weight:620;font-size:13.5px;line-height:1.25;text-align:center}.kb-jump a:hover{border-color:var(--cat);background:var(--cat-tint)}.kb-jump .ki{width:28px;height:28px;color:var(--cat)}
   /* --- kategori bölümleri --- */
-  .hc-fin{--cat:#077A4B;--cat-tint:#E3F6EC}.hc-edu{--cat:#6D3BEA;--cat-tint:#F0EAFE}.hc-life{--cat:#935600;--cat-tint:#FFF3DC}.hc-ev{--cat:#007283;--cat-tint:#DFF5F8}.hc-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.hc-pdf{--cat:#B83A07;--cat-tint:#FFEDE3}.hc-calc{--cat:#1859E6;--cat-tint:#E6EFFF}.hc-tech{--cat:#3F5474;--cat-tint:#E9EEF6}.hc-game{--cat:#BA1A83;--cat-tint:#FCE7F4}.hc-live{--cat:#C21A21;--cat-tint:#FDEBEC}.hc-eq{--cat:#C21A21;--cat-tint:#FDEBEC}
+  .hc-fin{--cat:#077A4B;--cat-tint:#E3F6EC}.hc-edu{--cat:#6D3BEA;--cat-tint:#F0EAFE}.hc-life{--cat:#935600;--cat-tint:#FFF3DC}.hc-ev{--cat:#007283;--cat-tint:#DFF5F8}.hc-tic{--cat:#9A3B00;--cat-tint:#FFEBDD}.hc-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.hc-pdf{--cat:#B83A07;--cat-tint:#FFEDE3}.hc-calc{--cat:#1859E6;--cat-tint:#E6EFFF}.hc-tech{--cat:#3F5474;--cat-tint:#E9EEF6}.hc-game{--cat:#BA1A83;--cat-tint:#FCE7F4}.hc-live{--cat:#C21A21;--cat-tint:#FDEBEC}.hc-eq{--cat:#C21A21;--cat-tint:#FDEBEC}
   .kb-flow{display:grid;gap:40px}
   .kb{scroll-margin-top:96px;min-width:0}
   .kb-h{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 20px;align-items:center;margin:0 0 28px}
@@ -109,6 +109,7 @@ html:root{
   .kc-life .kc-p::before{background-image:radial-gradient(circle at 100% 100%,#fff 0 90px,transparent 91px 120px,#fff 121px 124px,transparent 125px 160px,#fff 161px 163px,transparent 164px)}
   .kc-pdf .kc-p::before{background-image:linear-gradient(225deg,#fff 0 84px,transparent 85px)}
   .kc-calc .kc-p::before{background:radial-gradient(#fff 2px,transparent 2.4px) 0 0/22px 22px}
+  .kc-tic .kc-p::before{background-image:repeating-linear-gradient(90deg,#fff 0 34px,transparent 34px 68px)}
   .kc-tech .kc-p::before{background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:28px 28px;background-repeat:repeat}
   .kc-game .kc-p::before{background:repeating-conic-gradient(#fff 0 25%,transparent 0 50%) 100% 100%/64px 64px;-webkit-mask-image:linear-gradient(135deg,transparent 45%,#000);mask-image:linear-gradient(135deg,transparent 45%,#000)}
   /* Finans: çalışan hesap + dikey liste */

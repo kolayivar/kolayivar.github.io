@@ -8,11 +8,12 @@ from build_life_apps import PAGES as LIFE
 from build_a30_apps import PAGES as A30
 from build_b30_apps import PAGES as B30
 from build_c30_apps import PAGES as C30
+from build_d30_apps import PAGES as D30
 from tasinan import uygula
-PRO = uygula(PRO0 + LIFE + A30 + B30 + C30)
+PRO = uygula(PRO0 + LIFE + A30 + B30 + C30 + D30)
 CATKEY = {"/en/education-and-exams/": "edu", "/dosya-ve-pdf-araclari/": "pdf", "/en/pdf-and-file-tools/": "pdf", "/teknoloji-ve-metin-araclari/": "tech", "/en/tech-and-text-tools/": "tech",
-          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu", "/hesaplama-araclari/": "calc", "/en/calculators/": "calc", "/oyunlar-ve-eglence/": "game", "/en/games-and-entertainment/": "game", "/ev-ve-mutfak/": "ev", "/en/home-and-kitchen/": "ev", "/saglik-ve-yasam/": "sag", "/en/health-and-wellness/": "sag"}
-NEWSET = {"/" + p["slug"] + "/" for p in C30}
+          "/finans-ve-para/": "fin", "/en/finance-and-money/": "fin", "/gunluk-yasam-kategori/": "life", "/en/daily-life/": "life", "/egitim-ve-sinav/": "edu", "/hesaplama-araclari/": "calc", "/en/calculators/": "calc", "/oyunlar-ve-eglence/": "game", "/en/games-and-entertainment/": "game", "/ev-ve-mutfak/": "ev", "/en/home-and-kitchen/": "ev", "/saglik-ve-yasam/": "sag", "/en/health-and-wellness/": "sag", "/e-ticaret-araclari/": "tic", "/en/ecommerce-tools/": "tic"}
+NEWSET = {"/" + p["slug"] + "/" for p in D30}
 LIVE = {"/futbol-puan-durumu/", "/en/football-standings/", "/namaz-vakitleri/", "/bugun-ne-giysem/", "/en/what-to-wear/", "/benim-gunum/", "/en/my-day/", "/toplu-tasima/", "/deprem-takip/", "/hava-durumu/", "/dunya-gundemi/", "/uzay-havasi/", "/en/earthquake-tracker/", "/en/weather/", "/en/world-news/", "/en/space-weather/"}
 # sayfa -> [(grup başlığı, [href...])]; listede olmayan mevcut kartlar ilk gruba değil "Diğer"e değil, ilgili gruba konur
 G = {
@@ -79,6 +80,18 @@ _ek("en/tech-and-text-tools", ("Internet and security", ["/en/suspicious-link-ch
 _ek("gunluk-yasam-kategori", ("Planlama ve takip", ["/oncelik-matrisi/", "/kanban-panosu/", "/takvim-daveti-olusturma/", "/beyaz-gurultu/"])); _ek("en/daily-life", ("Planning", ["/en/eisenhower-matrix/", "/en/kanban-board/", "/en/calendar-invite-maker/", "/en/white-noise/"]))
 _ek("egitim-ve-sinav", ("Takip", ["/periyodik-tablo/", "/kareli-kagit-yazdir/"])); _ek("en/education-and-exams", ("Study tools", ["/en/periodic-table/", "/en/printable-graph-paper/"]))
 _ek("hesaplama-araclari", ("Ölçü &amp; Dönüştürme", ["/online-cetvel/"])); _ek("en/calculators", ("Measure &amp; Convert", ["/en/online-ruler/"]))
+# 29 Aralık 2026, ikinci paket: e-ticaret kategorisi ve çok aranan araçlar
+G["e-ticaret-araclari"] = [("Kâr ve fiyat", ["/pazaryeri-komisyon-hesaplama/", "/kampanya-hesaplama/", "/sanal-pos-komisyon-hesaplama/", "/basabas-noktasi-hesaplama/"]), ("Ürün, stok ve kargo", ["/urun-fotografi-boyutlandirma/", "/kargo-etiketi-olusturucu/", "/stok-kodu-olusturucu/", "/stok-takip-hesaplama/"]), ("Reklam ve müşteri", ["/roas-hesaplama/", "/utm-link-olusturucu/", "/veresiye-defteri/"])]
+G["en/ecommerce-tools"] = [("Profit and pricing", ["/en/marketplace-fee-calculator/", "/en/buy-one-get-one-calculator/", "/en/payment-fee-calculator/", "/en/break-even-calculator/"]), ("Products, stock and shipping", ["/en/product-photo-resizer/", "/en/shipping-label-maker/", "/en/sku-generator/", "/en/reorder-point-calculator/"]), ("Ads and customers", ["/en/roas-calculator/", "/en/utm-link-builder/", "/en/customer-credit-ledger/"])]
+_ek("finans-ve-para", ("İş, vergi ve ev giderleri", ["/kdv-tevkifati-hesaplama/"])); _ek("en/finance-and-money", ("Salary &amp; Labor Rights", ["/en/turkey-vat-withholding-calculator/"]))
+_ek("teknoloji-ve-metin-araclari", ("Yazı araçları", ["/online-not-defteri/"]), ("Geliştirici araçları", ["/uuid-olusturucu/", "/sayi-tabani-cevirme/", "/slug-olusturucu/", "/google-arama-onizleme/"]), ("Kod, renk ve tasarım", ["/renk-kodu-cevirme/"]))
+_ek("en/tech-and-text-tools", ("Writing tools", ["/en/online-notepad/"]), ("Developer tools", ["/en/uuid-generator/", "/en/number-base-converter/", "/en/slug-generator/", "/en/serp-preview/"]), ("Codes, colour and design", ["/en/color-code-converter/"]))
+_ek("dosya-ve-pdf-araclari", ("Fotoğraf ve görsel", ["/resim-formati-cevirme/", "/sosyal-medya-gorsel-boyutlandirma/", "/online-imza-olusturma/"])); _ek("en/pdf-and-file-tools", ("Photos and images", ["/en/image-converter/", "/en/social-media-image-resizer/", "/en/signature-maker/"]))
+_ek("hesaplama-araclari", ("Matematik", ["/alan-hacim-hesaplama/", "/oran-oranti-hesaplama/", "/denklem-cozucu/"])); _ek("en/calculators", ("Maths", ["/en/area-volume-calculator/", "/en/proportion-calculator/", "/en/quadratic-equation-solver/"]))
+_ek("saglik-ve-yasam", ("Uyku, nefes ve ilaç", ["/gunluk-su-ihtiyaci-hesaplama/", "/sigara-birakma-sayaci/"]), ("Vücut ölçüleri", ["/kosu-tempo-hesaplama/"])); _ek("en/health-and-wellness", ("Sleep, breathing and medicine", ["/en/water-intake-calculator/", "/en/quit-smoking-tracker/"]), ("Body measurements", ["/en/running-pace-calculator/"]))
+_ek("ev-ve-mutfak", ("Tadilat ve ölçü", ["/beton-hesaplama/"])); _ek("en/home-and-kitchen", ("Decorating and measuring", ["/en/concrete-calculator/"]))
+_ek("gunluk-yasam-kategori", ("Ev ve aile", ["/kopek-yasi-hesaplama/"])); _ek("en/daily-life", ("Home and family", ["/en/dog-age-calculator/"]))
+_ek("oyunlar-ve-eglence", ("Karar ver", ["/yilan-oyunu/", "/mayin-tarlasi/", "/xox-oyunu/", "/yazi-tura-zar-atma/"])); _ek("en/games-and-entertainment", ("Decide", ["/en/snake-game/", "/en/minesweeper/", "/en/tic-tac-toe/", "/en/coin-flip-dice-roller/"]))
 # Az araçlı ya da birbirine yakın gruplar tek başlıkta toplanır; TASI tek tek aracı doğru gruba alır.
 BIRLES = {"finans-ve-para": {"Vergi &amp; Fiyat": "Alışveriş ve fiyat", "Kredi &amp; Yatırım": "Kredi, banka ve yatırım", "Banka, kredi ve kart": "Kredi, banka ve yatırım", "Maaş &amp; İşçilik Hakları": "Maaş, iş ve vergi", "İş, vergi ve ev giderleri": "Maaş, iş ve vergi", "Döviz &amp; Bütçe": "Döviz, altın ve bütçe", "Bütçe ve ödeme takibi": "Döviz, altın ve bütçe"},
  "hesaplama-araclari": {"Sağlık": "Sağlık ve vücut", "Vücut ve takvim": "Sağlık ve vücut"}, "dosya-ve-pdf-araclari": {"Ses": "Tarama, yazı ve ses", "Tarama ve yazı tanıma": "Tarama, yazı ve ses"}, "oyunlar-ve-eglence": {"Karar ver": "Eğlence ve arkadaşlarla"},

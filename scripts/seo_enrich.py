@@ -74,6 +74,14 @@ META.update({
   "Ücretsiz Günlük Oyunlar: Sudoku, Kelime, Bilgi | Kolayı Var",
   "Günün sudokusu, kelime bulmacası, bilgi yarışması, hafıza ve refleks oyunları. Her gün yenilenir, tarayıcıda açılır, kayıt gerekmez."
  ],
+ "e-ticaret-araclari": [
+  "E-ticaret Araçları: Komisyon, Kâr, Stok, Kargo | Kolayı Var",
+  "Trendyol, Hepsiburada ve kendi mağazan için ücretsiz satıcı araçları: komisyon ve kâr, ROAS, stok kodu, ürün fotoğrafı, kargo etiketi, kampanya."
+ ],
+ "en/ecommerce-tools": [
+  "E-commerce Tools: Fees, Profit, SKU, Labels | Kolayı Var",
+  "Free tools for online sellers: marketplace fees and profit, ROAS, break-even, reorder point, SKU generator, product photos and shipping labels."
+ ],
  "ev-ve-mutfak": [
   "Ev ve Mutfak Hesapları: Boya, Fayans, Klima, Tarif | Kolayı Var",
   "Odaya kaç litre boya, kaç fayans, kaç BTU klima gerekir? Pilav ve kahve ölçüsü, tarif ölçekleme, haftalık yemek planı ve fatura takibi."

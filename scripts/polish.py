@@ -3,7 +3,7 @@
 araç kartlarındaki emojileri çizgi ikonlara, "…" ile kesilmiş açıklamaları tam cümleye çevirir.
 --reset yaptığı değişiklikleri geri alır; build_all önce onu çağırır, böylece diğer betikler özgün sayfayı görür."""
 import html, json, pathlib, re, subprocess, sys
-R = pathlib.Path(__file__).resolve().parent.parent; V = "7"
+R = pathlib.Path(__file__).resolve().parent.parent; V = "8"
 IC = json.loads((R / "scripts/icons-map.json").read_text(encoding="utf-8")); DESC = json.loads((R / "scripts/home-desc.json").read_text(encoding="utf-8"))
 def _kisa(d):  # kart açıklaması: "…" ile kesmek yerine tam cümle
     c = re.split(r"(?<=[.!?])\s", d); o = c[0]
@@ -66,7 +66,7 @@ def ft(en):
 def main():
     rs = "--reset" in sys.argv; n = 0
     for f in subprocess.run(["git", "ls-files", "-co", "--exclude-standard", "*.html"], cwd=R, capture_output=True, text=True).stdout.split():
-        if f.startswith(("admin-worker", "scripts")) or "google" in f: continue
+        if f.startswith(("admin-worker", "scripts")) or re.match(r"google[0-9a-f]{8,}\.html$", f): continue
         p = R / f
         if not p.exists(): continue
         o = p.read_text(encoding="utf-8")

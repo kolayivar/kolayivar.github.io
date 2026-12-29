@@ -17,15 +17,15 @@ strip = lambda t: html.unescape(re.sub(r"<[^>]+>", "", t)).strip()
 from apply_cms import COLORS
 ORDER = ["you", "cats", "live", "explore"]   # "todo" ve "per" kategorilerdeki araçları tekrar ediyordu
 C = [("fin", "/finans-ve-para/", "/en/finance-and-money/", "coins"), ("edu", "/egitim-ve-sinav/", "/en/education-and-exams/", "school"), ("life", "/gunluk-yasam-kategori/", "/en/daily-life/", "sun-high"),
-     ("ev", "/ev-ve-mutfak/", "/en/home-and-kitchen/", "home-heart"), ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/", "file-text"), ("calc", "/hesaplama-araclari/", "/en/calculators/", "calculator"), ("sag", "/saglik-ve-yasam/", "/en/health-and-wellness/", "stethoscope"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/", "device-laptop"), ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/", "puzzle")]
+     ("tic", "/e-ticaret-araclari/", "/en/ecommerce-tools/", "building-store"), ("ev", "/ev-ve-mutfak/", "/en/home-and-kitchen/", "home-heart"), ("pdf", "/dosya-ve-pdf-araclari/", "/en/pdf-and-file-tools/", "file-text"), ("calc", "/hesaplama-araclari/", "/en/calculators/", "calculator"), ("sag", "/saglik-ve-yasam/", "/en/health-and-wellness/", "stethoscope"), ("tech", "/teknoloji-ve-metin-araclari/", "/en/tech-and-text-tools/", "device-laptop"), ("game", "/oyunlar-ve-eglence/", "/en/games-and-entertainment/", "puzzle")]
 HUB = [("eq", "/afet-ve-deprem/", "/en/disaster-and-earthquake/")]
 KISA = json.loads((R / "scripts/home-short.json").read_text(encoding="utf-8"))   # ana sayfa kartları: tek satıra sığan açıklama
 F = {"tr": {"fin": "brutten-nete-maas-hesaplama kredi-hesaplama mevduat-faizi-hesaplama kidem-tazminati-hesaplama issizlik-maasi-hesaplama altin-fiyatlari doviz-kuru kredi-karti-asgari-odeme-hesaplama", "edu": "yks-puan-hesaplama kpss-puan-hesaplama lgs-puan-hesaplama sinav-takvimi kelime-kartlari universite-ortalama-hesaplama",
-            "ev": "boya-hesaplama klima-btu-hesaplama haftalik-yemek-plani tarif-olcekleme", "sag": "vucut-kitle-indeksi-hesaplama gebelik-haftasi-hesaplama nabiz-araligi-hesaplama uyku-saati-hesaplama", "life": "hava-durumu namaz-vakitleri zamanlayici-kronometre yazdirilabilir-takvim", "pdf": "pdf-birlestirme pdf-imzalama pdf-sikistirma pdf-word-cevirme vesikalik-fotograf-yapma belge-tarayici",
+            "tic": "pazaryeri-komisyon-hesaplama roas-hesaplama urun-fotografi-boyutlandirma kargo-etiketi-olusturucu", "ev": "boya-hesaplama klima-btu-hesaplama haftalik-yemek-plani tarif-olcekleme", "sag": "vucut-kitle-indeksi-hesaplama gebelik-haftasi-hesaplama nabiz-araligi-hesaplama uyku-saati-hesaplama", "life": "hava-durumu namaz-vakitleri zamanlayici-kronometre yazdirilabilir-takvim", "pdf": "pdf-birlestirme pdf-imzalama pdf-sikistirma pdf-word-cevirme vesikalik-fotograf-yapma belge-tarayici",
             "calc": "yuzde-hesaplama yas-hesaplama birim-cevirici indirim-hesaplama vucut-kitle-indeksi-hesaplama ebob-ekok-hesaplama", "tech": "cv-hazirlama qr-kod-olusturucu klavye-hiz-testi ekran-kaydedici sifre-olusturucu internet-hiz-testi",
             "game": "gunun-kelimesi carkifelek zihin-arenasi gunluk-sudoku gunun-quiz ucretsiz-oyunlar"},
      "en": {"fin": "loan-calculator compound-interest-calculator exchange-rate number-to-words budget-tracker gold-prices iban-checker vat-calculator", "edu": "gpa-calculator final-grade-calculator flashcards study-planner class-timetable study-hub",
-            "ev": "paint-calculator ac-btu-calculator recipe-scaler meal-planner", "sag": "bmi-calculator pregnancy-due-date-calculator heart-rate-zone-calculator sleep-calculator", "life": "weather online-timer printable-calendar what-to-wear", "pdf": "merge-pdf sign-pdf compress-pdf pdf-to-word passport-photo-maker document-scanner",
+            "tic": "marketplace-fee-calculator roas-calculator product-photo-resizer shipping-label-maker", "ev": "paint-calculator ac-btu-calculator recipe-scaler meal-planner", "sag": "bmi-calculator pregnancy-due-date-calculator heart-rate-zone-calculator sleep-calculator", "life": "weather online-timer printable-calendar what-to-wear", "pdf": "merge-pdf sign-pdf compress-pdf pdf-to-word passport-photo-maker document-scanner",
             "calc": "percentage-calculator age-calculator unit-converter fraction-calculator bmi-calculator days-between-dates", "tech": "resume-builder qr-code-generator typing-speed-test screen-recorder json-formatter password-generator",
             "game": "wheel-spinner free-games zodiac-sign-calculator random-draw"}}
 W = {"tr": dict(h="Kategoriler", p="Bütün araçlar burada, kategorilerine göre. Birine dokun, hemen kullan.", all="{} araç", fold="Bu kategorideki bütün araçlar ({})", jump="Kategoriye git", hub="Canlı veriler", hubp="Altın, döviz, hava, deprem ve uzay havası. Yalnızca güncel veri görünür; kaynağı ve saati yanında yazar.", hall="Bütün canlı veriler", hu="/canli-veriler/", dir="Bütün araçların listesi", du="/araclar/", play="Bugünün bütün içerikleri", pu="/bugun/", new="Yeni eklenenler"),
@@ -52,7 +52,7 @@ def info(u):
 def bands(l):
     w = W[l]; out = []; jump = []; T = {}
     tg = lambda t: f' <em>{"Yeni" if l == "tr" else "New"}</em>' if t[3] else f' <em class="lv">{"Canlı" if l == "tr" else "Live"}</em>' if t[4] else ""
-    short = lambda n: re.sub(r"\s*\([^)]*\)$", "", n); kis = lambda n: re.sub(r"( Hesaplama(?: 20\d\d)?| Calculator| Merkezi| Oluşturma| Çevirme)$", r"<i>\1</i>", n)
+    short = lambda n: re.sub(r"\s*\([^)]*\)$", "", n); kis = lambda n: re.sub(r"(?<! ve)(?<! and)( Hesaplama(?: 20\d\d)?| Calculator| Merkezi| Oluşturma| Çevirme)$", r"<i>\1</i>", n)
     first = lambda d: re.split(r"(?<=[.!?;])\s", d)[0].rstrip(";…") if len(re.split(r"(?<=[.!?;])\s", d)[0]) < 150 else d[:88].rsplit(" ", 1)[0].rstrip(",;") + "…"
     for i, (k, a, b, ic) in enumerate(C):
         u = a if l == "tr" else b; ov = OV.get(u, {})
@@ -88,7 +88,7 @@ def cut(s, cls):
         if not d: e = m.start() + x.end() + 1; return s[:m.start()] + s[e:].lstrip("\n"), s[m.start():e]
 
 
-w_new = {"tr": ("Yeni eklenenler", "29 Aralık 2026’da eklenen 30 araçtan öne çıkanlar."), "en": ("Newly added", "Highlights from the 30 tools added on 29 December 2026.")}
+w_new = {"tr": ("Yeni eklenenler", "29 Aralık 2026’da eklenen 33 araçtan öne çıkanlar."), "en": ("Newly added", "Highlights from the 33 tools added on 29 December 2026.")}
 LIVE = {"gold": "coin", "fx": "currency-dollar", "weather": "cloud", "games": "device-gamepad-2", "eq": "activity-heartbeat", "news": "news", "space": "planet"}
 WHO = {"ogrenci": "school", "calisan": "briefcase", "aile": "home", "ileri": "accessible"}
 def icons(s):
@@ -99,8 +99,8 @@ def icons(s):
 
 
 def _yeni(l):
-    import build_c30_apps as A; G = {v[0 if l == "tr" else 1][1]: k for k, v in A.CATS.items()}; say = {}; o = []
-    sec = "supheli-link-kontrolu fotograf-konum-bilgisi-silme sekilli-yazi periyodik-tablo resim-sansurleme gif-yapma whatsapp-mesaj-linki kanban-panosu beyaz-gurultu" if l == "tr" else "suspicious-link-checker remove-photo-location fancy-text-generator periodic-table blur-image gif-maker whatsapp-link-generator kanban-board white-noise"
+    import build_d30_apps as A; G = {v[0 if l == "tr" else 1][1]: k for k, v in A.CATS.items()}; say = {}; o = []
+    sec = "pazaryeri-komisyon-hesaplama online-not-defteri yilan-oyunu resim-formati-cevirme online-imza-olusturma kargo-etiketi-olusturucu sosyal-medya-gorsel-boyutlandirma sigara-birakma-sayaci mayin-tarlasi" if l == "tr" else "marketplace-fee-calculator online-notepad snake-game image-converter signature-maker shipping-label-maker social-media-image-resizer quit-smoking-tracker minesweeper"
     P = {p["slug"].split("/")[-1]: p for p in A.PAGES if p["lang"] == l}
     for x in sec.split():
         p = P[x]; u = "/" + p["slug"] + "/"
@@ -133,7 +133,7 @@ def main():
         if clean(c.get("lede"), 240): s = re.sub(r'(<p class="cal-lede">)[^<]*', lambda m: m[1] + E(clean(c["lede"], 240)), s, count=1)
         pop = [u for u in c.get("popular") or [] if re.fullmatch(r"/([a-z0-9-]+/)+", str(u)) and (R / u.strip("/") / "index.html").exists()][:5]
         if pop: s = re.sub(r'(<nav class="cal-popular"[^>]*><span>[^<]*</span>).*?</nav>', lambda m: m[1] + "".join(f'<a href="{u}">{E(re.sub(r" *[(].*", "", strip(re.search(r"<h1[^>]*>(.*?)</h1>", (R / u.strip("/") / "index.html").read_text(encoding="utf-8"), re.S)[1])))}</a>' for u in pop) + "</nav>", s, count=1, flags=re.S)
-        s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=20270101">\n</head>', 1)
+        s = re.sub(r'<link rel="stylesheet" href="/kiv-bands\.css[^>]*>\n?', "", s).replace("</head>", '<link rel="stylesheet" href="/kiv-bands.css?v=20270104">\n</head>', 1)
         s = icons(s); s = re.sub(r"\n{3,}", "\n\n", s); s = re.sub(r"\n+<!--hs-->", "\n<!--hs-->", s)
         f.write_text(s, encoding="utf-8"); print(rel, {k: len(v) for k, v in B.items()})
 if __name__ == "__main__": main()

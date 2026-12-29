@@ -720,6 +720,7 @@ a.daily-card:hover .dc-title{color:var(--t-red)!important;text-decoration:underl
 .cat-hero.life,.cat-band.life,.subcat-block.life,.tc-ic.life,.mt-ic.life,.hc-life,main:has(.crumb a[href="/gunluk-yasam-kategori/"]),main:has(.crumb a[href="/en/daily-life/"]),.cat-other{--cat:#935600;--cat-tint:#FFF3DC}
 .cat-hero.tech,.cat-band.tech,.subcat-block.tech,.tc-ic.tech,.mt-ic.tech,.hc-tech,main:has(.crumb a[href="/teknoloji-ve-metin-araclari/"]),main:has(.crumb a[href="/en/tech-and-text-tools/"]),.cat-text{--cat:#3F5474;--cat-tint:#E9EEF6}
 .cat-hero.ev,.cat-band.ev,.subcat-block.ev,.tc-ic.ev,.mt-ic.ev,.hc-ev,main:has(.crumb a[href="/ev-ve-mutfak/"]),main:has(.crumb a[href="/en/home-and-kitchen/"]){--cat:#007283;--cat-tint:#DFF5F8}
+.cat-hero.tic,.cat-band.tic,.subcat-block.tic,.tc-ic.tic,.mt-ic.tic,.hc-tic,main:has(.crumb a[href="/e-ticaret-araclari/"]),main:has(.crumb a[href="/en/ecommerce-tools/"]){--cat:#9A3B00;--cat-tint:#FFEBDD}
 .cat-hero.sag,.cat-band.sag,.subcat-block.sag,.tc-ic.sag,.mt-ic.sag,.hc-sag,main:has(.crumb a[href="/saglik-ve-yasam/"]),main:has(.crumb a[href="/en/health-and-wellness/"]){--cat:#C41C42;--cat-tint:#FDE8ED}
 .cat-hero.eq,.cat-band.eq,.subcat-block.eq,.tc-ic.eq,.mt-ic.eq,.hc-eq,main:has(.crumb a[href="/afet-ve-deprem/"]),main:has(.crumb a[href="/en/disaster-and-earthquake/"]){--cat:#C21A21;--cat-tint:#FDEBEC}
 /* araç sayfası başlığı */
@@ -1339,7 +1340,7 @@ b.ok{color:var(--t-ok)}
 /* Kolay görünüm: site geneli */
 html.kv-easy{font-size:125%}
 html.kv-easy body{font-size:1.18rem!important;line-height:1.75!important;letter-spacing:.01em}
-html.kv-easy p,html.kv-easy li,html.kv-easy td,html.kv-easy label,html.kv-easy small,html.kv-easy .lf-sub,html.kv-easy .note{font-size:max(1em,17px)!important}
+html.kv-easy p:not(:where(.a30-big,.a30-clock,.a30-done,.a30-txt,.b30-bpm,.b30-okunan,.d30-dk,.d30-dr,.md-hello,.st-clock,.breath-timer,.dr-quick,.cc-big,.kc-out,.dir-lead,.cs-lede,.cal-lede)),html.kv-easy li,html.kv-easy td,html.kv-easy label,html.kv-easy small,html.kv-easy .lf-sub,html.kv-easy .note{font-size:max(1em,17px)!important}
 html.kv-easy a{text-decoration:underline!important;text-underline-offset:3px;text-decoration-thickness:2px}
 html.kv-easy button,html.kv-easy .btn,html.kv-easy input,html.kv-easy select,html.kv-easy textarea{min-height:52px!important;font-size:18px!important}
 html.kv-easy :focus-visible{outline:4px solid #000!important;outline-offset:3px!important;box-shadow:0 0 0 7px #FFE14D!important}
@@ -1351,7 +1352,7 @@ html.kv-easy *,html.kv-easy *::before,html.kv-easy *::after{animation:none!impor
 
 /* v8.1 — Kategori vitrinleri */
 
-.cat-show.fin{--cat:#077A4B;--cat-tint:#E3F6EC}.cat-show.edu{--cat:#6D3BEA;--cat-tint:#F0EAFE}.cat-show.life{--cat:#8A5000;--cat-tint:#FFF3DC}.cat-show.ev,.hm-ev{--cat:#007283;--cat-tint:#DFF5F8}.cat-show.sag,.hm-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.cat-show.pdf{--cat:#B23806;--cat-tint:#FFEDE3}.cat-show.calc{--cat:#1859E6;--cat-tint:#E6EFFF}.cat-show.tech{--cat:#3F5474;--cat-tint:#E9EEF6}.cat-show.game{--cat:#BA1A83;--cat-tint:#FCE7F4}.cat-show.live,.hm-live{--cat:#C21A21;--cat-tint:#FDEBEC}.cat-show.eq,
+.cat-show.fin{--cat:#077A4B;--cat-tint:#E3F6EC}.cat-show.edu{--cat:#6D3BEA;--cat-tint:#F0EAFE}.cat-show.life{--cat:#8A5000;--cat-tint:#FFF3DC}.cat-show.ev,.hm-ev{--cat:#007283;--cat-tint:#DFF5F8}.cat-show.tic,.hm-tic{--cat:#9A3B00;--cat-tint:#FFEBDD}.cat-show.sag,.hm-sag{--cat:#C41C42;--cat-tint:#FDE8ED}.cat-show.pdf{--cat:#B23806;--cat-tint:#FFEDE3}.cat-show.calc{--cat:#1859E6;--cat-tint:#E6EFFF}.cat-show.tech{--cat:#3F5474;--cat-tint:#E9EEF6}.cat-show.game{--cat:#BA1A83;--cat-tint:#FCE7F4}.cat-show.live,.hm-live{--cat:#C21A21;--cat-tint:#FDEBEC}.cat-show.eq,
 .cat-show{position:relative;background:var(--cat);color:#fff;margin:0 0 8px;padding:clamp(28px,5vw,56px) 0 clamp(24px,4vw,40px);overflow:hidden;isolation:isolate}
 .cat-show::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.14;background-image:radial-gradient(circle at 1px 1px,#fff 1.2px,transparent 1.3px);background-size:22px 22px}
 .cat-show::after{content:"";position:absolute;z-index:-1;right:-12%;top:-40%;width:60%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.18),transparent)}

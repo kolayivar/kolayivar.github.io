@@ -5,10 +5,10 @@ sayfalarından okunur. Tekrar çalıştırılabilir."""
 import html, os, re
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(ROOT)
 CATS = {"tr": [("fin", "💰", "/finans-ve-para/"), ("calc", "🧮", "/hesaplama-araclari/"), ("edu", "🎓", "/egitim-ve-sinav/"), ("pdf", "📄", "/dosya-ve-pdf-araclari/"),
-               ("life", "🌤️", "/gunluk-yasam-kategori/"), ("tech", "💻", "/teknoloji-ve-metin-araclari/"), ("ev", "🏡", "/ev-ve-mutfak/"), ("sag", "🩺", "/saglik-ve-yasam/"), ("game", "🎮", "/oyunlar-ve-eglence/"),
+               ("life", "🌤️", "/gunluk-yasam-kategori/"), ("tech", "💻", "/teknoloji-ve-metin-araclari/"), ("tic", "🛍️", "/e-ticaret-araclari/"), ("ev", "🏡", "/ev-ve-mutfak/"), ("sag", "🩺", "/saglik-ve-yasam/"), ("game", "🎮", "/oyunlar-ve-eglence/"),
                ("eq", "🌍", "/afet-ve-deprem/")],
         "en": [("fin", "💰", "/en/finance-and-money/"), ("calc", "🧮", "/en/calculators/"), ("edu", "🎓", "/en/education-and-exams/"), ("pdf", "📄", "/en/pdf-and-file-tools/"),
-               ("life", "🌤️", "/en/daily-life/"), ("tech", "💻", "/en/tech-and-text-tools/"), ("ev", "🏡", "/en/home-and-kitchen/"), ("sag", "🩺", "/en/health-and-wellness/"), ("game", "🎮", "/en/games-and-entertainment/"),
+               ("life", "🌤️", "/en/daily-life/"), ("tech", "💻", "/en/tech-and-text-tools/"), ("tic", "🛍️", "/en/ecommerce-tools/"), ("ev", "🏡", "/en/home-and-kitchen/"), ("sag", "🩺", "/en/health-and-wellness/"), ("game", "🎮", "/en/games-and-entertainment/"),
                ("eq", "🌍", "/en/disaster-and-earthquake/")]}
 L = {"tr": dict(ex="Keşfet", exp="Her gün kullanılan, öğrenciler için ve yeni eklenen araçlar.", d="Her gün kullan", s="Öğrenciler ve sınav", n="Yeni eklenenler",
                 cat="Kategoriler", catp="Her kategori kendi renginde; alt gruplar ve araçlar doğrudan burada.", tools="araç", all="Tümü", live="Canlı", show="{} alt grup · {} aracı göster"),

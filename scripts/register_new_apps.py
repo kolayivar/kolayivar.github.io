@@ -28,19 +28,21 @@ from build_life_apps import PAGES as _LIFE
 from build_a30_apps import PAGES as _A30
 from build_b30_apps import PAGES as _B30
 from build_c30_apps import PAGES as _C30
+from build_d30_apps import PAGES as _D30
 from tasinan import uygula
-_PRO = uygula(_PRO0 + _LIFE + _A30 + _B30 + _C30)
+_PRO = uygula(_PRO0 + _LIFE + _A30 + _B30 + _C30 + _D30)
 _ANCH = {("tr","/dosya-ve-pdf-araclari/"):"/pdf-dondurme/",("tr","/teknoloji-ve-metin-araclari/"):"/cv-hazirlama/",("tr","/finans-ve-para/"):"/gelir-gider-takibi/",("tr","/gunluk-yasam-kategori/"):"/haftalik-yemek-plani/",
          ("en","/en/pdf-and-file-tools/"):"/en/rotate-pdf/",("en","/en/tech-and-text-tools/"):"/en/resume-builder/",("en","/en/finance-and-money/"):"/en/budget-tracker/",("en","/en/daily-life/"):"/en/meal-planner/"}
 _ANCH.update({("tr","/egitim-ve-sinav/"):"/ders-programi/", ("en","/en/education-and-exams/"):"/en/class-timetable/"})
 _ANCH.update({("tr","/hesaplama-araclari/"):"/birim-cevirici/", ("en","/en/calculators/"):"/en/unit-converter/", ("tr","/oyunlar-ve-eglence/"):"/refleks-testi/", ("en","/en/games-and-entertainment/"):"/en/free-games/"})
 _ANCH.update({("tr","/ev-ve-mutfak/"):"/metrekare-hesaplama/", ("en","/en/home-and-kitchen/"):"/en/square-meter-calculator/", ("tr","/saglik-ve-yasam/"):"/uyku-saati-hesaplama/", ("en","/en/health-and-wellness/"):"/en/sleep-calculator/"})
+_ANCH.update({("tr","/e-ticaret-araclari/"):"/pazaryeri-komisyon-hesaplama/", ("en","/en/ecommerce-tools/"):"/en/marketplace-fee-calculator/"})
 _last = dict(_ANCH)
 for _p in _PRO:
     _k = (_p["lang"], _p["cat"][1]); _h = "/" + _p["slug"] + "/"
     NEW.append((_last[_k], _h, _p["h1"], _p["desc"][:110].rsplit(" ",1)[0] + "…" if len(_p["desc"]) > 110 else _p["desc"], _p["lang"]))
     _last[_k] = _h
-_YENI = {"/" + p["slug"] + "/" for p in _B30}; _SON = {"/" + p["slug"] + "/" for p in _C30}
+_YENI = {"/" + p["slug"] + "/" for p in _B30}; _SON = {"/" + p["slug"] + "/" for p in _C30 + _D30} | {"/e-ticaret-araclari/"}
 PAIRS = [("/" + p["slug"] + "/", "/" + p["alt"] + "/") for p in _PRO if p["lang"] == "tr" and not p.get("tronly")]
 TRONLY = ["/" + p["slug"] + "/" for p in _PRO if p.get("tronly")] + ["/kpss-onlisans-puan-hesaplama/"]
 
@@ -80,7 +82,7 @@ for lang in ("tr","en"):
     open(f,"w",encoding="utf-8").write(s)
 sm=open("sitemap.xml",encoding="utf-8").read(); txt=open("sitemap.txt",encoding="utf-8").read()
 B="https://kolayivar.github.io"
-for tr,en in [("/sinav-calisma-planlayici/","/en/study-planner/"),("/cv-hazirlama/","/en/resume-builder/"),("/kiyafet-renk-uyumu/","/en/outfit-color-matcher/"),("/kelime-kartlari/","/en/flashcards/"),("/geri-sayim/","/en/countdown/"),("/ders-programi/","/en/class-timetable/"),("/soru-takip/","/en/practice-question-tracker/"),("/haftalik-yemek-plani/","/en/meal-planner/"),("/ev-ve-mutfak/","/en/home-and-kitchen/"),("/saglik-ve-yasam/","/en/health-and-wellness/")]+PAIRS:
+for tr,en in [("/sinav-calisma-planlayici/","/en/study-planner/"),("/cv-hazirlama/","/en/resume-builder/"),("/kiyafet-renk-uyumu/","/en/outfit-color-matcher/"),("/kelime-kartlari/","/en/flashcards/"),("/geri-sayim/","/en/countdown/"),("/ders-programi/","/en/class-timetable/"),("/soru-takip/","/en/practice-question-tracker/"),("/haftalik-yemek-plani/","/en/meal-planner/"),("/ev-ve-mutfak/","/en/home-and-kitchen/"),("/saglik-ve-yasam/","/en/health-and-wellness/"),("/e-ticaret-araclari/","/en/ecommerce-tools/")]+PAIRS:
     for u in (tr,en):
         if B+u+"</loc>" in sm: continue
         sm=sm.replace("</urlset>",f'<url><loc>{B}{u}</loc><lastmod>{"2026-12-29" if tr in _SON else "2026-12-27" if tr in _YENI or tr in ("/ev-ve-mutfak/","/saglik-ve-yasam/") else "2026-12-26"}</lastmod><xhtml:link rel="alternate" hreflang="tr" href="{B}{tr}"/><xhtml:link rel="alternate" hreflang="en" href="{B}{en}"/></url>\n</urlset>')
