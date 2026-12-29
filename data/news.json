@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T16:39:38Z",
+ "updated_utc": "2026-12-29T17:17:32Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,17 +9,87 @@
    "label": "Türkiye",
    "articles": [
     {
+     "title": "Bakan Kurum'dan Bahçelievler paylaşımı! 18 ayda güvenli yuvalarına kavuştular, devletten tam destek",
+     "url": "https://www.yeniakit.com.tr/haber/bakan-kurumdan-bahcelievler-paylasimi-18-ayda-guvenli-yuvalarina-kavustular-devletten-tam-destek-2041533.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261229T164400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Özdağ, Türkiye'de doğan Suriyelilere vatandaşlığın ailelere yayılacağını ileri sürdü",
+     "url": "https://www.haberler.com/guncel/ozdag-turkiye-de-dogan-suriyelilere-vatandasligin-20573396-haberi/",
+     "domain": "haberler.com",
+     "date": "20261229T164300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Manisa Kula'da otomobil ile elektrikli bisiklet çarpıştı, 1 sürücü yaralandı",
+     "url": "https://www.haberler.com/3-sayfa/manisa-kula-da-otomobil-ile-elektrikli-bisiklet-20573386-haberi/",
+     "domain": "haberler.com",
+     "date": "20261229T163900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Mustafa Denizli'den Uğurcan Çakır'a eleştiri: Adama kalp krizi geçirtebilir",
+     "url": "https://www.haberler.com/spor/mustafa-denizliden-ugurcan-cakira-elestiri-adama-20573382-haberi/",
+     "domain": "haberler.com",
+     "date": "20261229T163900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Deniz Yücel doğalgazda kademeli tarifeyi 1 metreküp aşımıyla TBMM'ye taşıdı",
+     "url": "https://www.haberler.com/guncel/deniz-yucel-dogalgazda-kademeli-tarifeyi-1-20573380-haberi/",
+     "domain": "haberler.com",
+     "date": "20261229T163700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ABD medyasından kritik analiz... ''KAAN ve Kızılelma dengeleri altüst edecek''",
+     "url": "https://www.star.com.tr/savunma/abd-medyasindan-kritik-turkiye-analizi-kaan-ve-kizilelma-dengeleri-altust-edecek-haber-2063177/",
+     "domain": "star.com.tr",
+     "date": "20261229T163100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Iğdır'da tarihi eser kaçakçılarına darbe! 285 Roma sikkesi ele geçirildi",
+     "url": "https://www.yeniakit.com.tr/haber/igdirda-tarihi-eser-kacakcilarina-darbe-285-roma-sikkesi-ele-gecirildi-2041530.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261229T162000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hull City Başkanı Acun Ilıcalı'dan Fenerbahçe başkanlığı için açıklama: 'Seçime daha var'",
+     "url": "https://www.fanatik.com.tr/hull-city/hull-city-baskani-acun-ilicalidan-fenerbahce-baskanligi-icin-aciklama-secime-daha-var-2650060",
+     "domain": "fanatik.com.tr",
+     "date": "20261229T161900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Emre Belözoğlu ayrılığı açıkladı: Kendisi bizimle olmayacak",
+     "url": "https://www.sondakika.com/spor/haber-emre-belozoglu-ayriligi-acikladi-kendisi-bizimle-20573341/",
+     "domain": "sondakika.com",
+     "date": "20261229T161800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Gökhan Keleş'in \"Fantazmagorya\" sergisi dijital çağın gözetim ve yalnızlığını sorguluyor",
+     "url": "https://www.haber7.com/kultur/haber/3689003-gokhan-kelesin-fantazmagorya-sergisi-dijital-cagin-gozetim-ve-yalnizligini-sorguluyor",
+     "domain": "haber7.com",
+     "date": "20261229T161700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Survivor Sahra Işık'tan şoke eden nafaka suçlaması! 'Aman İdris Aybirdi duymasın'",
+     "url": "https://www.cnnturk.com/magazin/survivor-sahra-isiktan-soke-eden-nafaka-suclamasi-aman-idris-aybirdi-duymasin-3516318",
+     "domain": "cnnturk.com",
+     "date": "20261229T161400Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Prof. Dr. Medaim Yanık Yalova'da son yolculuğuna uğurlandı",
      "url": "https://www.haber7.com/guncel/haber/3689002-prof-dr-medaim-yanik-yalovada-son-yolculuguna-ugurlandi",
      "domain": "haber7.com",
      "date": "20261229T160800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Diyarbakır Valisi Zorluoğlu, Yılmaz'ı ziyaret etti, çevre yolu projesi görüşüldü",
-     "url": "https://www.haberler.com/guncel/diyarbakir-valisi-zorluoglu-yilmaz-i-ziyaret-etti-20573313-haberi/",
-     "domain": "haberler.com",
-     "date": "20261229T160600Z",
      "lang": "Turkish"
     },
     {
@@ -44,31 +114,17 @@
      "lang": "Turkish"
     },
     {
-     "title": "Çanakkale Ayvacık'ta kontrolden çıkan motosikletin 17 yaşındaki sürücüsü öldü",
-     "url": "https://www.haberler.com/guncel/canakkale-ayvacik-ta-kontrolden-cikan-motosikletin-20573293-haberi/",
-     "domain": "haberler.com",
-     "date": "20261229T155500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kocaeli D-100'de minibüsü iterken otomobilin çarptığı 2 kişiden birinin iki bacağı koptu",
-     "url": "https://www.haberler.com/guncel/kocaeli-d-100-de-minibusu-iterken-otomobilin-20573289-haberi/",
-     "domain": "haberler.com",
-     "date": "20261229T155300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Destici: Sol gruplar, ' ABD Küba'dan defol' derken 'Çin Doğu Türkistan'dan defol' diyemiyorlar",
-     "url": "https://www.haberler.com/guncel/destici-sol-gruplar-abd-kuba-dan-defol-derken-cin-20573287-haberi/",
-     "domain": "haberler.com",
-     "date": "20261229T155100Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Eşini öldürmekten aranan firari Kuşadası'nda yakalandı!",
      "url": "https://www.yeniakit.com.tr/haber/esini-oldurmekten-aranan-firari-kusadasinda-yakalandi-2041526.html",
      "domain": "yeniakit.com.tr",
      "date": "20261229T155100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Çiftçi: Sahada personelimiz ile çalışmalarımızı sürdürüyoruz",
+     "url": "https://www.sabah.com.tr/gundem/2026/12/29/bakan-ciftci-sahada-personelimiz-ile-calismalarimizi-surduruyoruz",
+     "domain": "sabah.com.tr",
+     "date": "20261229T154500Z",
      "lang": "Turkish"
     },
     {
@@ -93,13 +149,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "Alanyaspor yeni transferini duyurdu",
-     "url": "https://www.yeniakit.com.tr/haber/alanyaspor-yeni-transferini-duyurdu-2041523.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261229T154000Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "İstanbul'da trafik yoğunluğu yüzde 87'ye ulaştı",
      "url": "https://www.cnnturk.com/turkiye/istanbulda-trafik-yogunlugu-yuzde-87ye-ulasti-3516311",
      "domain": "cnnturk.com",
@@ -107,17 +156,17 @@
      "lang": "Turkish"
     },
     {
+     "title": "Borsa günü yükselişle tamamladı",
+     "url": "https://www.sabah.com.tr/ekonomi/borsa-gunu-yukselisle-tamamladi-7732198",
+     "domain": "sabah.com.tr",
+     "date": "20261229T153800Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Metehan Mimaroğlu: Alanyaspor çok kaliteli bir kadroya sahip!",
      "url": "https://www.sabah.com.tr/spor/futbol/2026/12/29/metehan-mimaroglu-alanyaspor-cok-kaliteli-bir-kadroya-sahip",
      "domain": "sabah.com.tr",
      "date": "20261229T153500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "BIST 100 yüzde 3,92 yükselişle günü tamamladı",
-     "url": "https://www.aksam.com.tr/ekonomi/bist-100-yuzde-392-yukselisle-gunu-tamamladi/haber-1726297",
-     "domain": "aksam.com.tr",
-     "date": "20261229T153000Z",
      "lang": "Turkish"
     },
     {
@@ -149,13 +198,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "Gazze üşürken biz neyin kutlamasındayız?",
-     "url": "https://www.yeniakit.com.tr/haber/gazze-usurken-biz-neyin-kutlamasindayiz-2041519.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261229T151300Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Manisa Büyükşehir Belediyesi Gördes'te muhtarların taleplerini dinledi",
      "url": "https://www.haberekspres.com.tr/manisa-buyuksehir-belediyesi-gordeste-muhtarlarin-taleplerini-dinledi",
      "domain": "haberekspres.com.tr",
@@ -175,56 +217,28 @@
      "domain": "aksam.com.tr",
      "date": "20261229T151100Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "AFAD il müdürleri toplantısı... Bakan Çiftçi: Hasarlı binaların tamamı tespit edildi",
-     "url": "https://www.star.com.tr/guncel/afad-il-mudurleri-toplantisi-bakan-ciftciden-onemli-aciklamalar-haber-2063156/",
-     "domain": "star.com.tr",
-     "date": "20261229T150700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Memur ve emeklinin gözü 4 Ocak'ta! Enflasyon beklentisi belli oldu",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3688987-memur-ve-emeklinin-gozu-4-ocakta-enflasyon-beklentisi-belli-oldu",
-     "domain": "haber7.com",
-     "date": "20261229T150500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İzmit'te korkunç kaza! Arızalı aracı iterken iki bacağı koptu",
-     "url": "https://www.sondakika.com/3-sayfa/haber-kocaeli-de-arizali-otomobili-iten-2-kisiye-carpan-20573156/",
-     "domain": "sondakika.com",
-     "date": "20261229T150300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mason Greenwood: Tek dileğim bu takımda kupalar kazanmak",
-     "url": "https://www.dha.com.tr/spor/mason-greenwood-tek-dilegim-bu-takimda-kupalar-kazanmak-3009169",
-     "domain": "dha.com.tr",
-     "date": "20261229T150300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Polonya Başbakanı Tusk: Ülkemize düşen İHA'nın Rusya'ya ait olduğunu doğruladık",
-     "url": "https://www.haberekspres.com.tr/polonya-basbakani-tusk-ulkemize-dusen-ihanin-rusyaya-ait-oldugunu-dogruladik",
-     "domain": "haberekspres.com.tr",
-     "date": "20261229T150200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "12,5 milyon dolarlık kamu zararı iddiası | İstanbul Altın Rafinerisi AŞ'ye yönelik davada yargılama başladı",
-     "url": "https://www.hurriyet.com.tr/gundem/istanbul-altin-rafinerisi-asye-yonelik-davada-yargilama-basladi-43431066",
-     "domain": "hurriyet.com.tr",
-     "date": "20261229T145900Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Trump's proposed remittance ban threatens a lifeline for Somali families already facing hunger",
+     "url": "https://www.arabnews.com/world/trumps-proposed-remittance-ban-threatens-a-lifeline-for-somali-families-already-facing-hunger-3018188",
+     "domain": "arabnews.com",
+     "date": "20261229T164600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Poland warns of Russian attempts to divide NATO over airspace incursions",
+     "url": "https://www.arabnews.com/world/poland-warns-of-russian-attempts-to-divide-nato-over-airspace-incursions-3018187",
+     "domain": "arabnews.com",
+     "date": "20261229T164000Z",
+     "lang": "English"
+    },
     {
      "title": "California's most scenic highway is crumbling into the Pacific. Can it survive?",
      "url": "https://www.theguardian.com/us-news/ng-interactive/2026/dec/29/california-highway-1-pacific-ocean-future-climate",
@@ -247,31 +261,17 @@
      "lang": "English"
     },
     {
-     "title": "Israel's police ordered to arrest, prosecute 'Death to Arabs' chants: media reports",
-     "url": "https://www.arabnews.com/middle-east/israels-police-ordered-to-arrest-prosecute-death-to-arabs-chants-media-reports-3018183",
+     "title": "Israel's police ordered to arrest, prosecute 'Death to Arabs' chants: reports",
+     "url": "https://www.arabnews.com/middle-east/israels-police-ordered-to-arrest-prosecute-death-to-arabs-chants-reports-3018183",
      "domain": "arabnews.com",
      "date": "20261229T161400Z",
      "lang": "English"
     },
     {
-     "title": "Kyiv says worried Ukraine support could dwindle after US strikes on Cuba",
-     "url": "https://www.arabnews.com/world/kyiv-says-worried-ukraine-support-could-dwindle-after-us-strikes-on-cuba-3018184",
+     "title": "Israel's police ordered to arrest, prosecute 'Death to Arabs' chants: media reports",
+     "url": "https://www.arabnews.com/middle-east/israels-police-ordered-to-arrest-prosecute-death-to-arabs-chants-media-reports-3018183",
      "domain": "arabnews.com",
-     "date": "20261229T161200Z",
-     "lang": "English"
-    },
-    {
-     "title": "Iran boosts arms and cash to Iraqi militia ally facing government pressure",
-     "url": "https://www.arabnews.com/middle-east/iran-boosts-arms-and-cash-to-iraqi-militia-ally-facing-government-pressure-3018182",
-     "domain": "arabnews.com",
-     "date": "20261229T160900Z",
-     "lang": "English"
-    },
-    {
-     "title": "Iraq PM orders dismantling of Iran-backed brigade",
-     "url": "https://www.arabnews.com/middle-east/iraq-pm-orders-dismantling-of-iran-backed-brigade-3018180",
-     "domain": "arabnews.com",
-     "date": "20261229T154000Z",
+     "date": "20261229T161400Z",
      "lang": "English"
     },
     {
@@ -328,6 +328,13 @@
      "url": "https://www.independent.co.uk/news/world/africa/mozambique-niassa-church-attack-gunmen-b3109569.html",
      "domain": "independent.co.uk",
      "date": "20261229T132800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Putin's rare admission over Finland missile incursion raises questions",
+     "url": "https://www.nbcnews.com/world/russia/putin-apology-russia-missile-incursion-finland-stubb-poland-nato-rcna616876",
+     "domain": "nbcnews.com",
+     "date": "20261229T132300Z",
      "lang": "English"
     },
     {
@@ -422,13 +429,6 @@
      "lang": "English"
     },
     {
-     "title": "Man, 75, charged in 1970 cold case killing of Colorado cheerleader",
-     "url": "https://www.nbcnews.com/news/us-news/man-charged-1970-cold-case-killing-colorado-cheerleader-rcna616851",
-     "domain": "nbcnews.com",
-     "date": "20261229T041900Z",
-     "lang": "English"
-    },
-    {
      "title": "UN Security Council holds emergency meeting, a day after U.S. hit Cuban military facility",
      "url": "https://www.cbc.ca/news/world/livestory/trump-us-cuba-strike-international-response-9.7476232",
      "domain": "cbc.ca",
@@ -437,11 +437,18 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "Why nuclear startups are supersizing their small modular reactors",
+     "url": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/",
+     "domain": "techcrunch.com",
+     "date": "20261229T161700Z",
+     "lang": "English"
+    },
     {
      "title": "Google says hackers stole code linked to Gemini AI models over Christmas",
      "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
@@ -468,13 +475,6 @@
      "url": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/",
      "domain": "techcrunch.com",
      "date": "20261229T154500Z",
-     "lang": "English"
-    },
-    {
-     "title": "The 31 top enterprise, human resources, and recruiting startups from Disrupt Startup Battlefield",
-     "url": "https://techcrunch.com/2026/12/29/the-31-top-enterprise-human-resources-and-recruiting-startups-from-disrupt-startup-battlefield/",
-     "domain": "techcrunch.com",
-     "date": "20261229T150000Z",
      "lang": "English"
     },
     {
@@ -654,11 +654,25 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "Chile orders Anglo American to clear spill residue at Los Bronces mine",
+     "url": "https://www.aljazeera.com/economy/2026/12/29/chile-orders-anglo-american-to-clear-spill-residue-at-los-bronces-mine",
+     "domain": "aljazeera.com",
+     "date": "20261229T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Sugar stock limits relaxed until March 31, 2027",
+     "url": "https://www.thehindu.com/business/Industry/sugar-stock-limits-relaxed-until-march-31-2027/article71869633.ece",
+     "domain": "thehindu.com",
+     "date": "20261229T163400Z",
+     "lang": "English"
+    },
     {
      "title": "Do you work for Poundstretcher? Tell us how you're affected by the retailer's uncertain future",
      "url": "https://www.theguardian.com/business/2026/dec/29/do-you-work-for-poundstretcher-tell-us-how-youre-affected",
@@ -671,6 +685,13 @@
      "url": "https://www.thehindu.com/business/Industry/january-4-tata-trusts-meeting-under-spotlight-amid-charity-commissioners-warning/article71869720.ece",
      "domain": "thehindu.com",
      "date": "20261229T155600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Canadian mine company tied to Cuba sees stock jump 90% after U.S. airstrikes in Havana",
+     "url": "https://www.cbc.ca/news/business/cuba-strike-sherritt-stock-9.7476306",
+     "domain": "cbc.ca",
+     "date": "20261229T155300Z",
      "lang": "English"
     },
     {
@@ -842,36 +863,15 @@
      "lang": "English"
     },
     {
-     "title": "Households account for 58.3% of deposits, banks remained 'resilient' amid global uncertainties: RBI",
-     "url": "https://www.thehindu.com/business/Economy/households-account-for-583-of-deposits-banks-remained-resilient-amid-global-uncertainties-rbi/article71868156.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T101500Z",
-     "lang": "English"
-    },
-    {
      "title": "Landlord Ires Reit on track to become top Irish large-cap stock in 2026",
      "url": "https://www.irishtimes.com/business/2026/12/29/landlord-ires-reit-on-track-to-become-top-irish-large-cap-stock-in-2026/",
      "domain": "irishtimes.com",
      "date": "20261229T091500Z",
      "lang": "English"
-    },
-    {
-     "title": "Why does South Korea get a fancier Tim Hortons than Canada?",
-     "url": "https://www.cbc.ca/news/business/tim-hortons-south-korea-9.7464960",
-     "domain": "cbc.ca",
-     "date": "20261229T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Asia's stock markets climb, shrugging off US strikes on Cuba",
-     "url": "https://www.aljazeera.com/economy/2026/12/29/asias-stock-markets-climb-shrugging-off-us-strikes-on-cuba",
-     "domain": "aljazeera.com",
-     "date": "20261229T071500Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -969,11 +969,18 @@
     }
    ],
    "count": 13,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "cevre": {
    "label": "Çevre",
    "articles": [
+    {
+     "title": "Storm Eric: Colder weather set to bring snow and ice to parts of UK",
+     "url": "https://www.bbc.co.uk/weather/articles/cwe88v2qr2y5o",
+     "domain": "bbc.co.uk",
+     "date": "20261229T160900Z",
+     "lang": "English"
+    },
     {
      "title": "A 'plop' and tiny footprints: water vole scheme brings Ratty back to the Wey",
      "url": "https://www.theguardian.com/environment/2026/dec/29/water-vole-scheme-brings-ratty-back-river-wey",
@@ -1043,17 +1050,10 @@
      "domain": "irishtimes.com",
      "date": "20261228T180000Z",
      "lang": "English"
-    },
-    {
-     "title": "Absence of fledgling puffins on Skellig Michael noted by OPW, with adult birds in 'poor condition'",
-     "url": "https://www.irishtimes.com/environment/2026/12/28/absence-of-fledgling-puffins-on-skellig-michael-noted-by-opw-with-adult-birds-in-poor-condition/",
-     "domain": "irishtimes.com",
-     "date": "20261228T171500Z",
-     "lang": "English"
     }
    ],
    "count": 11,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1088,13 +1088,13 @@
     }
    ],
    "count": 4,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-29T16:39:38Z"
+   "fetched_utc": "2026-12-29T17:17:32Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
