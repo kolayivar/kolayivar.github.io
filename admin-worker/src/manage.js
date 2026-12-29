@@ -1,7 +1,9 @@
 /* Yönetim merkezi: yetkiler, sürüm geçmişi, arama görünümü, performans, sistem durumu. */
 import { now, clip, dayOf, all, run } from "./util.js";
 import { admins } from "./auth.js";
-import { SOURCES } from "./monitor.js";
+import { SOURCES, pubQuakes, TARAYICI } from "./monitor.js";
+import { topla } from "./haber.js";
+import { kaynakBildir } from "./ziyaret.js";
 import * as C from "./cms.js";
 export const SYS = { alerts: true, hours: 12, counting: false, temel: true };   // ayar okunamazsa sayım kapalı kalır
 export async function sys(env) { const [r] = await all(env, "SELECT v FROM settings WHERE k='sys'"); try { return { ...SYS, ...JSON.parse(r.v) }; } catch { return { ...SYS }; } }
@@ -76,5 +78,19 @@ export async function refresh(env, id) {
   if (!env.GH_TOKEN) return { status: 409, error: "Panelde GitHub anahtarı tanımlı değil. Açılan sayfada “Run workflow” düğmesiyle " + s.name + " görevini başlatabilirsin.", manual };
   const r = await fetch(`https://api.github.com/repos/${env.GH_REPO}/actions/workflows/${s.wf}/dispatches`, { method: "POST", headers: { authorization: "Bearer " + env.GH_TOKEN, accept: "application/vnd.github+json", "user-agent": "kolayivar-admin", "content-type": "application/json" }, body: '{"ref":"main"}', signal: AbortSignal.timeout(10000) }).catch(() => null);
   return r && r.ok ? { ok: true } : { status: 502, error: "GitHub görevi başlatmadı (" + (r ? r.status : "bağlantı yok") + ").", manual };
+}
+/* Paneldeki "Canlı verileri yenile": sunucunun kendi topladığı veriyi (deprem, haber) sırasını beklemeden kaynağından yeniden alır.
+   Tarayıcıdan okunan kaynaklar panelin açık olduğu cihazda yeniden denenir; ulaşılanlar burada "çalışıyor" diye işaretlenir. GitHub anahtarı varsa dosya görevleri de başlatılır. */
+export async function yenile(env, b) {
+  const id = String(b.id || ""), hepsi = !id, s = SOURCES.find((x) => x.id === id), sonuc = []; if (id && !s) return { status: 400, error: "Kaynak bulunamadı." };
+  const dene = async (k, ad, f) => { try { sonuc.push({ id: k, ad, ok: true, msg: await f() }); } catch (e) { sonuc.push({ id: k, ad, ok: false, msg: /TimeoutError|aborted|timeout/i.test(String(e && (e.name + e.message))) ? "Kaynak zamanında yanıt vermedi" : /network|fetch failed|lookup|internal error|: Error$/i.test(String(e && e.message)) ? "Kaynağa bağlanılamadı" : clip(String(e && e.message || e), 140) }); } };
+  const eq = () => dene("eq", "Türkiye depremleri", async () => { const d = await (await pubQuakes(env, true)).json(); return d.turkiye.length + " kayıt alındı"; });
+  const nw = () => dene("news", "Haber başlıkları", async () => { const r = await topla(env); if (r && !r.turkiye && !r.dunya) throw new Error("Listede güncel başlık çıkmadı"); return r ? r.turkiye + " Türkiye, " + r.dunya + " dünya başlığı hazır" : "En yeni liste zaten alınmış"; });
+  if (hepsi) await Promise.all([eq(), nw()]); else if (id === "eq") await eq(); else if (id === "news" || id === "newstr") await nw();
+  if (Array.isArray(b.ok) && b.ok.length) await kaynakBildir(env, { ok: b.ok, no: [] }, TARAYICI);
+  let gorev = 0; const dosya = !hepsi && s && !s.via && !s.fn && s.file && !/^news/.test(id);
+  if (env.GH_TOKEN) for (const x of hepsi ? SOURCES.filter((y, i, l) => y.wf && l.findIndex((z) => z.wf === y.wf) === i) : s && s.wf ? [s] : []) { if ((await refresh(env, x.id)).ok) gorev++; }
+  else if (dosya) return refresh(env, id);
+  return { sonuc, gorev };
 }
 export const logErr = (env, kind, path, msg) => run(env, "INSERT INTO errors (ts, kind, path, msg) VALUES (?,?,?,?)", now(), kind, clip(path, 200), clip(msg, 300)).catch(() => {});

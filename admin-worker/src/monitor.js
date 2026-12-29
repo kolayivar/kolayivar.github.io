@@ -65,8 +65,8 @@ async function probe(env, s, kutu = new Map()) {
   }
 }
 /* AFAD kayıtlarını dakikalık ve herkese açık verir: AFAD tarayıcıdan okunmaya izin vermiyor. Yanıt 60 sn önbellekte durur, AFAD'a en çok dakikada bir istek gider. */
-export async function pubQuakes(env) {
-  const key = new Request("https://pub.local/eq"), c = typeof caches !== "undefined" && caches.default; let hit = c && (await c.match(key)); if (hit) return hit;
+export async function pubQuakes(env, taze = false) {
+  const key = new Request("https://pub.local/eq"), c = typeof caches !== "undefined" && caches.default; let hit = !taze && c && (await c.match(key)); if (hit) return hit;
   const iso = (t) => new Date(t).toISOString().slice(0, 19), r = await fetch((env.AFAD_API || "https://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter") + "?start=" + iso(now() - 7 * 24 * H) + "&end=" + iso(now()) + "&minmag=0&limit=500&orderby=timedesc", { headers: { accept: "application/json", "user-agent": "kolayivar.github.io deprem" }, signal: AbortSignal.timeout(9000) });
   if (!r.ok) throw new Error("AFAD " + r.status); const d = await r.json(); if (!Array.isArray(d) || !d.length) throw new Error("AFAD boş yanıt");
   const l = d.map((e) => ({ id: String(e.eventID || ""), time_utc: String(e.date || "").replace(" ", "T"), lat: +e.latitude, lon: +e.longitude, depth_km: +e.depth, mag: +e.magnitude, place: [e.district, e.province].filter(Boolean).join(", ") || String(e.location || "") })).filter((e) => e.time_utc && Number.isFinite(e.mag) && Number.isFinite(e.lat));
