@@ -27,6 +27,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: main   # sırada bekleyen iş, başladığı andaki en son hâli alır
 
       - name: Fetch CheapShark deals
         run: python3 scripts/fetch_games.py
@@ -47,7 +49,7 @@ jobs:
           git add data/games.json data/_stores_cache.json 2>/dev/null || true
           git commit -m "chore: oyun fırsatları verisi güncellendi (CheapShark API)"
           n=0
-          until git pull --rebase origin main && git push; do
+          until git pull --rebase -X theirs origin main && git push; do
             git rebase --abort 2>/dev/null || true
             n=$((n+1))
             if [ "$n" -ge 6 ]; then
