@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-29T00:03:45Z",
+ "updated_utc": "2026-12-29T01:03:42Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,6 +9,48 @@
    "label": "Türkiye",
    "articles": [
     {
+     "title": "Türkiye'nin başarısını yazdılar! 'Arka bahçemize kadar uzandılar'",
+     "url": "https://www.haber7.com/dunya/haber/3688764-turkiyenin-basarisini-yazdilar-arka-bahcemize-kadar-uzandilar",
+     "domain": "haber7.com",
+     "date": "20261229T000600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ereğli'de hafif ticari araç minibüse çarptı: 1 ölü, 11 yaralı",
+     "url": "https://www.yeniakit.com.tr/haber/ereglide-hafif-ticari-arac-minibuse-carpti-1-olu-11-yarali-2041392.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261229T000400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Uluslararası Sağlık Turizminde Yeni Düzenlemeler Yapıldı",
+     "url": "https://www.haberaktuel.com/uluslararasi-saglik-turizminde-yeni-duzenlemeler-yapildi-3553346",
+     "domain": "haberaktuel.com",
+     "date": "20261228T233300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "20 yıl önce de yanmıştı! Yeniden yanarak kullanılamaz hale geldi",
+     "url": "https://www.milliyet.com.tr/gundem/20-yil-once-de-yanmisti-yeniden-yanarak-kullanilamaz-hale-geldi-7832356",
+     "domain": "milliyet.com.tr",
+     "date": "20261228T231400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ankara Çevreyolu'nda seyir halindeki otomobilde çıkan yangını itfaiye söndürdü",
+     "url": "https://www.haberler.com/guncel/ankara-cevreyolu-nda-seyir-halindeki-otomobilde-20570542-haberi/",
+     "domain": "haberler.com",
+     "date": "20261228T230900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Sağlık hizmetlerinde yeni denetim modeli Resmi Gazete'de",
+     "url": "https://www.ntv.com.tr/turkiye/saglik-hizmetlerinde-yeni-denetim-modeli-resmi-gazetede-1757693",
+     "domain": "ntv.com.tr",
+     "date": "20261228T230700Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "İsviçre'den Hindistan'a yürüyen iki gezgin, 176 günde Kastamonu Cide'ye ulaştı",
      "url": "https://www.haberturk.com/yasam/isvicre-den-hindistan-a-yuruyen-iki-gezgin-176-gunde-kastamonu-cide-ye-ulasti-3938518",
      "domain": "haberturk.com",
@@ -16,10 +58,31 @@
      "lang": "Turkish"
     },
     {
-     "title": "Ankara Çevreyolu'nda otomobilde çıkan yangın söndürüldü, araç kullanılamaz hale geldi",
-     "url": "https://www.haberler.com/guncel/ankara-cevreyolu-nda-otomobilde-cikan-yangin-20570532-haberi/",
-     "domain": "haberler.com",
+     "title": "Uluslararası Sağlık Turizmi ve Turistin Sağlığı yönetmeliğinden değişiklik",
+     "url": "https://www.ntv.com.tr/turkiye/uluslararasi-saglik-turizmi-ve-turistin-sagligi-yonetmeliginden-degisiklik-1757692",
+     "domain": "ntv.com.tr",
+     "date": "20261228T230100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "KPSS 2026/2'de en düşük yerleştirme puanları belli oldu",
+     "url": "https://www.haberay.com.tr/kpss-20262de-en-dusuk-yerlestirme-puanlari-belli-oldu-1549h",
+     "domain": "haberay.com.tr",
+     "date": "20261228T225400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe Antalya Kampında İlk Antrenmanını Yaptı",
+     "url": "https://www.haberaktuel.com/fenerbahce-antalya-kampinda-ilk-antrenmanini-yapti-3553318",
+     "domain": "haberaktuel.com",
      "date": "20261228T224100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "TÜBİTAK, BİLGE Yarışmaları ile Yapay Zeka Modelleri Geliştiriyor",
+     "url": "https://www.haberaktuel.com/tubitak-bilge-yarismalari-ile-yapay-zeka-modelleri-gelistiriyor-3553316",
+     "domain": "haberaktuel.com",
+     "date": "20261228T223800Z",
      "lang": "Turkish"
     },
     {
@@ -44,13 +107,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "İnegöl'de yanan tek katlı ev kullanılamaz hale geldi, ev 20 yıl önce de yanmıştı",
-     "url": "https://www.haberler.com/3-sayfa/inegol-de-yanan-tek-katli-ev-kullanilamaz-hale-20570522-haberi/",
-     "domain": "haberler.com",
-     "date": "20261228T222900Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Uranyumu değil puroyu zenginleştiriyorlar",
      "url": "https://www.hurriyet.com.tr/yazarlar/ahmet-hakan/uranyumu-degil-puroyu-zenginlestiriyorlar-43430123",
      "domain": "hurriyet.com.tr",
@@ -58,10 +114,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "UZAK ŞEHİR 80. BÖLÜM FRAGMANI İZLE: Sinem Ünsal ve Ozan Akbaba'lı Uzak Şehir 80. bölüm fragmanı yayınlandı mı?",
-     "url": "https://www.cnnturk.com/magazin/uzak-sehir-80-bolum-fragmani-izle-sinem-unsal-ve-ozan-akbabali-uzak-sehir-80-bolum-fragmani-yayinlandi-mi-3515098",
-     "domain": "cnnturk.com",
-     "date": "20261228T221800Z",
+     "title": "OECD, MEB'in 5 Yapay Zekâ Çalışmasını Tanıttı",
+     "url": "https://www.haberay.com.tr/oecd-mebin-5-yapay-zeka-calismasini-tanitti-1548h",
+     "domain": "haberay.com.tr",
+     "date": "20261228T220600Z",
      "lang": "Turkish"
     },
     {
@@ -72,38 +128,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "AK Parti'de 12 görevlendirme: Hayati Yazıcı'nın tüm ekibi değişti",
-     "url": "https://www.haber7.com/siyaset/haber/3688762-ak-partide-12-gorevlendirme-hayati-yazicinin-tum-ekibi-degisti",
-     "domain": "haber7.com",
-     "date": "20261228T215500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sağlık turizminde yönetmelik değişikliği Resmî Gazete'de yayımlandı",
-     "url": "https://www.hurriyet.com.tr/gundem/saglik-turizminde-yonetmelik-degisikligi-resmi-gazetede-yayimlandi-43430119",
-     "domain": "hurriyet.com.tr",
-     "date": "20261228T215300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Siyasette yeni ittifak iddiası! 3 parti bir araya geliyor, adı da kondu",
-     "url": "https://www.sondakika.com/haber/haber-siyasette-yeni-ittifak-iddiasi-3-parti-bir-araya-20570503/",
-     "domain": "sondakika.com",
-     "date": "20261228T215300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya'da işçileri taşıyan minibüs takla attı: 1 ölü, 10 yaralı",
-     "url": "https://www.haberturk.com/gundem/konya-da-iscileri-tasiyan-minibus-takla-atti-1-olu-10-yarali-3938513",
-     "domain": "haberturk.com",
-     "date": "20261228T215000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sağlığa faydaları ve üretim-tüketim tablosu",
-     "url": "https://www.yenimesaj.com.tr/sagliga-faydalari-ve-uretim-tuketim-tablosu-H1625159.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261228T215000Z",
+     "title": "BM helikopteri nedeniyle Ercan'da uçuşlar aksadı",
+     "url": "https://www.haberay.com.tr/bm-helikopteri-nedeniyle-ercanda-ucuslar-aksadi-1547h",
+     "domain": "haberay.com.tr",
+     "date": "20261228T214900Z",
      "lang": "Turkish"
     },
     {
@@ -111,34 +139,6 @@
      "url": "https://www.sondakika.com/yerel/haber-yeni-denetim-yonetmeligi-resmi-gazete-de-20570489/",
      "domain": "sondakika.com",
      "date": "20261228T213700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Şehirler sadece betonla değil, ideolojiyle de inşa ediliyor!",
-     "url": "https://www.yenimesaj.com.tr/sehirler-sadece-betonla-degil-ideolojiyle-de-insa-ediliyor-H1625157.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261228T213000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Balıkesir'de feci kaza! Otomobil tıra çarptı: 1 ölü, 4 yaralı",
-     "url": "https://www.sabah.com.tr/yasam/balikesirde-feci-kaza-otomobil-tira-carpti-1-olu-4-yarali-7731686",
-     "domain": "sabah.com.tr",
-     "date": "20261228T212600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hakan Bayrakçı tarihi süreci anlattı! ABD'nin Küba ile bitmeyen hesabı ne?",
-     "url": "https://www.cnnturk.com/turkiye/hakan-bayrakci-tarihi-sureci-anlatti-abdnin-kuba-ile-bitmeyen-hesabi-ne-3514981",
-     "domain": "cnnturk.com",
-     "date": "20261228T211200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mehmet Esad Hoca Efendi ve Aydın'ın Millî Mücadele'ye katkısı",
-     "url": "https://www.yenimesaj.com.tr/mehmet-esad-hoca-efendi-ve-aydinin-milli-mucadeleye-katkisi-H1625164.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261228T211000Z",
      "lang": "Turkish"
     },
     {
@@ -156,13 +156,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "ABD'nin Küba saldırısı güvenlik için mi madenler için mi?",
-     "url": "https://www.yenimesaj.com.tr/abdnin-kuba-saldirisi-guvenlik-icin-mi-madenler-icin-mi-H1625163.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261228T210000Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Esenyurt'ta yıkımı yapılan 11 katlı binanın devrilmesine ilişkin soruşturma başlatıldı",
      "url": "https://www.dha.com.tr/gundem/esenyurtta-yikimi-yapilan-11-katli-binanin-devrilmesine-iliskin-sorusturma-baslatildi-3008694",
      "domain": "dha.com.tr",
@@ -177,17 +170,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Müzakereci siyaset mutabakat içinde rekabet: Türkiye'nin önündeki yeni siyaset fırsatı",
-     "url": "https://www.haber7.com/guncel/haber/3688758-muzakereci-siyaset-mutabakat-icinde-rekabet-turkiyenin-onundeki-yeni-siyaset-firsati",
-     "domain": "haber7.com",
-     "date": "20261228T205500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fenerbahçe Antalya'da Devre Arası Kampına Başladı",
-     "url": "https://www.haberaktuel.com/fenerbahce-antalyada-devre-arasi-kampina-basladi-3553291",
-     "domain": "haberaktuel.com",
-     "date": "20261228T204900Z",
+     "title": "2027'de 8 milyon 655 bin kimlik kartının süresi doluyor",
+     "url": "https://www.haberay.com.tr/2027de-8-milyon-655-bin-kimlik-kartinin-suresi-doluyor-1544h",
+     "domain": "haberay.com.tr",
+     "date": "20261228T205300Z",
      "lang": "Turkish"
     },
     {
@@ -198,9 +184,9 @@
      "lang": "Turkish"
     },
     {
-     "title": "Siverek'te komşu ailelerin taşlı sopalı kavgası: 1'i polis 5 yaralı",
-     "url": "https://www.posta.com.tr/gundem/siverekte-komsu-ailelerin-tasli-sopali-kavgasi-1i-polis-5-yarali-3081732",
-     "domain": "posta.com.tr",
+     "title": "Sagopa Kajmer'in eski menajerinin evine silahlı saldırı",
+     "url": "https://www.haberturk.com/magazin/sagopa-kajmer-in-eski-menajerinin-evine-silahli-saldiri-3938499",
+     "domain": "haberturk.com",
      "date": "20261228T202400Z",
      "lang": "Turkish"
     },
@@ -210,21 +196,56 @@
      "domain": "yenikonya.com.tr",
      "date": "20261228T195200Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "Kimlik kartı süreniz dolabilir! Bakan Çiftçi uyardı: Son günlere yaklaştık",
-     "url": "https://www.posta.com.tr/gundem/kimlik-karti-sureniz-dolabilir-bakan-ciftci-uyardi-son-gunlere-yaklastik-3081731",
-     "domain": "posta.com.tr",
-     "date": "20261228T194900Z",
-     "lang": "Turkish"
     }
    ],
-   "count": 30,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "count": 27,
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Attack by gunmen kills at least 18 people in northwestern Nigeria, lawmaker and residents say",
+     "url": "https://www.thehindu.com/news/international/nigeria-gunman-attack-death-toll-updates-december-29-2026/article71866559.ece",
+     "domain": "thehindu.com",
+     "date": "20261229T002000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Flight disruptions ripple across the Americas after U.S. attack on Cuba",
+     "url": "https://www.thehindu.com/news/international/flight-disruptions-ripple-across-the-americas-after-us-attack-on-cuba/article71866558.ece",
+     "domain": "thehindu.com",
+     "date": "20261229T000100Z",
+     "lang": "English"
+    },
+    {
+     "title": "US lawmakers, experts question Trump's claim of \"deadly threat\" from Cuba",
+     "url": "https://www.arabnews.com/world/us-lawmakers-experts-question-trumps-claim-of-deadly-threat-from-cuba-3018109",
+     "domain": "arabnews.com",
+     "date": "20261229T000000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Cuba breaks off diplomatic ties with U.S.: Foreign Minister",
+     "url": "https://www.thehindu.com/news/international/cuba-breaks-off-diplomatic-ties-with-us-foreign-minister/article71867160.ece",
+     "domain": "thehindu.com",
+     "date": "20261228T235300Z",
+     "lang": "English"
+    },
+    {
+     "title": "UN Security Council to hold emergency meeting on Cuba on December 29",
+     "url": "https://www.thehindu.com/news/international/un-security-council-to-hold-emergency-meeting-on-cuba-on-december-29/article71867176.ece",
+     "domain": "thehindu.com",
+     "date": "20261228T234800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Powerful US storms bring heavy rain and snow to the East and West coasts",
+     "url": "https://www.arabnews.com/world/powerful-us-storms-bring-heavy-rain-and-snow-to-the-east-and-west-coasts-3018108",
+     "domain": "arabnews.com",
+     "date": "20261228T234700Z",
+     "lang": "English"
+    },
     {
      "title": "Trump signs law to boost retirement benefits for combat-injured veterans",
      "url": "https://www.theguardian.com/us-news/2026/dec/28/trump-veterans-law",
@@ -247,17 +268,10 @@
      "lang": "English"
     },
     {
-     "title": "2026 Year in Review: How Hezbollah's confrontation shifted from Israel to Lebanese state",
-     "url": "https://www.arabnews.com/middle-east/2026-year-in-review-how-hezbollahs-confrontation-shifted-from-israel-to-lebanese-state-3018086",
-     "domain": "arabnews.com",
-     "date": "20261228T224400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Is Damascus International feasible as a backup airport for Beirut?",
-     "url": "https://www.arabnews.com/middle-east/is-damascus-international-feasible-as-a-backup-airport-for-beirut-3018098",
-     "domain": "arabnews.com",
-     "date": "20261228T223600Z",
+     "title": "World reacts after Donald Trump announces US strikes against Cuba",
+     "url": "https://www.independent.co.uk/news/world/americas/donald-trump-cuba-us-strike-uk-reaction-b3109155.html",
+     "domain": "independent.co.uk",
+     "date": "20261228T224600Z",
      "lang": "English"
     },
     {
@@ -279,13 +293,6 @@
      "url": "https://www.theguardian.com/world/2026/dec/28/from-blockade-to-bombing-how-the-us-returned-to-combat-in-cuba",
      "domain": "theguardian.com",
      "date": "20261228T213000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Putin confirms Russian missile crossed into Finland last week in 'unintentional' incident",
-     "url": "https://www.thehindu.com/news/international/putin-confirms-russian-missile-crossed-into-finland-last-week-in-unintentional-incident/article71866471.ece",
-     "domain": "thehindu.com",
-     "date": "20261228T212000Z",
      "lang": "English"
     },
     {
@@ -380,34 +387,6 @@
      "lang": "English"
     },
     {
-     "title": "Trump warns 'we're not finished' after US strikes on Cuba",
-     "url": "https://www.independent.co.uk/news/world/americas/trump-cuba-attack-us-havana-b3109198.html",
-     "domain": "independent.co.uk",
-     "date": "20261228T181700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Palestinian death toll from the Israel-Hamas war has reached 75,000, says Gaza's Health Ministry",
-     "url": "https://www.thehindu.com/news/international/palestinian-death-toll-from-the-israel-hamas-war-has-reached-75000-says-gazas-health-ministry/article71866242.ece",
-     "domain": "thehindu.com",
-     "date": "20261228T170500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Political parties criticise India for facilitating Hasina's attempt to enter Bangladesh: BNP",
-     "url": "https://www.thehindu.com/news/international/political-parties-criticise-india-for-facilitating-hasinas-attempt-to-enter-bangladesh-bnp/article71866237.ece",
-     "domain": "thehindu.com",
-     "date": "20261228T165600Z",
-     "lang": "English"
-    },
-    {
-     "title": "Sudan declares Ethiopia 'aggressor state' as thousands flee border fighting",
-     "url": "https://www.thehindu.com/news/international/sudan-declares-ethiopia-aggressor-state-as-thousands-flee-border-fighting/article71866234.ece",
-     "domain": "thehindu.com",
-     "date": "20261228T164300Z",
-     "lang": "English"
-    },
-    {
      "title": "What's the 'Donroe Doctrine,' the policy underpinning Trump's Cuba strikes?",
      "url": "https://www.cbc.ca/news/world/us-strikes-cuba-donroe-doctrine-9.7475552",
      "domain": "cbc.ca",
@@ -437,11 +416,81 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "What Actually Happens When An EV Runs Out Of Battery Power While You're Driving?",
+     "url": "https://www.engadget.com/2354127/ev-runs-out-of-battery-power-while-driving-what-happens/",
+     "domain": "engadget.com",
+     "date": "20261229T003000Z",
+     "lang": "English"
+    },
+    {
+     "title": "What Causes Your Phone To Get Hot While Charging And When Should You Be Worried?",
+     "url": "https://www.engadget.com/2354132/causes-phone-hot-while-charging/",
+     "domain": "engadget.com",
+     "date": "20261229T000000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump's Cuban drone evidence hasn't convinced these experts.",
+     "url": "https://www.theverge.com/tech/1063131/trumps-cuban-drone-evidence-hasnt-convinced-these-experts",
+     "domain": "theverge.com",
+     "date": "20261228T234200Z",
+     "lang": "English"
+    },
+    {
+     "title": "What Is Sleep Mode On Your Fitbit And When Should You Use It?",
+     "url": "https://www.engadget.com/2354134/what-is-sleep-mode-on-fitbit/",
+     "domain": "engadget.com",
+     "date": "20261228T233000Z",
+     "lang": "English"
+    },
+    {
+     "title": "AI's gift to workers in 2027 could be more security holes to patch",
+     "url": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/",
+     "domain": "techcrunch.com",
+     "date": "20261228T223000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Singapore files criminal charges against Megaspeed for allegedly conspiring to illegally transfer hundreds of servers.",
+     "url": "https://www.theverge.com/tech/1063119/megaspeed-charges-singapore",
+     "domain": "theverge.com",
+     "date": "20261228T220200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Can a word-guessing game keep AI under control?",
+     "url": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/",
+     "domain": "techcrunch.com",
+     "date": "20261228T212700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Megaspeed now faces criminal charges in Singapore",
+     "url": "https://techcrunch.com/2026/12/28/megaspeed-now-faces-criminal-charges-in-singapore/",
+     "domain": "techcrunch.com",
+     "date": "20261228T212400Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump's attempts to prop up coal aren't working",
+     "url": "https://arstechnica.com/science/2026/12/trumps-attempts-to-prop-up-coal-arent-working/",
+     "domain": "arstechnica.com",
+     "date": "20261228T210600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Don't Throw Away Your Old Fitbit: Here's What Still Works After The Google Health Switch",
+     "url": "https://www.engadget.com/2354155/dont-throw-away-your-old-fitbit/",
+     "domain": "engadget.com",
+     "date": "20261228T210000Z",
+     "lang": "English"
+    },
     {
      "title": "Trump admin photos of Cuba drones show little sign of a threat, researchers say",
      "url": "https://www.nbcnews.com/tech/security/trump-photos-cuba-drone-administration-rcna616742",
@@ -464,31 +513,10 @@
      "lang": "English"
     },
     {
-     "title": "Talk softly and carry a smart ring? Six dictation gadgets for the new year",
-     "url": "https://techcrunch.com/2026/12/28/talk-softly-and-carry-a-smart-ring-six-dictation-gadgets-for-the-new-year/",
-     "domain": "techcrunch.com",
-     "date": "20261228T194100Z",
-     "lang": "English"
-    },
-    {
-     "title": "There's A Good Reason Why USB's Have Decimal Point Formats",
-     "url": "https://www.engadget.com/2354156/why-usb-have-decimal-point-formats/",
-     "domain": "engadget.com",
-     "date": "20261228T193000Z",
-     "lang": "English"
-    },
-    {
-     "title": "How Hinge is courting an AI-wary Gen Z",
-     "url": "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/",
-     "domain": "techcrunch.com",
-     "date": "20261228T190800Z",
-     "lang": "English"
-    },
-    {
-     "title": "5 Disadvantages Of Using An OLED Monitor (Other Than Burn-In)",
-     "url": "https://www.engadget.com/2343353/disadvantages-of-using-oled-monitor/",
-     "domain": "engadget.com",
-     "date": "20261228T181500Z",
+     "title": "Scientists turned fish cells into lasers",
+     "url": "https://arstechnica.com/science/2026/12/scientists-turned-fish-cells-into-lasers/",
+     "domain": "arstechnica.com",
+     "date": "20261228T193500Z",
      "lang": "English"
     },
     {
@@ -499,24 +527,10 @@
      "lang": "English"
     },
     {
-     "title": "The Clever Trick Costco And Other Retailers Use To Sell TVs",
-     "url": "https://www.engadget.com/2354293/costco-tv-models-different-than-anywhere-else/",
-     "domain": "engadget.com",
-     "date": "20261228T174500Z",
-     "lang": "English"
-    },
-    {
      "title": "The Nothing Phone 4C will launch on January 8th with no glyphs, Android 16, and 4GB of RAM.",
      "url": "https://www.theverge.com/gadgets/1062978/the-nothing-phone-4c-will-launch-on-january-8th-with-no-glyphs-android-16-and-4gb-of-ram",
      "domain": "theverge.com",
      "date": "20261228T174000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Samsung Is Bringing An OLED Display To CES With An Astounding 1,100Hz Refresh Rate",
-     "url": "https://www.engadget.com/2357835/samsung-is-bringing-an-oled-display-to-ces-with-an-astounding-1100hz-refresh-rate/",
-     "domain": "engadget.com",
-     "date": "20261228T172400Z",
      "lang": "English"
     },
     {
@@ -555,13 +569,6 @@
      "lang": "English"
     },
     {
-     "title": "The 16 top e-commerce, retail, marketing, advertising, entertainment, and media startups from Disrupt Startup Battlefield",
-     "url": "https://techcrunch.com/2026/12/28/the-16-top-e-commerce-retail-marketing-advertising-entertainment-and-media-startups-from-disrupt-startup-battlefield/",
-     "domain": "techcrunch.com",
-     "date": "20261228T160000Z",
-     "lang": "English"
-    },
-    {
      "title": "Springer Nature's websites have been offline for days after a cyberattack",
      "url": "https://www.theverge.com/tech/1062898/springer-nature-outage-cyberattack",
      "domain": "theverge.com",
@@ -572,13 +579,6 @@
      "title": "Big scientific publisher down for five days due to cybersecurity incident",
      "url": "https://arstechnica.com/science/2026/12/big-scientific-publisher-down-for-five-days-due-to-cybersecurity-incident/",
      "domain": "arstechnica.com",
-     "date": "20261228T151300Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump refuses to sign tougher AI export control bill — but will let it become law",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1062867/trump-export-controls-modernization-act",
-     "domain": "theverge.com",
      "date": "20261228T151300Z",
      "lang": "English"
     },
@@ -594,27 +594,6 @@
      "url": "https://arstechnica.com/science/2026/12/pigeons-in-mo-cap-gear-show-how-attention-spreads-predator-alerts/",
      "domain": "arstechnica.com",
      "date": "20261228T140000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump is holding a press conference this morning after his attack on Cuba.",
-     "url": "https://www.theverge.com/policy/1062836/trump-is-holding-a-press-conference-this-morning-after-his-attack-on-cuba",
-     "domain": "theverge.com",
-     "date": "20261228T140000Z",
-     "lang": "English"
-    },
-    {
-     "title": "2026 was the year that AI changed security forever",
-     "url": "https://arstechnica.com/security/2026/12/2026-was-the-year-that-ai-changed-security-forever/",
-     "domain": "arstechnica.com",
-     "date": "20261228T130000Z",
-     "lang": "English"
-    },
-    {
-     "title": "TV Technica: Our picks for best 2026 shows",
-     "url": "https://arstechnica.com/culture/2026/12/tv-technica-our-picks-for-best-2026-shows/",
-     "domain": "arstechnica.com",
-     "date": "20261228T120000Z",
      "lang": "English"
     },
     {
@@ -654,7 +633,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -871,7 +850,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -976,7 +955,7 @@
     }
    ],
    "count": 14,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1074,7 +1053,7 @@
     }
    ],
    "count": 13,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1095,13 +1074,13 @@
     }
    ],
    "count": 2,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-29T00:03:45Z"
+   "fetched_utc": "2026-12-29T01:03:42Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
