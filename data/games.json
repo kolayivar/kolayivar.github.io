@@ -1,16 +1,16 @@
 {
-  "updated_utc": "2026-12-30T11:47:15Z",
+  "updated_utc": "2026-12-30T20:47:26Z",
   "source_name": "CheapShark API",
   "source_url": "https://www.cheapshark.com/",
   "free_games": [
     {
-      "title": "The Survivalists",
+      "title": "Another Crabs Treasure",
       "store": "Epic Games Store",
       "salePrice": "0.00",
-      "normalPrice": "24.99",
+      "normalPrice": "29.99",
       "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/897450/capsule_231x87.jpg?t=1784119159",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=IOl9l9nYSRxj3GCBBCgYFpdcSSDX8MWqkr7PQyMMBcQ%3D",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1887840/capsule_231x87.jpg?t=1785949147",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=RnwCH87dyfQEmgqtS5qhlBzmvmwMQl6pLBl3fZ4isC8%3D",
       "dealRating": "10.0"
     },
     {
@@ -86,13 +86,13 @@
   ],
   "hot_deals": [
     {
-      "title": "The Survivalists",
+      "title": "Another Crabs Treasure",
       "store": "Epic Games Store",
       "salePrice": "0.00",
-      "normalPrice": "24.99",
+      "normalPrice": "29.99",
       "savings": 100.0,
-      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/897450/capsule_231x87.jpg?t=1784119159",
-      "dealLink": "https://www.cheapshark.com/redirect?dealID=IOl9l9nYSRxj3GCBBCgYFpdcSSDX8MWqkr7PQyMMBcQ%3D",
+      "thumb": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1887840/capsule_231x87.jpg?t=1785949147",
+      "dealLink": "https://www.cheapshark.com/redirect?dealID=RnwCH87dyfQEmgqtS5qhlBzmvmwMQl6pLBl3fZ4isC8%3D",
       "dealRating": "10.0"
     },
     {
