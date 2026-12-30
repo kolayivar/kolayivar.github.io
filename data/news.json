@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-30T20:47:52Z",
+ "updated_utc": "2026-12-30T21:39:48Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,38 +9,101 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Barış Alper için kritik görüşme! Topu Dursun Özbek'e attı",
-     "url": "https://www.haberler.com/spor/baris-alper-icin-kritik-gorusme-topu-dursun-20577149-haberi/",
-     "domain": "haberler.com",
-     "date": "20261230T201100Z",
+     "title": "Medine'de noktalanan bir ömür, geride kalan bir miras Hakikatin Keskin Kalemi Hasan Karakaya Vefatının 11 yılında rahmetle anılıyor",
+     "url": "https://www.yeniakit.com.tr/haber/medinede-noktalanan-bir-omur-geride-kalan-bir-miras-hakikatin-keskin-kalemi-hasan-karakaya-vefatinin-11-yilinda-rahmetle-aniliyor-2041778.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261230T211400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Eşref Tek 3. bölüm full HD izle! Eşref Tek 1. sezon 3. bölüm Prime Video tek parça donmadan kesintisiz izleme linki var mı?",
-     "url": "https://www.haberler.com/haber/esref-tek-3-bolum-full-hd-izle-esref-tek-1-sezon-20577144-haberi/",
+     "title": "Dışişleri Bakanlığı, Mozambik'in kuzeyindeki terör saldırılarını şiddetle kınadı",
+     "url": "https://www.haberler.com/guncel/disisleri-bakanligi-mozambik-in-kuzeyindeki-teror-20577256-haberi/",
      "domain": "haberler.com",
-     "date": "20261230T200700Z",
+     "date": "20261230T211200Z",
      "lang": "Turkish"
     },
     {
-     "title": "Eşref Tek 4. bölüm ne zaman, saat kaçta yayınlanacak?",
-     "url": "https://www.haberler.com/haber/esref-tek-4-bolum-ne-zaman-saat-kacta-yayinlanacak-20577143-haberi/",
+     "title": "Ağrı merkez ve 4 ilçede okullar tatil edildi, Tuzluca'da 22 köyde eğitime ara verildi",
+     "url": "https://www.haberler.com/guncel/agri-merkez-ve-4-ilcede-okullar-tatil-edildi-20577247-haberi/",
      "domain": "haberler.com",
-     "date": "20261230T200600Z",
+     "date": "20261230T210800Z",
      "lang": "Turkish"
     },
     {
-     "title": "TOFAŞ, BKT EuroCup C Grubu 12. haftada sahasında Slask Wroclaw'u 105-66 mağlup etti",
-     "url": "https://www.haberler.com/spor/tofas-bkt-eurocup-c-grubu-12-haftada-sahasinda-20577146-haberi/",
+     "title": "Avrupa Ligi'nde Beşiktaş Fuzul, Bayern Münih'i deplasmanda 74-72 yendi",
+     "url": "https://www.haberler.com/spor/avrupa-ligi-nde-besiktas-fuzul-bayern-munih-i-20577243-haberi/",
      "domain": "haberler.com",
-     "date": "20261230T200600Z",
+     "date": "20261230T210800Z",
      "lang": "Turkish"
     },
     {
-     "title": "Eğitime kar engeli! 4 ilde okullar tatil edildi",
-     "url": "https://www.sabah.com.tr/yasam/egitime-kar-engeli-4-ilde-okullar-tatil-edildi-7733068",
+     "title": "Yeraltı'nın Paşa'sı Hakan Çelebi hayat hikâyesini anlattı! 17 yaşında gelen acı haber",
+     "url": "https://www.haberler.com/haberler/yeraltinin-pasasi-hakan-celebi-hayat-hikyesini-20577238-haberi/",
+     "domain": "haberler.com",
+     "date": "20261230T210700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "31 ARALIK 2026 OKULLAR TATİL Mİ? Kars, Ağrı ve Hakkari'de 31 Aralık 2026 okul var mı, yok mu? Kar tatilli olan iller!",
+     "url": "https://www.cnnturk.com/turkiye/31-aralik-2026-okullar-tatil-mi-kars-agri-ve-hakkaride-31-aralik-2026-okul-var-mi-yok-mu-kar-tatilli-olan-iller-3517640",
+     "domain": "cnnturk.com",
+     "date": "20261230T205500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Sosyal medyaya e-Devlet kalkanı! Adalet Bakanı Akın Gürlek'ten sahte hesaplara neşter!",
+     "url": "https://www.yeniakit.com.tr/haber/sosyal-medyaya-e-devlet-kalkani-adalet-bakani-akin-gurlekten-sahte-hesaplara-nester-2041777.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261230T204000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hintli milyarderin Marmaris'e demirleyen yatına yakıt yetmedi",
+     "url": "https://www.sondakika.com/haber/haber-hintli-milyarderin-marmarise-demirleyen-yatina-20577195/",
+     "domain": "sondakika.com",
+     "date": "20261230T204000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Çekmeköy'de faciadan dönüldü: Alev alan araç kontrolden çıktı",
+     "url": "https://www.aksam.com.tr/guncel/cekmekoyde-faciadan-donuldu-alev-alan-arac-kontrolden-cikti/haber-1726641",
+     "domain": "aksam.com.tr",
+     "date": "20261230T203900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yılbaşı gecesi İstanbul'da ulaşım nasıl olacak? Metro İstanbul tek tek açıkladı",
+     "url": "https://www.cnnturk.com/turkiye/yilbasi-gecesi-istanbulda-ulasim-nasil-olacak-metro-istanbul-tek-tek-acikladi-3517639",
+     "domain": "cnnturk.com",
+     "date": "20261230T203500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ünlülerden Galata'daki Filistin'e Destek Yürüyüşü'ne katılım çağrısı",
+     "url": "https://www.sondakika.com/haber/haber-unlulerden-galatadaki-filistine-destek-yuruyusune-20577175/",
+     "domain": "sondakika.com",
+     "date": "20261230T202800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ABD'den son dakika Türkiye duyurusu! S-400 kararı sonrası açıklama geldi! F-35 mesajı",
+     "url": "https://www.haber7.com/dunya/haber/3689318-abdden-son-dakika-turkiye-duyurusu-s-400-karari-sonrasi-aciklama-geldi-f-35-mesaji",
+     "domain": "haber7.com",
+     "date": "20261230T202400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "YÖK Veri Portalı erişime açıldı! Türk yükseköğretiminin verileri tek adreste",
+     "url": "https://www.sabah.com.tr/yasam/yok-veri-portali-erisime-acildi-turk-yuksekogretiminin-verileri-tek-adreste-7733112",
      "domain": "sabah.com.tr",
-     "date": "20261230T200500Z",
+     "date": "20261230T202200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Barış Alper için kritik görüşme! Topu Dursun Özbek'e attı",
+     "url": "https://www.sondakika.com/spor/haber-baris-alper-icin-kritik-gorusme-topu-dursun-20577150/",
+     "domain": "sondakika.com",
+     "date": "20261230T201100Z",
      "lang": "Turkish"
     },
     {
@@ -65,17 +128,17 @@
      "lang": "Turkish"
     },
     {
+     "title": "Bakan Gürlek detayları paylaştı: Sosyal medyaya girişte e-Devlet dönemi başlıyor",
+     "url": "https://www.sondakika.com/haber/haber-bakan-gurlek-detaylari-paylasti-sosyal-medyaya-20577114/",
+     "domain": "sondakika.com",
+     "date": "20261230T195100Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "S-400'ler gitti, Washington'dan ilk açıklama geldi: F-35'lerde iş birliğinin önü açılabilir",
      "url": "https://www.yeniakit.com.tr/haber/s-400ler-gitti-washingtondan-ilk-aciklama-geldi-f-35lerde-is-birliginin-onu-acilabilir-2041770.html",
      "domain": "yeniakit.com.tr",
      "date": "20261230T195000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "SON DAKİKA... Türkiye'nin S-400 hamlesi sonrası ABD'den F-35 mesajı",
-     "url": "https://www.milliyet.com.tr/gundem/son-dakika-turkiyenin-s-400-hamlesi-sonrasi-abdden-f-35-mesaji-7835146",
-     "domain": "milliyet.com.tr",
-     "date": "20261230T194900Z",
      "lang": "Turkish"
     },
     {
@@ -114,6 +177,20 @@
      "lang": "Turkish"
     },
     {
+     "title": "Yarın okullar tatil mi? 31 Aralık için illerden kar tatili açıklamaları geliyor",
+     "url": "https://www.sabah.com.tr/yasam/yarin-okullar-tatil-mi-31-aralik-icin-illerden-kar-tatili-aciklamalari-geliyor-7733077",
+     "domain": "sabah.com.tr",
+     "date": "20261230T194400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ABD'den F-35 açıklaması: Türkiye ile işbirliği yeniden başlayabilir",
+     "url": "https://www.aksam.com.tr/dunya/abdden-f-35-aciklamasi-turkiye-ile-isbirligi-yeniden-baslayabilir/haber-1726629",
+     "domain": "aksam.com.tr",
+     "date": "20261230T194100Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Fatsa'daki Kökten Mağarası'nda Yontma Taş Devri'ne ait olabilecek buluntulara ulaşıldı",
      "url": "https://www.haberturk.com/gundem/fatsa-daki-kokten-magarasi-nda-yontma-tas-devri-ne-ait-olabilecek-buluntulara-ulasildi-3939074",
      "domain": "haberturk.com",
@@ -140,96 +217,54 @@
      "domain": "sabah.com.tr",
      "date": "20261230T193900Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "AK Parti'den 2026'ya veda paylaşımı: Kaptanın ustası dalgalı denizde belli olur",
-     "url": "https://www.star.com.tr/guncel/ak-partiden-2026ya-veda-paylasimi-kaptanin-ustasi-dalgali-denizde-belli-olur-haber-2063407/",
-     "domain": "star.com.tr",
-     "date": "20261230T193200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ediz Gürel'den gümüş madalya sözleri! 'Güzel şeyler olacak'",
-     "url": "https://www.milliyet.com.tr/skorer/ediz-gurelden-gumus-madalya-sozleri-guzel-seyler-olacak-7835143",
-     "domain": "milliyet.com.tr",
-     "date": "20261230T193100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İçişleri Bakanı Çiftçi açıkladı: Deprem bölgesine 190 milyon lira kaynak aktarıldı",
-     "url": "https://www.cnnturk.com/turkiye/icisleri-bakani-ciftci-acikladi-deprem-bolgesine-190-milyon-lira-kaynak-aktarildi-3517635",
-     "domain": "cnnturk.com",
-     "date": "20261230T192900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul'da metro seferlerine yılbaşı düzenlemesi. Bazı hatlar sabaha kadar çalışacak",
-     "url": "https://www.ntv.com.tr/turkiye/istanbulda-metroya-yilbasi-duzenlemesi-bazi-seferler-sabaha-kadar-surecek-1758042",
-     "domain": "ntv.com.tr",
-     "date": "20261230T192600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ünlü İsimlerden Gazze İçin 1 Ocak Yürüyüşü Çağrısı",
-     "url": "https://www.haberaktuel.com/unlu-isimlerden-gazze-icin-1-ocak-yuruyusu-cagrisi-3554397",
-     "domain": "haberaktuel.com",
-     "date": "20261230T192400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Okul müdürü İsmail Bayram'ın yaşamını yitirdiği olayla ilgili soruşturmaya yayın yasağı",
-     "url": "https://www.sondakika.com/haber/haber-okul-muduru-ismail-bayramin-yasamini-yitirdigi-20577057/",
-     "domain": "sondakika.com",
-     "date": "20261230T192300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Galatasaray Çağdaş Faktoring, İstanbul Gençlikspor karşısında rahat kazandı",
-     "url": "https://www.star.com.tr/spor/galatasaray-cagdas-faktoring-istanbul-genclikspor-karsisinda-rahat-kazandi-haber-2063406/",
-     "domain": "star.com.tr",
-     "date": "20261230T192300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Cevdet Yılmaz: \"Milletimiz için ürettik, Türkiye için bir yıla sığdırdık\"",
-     "url": "https://www.sabah.com.tr/gundem/2026/12/30/cevdet-yilmaz-milletimiz-icin-urettik-turkiye-icin-bir-yila-sigdirdik",
-     "domain": "sabah.com.tr",
-     "date": "20261230T192200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "YARIN KARS'TA OKULLAR TATİL Mİ? 31 Aralık 2026 Kars'ta okul var mı, yok mu? Valilik duyurdu",
-     "url": "https://www.cnnturk.com/turkiye/yarin-karsta-okullar-tatil-mi-31-aralik-2026-karsta-okul-var-mi-yok-mu-valilik-duyurdu-3517634",
-     "domain": "cnnturk.com",
-     "date": "20261230T191300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "\"Bozuk tohum\" polemiği! Muhalefette kişisel hesaplaşma dönemi: CHP'yi silme hesabı",
-     "url": "https://www.ahaber.com.tr/ozel-haberler/2026/12/30/bozuk-tohum-polemigi-muhalefette-kisisel-hesaplasma-donemi-chpyi-silme-hesabi",
-     "domain": "ahaber.com.tr",
-     "date": "20261230T191200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İBB yine sessiz, İstanbullu yine cevapsız! Metrodaki kanın hesabını kim verecek?",
-     "url": "https://www.yeniakit.com.tr/haber/ibb-yine-sessiz-istanbullu-yine-cevapsiz-metrodaki-kanin-hesabini-kim-verecek-2041759.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261230T191000Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
+     "title": "Top Brazil court rejects sentence reduction for Bolsonaro over coup plot",
+     "url": "https://www.arabnews.com/world/top-brazil-court-rejects-sentence-reduction-for-bolsonaro-over-coup-plot-3018348",
+     "domain": "arabnews.com",
+     "date": "20261230T210700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Nearly 90 people a week died or went missing from dangerous sea crossings in 2026, UN refugee agency says",
+     "url": "https://www.arabnews.com/world/nearly-90-people-a-week-died-or-went-missing-from-dangerous-sea-crossings-in-2026-un-refugee-agency-says-3018342",
+     "domain": "arabnews.com",
+     "date": "20261230T210000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ukrainian drone attack kills 18 in Russia's border Kursk region, governor says",
+     "url": "https://www.arabnews.com/world/ukrainian-drone-attack-kills-18-in-russias-border-kursk-region-governor-says-3018343",
+     "domain": "arabnews.com",
+     "date": "20261230T205800Z",
+     "lang": "English"
+    },
+    {
      "title": "'The focus on the family is intentional': The Castros who could be key to how Cuba crisis plays out",
      "url": "https://www.theguardian.com/world/2026/dec/30/the-focus-on-the-family-is-intentional-the-castros-who-could-be-key-to-how-cuba-crisis-plays-out",
      "domain": "theguardian.com",
      "date": "20261230T204500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Cubans in U.S. fear third-country deportations now that Cuba is not accepting migrant flights",
+     "url": "https://www.nbcnews.com/news/us-news/cubans-us-fear-third-country-deportations-now-cuba-not-accepting-migra-rcna617051",
+     "domain": "nbcnews.com",
+     "date": "20261230T203700Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S. working on new round of Russia-Ukraine peace talks in January, Kremlin says",
+     "url": "https://www.thehindu.com/news/international/us-working-on-new-round-of-russia-ukraine-peace-talks-in-january-kremlin-says/article71874046.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T203000Z",
      "lang": "English"
     },
     {
@@ -240,17 +275,17 @@
      "lang": "English"
     },
     {
+     "title": "Philomena Lee, Irish mother who inspired Oscar-nominated film, has died at 93",
+     "url": "https://www.cbc.ca/news/world/philomena-lee-dead-9.7477398",
+     "domain": "cbc.ca",
+     "date": "20261230T200200Z",
+     "lang": "English"
+    },
+    {
      "title": "'Aggression will unite us more': Cuban leader plays for time ahead of US Congress shift",
      "url": "https://www.irishtimes.com/world/americas/2026/12/30/aggression-will-unite-us-more-cuban-leaders-defiance-at-odds-with-trump-claims/",
      "domain": "irishtimes.com",
      "date": "20261230T200000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Filipinos look to 2027 with hope despite rising cost of living",
-     "url": "https://www.arabnews.com/world/filipinos-look-to-2027-with-hope-despite-rising-cost-of-living-3018270",
-     "domain": "arabnews.com",
-     "date": "20261230T195500Z",
      "lang": "English"
     },
     {
@@ -261,17 +296,10 @@
      "lang": "English"
     },
     {
-     "title": "Israeli president condemns racism after attacks on Arab minority",
-     "url": "https://www.arabnews.com/middle-east/israeli-president-condemns-racism-after-attacks-on-arab-minority-3018335",
-     "domain": "arabnews.com",
-     "date": "20261230T194400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Right-wing violence after Netanyahu-backed rallies echoes dark Israel episodes",
-     "url": "https://www.arabnews.com/middle-east/right-wing-violence-after-netanyahu-backed-rallies-echoes-dark-israel-episodes-3018334",
-     "domain": "arabnews.com",
-     "date": "20261230T193700Z",
+     "title": "Boss of Gucci owner apologises for calling clients 'cows'",
+     "url": "https://www.rte.ie/news/world/2026/1230/1604365-gucci-apology/",
+     "domain": "rte.ie",
+     "date": "20261230T193600Z",
      "lang": "English"
     },
     {
@@ -300,6 +328,13 @@
      "url": "https://www.independent.co.uk/news/world/europe/russia-ukraine-prisoners-of-war-ceasefire-b3110212.html",
      "domain": "independent.co.uk",
      "date": "20261230T181800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Tensions flare as judge issues key rulings in Lindsay Clancy case",
+     "url": "https://www.nbcnews.com/news/us-news/judge-issues-key-rulings-lindsay-clancy-case-rcna617095",
+     "domain": "nbcnews.com",
+     "date": "20261230T181200Z",
      "lang": "English"
     },
     {
@@ -380,24 +415,10 @@
      "lang": "English"
     },
     {
-     "title": "Turkey says offloaded Russian air defence systems, easing U.S. tensions",
-     "url": "https://www.thehindu.com/news/international/turkey-says-offloaded-russian-air-defence-systems-easing-us-tensions/article71873539.ece",
-     "domain": "thehindu.com",
-     "date": "20261230T151500Z",
-     "lang": "English"
-    },
-    {
      "title": "Prisoner-of-war swap begins between Ukraine and Russia before New Year ceasefire",
      "url": "https://www.thenationalnews.com/news/europe/2026/12/30/prisoner-of-war-swap-begins-between-ukraine-and-russia-before-new-year-ceasefire/",
      "domain": "thenationalnews.com",
      "date": "20261230T150000Z",
-     "lang": "English"
-    },
-    {
-     "title": "2 Taiwanese military jets catch fire after ground collision at Tucson International Airport",
-     "url": "https://www.nbcnews.com/news/us-news/2-taiwanese-military-jets-catch-fire-ground-tucson-international-rcna617048",
-     "domain": "nbcnews.com",
-     "date": "20261230T140200Z",
      "lang": "English"
     },
     {
@@ -413,35 +434,21 @@
      "domain": "irishtimes.com",
      "date": "20261230T134500Z",
      "lang": "English"
-    },
-    {
-     "title": "Ukrainian Foreign Minister reveals air defence interceptor deals",
-     "url": "https://www.thenationalnews.com/news/europe/2026/12/30/ukrainian-foreign-minister-reveals-air-defence-interceptor-deals/",
-     "domain": "thenationalnews.com",
-     "date": "20261230T124500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Flydubai co-pilot faces trial after attacking captain with axe in 9/11-style suicide plot",
-     "url": "https://www.nbcnews.com/world/middle-east/flydubai-co-pilot-faces-trial-attacking-captain-axe-911-style-suicide-rcna617033",
-     "domain": "nbcnews.com",
-     "date": "20261230T123900Z",
-     "lang": "English"
-    },
-    {
-     "title": "Russia, Ukraine exchange deadly strikes ahead of 48-hour truce, expected prisoner swap",
-     "url": "https://www.cbc.ca/news/world/russia-ukraine-attacks-truce-prisoner-exchange-9.7476964",
-     "domain": "cbc.ca",
-     "date": "20261230T111600Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "Snap to pay U.S. States $350 million, strengthen teen safety measures on Snapchat",
+     "url": "https://www.thehindu.com/sci-tech/technology/snap-to-pay-us-states-350-million-strengthen-teen-safety-measures-on-snapchat/article71874069.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T205000Z",
+     "lang": "English"
+    },
     {
      "title": "Meta AI chief apologizes for saying AI is superior to 'stupid' humans, using slur",
      "url": "https://www.theguardian.com/technology/2026/dec/30/meta-chief-apologizes-ai-comments",
@@ -464,6 +471,13 @@
      "lang": "English"
     },
     {
+     "title": "AI writing wins another award — or eight.",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063713/ai-generated-prose-kailum-graves-pangram",
+     "domain": "theverge.com",
+     "date": "20261230T185900Z",
+     "lang": "English"
+    },
+    {
      "title": "SpaceX Reportedly Used Anthropic's AI Models To Train Grok",
      "url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
      "domain": "engadget.com",
@@ -475,6 +489,13 @@
      "url": "https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/",
      "domain": "techcrunch.com",
      "date": "20261230T184900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump signs ban on prediction market gambling involving war and death",
+     "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
+     "domain": "theverge.com",
+     "date": "20261230T182500Z",
      "lang": "English"
     },
     {
@@ -590,20 +611,6 @@
      "lang": "English"
     },
     {
-     "title": "SwitchBot's new AI Art Frame made me rethink color E Ink",
-     "url": "https://www.theverge.com/tech/1056125/switchbot-e-ink-ai-art-frame-2-hands-on",
-     "domain": "theverge.com",
-     "date": "20261230T140000Z",
-     "lang": "English"
-    },
-    {
-     "title": "T‑Mobile opened its satellite service to customers affected by winter storm outages.",
-     "url": "https://www.theverge.com/tech/1063502/t-mobile-starlink-t-satellite-service-eastern-us-winter-storms",
-     "domain": "theverge.com",
-     "date": "20261230T133300Z",
-     "lang": "English"
-    },
-    {
      "title": "NMC proposes raising age limit for medical faculty to 75",
      "url": "https://www.thehindu.com/sci-tech/health/nmc-proposes-raising-age-limit-for-medical-faculty-to-75/article71872741.ece",
      "domain": "thehindu.com",
@@ -644,17 +651,10 @@
      "domain": "wired.com",
      "date": "20261230T113000Z",
      "lang": "English"
-    },
-    {
-     "title": "The Year That MAHA Crashed and Burned",
-     "url": "https://www.wired.com/story/expired-tired-wired-maha-waning-influence/",
-     "domain": "wired.com",
-     "date": "20261230T110000Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -871,11 +871,18 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "bilim": {
    "label": "Bilim",
    "articles": [
+    {
+     "title": "Massive New Year's storm brings highest possible flood risk to Los Angeles",
+     "url": "https://www.scientificamerican.com/article/massive-new-years-storm-brings-highest-possible-flood-risk-to-los-angeles/",
+     "domain": "scientificamerican.com",
+     "date": "20261230T195100Z",
+     "lang": "English"
+    },
     {
      "title": "The surprising truth about how much protein you really need",
      "url": "https://www.newscientist.com/article/2606140-the-surprising-truth-about-how-much-protein-you-really-need/",
@@ -954,8 +961,8 @@
      "lang": "English"
     }
    ],
-   "count": 11,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "count": 12,
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1046,7 +1053,7 @@
     }
    ],
    "count": 12,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1102,13 +1109,13 @@
     }
    ],
    "count": 7,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-30T20:47:52Z"
+   "fetched_utc": "2026-12-30T21:39:48Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
