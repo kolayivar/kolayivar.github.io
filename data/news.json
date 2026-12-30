@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-30T23:35:01Z",
+ "updated_utc": "2026-12-30T23:39:37Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,6 +9,48 @@
    "label": "Türkiye",
    "articles": [
     {
+     "title": "Motorine yılın son gününde büyük indirim!",
+     "url": "https://www.haberler.com/haberler/motorine-yilin-son-gununde-buyuk-indirim-20577323-haberi/",
+     "domain": "haberler.com",
+     "date": "20261230T230200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Romanya'da halk, yılbaşını geleneksel festivalde ayı postları giyerek kutladı",
+     "url": "https://www.haberler.com/haberler/romanyada-halk-yilbasini-geleneksel-festivalde-20577321-haberi/",
+     "domain": "haberler.com",
+     "date": "20261230T230000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "2026'nın ardından: Biraz akıl biraz vicdan biraz umut... | Hande FIRAT Köşe Yazısı",
+     "url": "https://www.hurriyet.com.tr/yazarlar/hande-firat/2026nin-ardindan-biraz-akil-biraz-vicdan-biraz-umut-43432587",
+     "domain": "hurriyet.com.tr",
+     "date": "20261230T225800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ABD'nin Ankara Büyükelçisi Barrack'tan S-400 paylaşımı",
+     "url": "https://www.hurriyet.com.tr/gundem/abdnin-ankara-buyukelcisi-barracktan-s-400-paylasimi-43432583",
+     "domain": "hurriyet.com.tr",
+     "date": "20261230T224900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Motorine indirim mi geldi, mazota ne kadar indirim yapıldı? 31 Aralık 2026 Perşembe İstanbul, İzmir, Ankara benzin, motorin, LPG fiyatı ne kadar?",
+     "url": "https://www.haberturk.com/bilgi/foto/akaryakita-indim-geldi-90-tl-nin-altina-dustu-31-aralik-persembe-motorine-indirim-mi-geldi-mazota-ne-kadar-indirim-geldi-3939041",
+     "domain": "haberturk.com",
+     "date": "20261230T224300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Tom Barrack'tan S-400 açıklaması: Memnuniyet verici bir adım",
+     "url": "https://www.star.com.tr/dunya/tom-barracktan-s-400-aciklamasi-memnuniyet-verici-bir-adim-haber-2063428/",
+     "domain": "star.com.tr",
+     "date": "20261230T224100Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Barrack'tan S-400 açıklaması: F-35 ve yaptırımlar için ayrı süreçler işleyecek",
      "url": "https://www.yeniakit.com.tr/haber/barracktan-s-400-aciklamasi-f-35-ve-yaptirimlar-icin-ayri-surecler-isleyecek-2041782.html",
      "domain": "yeniakit.com.tr",
@@ -16,10 +58,24 @@
      "lang": "Turkish"
     },
     {
-     "title": "ABD'nin Ankara Büyükelçisi Barrack, S-400'lerin ayrılmasını memnuniyetle karşıladı",
-     "url": "https://www.haberler.com/guncel/abd-nin-ankara-buyukelcisi-barrack-s-400-lerin-20577309-haberi/",
-     "domain": "haberler.com",
-     "date": "20261230T222200Z",
+     "title": "BUGÜN OKULLAR TATİL Mİ? 31 Aralık Perşembe hangi illerde okullar tatil edildi, Van, Hakkari, Erzurum'da okul var mı?",
+     "url": "https://www.haberturk.com/bilgi/foto/valiliklerden-pes-pese-kar-tatili-aciklamasi-bugun-okullar-tatil-mi-31-aralik-persembe-gunu-hangi-illerde-okullar-tatil-edildi-3939087",
+     "domain": "haberturk.com",
+     "date": "20261230T223300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "2026'nın en matrak anları | Ahmet HAKAN Köşe Yazısı",
+     "url": "https://www.hurriyet.com.tr/yazarlar/ahmet-hakan/2026nin-en-matrak-anlari-43432577",
+     "domain": "hurriyet.com.tr",
+     "date": "20261230T223000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ne kadar meraklıyız insan harcamaya",
+     "url": "https://www.hurriyet.com.tr/yazarlar/fulya-soybas/ne-kadar-merakliyiz-insan-harcamaya-43432576",
+     "domain": "hurriyet.com.tr",
+     "date": "20261230T222000Z",
      "lang": "Turkish"
     },
     {
@@ -62,13 +118,6 @@
      "url": "https://www.haberler.com/guncel/nancy-ajram-istanbul-da-ora-arena-da-sahne-alarak-20577295-haberi/",
      "domain": "haberler.com",
      "date": "20261230T215500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Şırnak okullar tatil mi, 31 Aralık Perşembe bugün Şırnak'ta okullar yok mu (Son dakika Şırnak Valiliği kar tatili duyuruları)?",
-     "url": "https://www.haberler.com/haber/sirnak-okullar-tatil-mi-31-aralik-persembe-bugun-20577294-haberi/",
-     "domain": "haberler.com",
-     "date": "20261230T215400Z",
      "lang": "Turkish"
     },
     {
@@ -149,31 +198,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "BaBa ZuLa ve Bulgarian Cartrader aynı sahnede",
-     "url": "https://www.haberturk.com/kultur-sanat/baba-zula-ve-bulgarian-cartrader-ayni-sahnede-3938937",
-     "domain": "haberturk.com",
-     "date": "20261230T211900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Medine'de noktalanan bir ömür, geride kalan bir miras Hakikatin Keskin Kalemi Hasan Karakaya Vefatının 11 yılında rahmetle anılıyor",
-     "url": "https://www.yeniakit.com.tr/haber/medinede-noktalanan-bir-omur-geride-kalan-bir-miras-hakikatin-keskin-kalemi-hasan-karakaya-vefatinin-11-yilinda-rahmetle-aniliyor-2041778.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261230T211400Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Beşiktaş, Bayern'i Almanya'da devirdi",
      "url": "https://spor.haber7.com/besiktas/haber/3689324-besiktas-bayerni-almanyada-devirdi",
      "domain": "haber7.com",
      "date": "20261230T211100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Küresel enerjide dengeleri değiştiren yıl: 2026",
-     "url": "https://www.haberturk.com/ekonomi/kuresel-enerjide-dengeleri-degistiren-yil-2026-3939055",
-     "domain": "haberturk.com",
-     "date": "20261230T210700Z",
      "lang": "Turkish"
     },
     {
@@ -189,38 +217,10 @@
      "domain": "dha.com.tr",
      "date": "20261230T210300Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "Anadolu Efes başantrenörü Pablo Laso'dan Barcelona galibiyeti sözleri! 'Savaşmaya devam edeceğiz'",
-     "url": "https://www.milliyet.com.tr/skorer/anadolu-efes-basantrenoru-pablo-lasodan-barcelona-galibiyeti-sozleri-savasmaya-devam-edecegiz-7835160",
-     "domain": "milliyet.com.tr",
-     "date": "20261230T210100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ekonomik büyümenin ötesinde: Türkiye'nin gerçek fotoğrafı",
-     "url": "https://www.yenimesaj.com.tr/ekonomik-buyumenin-otesinde-turkiyenin-gercek-fotografi-H1625301.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261230T210000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kararsız seçmen büyüyor, muhalefet ne yapıyor?",
-     "url": "https://www.yenimesaj.com.tr/kararsiz-secmen-buyuyor-muhalefet-ne-yapiyor-H1625300.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261230T210000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "'Barışın başkanı' iddiasındaki Trump'ın 2 yıllık savaş bilançosu",
-     "url": "https://www.yenimesaj.com.tr/barisin-baskani-iddiasindaki-trumpin-2-yillik-savas-bilancosu-H1625318.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261230T210000Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -654,7 +654,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -871,7 +871,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -955,7 +955,7 @@
     }
    ],
    "count": 11,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1046,7 +1046,7 @@
     }
    ],
    "count": 12,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1102,13 +1102,13 @@
     }
    ],
    "count": 7,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-30T23:35:01Z"
+   "fetched_utc": "2026-12-30T23:39:37Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
