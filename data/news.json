@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-30T00:52:25Z",
+ "updated_utc": "2026-12-30T02:59:11Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,192 +9,129 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Meclis'e geliyor! Başkan Erdoğan talimat verdi: Bu meseleyi hızla çözün",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689054-meclise-geliyor-baskan-erdogan-talimat-verdi-bu-meseleyi-hizla-cozun",
-     "domain": "haber7.com",
-     "date": "20261230T002200Z",
+     "title": "Adana'da kaçak sigara fabrikasına jandarma baskını! 32 gözaltı",
+     "url": "https://www.ahaber.com.tr/yasam/2026/12/30/adanada-kacak-sigara-fabrikasina-jandarma-baskini-32-gozalti",
+     "domain": "ahaber.com.tr",
+     "date": "20261230T015100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Yılbaşı sofrasında sağlığınızı tehlikeye atmayın",
-     "url": "https://www.mavikocaeli.com.tr/yilbasi-sofrasinda-sagliginizi-tehlikeye-atmayin/262763/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20261230T000000Z",
+     "title": "CHP İstanbul İl Başkanından tepki: \"Baba ocağını talan ettiler\" Davlumbazdan kürsüye yağma üstüne yağma…",
+     "url": "https://www.ahaber.com.tr/ozel-haberler/2026/12/30/chp-istanbul-il-baskanindan-tepki-baba-ocagini-talan-ettiler",
+     "domain": "ahaber.com.tr",
+     "date": "20261230T014200Z",
      "lang": "Turkish"
     },
     {
-     "title": "İletişim Başkanı Burhanettin Duran: Türkiye barışı önceleyen kurucu bir konumda",
-     "url": "https://www.haberturk.com/gundem/iletisim-baskani-burhanettin-duran-turkiye-barisi-onceleyen-kurucu-bir-konumda-3938818",
-     "domain": "haberturk.com",
-     "date": "20261229T232400Z",
+     "title": "Chery, Yeni Arrizo 7 Sedanı Tanıttı",
+     "url": "https://www.haberaktuel.com/chery-yeni-arrizo-7-sedani-tanitti-3553909",
+     "domain": "haberaktuel.com",
+     "date": "20261230T010300Z",
      "lang": "Turkish"
     },
     {
-     "title": "RSV'de özel sağlık sigortasında nelere dikkat edilmeli | Noyan Doğan Köşe Yazısı",
-     "url": "https://www.hurriyet.com.tr/yazarlar/noyan-dogan/rsvde-ozel-saglik-sigortasinda-nelere-dikkat-edilmeli-43431311",
-     "domain": "hurriyet.com.tr",
-     "date": "20261229T230600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kayseri'de yolun karşısına geçerken SUV'un çarptığı yaya hastanede yaşamını yitirdi",
-     "url": "https://www.haberler.com/3-sayfa/kayseri-de-yolun-karsisina-gecerken-suv-un-20573897-haberi/",
+     "title": "Kayseri'de koltuktaki yangında dumandan etkilenen 3 kişilik aile hastaneye kaldırıldı",
+     "url": "https://www.haberler.com/3-sayfa/kayseri-de-koltuktaki-yanginda-dumandan-etkilenen-20573909-haberi/",
      "domain": "haberler.com",
-     "date": "20261229T230500Z",
+     "date": "20261230T004700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Trump'a Eskişehir'den öyle bir hediye gitti ki Beyaz Saray sessiz kalamadı!",
-     "url": "https://www.haberler.com/haberler/trumpa-eskisehirden-oyle-bir-hediye-gitti-ki-20573893-haberi/",
+     "title": "Almanya dönere doymuyor! Kısırdan lahmacuna Türk mutfağı market raflarını sardı",
+     "url": "https://www.haberler.com/dunya/almanya-donere-doymuyor-kisirdan-lahmacuna-turk-20573907-haberi/",
      "domain": "haberler.com",
-     "date": "20261229T230400Z",
+     "date": "20261230T001200Z",
      "lang": "Turkish"
     },
     {
-     "title": "İstanbul-New York: Kâr 20 bin dolar",
-     "url": "https://www.hurriyet.com.tr/yazarlar/ugur-cebeci/istanbul-new-york-kar-20-bin-dolar-43431309",
-     "domain": "hurriyet.com.tr",
-     "date": "20261229T230200Z",
+     "title": "Samsun'da gemi alarmı! Karaya oturan gemiden sevindiren haber",
+     "url": "https://www.ahaber.com.tr/yasam/2026/12/30/samsunda-gemi-alarmi-karaya-oturan-gemiden-sevindiren-haber",
+     "domain": "ahaber.com.tr",
+     "date": "20261229T235700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bilecik'te jandarma operasyonunda 3 şüpheli gözaltına alındı, 105 hap ele geçirildi",
-     "url": "https://www.haberler.com/guncel/bilecik-te-jandarma-operasyonunda-3-supheli-20573891-haberi/",
-     "domain": "haberler.com",
-     "date": "20261229T225400Z",
+     "title": "SPK'dan Yatırım Fonlarına Yeni Düzenleme",
+     "url": "https://www.haberaktuel.com/spkdan-yatirim-fonlarina-yeni-duzenleme-3553890",
+     "domain": "haberaktuel.com",
+     "date": "20261229T233900Z",
      "lang": "Turkish"
     },
     {
-     "title": "Eskişehir Tepebaşı'nda iki grup kavgaya tutuştu, 1 kişi bıçakla yaralandı",
-     "url": "https://www.haberler.com/guncel/eskisehir-tepebasi-nda-iki-grup-kavgaya-tutustu-1-20573887-haberi/",
-     "domain": "haberler.com",
-     "date": "20261229T224900Z",
+     "title": "Ali Ünal Halı Saha Maçında Kalp Krizi Geçirdi",
+     "url": "https://www.haberaktuel.com/ali-unal-hali-saha-macinda-kalp-krizi-gecirdi-3553878",
+     "domain": "haberaktuel.com",
+     "date": "20261229T230800Z",
      "lang": "Turkish"
     },
     {
-     "title": "Adana'da film gibi operasyon! Depo görünümlü bina bakın ne çıktı",
-     "url": "https://www.milliyet.com.tr/gundem/adanada-film-gibi-operasyon-depo-gorunumlu-bina-bakin-ne-cikti-7833784",
-     "domain": "milliyet.com.tr",
-     "date": "20261229T223700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Niğde'de virajı alamayan araç zincirleme kazaya neden oldu",
-     "url": "https://www.sabah.com.tr/yasam/nigdede-viraji-alamayan-arac-zincirleme-kazaya-neden-oldu-7732498",
-     "domain": "sabah.com.tr",
-     "date": "20261229T223600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Halı saha maçında kalp krizi geçirip, hayatını kaybetti",
-     "url": "https://www.ntv.com.tr/turkiye/hali-saha-macinda-kalp-krizi-gecirip-hayatini-kaybetti-1757868",
-     "domain": "ntv.com.tr",
-     "date": "20261229T223100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "SPK'den serbest fonlarda değişiklik! Yeni dönem başlıyor",
-     "url": "https://www.yeniakit.com.tr/haber/spkden-serbest-fonlarda-degisiklik-yeni-donem-basliyor-2041584.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261229T221800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İzmir'de gıda işletmelerine 11,8 milyon TL idari para cezası",
-     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/izmirde-gida-isletmelerine-11-8-milyon-tl-idari-para-cezasi-7833774",
-     "domain": "milliyet.com.tr",
+     "title": "Senyoraj nedir ne değildir?",
+     "url": "https://www.yenimesaj.com.tr/senyoraj-nedir-ne-degildir-H1625241.htm",
+     "domain": "yenimesaj.com.tr",
      "date": "20261229T221200Z",
      "lang": "Turkish"
     },
     {
-     "title": "Resmi Gazete yayımlandı, 1 Ocak'ta ücretsiz olacak! 30 Aralık Resmi Gazete'de alınan kararlar neler?",
-     "url": "https://www.haberturk.com/bilgi/foto/resmi-gazete-yayimlandi-1-ocak-ta-ucretsiz-olacak-30-aralik-resmi-gazete-de-alinan-kararlar-neler-3938814",
-     "domain": "haberturk.com",
-     "date": "20261229T221000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yıllar geçse de Alişan'ın kardeş acısı dinmiyor! Duygusal paylaşımı yürek burktu",
-     "url": "https://www.milliyet.com.tr/magazin/yillar-gecse-de-alisanin-kardes-acisi-dinmiyor-duygusal-paylasimi-yurek-burktu-7833769",
-     "domain": "milliyet.com.tr",
-     "date": "20261229T220500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "SOL Parti'den Artvin'deki su kaynakları girişimine tepki",
-     "url": "https://www.haberay.com.tr/sol-partiden-artvindeki-su-kaynaklari-girisimine-tepki-1617h",
-     "domain": "haberay.com.tr",
-     "date": "20261229T220300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "1 Ocak'ta Marmaray, İZBAN ve Başkentray Ücretsiz Olacak",
-     "url": "https://www.haberaktuel.com/1-ocakta-marmaray-izban-ve-baskentray-ucretsiz-olacak-3553853",
-     "domain": "haberaktuel.com",
-     "date": "20261229T215300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "SPK, 12 Yatırım Fonunda Tasfiye Sürecini Tamamlıyor",
-     "url": "https://www.haberaktuel.com/spk-12-yatirim-fonunda-tasfiye-surecini-tamamliyor-3553851",
-     "domain": "haberaktuel.com",
-     "date": "20261229T215300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ankara'da 1 Ocak toplu taşıma ücretsiz mi? Bugün EGO otobüsleri ve metro bedava mı?",
-     "url": "https://www.haberturk.com/bilgi/foto/ankara-da-1-ocak-toplu-tasima-ucretsiz-mi-bugun-ego-otobusleri-ve-metro-bedava-mi-3938404",
-     "domain": "haberturk.com",
-     "date": "20261229T215000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ersin Korkut'un Hakkari'den ayrılışında kamyon detayı",
-     "url": "https://www.haberay.com.tr/ersin-korkutun-hakkariden-ayrilisinda-kamyon-detayi-1616h",
-     "domain": "haberay.com.tr",
-     "date": "20261229T214900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sivas'ın Zara ilçesinde eğitime 1 gün ara verildi",
-     "url": "https://www.cnnturk.com/turkiye/sivasin-zara-ilcesinde-egitime-1-gun-ara-verildi-3516366",
-     "domain": "cnnturk.com",
-     "date": "20261229T214100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Adana'da kaçak sigara fabrikasına baskın! 32 kişi suçüstü yakalandı",
-     "url": "https://www.sondakika.com/guncel/haber-adana-da-kacak-sigara-uretilen-fabrikaya-jandarma-20573827/",
-     "domain": "sondakika.com",
-     "date": "20261229T212500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "SPK'dan yatırım fonlarına ilişkin açıklama. 12 fonda nihai aşamaya geçiliyor",
-     "url": "https://www.ntv.com.tr/ntvpara/spkdan-yatirim-fonlarina-iliskin-aciklama-12-fonda-son-asamaya-geciliyor-1757861",
+     "title": "İletişim Başkanı Duran: Terörsüz Türkiye hedefinden önemli aşamalar kaydedildi",
+     "url": "https://www.ntv.com.tr/turkiye/iletisim-baskani-duran-terorsuz-turkiye-hedefinden-onemli-asamalar-kaydedildi-1757863",
      "domain": "ntv.com.tr",
-     "date": "20261229T210500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Zeynep Bastık'ın 2026'dan yanında götüreceği tek anı",
-     "url": "https://www.haberay.com.tr/zeynep-bastikin-2026dan-yaninda-goturecegi-tek-ani-1607h",
-     "domain": "haberay.com.tr",
-     "date": "20261229T191700Z",
+     "date": "20261229T211200Z",
      "lang": "Turkish"
     }
    ],
-   "count": 25,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "count": 10,
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
+     "title": "Ukraine war briefing: Russian air strikes hit Kyiv ahead of New Year ceasefire",
+     "url": "https://www.theguardian.com/world/2026/dec/30/ukraine-war-briefing-russian-air-strikes-hit-kyiv-ahead-of-new-year-ceasefire",
+     "domain": "theguardian.com",
+     "date": "20261230T014500Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S. President Donald Trump says Rubio having 'extremely good talks' with Cuba",
+     "url": "https://www.thehindu.com/news/international/us-strikes-on-cuba-donald-trump-marco-rubio/article71871118.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T011900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Russia fires missiles on Kyiv, hours before New Year truce",
+     "url": "https://www.thehindu.com/news/international/russia-fires-missiles-on-kyiv-hours-before-new-year-truce/article71871111.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T005000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump likely violates Constitution with Truth Social posts fed first to Wall Street, says Judge",
+     "url": "https://www.thehindu.com/news/international/trump-likely-violates-constitution-with-truth-social-posts-fed-first-to-wall-street-says-judge/article71870410.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T004500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump faces mounting questions over Cuba strikes as U.S. considers next moves",
+     "url": "https://www.thehindu.com/news/international/trump-faces-mounting-questions-over-cuba-strikes-as-us-considers-next-moves/article71870434.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T003900Z",
+     "lang": "English"
+    },
+    {
      "title": "Democratic lawmakers say Israel should release Palestinian US citizen Hatem Mohtaseb",
      "url": "https://www.arabnews.com/world/democratic-lawmakers-say-israel-should-release-palestinian-us-citizen-hatem-mohtaseb-3018240",
      "domain": "arabnews.com",
      "date": "20261230T001900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Rubio spent his whole life wanting change in Cuba. Now Trump's strikes may cost him 2028",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/marco-rubio-cuba-strikes-trump-2028-election-b3109816.html",
+     "domain": "independent.co.uk",
+     "date": "20261229T234800Z",
      "lang": "English"
     },
     {
@@ -205,24 +142,10 @@
      "lang": "English"
     },
     {
-     "title": "Trump was briefed on Israeli intelligence asserting a Cuba drone threat, sources say",
-     "url": "https://www.thehindu.com/news/international/trump-was-briefed-on-israeli-intelligence-asserting-a-cuba-drone-threatsources-say/article71870412.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T231900Z",
-     "lang": "English"
-    },
-    {
      "title": "Ukrainian foreign minister says agreement reached to secure new air defense interceptors",
      "url": "https://www.arabnews.com/world/ukrainian-foreign-minister-says-agreement-reached-to-secure-new-air-defense-interceptors-3018238",
      "domain": "arabnews.com",
      "date": "20261229T231100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Russia fires missiles on Kyiv, hours before New Year truce",
-     "url": "https://www.arabnews.com/world/russia-fires-missiles-on-kyiv-hours-before-new-year-truce-3018237",
-     "domain": "arabnews.com",
-     "date": "20261229T230800Z",
      "lang": "English"
     },
     {
@@ -233,17 +156,17 @@
      "lang": "English"
     },
     {
-     "title": "North Korea's Kim says he has 'good feelings' towards Trump, state media reports",
-     "url": "https://www.thehindu.com/news/international/north-koreas-kim-says-he-has-good-feelings-towards-trump-state-media-reports/article71870432.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T230000Z",
-     "lang": "English"
-    },
-    {
      "title": "Trump likely violating constitution with Truth Social posts fed to Wall Street, judge finds",
      "url": "https://www.theguardian.com/us-news/2026/dec/29/trump-judge-truth-social-wall-street",
      "domain": "theguardian.com",
      "date": "20261229T230000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Biggest names in tech will be hauled before Congress in a few weeks over rogue AI worries",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/congress-ai-zuckerberg-altman-b3109832.html",
+     "domain": "independent.co.uk",
+     "date": "20261229T225000Z",
      "lang": "English"
     },
     {
@@ -254,17 +177,31 @@
      "lang": "English"
     },
     {
-     "title": "Bangladesh launches nationwide joint operation amid unrest over Hasina's failed return bid",
-     "url": "https://www.thehindu.com/news/international/bangladesh-launches-nationwide-joint-operation-amid-unrest-over-hasinas-failed-return-bid/article71870133.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T221900Z",
+     "title": "Jonathan Haight dies after killing estranged wife Angel Haight and 3 kids in St. Petersburg Florida",
+     "url": "https://www.nbcnews.com/news/us-news/jonathan-haight-dies-killing-estranged-wife-angel-haight-3-kids-st-pet-rcna616810",
+     "domain": "nbcnews.com",
+     "date": "20261229T223800Z",
      "lang": "English"
     },
     {
-     "title": "TikTok wired settlement cash for Trump's DC projects directly to Howard Lutnick's agency",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/tiktok-settlement-trump-dc-projects-howard-lutnick-b3109782.html",
+     "title": "Musk, Altman among AI bosses to face US Congress as Democrats seek regulation",
+     "url": "https://www.arabnews.com/world/musk-altman-among-ai-bosses-to-face-us-congress-as-democrats-seek-regulation-3018236",
+     "domain": "arabnews.com",
+     "date": "20261229T222200Z",
+     "lang": "English"
+    },
+    {
+     "title": "The complex truth behind Made in USA labels and American manufacturing",
+     "url": "https://www.independent.co.uk/news/world/americas/made-in-america-usa-label-manufacturing-b3109814.html",
      "domain": "independent.co.uk",
-     "date": "20261229T214600Z",
+     "date": "20261229T221300Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S. and Cuba spar over air strikes at the United Nations",
+     "url": "https://www.nbcnews.com/news/us-news/us-cuba-spar-air-strikes-united-nations-rcna616973",
+     "domain": "nbcnews.com",
+     "date": "20261229T215600Z",
      "lang": "English"
     },
     {
@@ -275,31 +212,10 @@
      "lang": "English"
     },
     {
-     "title": "J&J moves ahead with $5.5 billion talc settlement",
-     "url": "https://www.thehindu.com/news/international/jj-moves-ahead-with-55-billion-talc-settlement/article71870126.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T211900Z",
-     "lang": "English"
-    },
-    {
      "title": "Hakeem Jeffries and incoming Democrats prepare to press White House over Cuba strikes",
      "url": "https://www.theguardian.com/us-news/2026/dec/29/democrats-congress-question-white-house-cuba-strike",
      "domain": "theguardian.com",
      "date": "20261229T211500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump was obsessed with ballroom restrooms before Putin summit: 'Three toilets and four urinals'",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-ballroom-bathrooms-putin-summit-b3109766.html",
-     "domain": "independent.co.uk",
-     "date": "20261229T204500Z",
-     "lang": "English"
-    },
-    {
-     "title": "The 10 weirdest things TSA agents discovered in 2026",
-     "url": "https://www.independent.co.uk/news/world/americas/tsa-weirdest-things-airport-security-2026-b3109783.html",
-     "domain": "independent.co.uk",
-     "date": "20261229T203600Z",
      "lang": "English"
     },
     {
@@ -312,13 +228,6 @@
     {
      "title": "'The Americans attacking us won't help': Cubans fear bombs will make their lives even harder",
      "url": "https://www.theguardian.com/world/2026/dec/29/cuba-market-traders-fear-bombs-lives-harder",
-     "domain": "theguardian.com",
-     "date": "20261229T200000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Top conservative personalities criticize 'lack of clarity' in Trump's Cuba strikes",
-     "url": "https://www.theguardian.com/us-news/2026/dec/29/us-cuba-strikes-conservative-media-response",
      "domain": "theguardian.com",
      "date": "20261229T200000Z",
      "lang": "English"
@@ -366,20 +275,6 @@
      "lang": "English"
     },
     {
-     "title": "Putin's rare admission over Finland missile incursion raises questions",
-     "url": "https://www.nbcnews.com/world/russia/putin-apology-russia-missile-incursion-finland-stubb-poland-nato-rcna616876",
-     "domain": "nbcnews.com",
-     "date": "20261229T132300Z",
-     "lang": "English"
-    },
-    {
-     "title": "China hails 'historic' year in U.S. ties despite Cuba tensions, as Trump signals possible shift on Taiwan",
-     "url": "https://www.nbcnews.com/world/asia/china-historic-year-us-ties-cuba-attack-trump-taiwan-xi-rcna616874",
-     "domain": "nbcnews.com",
-     "date": "20261229T124300Z",
-     "lang": "English"
-    },
-    {
      "title": "Trump faces pressure to provide evidence Cuba posed enough threat to justify strikes",
      "url": "https://www.cbc.ca/news/world/trumps-faces-mounting-questions-cuba-9.7476144",
      "domain": "cbc.ca",
@@ -402,11 +297,25 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "Leaders of top AI companies set to testify before U.S. Congress in February as security fears grow",
+     "url": "https://www.thehindu.com/sci-tech/technology/leaders-of-top-ai-companies-set-to-testify-before-us-congress-in-february-as-security-fears-grow/article71870155.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T001900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Meta has been selling a sunny story about AI, but in private, its chief AI officer painted a different picture",
+     "url": "https://techcrunch.com/2026/12/29/meta-has-been-selling-a-sunny-story-about-ai-but-in-private-its-chief-ai-officer-painted-a-different-picture/",
+     "domain": "techcrunch.com",
+     "date": "20261230T000200Z",
+     "lang": "English"
+    },
     {
      "title": "The Reason Why Some USB Ports Are White",
      "url": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
@@ -419,6 +328,13 @@
      "url": "https://www.theverge.com/news/1063453/cuba-us-strikes-energy-gas-shipping-costs",
      "domain": "theverge.com",
      "date": "20261229T232400Z",
+     "lang": "English"
+    },
+    {
+     "title": "We dug, we pestered, we published: our favorite scoops of 2026",
+     "url": "https://techcrunch.com/2026/12/29/we-dug-we-pestered-we-published-our-favorite-scoops-of-2026/",
+     "domain": "techcrunch.com",
+     "date": "20261229T232300Z",
      "lang": "English"
     },
     {
@@ -461,6 +377,13 @@
      "url": "https://www.theguardian.com/technology/2026/dec/29/anthropic-fraud-prevention-test-ai-users-data-scan",
      "domain": "theguardian.com",
      "date": "20261229T221500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Over 100 communities dropped Flock this year and aren't replacing it",
+     "url": "https://www.nbcnews.com/tech/tech-news/100-communities-dropped-flock-year-arent-replacing-rcna606346",
+     "domain": "nbcnews.com",
+     "date": "20261229T220000Z",
      "lang": "English"
     },
     {
@@ -555,24 +478,10 @@
      "lang": "English"
     },
     {
-     "title": "Why nuclear startups are supersizing their small modular reactors",
-     "url": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/",
-     "domain": "techcrunch.com",
-     "date": "20261229T161700Z",
-     "lang": "English"
-    },
-    {
      "title": "Google says hackers stole code linked to Gemini AI models over Christmas",
      "url": "https://www.theguardian.com/technology/2026/dec/29/google-says-hackers-stole-code-linked-to-gemini-ai-models-over-christmas",
      "domain": "theguardian.com",
      "date": "20261229T161500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nvidia's biggest startup bets since 2023, from AI labs to robots",
-     "url": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/",
-     "domain": "techcrunch.com",
-     "date": "20261229T160500Z",
      "lang": "English"
     },
     {
@@ -602,33 +511,47 @@
      "domain": "arstechnica.com",
      "date": "20261229T120000Z",
      "lang": "English"
-    },
-    {
-     "title": "Dell XPS 13 vs. Surface Laptop: Two Excellent Laptops, Compared",
-     "url": "https://www.wired.com/story/dell-xps-13-vs-surface-laptop/",
-     "domain": "wired.com",
-     "date": "20261229T120000Z",
-     "lang": "English"
-    },
-    {
-     "title": "iFixit's Workbench Is a Repair Shop on Your Phone",
-     "url": "https://www.wired.com/story/ifixit-workbench-is-a-repair-shop-on-your-phone/",
-     "domain": "wired.com",
-     "date": "20261229T120000Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
     {
+     "title": "$20 million in Asian bank hacks. Slower transfers in 2027?",
+     "url": "https://www.cnbc.com/2026/12/30/asia-bank-cyberattacks-transfer-delays.html",
+     "domain": "cnbc.com",
+     "date": "20261230T014200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Fewer flights, costlier tickets: India's aviation duopoly tightens as airlines battle rising costs",
+     "url": "https://www.thehindu.com/business/Industry/fewer-flights-costlier-tickets-indias-aviation-duopoly-tightens-as-airlines-battle-rising-costs/article71869308.ece",
+     "domain": "thehindu.com",
+     "date": "20261230T010000Z",
+     "lang": "English"
+    },
+    {
      "title": "China stocks head for worst year since 2022. What's in store in 2027?",
      "url": "https://www.cnbc.com/2026/12/30/china-stock-slump-ai-2027.html",
      "domain": "cnbc.com",
      "date": "20261229T232300Z",
+     "lang": "English"
+    },
+    {
+     "title": "Cuba likely got drones to deter a U.S. attack — ex-State official says they may have hastened one",
+     "url": "https://fortune.com/article/cuba-drones-deter-us-attack-state-department-counterterrorism/",
+     "domain": "fortune.com",
+     "date": "20261229T230600Z",
+     "lang": "English"
+    },
+    {
+     "title": "'Hunger, desperation and overthrow of government': U.S. official spelled out Cuba strategy in 1960",
+     "url": "https://fortune.com/article/cuba-sanctions-1960-hunger-desperation-oil-cutoff-us-strikes/",
+     "domain": "fortune.com",
+     "date": "20261229T230500Z",
      "lang": "English"
     },
     {
@@ -643,13 +566,6 @@
      "url": "https://www.cnbc.com/2026/12/29/wednesdays-big-stock-stories-whats-likely-to-move-the-market.html",
      "domain": "cnbc.com",
      "date": "20261229T230300Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump briefed on Israeli intelligence asserting Cuba drone threat: Reuters",
-     "url": "https://www.cnbc.com/2026/12/29/trump-briefed-israeli-intelligence-cuba-drone-threat.html",
-     "domain": "cnbc.com",
-     "date": "20261229T225800Z",
      "lang": "English"
     },
     {
@@ -702,23 +618,9 @@
      "lang": "English"
     },
     {
-     "title": "Bill Gates' new $10.2 billion nonprofit has no employees, two unpaid directors, and freedom to lobby",
-     "url": "https://fortune.com/article/bill-gates-10-billion-nonprofit-lobbying-gates-foundation/",
-     "domain": "fortune.com",
-     "date": "20261229T182600Z",
-     "lang": "English"
-    },
-    {
      "title": "Starbucks planning new food items in a bid to boost afternoon sales",
      "url": "https://www.nbcnews.com/business/rcna616938",
      "domain": "nbcnews.com",
-     "date": "20261229T181700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Ray Dalio warns humans have invented a 'new species' that could eclipse them as AI progresses",
-     "url": "https://fortune.com/article/ray-dalio-ai-predictions-2027-human-extinction-ai-new-species-agents-openai-anthropic-cybersecurity/",
-     "domain": "fortune.com",
      "date": "20261229T181700Z",
      "lang": "English"
     },
@@ -758,15 +660,8 @@
      "lang": "English"
     },
     {
-     "title": "Jio Allianz General Insurance gets IRDAI approval for business",
-     "url": "https://www.thehindu.com/business/jio-allianz-general-insurance-gets-irdai-approval-for-business/article71869624.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T171000Z",
-     "lang": "English"
-    },
-    {
      "title": "Musk, Altman, Zuckerberg, Amodei to testify at House AI hearing",
-     "url": "https://www.nbcnews.com/business/corporations/musk-altman-zuckerberg-amodei-testify-house-ai-hearing-rcna616915",
+     "url": "https://www.nbcnews.com/business/rcna616915",
      "domain": "nbcnews.com",
      "date": "20261229T165000Z",
      "lang": "English"
@@ -836,7 +731,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -917,31 +812,10 @@
      "domain": "thehindu.com",
      "date": "20261229T030000Z",
      "lang": "English"
-    },
-    {
-     "title": "Coal mine blasts | DVI, the forensic protocol that helps identify bodies",
-     "url": "https://www.thehindu.com/sci-tech/science/coal-mine-blasts-disaster-victim-identification-forensic-protocol-identify-bodies/article71865635.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T024500Z",
-     "lang": "English"
-    },
-    {
-     "title": "A rooftop sunbath opens a window into the secret life of light",
-     "url": "https://www.thehindu.com/sci-tech/science/a-rooftop-sunbath-opens-a-window-into-the-secret-life-of-light/article71865133.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T023000Z",
-     "lang": "English"
-    },
-    {
-     "title": "In 2026, India's space economy fell out of step with the space programme",
-     "url": "https://www.thehindu.com/sci-tech/science/in-2026-india-space-economy-out-of-step-space-programme/article71862390.ece",
-     "domain": "thehindu.com",
-     "date": "20261229T020000Z",
-     "lang": "English"
     }
    ],
-   "count": 14,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "count": 11,
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1008,17 +882,10 @@
      "domain": "theguardian.com",
      "date": "20261229T133000Z",
      "lang": "English"
-    },
-    {
-     "title": "Climate disasters killed thousands and inflicted almost €300bn of damage in 2026",
-     "url": "https://www.irishtimes.com/environment/climate-crisis/2026/12/29/climate-disasters-killed-thousands-and-inflicted-almost-300bn-of-damage-in-2026/",
-     "domain": "irishtimes.com",
-     "date": "20261229T021500Z",
-     "lang": "English"
     }
    ],
-   "count": 10,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "count": 9,
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1060,13 +927,13 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "fetched_utc": "2026-12-30T02:59:11Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-30T00:52:25Z"
+   "fetched_utc": "2026-12-30T02:59:11Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
