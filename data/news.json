@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T12:12:18Z",
+ "updated_utc": "2026-12-31T12:12:59Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -220,7 +220,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -654,7 +654,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -871,7 +871,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -927,7 +927,7 @@
     }
    ],
    "count": 7,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1039,7 +1039,7 @@
     }
    ],
    "count": 15,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1095,13 +1095,13 @@
     }
    ],
    "count": 7,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-31T12:12:18Z"
+   "fetched_utc": "2026-12-31T12:12:59Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
