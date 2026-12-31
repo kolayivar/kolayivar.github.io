@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T12:12:59Z",
+ "updated_utc": "2026-12-31T17:13:30Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,255 +9,402 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Alacabel'de 40 viraj tarihe karıştı! 32 dakikalık yol 12 dakikaya indi",
-     "url": "https://www.star.com.tr/ekonomi/alacabelde-40-viraj-tarihe-karisti32-dakikalik-yol-12-dakikaya-indi-haber-2063537/",
-     "domain": "star.com.tr",
-     "date": "20261231T114300Z",
+     "title": "Gök vatanın çelik kalkanı hazır! SİPER 1 seri üretim kabul atışında hedefi tam isabetle vurdu!",
+     "url": "https://www.yeniakit.com.tr/haber/gok-vatanin-celik-kalkani-hazir-siper-1-seri-uretim-kabul-atisinda-hedefi-tam-isabetle-vurdu-2041926.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261231T164300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Şanlıurfa haberleri Başkan Gülpınar'dan yeni yıl mesajı",
-     "url": "https://www.haber7.com/sanliurfa/3689473-baskan-gulpinardan-yeni-yil-mesaji",
+     "title": "2027 MTV tutarları açıklandı: Hangi araç ne kadar vergi ödeyecek?",
+     "url": "https://www.yeniakit.com.tr/haber/2027-mtv-tutarlari-aciklandi-hangi-arac-ne-kadar-vergi-odeyecek-2041925.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261231T164200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "O Ses Türkiye kim 1. oldu, 2027 O Ses Türkiye Yılbaşı şampiyonu kim oldu?",
+     "url": "https://www.haberler.com/haber/o-ses-turkiye-kim-1-oldu-2027-o-ses-turkiye-20580567-haberi/",
+     "domain": "haberler.com",
+     "date": "20261231T164200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İletişim Başkanlığı, 'Türkiye markası'nı dünyaya tanıttı",
+     "url": "https://www.haberler.com/guncel/iletisim-baskanligi-turkiye-markasi-ni-dunyaya-20580563-haberi/",
+     "domain": "haberler.com",
+     "date": "20261231T164100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kocaeli Çayırova'da kamyoncu uyarıya sinirlenip kapısını açınca motosikletliye çarptı",
+     "url": "https://www.haberler.com/3-sayfa/kocaeli-cayirova-da-kamyoncu-uyariya-sinirlenip-20580568-haberi/",
+     "domain": "haberler.com",
+     "date": "20261231T164000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kuşadası operasyonunda 170 litre etil alkol ele geçirildi, 1 kişi yakalandı",
+     "url": "https://www.haberler.com/3-sayfa/kusadasi-operasyonunda-170-litre-etil-alkol-ele-20580558-haberi/",
+     "domain": "haberler.com",
+     "date": "20261231T163600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yılmaz Özdil'den Fatih Altaylı'ya ağır sözler! \"Merkepler adam olur, sen adam olamazsın\"",
+     "url": "https://www.yeniakit.com.tr/haber/yilmaz-ozdilden-fatih-altayliya-agir-sozler-merkepler-adam-olur-sen-adam-olamazsin-2041920.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261231T162800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Bolat: 2027, Ticaretin Yüzyılı hedefine yaklaştığımız yıl olacak",
+     "url": "https://www.star.com.tr/ekonomi/bakan-bolat-2027-ticaretin-yuzyili-hedefine-yaklastigimiz-yil-olacak-haber-2063588/",
+     "domain": "star.com.tr",
+     "date": "20261231T162400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Sivas'ta FETÖ hükümlüsü yakalandı",
+     "url": "https://www.sabah.com.tr/yasam/sivasta-feto-hukumlusu-yakalandi-7733749",
+     "domain": "sabah.com.tr",
+     "date": "20261231T161900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Horoz dövüşüne jandarma baskını!",
+     "url": "https://www.yeniakit.com.tr/haber/horoz-dovusune-jandarma-baskini-2041918.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261231T161900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurum'daki kazada Diyarbakırlı Eriman çifti hayatını kaybetti! Kızları Belinay ve Miray yaralı kurtuldu",
+     "url": "https://www.sabah.com.tr/yasam/erzurumdaki-kazada-diyarbakirli-eriman-cifti-hayatini-kaybetti-kizlari-belinay-ve-miray-yarali-kurtuldu-7733720",
+     "domain": "sabah.com.tr",
+     "date": "20261231T161800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Eyüpsultan'da bir evden 220 litre etil alkol ve 40 adet ölçekli sıvı dolum kiti ele geçirildi",
+     "url": "https://www.sabah.com.tr/yasam/eyupsultanda-bir-evden-220-litre-etil-alkol-ve-40-adet-olcekli-sivi-dolum-kiti-ele-gecirildi-7733750",
+     "domain": "sabah.com.tr",
+     "date": "20261231T161700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "TFF Başkanı İbrahim Hacıosmanoğlu'ndan yeni yıl mesajı",
+     "url": "https://www.hurriyet.com.tr/sporarena/tff-baskani-ibrahim-haciosmanoglundan-yeni-yil-mesaji-43433628",
+     "domain": "hurriyet.com.tr",
+     "date": "20261231T160600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "2027'ye saatler kala Taksim ve İstiklal'de adım atacak yer kalmadı",
+     "url": "https://www.star.com.tr/guncel/2027ye-saatler-kala-taksim-ve-istiklalde-adim-atacak-yer-kalmadi-haber-2063587/",
+     "domain": "star.com.tr",
+     "date": "20261231T160500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Lüks Moda devinde skandal! Müşterilere \"İnek gibi sağdık\" sözleri",
+     "url": "https://www.cnnturk.com/dunya/luks-moda-devinde-skandal-musterilere-inek-gibi-sagdik-sozleri-3518039",
+     "domain": "cnnturk.com",
+     "date": "20261231T155900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurum'daki tur otobüsü şarampole devrilmişti! Hayatını kaybedenlerin isimleri belli oldu",
+     "url": "https://www.posta.com.tr/gundem/erzurumdaki-tur-otobusu-sarampole-devrilmisti-hayatini-kaybedenlerin-isimleri-belli-oldu-3083213",
+     "domain": "posta.com.tr",
+     "date": "20261231T155100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İthalatta yeni dönem başlıyor! Elektrikli araçtan oyuncağa kadar tüm kurallar değişti",
+     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689541-ithalatta-yeni-donem-basliyor-elektrikli-aractan-oyuncaga-kadar-tum-kurallar-degisti",
      "domain": "haber7.com",
-     "date": "20261231T114100Z",
+     "date": "20261231T154600Z",
      "lang": "Turkish"
     },
     {
-     "title": "KPSS şartı yok, tam 50 bin kişi alınacak! Başvuru tarihi belli oldu",
-     "url": "https://www.haberler.com/ekonomi/kpsssiz-50-bin-personel-alimi-kara-kuvvetlerine-20579430-haberi/",
-     "domain": "haberler.com",
-     "date": "20261231T114000Z",
+     "title": "Bakan Yumaklı duyurdu! 286,3 milyon lira destek ödemesi yapılacak",
+     "url": "https://www.posta.com.tr/ekonomi/bakan-yumakli-duyurdu-286-3-milyon-lira-destek-odemesi-yapilacak-3083206",
+     "domain": "posta.com.tr",
+     "date": "20261231T154500Z",
      "lang": "Turkish"
     },
     {
-     "title": "39 yaşındaki diş hekimi evinde ölü bulundu!",
-     "url": "https://www.milliyet.com.tr/gundem/39-yasindaki-dis-hekimi-evinde-olu-bulundu-7835535",
-     "domain": "milliyet.com.tr",
-     "date": "20261231T114000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Erzurum Tortum'da 23 ölümlü otobüs kazası öncesi Bingöl molası kameraya yansıdı",
-     "url": "https://www.haberler.com/guncel/erzurum-tortum-da-23-olumlu-otobus-kazasi-oncesi-20579432-haberi/",
-     "domain": "haberler.com",
-     "date": "20261231T114000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Çiftçi: 23 kişinin öldüğü otobüs kazasında ihmaller zinciri var",
-     "url": "https://www.haberler.com/guncel/bakan-ciftci-23-kisinin-oldugu-otobus-kazasinda-20579424-haberi/",
-     "domain": "haberler.com",
-     "date": "20261231T113900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya-Antalya hattındaki 7 bin 420 metrelik Alacabel Tüneli hizmete sunuldu",
-     "url": "https://www.haberler.com/guncel/konya-antalya-hattindaki-7-bin-420-metrelik-20579422-haberi/",
-     "domain": "haberler.com",
-     "date": "20261231T113800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "MİLLİ PİYANGO SORGULAMA: 2027 Milli Piyango sonuçları açıklanıyor! Milli Piyango bilet sorgulama ve sıralı tam liste ekranı",
-     "url": "https://www.sabah.com.tr/yasam/milli-piyango-sorgulama-2027-milli-piyango-sonuclari-aciklaniyor-milli-piyango-bilet-sorgulama-ve-sirali-tam-liste-ekrani-7733595",
-     "domain": "sabah.com.tr",
-     "date": "20261231T113800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "1 Ocak'ta Galata Köprüsü'nde Gazze yürüyüşü: Hazırlıklar tamamlandı",
-     "url": "https://www.haberekspres.com.tr/1-ocakta-galata-koprusunde-gazze-yuruyusu-hazirliklar-tamamlandi",
-     "domain": "haberekspres.com.tr",
-     "date": "20261231T113600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Durak esnafına kabusu yaşattılar! Aidat adı altında para istediler: 5 şüpheli tutuklandı!",
-     "url": "https://www.sabah.com.tr/yasam/durak-esnafina-kabusu-yasattilar-aidat-adi-altinda-para-istediler-5-supheli-tutuklandi-7733577",
-     "domain": "sabah.com.tr",
-     "date": "20261231T113000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mehmetçikten yeni yıl mesajı: Mutlu yıllar Türkiye",
-     "url": "https://www.star.com.tr/guncel/mehmetcikten-yeni-yil-mesaji-mutlu-yillar-turkiye-haber-2063535/",
-     "domain": "star.com.tr",
-     "date": "20261231T113000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Uludağ'da 'kaynak' kavgası! Kayak takımlarıyla birbirlerine saldırdılar",
-     "url": "https://www.haber7.com/guncel/haber/3689470-uludagda-kaynak-kavgasi-kayak-takimlariyla-birbirlerine-saldirdilar",
-     "domain": "haber7.com",
-     "date": "20261231T112900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gölcüklü Demet Akalın'ın yılbaşı kararı şaşırttı!",
-     "url": "https://www.mavikocaeli.com.tr/golcuklu-demet-akalinin-yilbasi-karari-sasirtti/262904/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20261231T112900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fernando Llorente, üç büyüklerden teklif aldığını açıkladı",
-     "url": "https://www.star.com.tr/spor/fernando-llorente-uc-buyuklerden-teklif-aldigini-acikladi-haber-2063534/",
-     "domain": "star.com.tr",
-     "date": "20261231T112400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Emine Erdoğan'dan yeni yıl mesajı: 2027, iyiliğin ve hakkaniyetin çoğaldığı bir yıl olsun",
-     "url": "https://www.sabah.com.tr/gundem/2026/12/31/emine-erdogandan-yeni-yil-mesaji-2027-iyiligin-ve-hakkaniyetin-cogaldigi-bir-yil-olsun",
-     "domain": "sabah.com.tr",
-     "date": "20261231T112400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "ASELSAN'dan peş peşe teslimatlar! Çelik Kubbe'ye yeni takviye",
-     "url": "https://www.star.com.tr/savunma/aselsandan-pes-pese-teslimatlar-celik-kubbeye-yeni-takviye-haber-2063533/",
-     "domain": "star.com.tr",
-     "date": "20261231T112200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "2027 resmi tatil takvimi belli oldu! 5 gün izinle 35 gün tatil fırsatı",
-     "url": "https://www.mavikocaeli.com.tr/2027-resmi-tatil-takvimi-belli-oldu-5-gun-izinle-35-gun-tatil-firsati/262903/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20261231T111900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gençlerbirliği ikinci yarıya Antalya'da hazırlanacak!",
-     "url": "https://www.sabah.com.tr/spor/futbol/2026/12/31/genclerbirligi-ikinci-yariya-antalyada-hazirlanacak",
-     "domain": "sabah.com.tr",
-     "date": "20261231T111700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Cezası 280 bin TL oldu: Varsa bir an önce değiştirin! Bugün son gün",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3685608-cezasi-280-bin-tl-oldu-varsa-bir-an-once-degistirin-bugun-son-gun",
-     "domain": "haber7.com",
-     "date": "20261231T111300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursa'da toplu ulaşımda yeni yıl düzenlemesi! 3 hattın güzergâhı değişiyor, yeni hat geliyor",
-     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-toplu-ulasimda-yeni-yil-duzenlemesi-3-hattin-guzergahi-degisiyor-yeni-hat-geliyor-1786403",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20261231T110700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "23 kişinin öldüğü kazada şoförün son sözleri! Yolculara verdiği tepki skandal",
-     "url": "https://www.bursahakimiyet.com.tr/gundem/23-kisinin-oldugu-kazada-soforun-son-sozleri-yolculara-verdigi-tepki-skandal-1786400",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20261231T110700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Takımı eksi 68 puanda ama 6 kulüp onun peşinde!",
-     "url": "https://www.bursahakimiyet.com.tr/spor/takimi-eksi-68-puanda-ama-6-kulup-onun-pesinde-1786397",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20261231T110600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kiribati 2027'ye giren ilk ülke oldu - Bursa Hakimiyet",
-     "url": "https://www.bursahakimiyet.com.tr/dunya/kiribati-2027-ye-giren-ilk-ulke-oldu-1786394",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20261231T110400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "AK Parti Kocaeli Kadın Kolları'ndan 2026'da büyük başarı!",
-     "url": "https://www.mavikocaeli.com.tr/ak-parti-kocaeli-kadin-kollarindan-2026da-buyuk-basari/262901/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20261231T110100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Erzurum-Tortum kazasında 23 kişinin cenazeleri ailelerine teslim edilmeye başlandı",
-     "url": "https://www.sondakika.com/3-sayfa/haber-erzurum-tortum-kazasinda-23-kisinin-cenazeleri-20579250/",
-     "domain": "sondakika.com",
-     "date": "20261231T105800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "78 yaşındaki Cemil İpekçi tedavisinin ardından evine döndü",
-     "url": "https://www.ahaber.com.tr/magazin/2026/12/31/cemil-ipekcinin-saglik-durumuyla-ilgili-son-gelisme",
+     "title": "İstanbul'da yılın son mesai günü trafik kilitlendi! Yoğunluk yüzde 80'e ulaştı",
+     "url": "https://www.ahaber.com.tr/yasam/2026/12/31/istanbulda-yilin-son-mesai-gunu-trafik-kilitlendi-yogunluk-yuzde-80e-ulasti",
      "domain": "ahaber.com.tr",
-     "date": "20261231T105800Z",
+     "date": "20261231T154500Z",
      "lang": "Turkish"
     },
     {
-     "title": "Rekabet Kurumu dondurma sektörüne ilişkin kapsamlı inceleme raporu yayımladı",
-     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/rekabet-kurumu-dondurma-sektorune-iliskin-kapsamli-inceleme-raporu-yayimladi-7835509",
-     "domain": "milliyet.com.tr",
-     "date": "20261231T105700Z",
+     "title": "2027'ye saatler kala İstanbul'da trafik çilesi! Yoğunluk yüzde 80'e ulaştı",
+     "url": "https://www.sabah.com.tr/yasam/2027ye-saatler-kala-istanbulda-trafik-cilesi-yogunluk-yuzde-80e-ulasti-7733743",
+     "domain": "sabah.com.tr",
+     "date": "20261231T154400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Efeler'de yılbaşı öncesi kaçak ve sahte alkol denetimi",
-     "url": "https://www.haberekspres.com.tr/efelerde-yilbasi-oncesi-kacak-ve-sahte-alkol-denetimi",
-     "domain": "haberekspres.com.tr",
-     "date": "20261231T105500Z",
+     "title": "İstanbul yılbaşında 15 bini aşkın kamerayla izleniyor",
+     "url": "https://www.haberturk.com/gundem/istanbul-yilbasinda-15-bini-askin-kamerayla-izleniyor-3939266",
+     "domain": "haberturk.com",
+     "date": "20261231T153800Z",
      "lang": "Turkish"
     },
     {
-     "title": "BOTAŞ'ta sanayi ve santral gazına yüzde 20 zam beklentisi: Konut sabit",
-     "url": "https://www.haberekspres.com.tr/botasta-sanayi-ve-santral-gazina-yuzde-20-zam-beklentisi-konut-sabit",
-     "domain": "haberekspres.com.tr",
-     "date": "20261231T105500Z",
+     "title": "2027 ithalat denetimleri Resmi Gazete'de: Elektrikli araçlar ve kimyasallar mercek altında",
+     "url": "https://www.star.com.tr/ekonomi/2027-ithalat-denetimleri-resmi-gazetede-elektrikli-araclar-ve-kimyasallar-mercek-altinda-haber-2063583/",
+     "domain": "star.com.tr",
+     "date": "20261231T153800Z",
      "lang": "Turkish"
     },
     {
-     "title": "1 Ocak'ta zorunlu olacak! Bunu yaptırmayan trafiğe adım atmasın...",
-     "url": "https://www.yeniasir.com.tr/ekonomi/otomobil/2026/12/31/1-ocakta-zorunlu-olacak-bunu-yaptirmayan-trafige-adim-atmasin",
-     "domain": "yeniasir.com.tr",
-     "date": "20261231T105400Z",
+     "title": "Erzurum'daki faciada 15 kişinin cenazesi ailelerine teslim edildi! İsim listesi ortaya çıktı",
+     "url": "https://www.sondakika.com/haber/haber-erzurumdaki-faciada-15-kisinin-cenazesi-20580357/",
+     "domain": "sondakika.com",
+     "date": "20261231T153300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "1. Lig'de harcama limitleri açıklandı!",
+     "url": "https://www.star.com.tr/spor/1-ligde-harcama-limitleri-aciklandi-haber-2063581/",
+     "domain": "star.com.tr",
+     "date": "20261231T153100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konya'da öğretmeni darbeden sanık hakkında 18 yıla kadar hapis istendi",
+     "url": "https://www.haberturk.com/gundem/konya-da-ogretmeni-darbeden-sanik-hakkinda-18-yila-kadar-hapis-istendi-3939245",
+     "domain": "haberturk.com",
+     "date": "20261231T152400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Dışişleri Bakanlığı'ndan İsrail'in Suriye saldırılarına tepki: Saldırılar derhal durdurulsun",
+     "url": "https://www.sondakika.com/guncel/haber-disisleri-israil-in-dera-ve-kuneytra-daki-20580319/",
+     "domain": "sondakika.com",
+     "date": "20261231T152300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "AK Parti Sözcüsü Çelik İsrail'in Dera ve Kuneytra'ya yönelik saldırılarını kınadı",
+     "url": "https://www.haber7.com/guncel/haber/3689537-ak-parti-sozcusu-celik-israilin-dera-ve-kuneytraya-yonelik-saldirilarini-kinadi",
+     "domain": "haber7.com",
+     "date": "20261231T152300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye, Dera ve Kuneytra'daki saldırıların bölgesel istikrarı tehdit ettiğini vurguladı",
+     "url": "https://www.haberturk.com/dunya/turkiye-dera-ve-kuneytra-daki-saldirilarin-bolgesel-istikrari-tehdit-ettigini-vurguladi-3939265",
+     "domain": "haberturk.com",
+     "date": "20261231T152000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "1 Ocak 2027 hava durumu: Yılın ilk gününde hava nasıl olacak? 3 günlük yılbaşı tatilinde hava nasıl olacak? 2-3 Ocak hafta sonu kar bekleniyor mu?",
+     "url": "https://www.cnnturk.com/turkiye/1-ocak-2027-hava-durumu-yilin-ilk-gununde-hava-nasil-olacak-3-gunluk-yilbasi-tatilinde-hava-nasil-olacak-2-3-ocak-hafta-sonu-kar-3514977",
+     "domain": "cnnturk.com",
+     "date": "20261231T151500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Trabzonspor, Umut Nayir'in Gençlerbirliği'ne transfer olduğunu açıkladı",
+     "url": "https://www.haberturk.com/spor/trabzonspor-umut-nayir-in-genclerbirligi-ne-transfer-oldugunu-acikladi-3939262",
+     "domain": "haberturk.com",
+     "date": "20261231T151000Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
-     "title": "Hungarian police arrest man after nine-year-old Roma girl shot and killed",
-     "url": "https://www.theguardian.com/world/2026/dec/31/hungarian-police-arrest-man-roma-girl-shot-killed",
-     "domain": "theguardian.com",
-     "date": "20261231T114500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Epstein allegedly trafficked woman from UK to New Mexico ranch, report says",
-     "url": "https://www.theguardian.com/us-news/2026/dec/31/epstein-allegedly-trafficked-woman-from-uk-to-new-mexico-ranch-report-says",
-     "domain": "theguardian.com",
-     "date": "20261231T114500Z",
-     "lang": "English"
-    },
-    {
-     "title": "At least 28 people killed, dozens feared dead after avalanche in Himalayan village in Kashmir",
-     "url": "https://www.cbc.ca/news/world/kashmir-avalanche-snow-people-killed-9.7477876",
-     "domain": "cbc.ca",
-     "date": "20261231T104300Z",
-     "lang": "English"
-    },
-    {
-     "title": "Thursday briefing: What was it like to report on the biggest stories of 2026?",
-     "url": "https://www.theguardian.com/world/2026/dec/31/thursday-briefing-what-was-it-like-to-report-on-the-biggest-stories-of-2026",
-     "domain": "theguardian.com",
-     "date": "20261231T103000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Turkiye wants US to end sanctions 'as soon as possible'",
-     "url": "https://www.arabnews.com/middle-east/turkiye-wants-us-to-end-sanctions-as-soon-as-possible-3018406",
+     "title": "Syrians describe night of terror as Israeli forces bombard Daraa",
+     "url": "https://www.arabnews.com/middle-east/syrians-describe-night-of-terror-as-israeli-forces-bombard-daraa-3018437",
      "domain": "arabnews.com",
-     "date": "20261231T101500Z",
+     "date": "20261231T163900Z",
+     "lang": "English"
+    },
+    {
+     "title": "France ID card website offline after data breach: ministry",
+     "url": "https://www.arabnews.com/world/france-id-card-website-offline-after-data-breach-ministry-3018438",
+     "domain": "arabnews.com",
+     "date": "20261231T162000Z",
+     "lang": "English"
+    },
+    {
+     "title": "US-Cuba strikes latest: Trump warns army ready to defend Guantanamo Bay",
+     "url": "https://www.independent.co.uk/news/world/americas/cuba-trump-strikes-live-updates-b3110684.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T161000Z",
+     "lang": "English"
+    },
+    {
+     "title": "'The most important job you've never heard of': the political outsider taking on California's powerful insurance industry",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/california-insurance-commissioner-jane-kim",
+     "domain": "theguardian.com",
+     "date": "20261231T160000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Potentially catastrophic New Year's storm threatens southern California",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year",
+     "domain": "theguardian.com",
+     "date": "20261231T154500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Driver shot after trying to breach Israel's Ben Gurion Airport security",
+     "url": "https://www.arabnews.com/middle-east/driver-shot-after-trying-to-breach-israels-ben-gurion-airport-security-3018436",
+     "domain": "arabnews.com",
+     "date": "20261231T152800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Jobless claims edge up to 188,000 but stay near lowest level since 1969, Labor Department says",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/us-jobless-claims-labor-department-b3110713.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T151600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Libyan Red Crescent rescues Sudanese migrants after deadly incident at sea",
+     "url": "https://www.arabnews.com/middle-east/libyan-red-crescent-rescues-sudanese-migrants-after-deadly-incident-at-sea-3018431",
+     "domain": "arabnews.com",
+     "date": "20261231T151300Z",
+     "lang": "English"
+    },
+    {
+     "title": "Billionaires gather on Caribbean island for £390bn New Year's Eve party",
+     "url": "https://www.independent.co.uk/news/world/americas/billionaires-new-years-eve-party-st-barts-superyachts-b3110571.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T151000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump's 'more than extortion' Cuba caper looks like a graft-and-distract sandwich — with seconds coming",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-cuba-economy-new-congress-analysis-b3110344.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T145900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Iran says it is 'locked and loaded' after reports Trump is planning large-scale attack",
+     "url": "https://www.irishtimes.com/world/middle-east/2026/12/31/iran-says-it-is-locked-and-loaded-after-reports-trump-is-planning-large-scale-attack/",
+     "domain": "irishtimes.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
+    {
+     "title": "In pictures: Australia and New Zealand welcome in 2027 as world celebrates new year",
+     "url": "https://www.irishtimes.com/world/2026/12/31/in-pictures-new-zealand-samoa-and-tonga-welcome-in-2027/",
+     "domain": "irishtimes.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Black bears are everywhere in California. Can we all live together?",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/black-bear-california",
+     "domain": "theguardian.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Dozens feared dead after avalanche buries Kashmir village",
+     "url": "https://www.irishtimes.com/world/asia-pacific/2026/12/31/dozens-feared-dead-after-avalanche-buries-kashmir-village/",
+     "domain": "irishtimes.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
+    {
+     "title": "A Serbian town lies in ruins after a devastating blast. Was Russia behind it?",
+     "url": "https://www.irishtimes.com/world/europe/2026/12/31/a-serbian-town-lies-in-ruins-after-a-devastating-blast-was-russia-behind-it/",
+     "domain": "irishtimes.com",
+     "date": "20261231T141500Z",
+     "lang": "English"
+    },
+    {
+     "title": "First Thing: Cuban president vows never to 'kneel before the empire'",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/first-thing-cuban-president-vows-never-to-kneel-before-the-empire",
+     "domain": "theguardian.com",
+     "date": "20261231T140000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Man arrested after 9-year-old Roma girl shot and killed in Hungary, shocking nation",
+     "url": "https://www.cbc.ca/news/world/roma-girl-killed-hungary-9.7477915",
+     "domain": "cbc.ca",
+     "date": "20261231T133300Z",
+     "lang": "English"
+    },
+    {
+     "title": "Iran 'loaded, locked' as Trump reportedly mulls new strikes",
+     "url": "https://www.thehindu.com/news/international/iran-loaded-locked-as-trump-reportedly-mulls-new-strikes/article71876710.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T133200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Russia and Ukraine trade ceasefire violation accusations as POWs exchanged",
+     "url": "https://www.nbcnews.com/world/ukraine/russia-ukraine-ceasefire-violation-accusations-prisoner-exchange-rcna617205",
+     "domain": "nbcnews.com",
+     "date": "20261231T132600Z",
+     "lang": "English"
+    },
+    {
+     "title": "World rings in 2027 after a year of new wars, political upheaval and AI threats",
+     "url": "https://www.nbcnews.com/world/north-america/new-year-eve-day-iran-war-ukraine-russia-ai-political-upheaval-trump-rcna617207",
+     "domain": "nbcnews.com",
+     "date": "20261231T131900Z",
+     "lang": "English"
+    },
+    {
+     "title": "At least 65 dead as Kashmir village buried by avalanche",
+     "url": "https://www.rte.ie/news/world/2026/1231/1604415-avalanche-village-buried-kashmir/",
+     "domain": "rte.ie",
+     "date": "20261231T125100Z",
+     "lang": "English"
+    },
+    {
+     "title": "Russia and Ukraine enter 2-day New Year's ceasefire, swap hundreds more prisoners",
+     "url": "https://www.cbc.ca/news/world/russia-ukraine-war-new-year-ceasefire-prisoner-swap-9.7477906",
+     "domain": "cbc.ca",
+     "date": "20261231T123500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Gen X will outnumber boomers in Congress for first time and Lindsay Clancy judge issues key rulings: Morning Rundown",
+     "url": "https://www.nbcnews.com/news/us-news/gen-x-will-outnumber-boomers-congress-first-time-lindsay-clancy-judge-rcna617155",
+     "domain": "nbcnews.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
+     "title": "'Do not threaten us': Iran warns it is ready for return to war as Trump said to mull resuming strikes",
+     "url": "https://www.cbc.ca/news/world/iran-war-trump-strikes-9.7477890",
+     "domain": "cbc.ca",
+     "date": "20261231T114600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Bus crash in eastern Turkey kills 23, state media reports",
+     "url": "https://www.cbc.ca/news/world/fatal-bus-crash-turkey-9.7477855",
+     "domain": "cbc.ca",
+     "date": "20261231T110500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Iran says new U.S. attack would threaten the whole region",
+     "url": "https://www.nbcnews.com/world/middle-east/iran-says-new-us-attack-threaten-whole-region-rcna617211",
+     "domain": "nbcnews.com",
+     "date": "20261231T104900Z",
      "lang": "English"
     },
     {
@@ -265,90 +412,6 @@
      "url": "https://www.thehindu.com/news/international/new-year-celebrations-across-world-2027/article71876204.ece",
      "domain": "thehindu.com",
      "date": "20261231T101500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Cuban president vows never to surrender as US urges Americans to leave island",
-     "url": "https://www.irishtimes.com/world/americas/2026/12/31/cuban-president-vows-never-to-surrender-as-us-urges-americans-to-leave-island/",
-     "domain": "irishtimes.com",
-     "date": "20261231T101500Z",
-     "lang": "English"
-    },
-    {
-     "title": "After killing nearly 22,000 children in Gaza, Israel is to join executive board of Unicef",
-     "url": "https://www.irishtimes.com/world/2026/12/31/after-killing-nearly-22000-children-in-gaza-israel-is-to-join-executive-board-of-unicef/",
-     "domain": "irishtimes.com",
-     "date": "20261231T101500Z",
-     "lang": "English"
-    },
-    {
-     "title": "About 60 feared dead in Kashmir avalanche amid heaviest snowfall in decades",
-     "url": "https://www.theguardian.com/world/2026/dec/31/people-dead-in-kashmir-avalanche-gg-sheikh-heaviest-snowfall-in-decades",
-     "domain": "theguardian.com",
-     "date": "20261231T101500Z",
-     "lang": "English"
-    },
-    {
-     "title": "San Francisco discovers a new feeling of hope after a turbulent year",
-     "url": "https://www.irishtimes.com/world/us/2026/12/31/san-francisco-discovers-a-new-feeling-of-hope-after-a-turbulent-year/",
-     "domain": "irishtimes.com",
-     "date": "20261231T101500Z",
-     "lang": "English"
-    },
-    {
-     "title": "How a looming hard-right wave could threaten Europe's post-war order",
-     "url": "https://www.nbcnews.com/world/europe/europe-far-right-elections-post-war-order-france-italy-spain-russia-rcna615135",
-     "domain": "nbcnews.com",
-     "date": "20261231T100000Z",
-     "lang": "English"
-    },
-    {
-     "title": "More than 60 feared killed by avalanche in Indian Kashmir",
-     "url": "https://www.arabnews.com/world/more-than-60-feared-killed-by-avalanche-in-indian-kashmir-3018403",
-     "domain": "arabnews.com",
-     "date": "20261231T100000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Around 60 feared killed in avalanche in Indian Kashmir, official says",
-     "url": "https://www.nbcnews.com/world/asia/60-feared-killed-avalanche-indian-kashmir-official-says-rcna617210",
-     "domain": "nbcnews.com",
-     "date": "20261231T093400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Ethiopia says Sudan shelling killed scores of civilians in border town",
-     "url": "https://www.arabnews.com/middle-east/ethiopia-says-sudan-shelling-killed-scores-of-civilians-in-border-town-3018393",
-     "domain": "arabnews.com",
-     "date": "20261231T092400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Turkey bus crash leaves 23 dead and 25 injured on icy road in Erzurum",
-     "url": "https://www.nbcnews.com/world/middle-east/turkey-bus-plunges-cliff-dead-injured-georgia-tbilisi-rcna617200",
-     "domain": "nbcnews.com",
-     "date": "20261231T091000Z",
-     "lang": "English"
-    },
-    {
-     "title": "As criticism swirls over Cuba strike, Trump surrounds himself with praise",
-     "url": "https://www.cbc.ca/news/world/analysis-trump-finds-praise-cuba-criticism-9.7477752",
-     "domain": "cbc.ca",
-     "date": "20261231T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Hezbollah supporters block Beirut roads in fresh disarmament protest",
-     "url": "https://www.arabnews.com/middle-east/hezbollah-supporters-block-beirut-roads-in-fresh-disarmament-protest-3018392",
-     "domain": "arabnews.com",
-     "date": "20261231T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Wallace and Gromit creator and F1 champion get U.K. New Year honors",
-     "url": "https://www.nbcnews.com/world/united-kingdom/wallace-gromit-creator-f1-champion-get-uk-new-year-honors-rcna617204",
-     "domain": "nbcnews.com",
-     "date": "20261231T085600Z",
      "lang": "English"
     },
     {
@@ -366,82 +429,96 @@
      "lang": "English"
     },
     {
-     "title": "Russia, Ukraine enter 2-day New Year ceasefire, set to swap more prisoners",
-     "url": "https://www.thehindu.com/news/international/russia-ukraine-new-year-ceasefire/article71875093.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T082900Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump slaps 15% tariff on refined copper starting tomorrow in 'New Year's Eve ambush'",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-refined-copper-import-tariffs-b3110514.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T081500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Which Democrats might run for US president in 2028?",
-     "url": "https://www.irishtimes.com/world/us/2026/12/31/which-democrats-might-run-for-us-president-in-2028/",
-     "domain": "irishtimes.com",
-     "date": "20261231T064500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump signs legislation banning Chinese cars from US until at least 2042",
-     "url": "https://www.independent.co.uk/news/world/americas/donald-trump-chinese-cars-ban-congress-b3110471.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T051400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Staff at Epstein's New Mexico ranch saw young women but no red flags: report",
-     "url": "https://www.cbc.ca/news/world/esptein-new-mexico-final-report-9.7477622",
-     "domain": "cbc.ca",
-     "date": "20261230T232200Z",
-     "lang": "English"
-    },
-    {
-     "title": "Judge opens door for Trump-packed panel to push through his DC projects in NYE meeting",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-dc-projects-new-years-eve-meeting-b3110392.html",
-     "domain": "independent.co.uk",
-     "date": "20261230T224100Z",
-     "lang": "English"
-    },
-    {
      "title": "UN chief praises UNIFIL as mandate comes to an end",
      "url": "https://www.rte.ie/news/middle-east/2026/1230/1604369-unifil-guterres-lebanon/",
      "domain": "rte.ie",
      "date": "20261230T223500Z",
      "lang": "English"
-    },
-    {
-     "title": "Massive winter storm brings flood, blizzard conditions to California",
-     "url": "https://www.cbc.ca/news/world/california-winter-storm-9.7477473",
-     "domain": "cbc.ca",
-     "date": "20261230T212200Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump would 'just stop listening' when officials briefed him on bad Iran news: report",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-iran-war-briefings-bad-news-b3110325.html",
-     "domain": "independent.co.uk",
-     "date": "20261230T201100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Boss of Gucci owner apologises for calling clients 'cows'",
-     "url": "https://www.rte.ie/news/world/2026/1230/1604365-gucci-apology/",
-     "domain": "rte.ie",
-     "date": "20261230T193600Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "Why Kashmir is reeling against a succession of avalanches",
+     "url": "https://www.thehindu.com/sci-tech/energy-and-environment/why-kashmir-is-reeling-against-a-succession-of-avalanches-explained/article71877583.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T163200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Snap reaches $500m deal with US states over child harms",
+     "url": "https://www.irishtimes.com/technology/consumer-tech/2026/12/31/snap-reaches-500m-deal-with-us-states-over-child-harms/",
+     "domain": "irishtimes.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Every Browser Has To Add This Privacy Switch In 2027",
+     "url": "https://www.engadget.com/2360471/every-web-browser-has-to-add-privacy-switch-2027/",
+     "domain": "engadget.com",
+     "date": "20261231T131500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Google Picked The Wrong Year To Try Premium Laptops Again",
+     "url": "https://www.engadget.com/2360448/google-shouldnt-have-launched-googlebooks-in-2026/",
+     "domain": "engadget.com",
+     "date": "20261231T130000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Amazon's \"indigenous breads,\" thought to be a fungus, were actually bread",
+     "url": "https://arstechnica.com/science/2026/12/amazons-indigenous-breads-thought-to-be-a-fungus-were-actually-bread/",
+     "domain": "arstechnica.com",
+     "date": "20261231T130000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Google treated consent as a 'speed bump' in the AI race – a $1bn miscalculation",
+     "url": "https://www.theguardian.com/technology/2026/dec/31/google-ai-schools-consent",
+     "domain": "theguardian.com",
+     "date": "20261231T123000Z",
+     "lang": "English"
+    },
+    {
+     "title": "The best cars Ars Technica drove in 2026",
+     "url": "https://arstechnica.com/cars/2026/12/the-best-cars-ars-technica-drove-in-2026/",
+     "domain": "arstechnica.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
+     "title": "These 10 car gadgets are road trip ready (and they're expert-approved)",
+     "url": "https://www.zdnet.com/tech/best-car-gadgets-2026/",
+     "domain": "zdnet.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
+     "title": "2026's biggest power play",
+     "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+     "domain": "theverge.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
+     "title": "6 App Settings I Changed for a Better New Year",
+     "url": "https://www.wired.com/story/6-app-settings-i-changed-for-a-better-new-year/",
+     "domain": "wired.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Google, Meta And TikTok Fail To Block California Social Media Law Intended To Protect Kids",
+     "url": "https://www.engadget.com/2360828/google-meta-and-tiktok-fail-to-block-california-social-media-law-intended-to-protect-kids/",
+     "domain": "engadget.com",
+     "date": "20261231T113800Z",
+     "lang": "English"
+    },
     {
      "title": "Best Air Purifier of 2027: Tested Picks for Every Room",
      "url": "https://www.wired.com/story/best-air-purifiers/",
@@ -457,15 +534,15 @@
      "lang": "English"
     },
     {
-     "title": "The Biggest Bet in Prediction Markets Isn't Sports. It's 'Perps'",
-     "url": "https://www.wired.com/story/expired-tired-wired-prediction-markets-perps/",
-     "domain": "wired.com",
+     "title": "This wireless Android Auto adapter is the most-purchased of the year",
+     "url": "https://www.zdnet.com/tech/aawireless-two-plus-android-auto-carplay-support/",
+     "domain": "zdnet.com",
      "date": "20261231T110000Z",
      "lang": "English"
     },
     {
-     "title": "WIRED's 2026 News Quiz: From Robotic Ducks to Viral Raccoons",
-     "url": "https://www.wired.com/story/expired-tired-wired-2026-news-quiz/",
+     "title": "The Biggest Bet in Prediction Markets Isn't Sports. It's 'Perps'",
+     "url": "https://www.wired.com/story/expired-tired-wired-prediction-markets-perps/",
      "domain": "wired.com",
      "date": "20261231T110000Z",
      "lang": "English"
@@ -475,6 +552,27 @@
      "url": "https://www.thehindu.com/sci-tech/health/india-needs-a-clean-air-programme-that-puts-public-health-first-says-new-report/article71875782.ece",
      "domain": "thehindu.com",
      "date": "20261231T110000Z",
+     "lang": "English"
+    },
+    {
+     "title": "US Lists Which Cybersecurity Standards Are Most At Risk From AI Cracking",
+     "url": "https://www.engadget.com/2360813/us-lists-cybersecurity-standards-ai-risk/",
+     "domain": "engadget.com",
+     "date": "20261231T104200Z",
+     "lang": "English"
+    },
+    {
+     "title": "How I'm hacking my New Year's resolutions with tech in 2027",
+     "url": "https://www.zdnet.com/tech/new-years-resolutions-2027-tech-tools/",
+     "domain": "zdnet.com",
+     "date": "20261231T103100Z",
+     "lang": "English"
+    },
+    {
+     "title": "5 rookie Linux mistakes to avoid",
+     "url": "https://www.zdnet.com/tech/linux-switching-common-mistakes/",
+     "domain": "zdnet.com",
+     "date": "20261231T100000Z",
      "lang": "English"
     },
     {
@@ -492,24 +590,10 @@
      "lang": "English"
     },
     {
-     "title": "Hip replacement in India: what patients should know",
-     "url": "https://www.thehindu.com/sci-tech/health/hip-replacement-in-india-what-patients-should-know/article71855780.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T084100Z",
-     "lang": "English"
-    },
-    {
      "title": "10 predictions for technology in 2027",
      "url": "https://www.irishtimes.com/technology/2026/12/31/10-predictions-for-technology-in-2027/",
      "domain": "irishtimes.com",
      "date": "20261231T064500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump Signs Death Bets Act Banning Prediction Market Wagers On Wars And Death",
-     "url": "https://www.engadget.com/2360764/trump-signs-death-bets-act/",
-     "domain": "engadget.com",
-     "date": "20261231T050600Z",
      "lang": "English"
     },
     {
@@ -541,13 +625,6 @@
      "lang": "English"
     },
     {
-     "title": "The TVs From CES 2027 That Have Been Announced So Far",
-     "url": "https://www.engadget.com/2360609/the-tvs-from-ces-2027-that-have-been-announced/",
-     "domain": "engadget.com",
-     "date": "20261230T230400Z",
-     "lang": "English"
-    },
-    {
      "title": "The EPA won't pull the plug on its online archive just yet",
      "url": "https://www.theverge.com/policy/1063798/epa-web-archive-delay",
      "domain": "theverge.com",
@@ -562,24 +639,10 @@
      "lang": "English"
     },
     {
-     "title": "How to use your Android phone one-handed: 6 settings that make it easier",
-     "url": "https://www.zdnet.com/tech/android-phone-one-handed-features-accessibility/",
-     "domain": "zdnet.com",
-     "date": "20261230T220000Z",
-     "lang": "English"
-    },
-    {
      "title": "Do drummers face higher death risk? An analysis of the Spinal Tap curse",
      "url": "https://arstechnica.com/science/2026/12/do-drummers-face-higher-death-risk-an-analysis-of-the-spinal-tap-curse/",
      "domain": "arstechnica.com",
      "date": "20261230T210700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Why Wind Power Isn't As Practical As Solar For Home Use",
-     "url": "https://www.engadget.com/2356477/why-wind-power-isnt-practical-as-solar-home-use/",
-     "domain": "engadget.com",
-     "date": "20261230T210000Z",
      "lang": "English"
     },
     {
@@ -588,77 +651,168 @@
      "domain": "theguardian.com",
      "date": "20261230T204500Z",
      "lang": "English"
-    },
-    {
-     "title": "Samsung Is Bringing A TV-Sized OLED Gaming Monitor To CES",
-     "url": "https://www.engadget.com/2360357/samsung-is-bringing-a-tv-sized-oled-gaming-monitor-to-ces/",
-     "domain": "engadget.com",
-     "date": "20261230T201300Z",
-     "lang": "English"
-    },
-    {
-     "title": "The Trump Administration doesn't have a science policy; it has four",
-     "url": "https://arstechnica.com/science/2026/12/the-trump-administration-doesnt-have-a-science-policy-it-has-four/",
-     "domain": "arstechnica.com",
-     "date": "20261230T201200Z",
-     "lang": "English"
-    },
-    {
-     "title": "This 100MB Linux distro is incredibly lightweight and fast",
-     "url": "https://www.zdnet.com/tech/slitaz-lightweight-linux-distro-100mb-usb/",
-     "domain": "zdnet.com",
-     "date": "20261230T190000Z",
-     "lang": "English"
-    },
-    {
-     "title": "AI writing wins another award — or eight.",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1063713/ai-generated-prose-kailum-graves-pangram",
-     "domain": "theverge.com",
-     "date": "20261230T185900Z",
-     "lang": "English"
-    },
-    {
-     "title": "Is Kalshi stacked against the little guy?",
-     "url": "https://techcrunch.com/2026/12/30/is-kalshi-stacked-against-the-little-guy/",
-     "domain": "techcrunch.com",
-     "date": "20261230T184900Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump signs ban on prediction market gambling involving war and death",
-     "url": "https://www.theverge.com/news/1063637/death-bets-prediction-market-law",
-     "domain": "theverge.com",
-     "date": "20261230T182500Z",
-     "lang": "English"
-    },
-    {
-     "title": "3 ways to make your TV's dialogue clearer today",
-     "url": "https://www.zdnet.com/home-and-office/how-to-hear-tv-dialogue-better/",
-     "domain": "zdnet.com",
-     "date": "20261230T172000Z",
-     "lang": "English"
-    },
-    {
-     "title": "7 tips for setting up a home security camera (and where you should never place one)",
-     "url": "https://www.zdnet.com/home-and-office/smart-home/home-security-camera-placement-tips/",
-     "domain": "zdnet.com",
-     "date": "20261230T171800Z",
-     "lang": "English"
-    },
-    {
-     "title": "The worst hacks, breaches, and cyberattacks of 2026",
-     "url": "https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/",
-     "domain": "techcrunch.com",
-     "date": "20261230T170500Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "The food industry needs its own tobacco moment",
+     "url": "https://www.theguardian.com/business/2026/dec/31/the-food-industry-needs-its-own-tobacco-moment",
+     "domain": "theguardian.com",
+     "date": "20261231T170000Z",
+     "lang": "English"
+    },
+    {
+     "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
+     "url": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
+     "domain": "theguardian.com",
+     "date": "20261231T164500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Hassett says cyber risks have dropped as NSA urges faster upgrades",
+     "url": "https://www.cnbc.com/2026/12/31/-us-ai-post-quantum-cryptography-upgrade-guidance.html",
+     "domain": "cnbc.com",
+     "date": "20261231T163000Z",
+     "lang": "English"
+    },
+    {
+     "title": "New Medicaid work requirements begin Jan. 1. Many states are not ready",
+     "url": "https://www.cnbc.com/2026/12/31/medicaid-work-requirements-eligibility.html",
+     "domain": "cnbc.com",
+     "date": "20261231T161900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Houthis deploy mines at Red Sea oil chokepoint, Saudi military says",
+     "url": "https://www.cnbc.com/2026/12/31/houthi-mine-red-sea-saudi-arabia-iran-war.html",
+     "domain": "cnbc.com",
+     "date": "20261231T161800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Stocks drop on final day of 2026 — plus, how our portfolio may change in 2027",
+     "url": "https://www.cnbc.com/investingclub/2026/12/31/stocks-drop-on-final-day-of-2026-plus-how-our-portfolio-may-change-in-2027.html",
+     "domain": "cnbc.com",
+     "date": "20261231T161500Z",
+     "lang": "English"
+    },
+    {
+     "title": "India has extended the Customs Duty exemption for cotton imports till the end of June 2027",
+     "url": "https://www.thehindu.com/business/centre-extends-cotton-import-duty-exemption-by-six-months/article71877358.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T161000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Millions of UK households face 'intolerable' rise in energy bills",
+     "url": "https://www.theguardian.com/business/2026/dec/31/uk-rise-energy-bills-gas-electricity-price-cap",
+     "domain": "theguardian.com",
+     "date": "20261231T154500Z",
+     "lang": "English"
+    },
+    {
+     "title": "January Social Security benefits set to rise — here's when they come",
+     "url": "https://www.independent.co.uk/us/money/january-2027-social-security-payments-b3110704.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T150000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Can the IRS take your Social Security? Here's how to stop a levy",
+     "url": "https://www.independent.co.uk/us/money/irs-social-security-levy-tips-b3107343.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T143600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Oil prices jump 5% amid reports US is weighing new Iran strikes",
+     "url": "https://www.irishtimes.com/business/markets/2026/12/31/oil-prices-jump-5-amid-reports-us-is-weighing-new-iran-strikes/",
+     "domain": "irishtimes.com",
+     "date": "20261231T143000Z",
+     "lang": "English"
+    },
+    {
+     "title": "ICICI Bank latest to face digital outage; disruption affects bank's mobile app, internet banking services",
+     "url": "https://www.thehindu.com/business/Industry/icici-bank-latest-to-face-digital-outage-disruption-affects-banks-mobile-app-internet-banking-services/article71876959.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T140700Z",
+     "lang": "English"
+    },
+    {
+     "title": "IRDAI extends deadline for panel report on distribution reforms",
+     "url": "https://www.thehindu.com/business/Industry/irdai-extends-deadline-for-panel-report-on-distribution-reforms/article71876838.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T135100Z",
+     "lang": "English"
+    },
+    {
+     "title": "Modi's first term saw lowest average growth since 1999, new government data shows",
+     "url": "https://www.thehindu.com/business/Economy/modis-first-term-saw-lowest-average-growth-since-1999-new-government-data-shows/article71876584.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T131000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump shocks markets with new copper tariffs",
+     "url": "https://www.nbcnews.com/business/markets/trump-copper-tariffs-oil-iran-markets-rcna617217",
+     "domain": "nbcnews.com",
+     "date": "20261231T130000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Congress' budget rules have an Enron problem",
+     "url": "https://fortune.com/article/congress-budget-rules-enron-problem-paygo-scorecard/",
+     "domain": "fortune.com",
+     "date": "20261231T130000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Saudi Arabia to turn investment into economic returns in 2027, experts say",
+     "url": "https://www.arabnews.com/business/saudi-arabia-to-turn-investment-into-economic-returns-in-2027-experts-say-3018414",
+     "domain": "arabnews.com",
+     "date": "20261231T125800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Hyperice Hypervolt Go 2 Review (2026): Fortune Approved",
+     "url": "https://fortune.com/article/hypervice-hypervolt-go-2-review/",
+     "domain": "fortune.com",
+     "date": "20261231T124500Z",
+     "lang": "English"
+    },
+    {
+     "title": "US judge won't block Meta layoffs allegedly guided by AI",
+     "url": "https://www.rte.ie/news/business/2026/1231/1604412-us-judge-wont-block-meta-layoffs-allegedly-guided-by-ai/",
+     "domain": "rte.ie",
+     "date": "20261231T121900Z",
+     "lang": "English"
+    },
+    {
+     "title": "He'd sold 100 tickets by 7 p.m. in 2004. Now his concerts have drawn over 500,000 fans",
+     "url": "https://fortune.com/2026/12/31/cecil-hammond-flytime-fest-lagos-detty-december/",
+     "domain": "fortune.com",
+     "date": "20261231T120500Z",
+     "lang": "English"
+    },
+    {
+     "title": "A Y2K-like security event is on the horizon – and most of the world's companies aren't prepared",
+     "url": "https://fortune.com/2026/12/31/q-day-quantum-computers-encryption-y2k-companies-not-prepared/",
+     "domain": "fortune.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Most Fed members see US inflation progress as 'stalled'",
+     "url": "https://www.rte.ie/news/business/2026/1231/1604407-most-fed-members-see-us-inflation-progress-as-stalled/",
+     "domain": "rte.ie",
+     "date": "20261231T115600Z",
+     "lang": "English"
+    },
     {
      "title": "US housing market is in a slump",
      "url": "https://www.theguardian.com/business/2026/dec/31/us-housing-market-slump",
@@ -667,17 +821,17 @@
      "lang": "English"
     },
     {
-     "title": "Markets wrap up last trading session of 2026 on bullish note; Sensex, Nifty down over 3% annually",
-     "url": "https://www.thehindu.com/business/markets/markets-wrap-up-last-trading-session-of-2026-on-bullish-note-sensex-nifty-down-over-3-annually/article71876382.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T112200Z",
+     "title": "Xi says China attains year's major economic goals",
+     "url": "https://www.rte.ie/news/business/2026/1231/1604405-chinas-growth-figures-meet-expectations/",
+     "domain": "rte.ie",
+     "date": "20261231T114100Z",
      "lang": "English"
     },
     {
-     "title": "Rupee ends 2026 at 93.45/U.S. dollar; registers ninth annual drop",
-     "url": "https://www.thehindu.com/business/markets/rupee-ends-2026-at-9345us-dollar-registers-ninth-annual-drop/article71876355.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T110500Z",
+     "title": "Trump hits refined copper imports with 15% tariff",
+     "url": "https://www.rte.ie/news/business/2026/1231/1604403-trump-hits-refined-copper-imports-with-15-tariff/",
+     "domain": "rte.ie",
+     "date": "20261231T111500Z",
      "lang": "English"
     },
     {
@@ -685,27 +839,6 @@
      "url": "https://www.arabnews.com/business/qatar-gdp-up-72-in-q3-driven-by-energy-output-3018405",
      "domain": "arabnews.com",
      "date": "20261231T110000Z",
-     "lang": "English"
-    },
-    {
-     "title": "'There are just no buyers out there': the homeowners trapped by the stagnant UK housing market",
-     "url": "https://www.theguardian.com/business/2026/dec/31/buyers-uk-housing-market-interest-rates",
-     "domain": "theguardian.com",
-     "date": "20261231T104500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Households warned energy bills will not drop much in April due to cost of grid upgrades",
-     "url": "https://www.theguardian.com/money/2026/dec/31/households-warned-energy-bills-will-not-drop-much-in-april-over-cost-of-grid-upgrades",
-     "domain": "theguardian.com",
-     "date": "20261231T104500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Crack open a tinnie! Canned cocktail and premixed drink sales leap 28%",
-     "url": "https://www.theguardian.com/business/2026/dec/31/canned-cocktail-tins-premixed-drinks-sales-leap-2026",
-     "domain": "theguardian.com",
-     "date": "20261231T104500Z",
      "lang": "English"
     },
     {
@@ -723,13 +856,6 @@
      "lang": "English"
     },
     {
-     "title": "U.S. widens Section 232 tariffs to include refined copper, experts say Indian exports won't be hit",
-     "url": "https://www.thehindu.com/business/Economy/us-widens-section-232-tariffs-to-include-refined-copper-experts-say-indian-exports-wont-be-hit/article71876190.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T100800Z",
-     "lang": "English"
-    },
-    {
      "title": "Egypt's petroleum exports surge 53.4% to $8.1bn in 2026",
      "url": "https://www.arabnews.com/business/egypts-petroleum-exports-surge-534-to-81bn-in-2026-3018390",
      "domain": "arabnews.com",
@@ -742,145 +868,40 @@
      "domain": "irishtimes.com",
      "date": "20261231T094500Z",
      "lang": "English"
-    },
-    {
-     "title": "Upheaval in literary world as online sleuths hunt for AI-generated works",
-     "url": "https://www.aljazeera.com/economy/2026/12/31/upheaval-in-literary-world-as-online-sleuths-hunt-for-ai-generated-works",
-     "domain": "aljazeera.com",
-     "date": "20261231T091500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Saudi unemployment falls to 3.1% in Q3 as workforce participation rises",
-     "url": "https://www.arabnews.com/business/saudi-unemployment-falls-to-31-in-q3-as-workforce-participation-rises-3018377",
-     "domain": "arabnews.com",
-     "date": "20261231T090500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Canadian stocks are beating Wall Street — until you factor in the weaker loonie",
-     "url": "https://www.cbc.ca/news/business/2027-tsx-versus-us-stocks-9.7477454",
-     "domain": "cbc.ca",
-     "date": "20261231T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "10-year Treasury yield tops 5.1% as oil jumps on Iran report",
-     "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
-     "domain": "cnbc.com",
-     "date": "20261231T085100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Oil prices jump as Trump reportedly weighs Iran strikes",
-     "url": "https://www.cnbc.com/2026/12/31/oil-price-trump-iran-war-2026.html",
-     "domain": "cnbc.com",
-     "date": "20261231T084000Z",
-     "lang": "English"
-    },
-    {
-     "title": "MacKenzie Scott hasn't revealed her 2026 giving total. Here's what we know about her donations",
-     "url": "https://fortune.com/2026/12/31/how-much-did-mackenzie-scott-donate-in-2026-billionaire-philanthropist-yield-giving/",
-     "domain": "fortune.com",
-     "date": "20261231T080400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Current refi mortgage rates report for Dec. 31, 2026",
-     "url": "https://fortune.com/article/current-refi-mortgage-rates-12-31-2026/",
-     "domain": "fortune.com",
-     "date": "20261231T080100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Home equity loan and HELOC rates: Dec. 31, 2026",
-     "url": "https://fortune.com/article/home-equity-rates-12-31-2026/",
-     "domain": "fortune.com",
-     "date": "20261231T080100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Mortgage rates today, Dec. 31, 2026",
-     "url": "https://fortune.com/article/current-mortgage-rates-12-31-2026/",
-     "domain": "fortune.com",
-     "date": "20261231T080100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Copper surges as Trump imposes 15% tariff and signs Chinese car ban into law",
-     "url": "https://www.thenationalnews.com/business/markets/2026/12/31/copper-surges-as-trump-imposes-15-tariff-and-signs-chinese-car-ban-into-law/",
-     "domain": "thenationalnews.com",
-     "date": "20261231T074500Z",
-     "lang": "English"
-    },
-    {
-     "title": "House prices rising at twice the pace of earnings",
-     "url": "https://www.irishtimes.com/business/2026/12/31/house-prices-rising-at-twice-the-pace-of-earnings/",
-     "domain": "irishtimes.com",
-     "date": "20261231T064500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Making sick leave work",
-     "url": "https://www.irishtimes.com/business/work/2026/12/31/making-sick-leave-work/",
-     "domain": "irishtimes.com",
-     "date": "20261231T060000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Zoho reports data breach, says customer passwords not exposed",
-     "url": "https://www.thehindu.com/business/Industry/zoho-reports-data-breach-says-customer-passwords-not-exposed/article71875439.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T054800Z",
-     "lang": "English"
-    },
-    {
-     "title": "China rehearsed keeping U.S. forces out of a Taiwan conflict, Pentagon says",
-     "url": "https://www.cnbc.com/2026/12/31/china-taiwan-military-us-pentagon-report.html",
-     "domain": "cnbc.com",
-     "date": "20261231T053900Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump signs legislation to ban Chinese cars through at least 2042",
-     "url": "https://www.cnbc.com/2026/12/31/trump-car-ban-china-2042-legislation.html",
-     "domain": "cnbc.com",
-     "date": "20261231T050700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Dubai's economy returns to growth in third quarter as finance and construction expand",
-     "url": "https://www.thenationalnews.com/business/economy/2026/12/31/dubais-economy-returns-to-growth-in-third-quarter-as-finance-and-construction-expand/",
-     "domain": "thenationalnews.com",
-     "date": "20261231T044500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Oil rises more than 3% after Houthi threat to Riyadh tower on final trading day of 2026",
-     "url": "https://www.thenationalnews.com/business/energy/2026/12/31/oil-rises-2-after-houthi-threat-to-riyadh-tower-on-final-trading-day-of-2026/",
-     "domain": "thenationalnews.com",
-     "date": "20261231T044500Z",
-     "lang": "English"
-    },
-    {
-     "title": "'Almost all' US Fed officials see more interest rate increases needed, minutes show",
-     "url": "https://www.thenationalnews.com/business/economy/2026/12/30/fed-minutes-rate-hikes/",
-     "domain": "thenationalnews.com",
-     "date": "20261231T030000Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "bilim": {
    "label": "Bilim",
    "articles": [
     {
+     "title": "Brain waves could be the key to understanding consciousness",
+     "url": "https://www.scientificamerican.com/article/brain-waves-could-be-the-key-to-understanding-consciousness/",
+     "domain": "scientificamerican.com",
+     "date": "20261231T130000Z",
+     "lang": "English"
+    },
+    {
+     "title": "See how U.S. glaciers are shrinking",
+     "url": "https://www.scientificamerican.com/article/see-how-u-s-glaciers-are-shrinking/",
+     "domain": "scientificamerican.com",
+     "date": "20261231T120000Z",
+     "lang": "English"
+    },
+    {
      "title": "'We have to shout about Lewy body dementia from the rooftops'",
      "url": "https://www.irishtimes.com/science/2026/12/31/we-have-to-shout-about-lewy-body-dementia-from-the-rooftops/",
      "domain": "irishtimes.com",
      "date": "20261231T101500Z",
+     "lang": "English"
+    },
+    {
+     "title": "The best new science-fiction books of January 2027",
+     "url": "https://www.newscientist.com/article/2605544-the-best-new-science-fiction-books-of-january-2027/",
+     "domain": "newscientist.com",
+     "date": "20261231T090000Z",
      "lang": "English"
     },
     {
@@ -917,21 +938,49 @@
      "domain": "scientificamerican.com",
      "date": "20261230T195100Z",
      "lang": "English"
-    },
-    {
-     "title": "The surprising truth about how much protein you really need",
-     "url": "https://www.newscientist.com/article/2606140-the-surprising-truth-about-how-much-protein-you-really-need/",
-     "domain": "newscientist.com",
-     "date": "20261230T121500Z",
-     "lang": "English"
     }
    ],
-   "count": 7,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "count": 9,
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "cevre": {
    "label": "Çevre",
    "articles": [
+    {
+     "title": "Indian farmers threaten to take their own lives as El Niño ruins crops",
+     "url": "https://www.theguardian.com/environment/2026/dec/31/indian-farmers-el-nino-ruins-crops",
+     "domain": "theguardian.com",
+     "date": "20261231T154500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Challenging states, datacentres and fossil fuel offenders: a year of climate court wins",
+     "url": "https://www.theguardian.com/environment/2026/dec/31/challenging-states-datacentres-fossil-fuel-offenders-climate-court-wins-2026",
+     "domain": "theguardian.com",
+     "date": "20261231T140000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Storm Eric to bring snow and strong winds in new year as warnings issued for parts of UK",
+     "url": "https://www.bbc.co.uk/weather/articles/crvgg8jelg1xo",
+     "domain": "bbc.co.uk",
+     "date": "20261231T123400Z",
+     "lang": "English"
+    },
+    {
+     "title": "'This is Indigenous sovereignty at work': A new model for conservation in Canada's North",
+     "url": "https://news.mongabay.com/2026/12/this-is-indigenous-sovereignty-at-work-a-new-model-for-conservation-in-canadas-north/",
+     "domain": "mongabay.com",
+     "date": "20261231T122800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Climate change puts migratory animals, ecosystems and local economies at risk",
+     "url": "https://news.mongabay.com/2026/12/climate-change-puts-migratory-animals-ecosystems-and-local-economies-at-risk/",
+     "domain": "mongabay.com",
+     "date": "20261231T112300Z",
+     "lang": "English"
+    },
     {
      "title": "Blocked GPS, arrests and cancelled dives: how the Russia-Ukraine war is interfering with scientific work at sea",
      "url": "https://www.theguardian.com/environment/2026/dec/31/russia-scientists-baltic-sea-chemical-munitions-gps-interference",
@@ -975,24 +1024,10 @@
      "lang": "English"
     },
     {
-     "title": "Country diary: Every time I come home, the slate heaps are a little bit smaller",
-     "url": "https://www.theguardian.com/environment/2026/dec/31/country-diary-every-time-i-come-home-the-slate-heaps-are-a-little-bit-smaller",
-     "domain": "theguardian.com",
-     "date": "20261231T070000Z",
-     "lang": "English"
-    },
-    {
      "title": "After Cop31 failure, can the new year herald a new era for climate talks?",
      "url": "https://www.irishtimes.com/environment/climate-crisis/2026/12/31/can-new-year-herald-new-era-for-climate-talks/",
      "domain": "irishtimes.com",
      "date": "20261231T064500Z",
-     "lang": "English"
-    },
-    {
-     "title": "As Dal Lake changes, Kashmir's lotus harvesters face a shrinking livelihood",
-     "url": "https://news.mongabay.com/2026/12/as-dal-lake-changes-kashmirs-lotus-harvesters-face-a-shrinking-livelihood/",
-     "domain": "mongabay.com",
-     "date": "20261231T053700Z",
      "lang": "English"
     },
     {
@@ -1001,49 +1036,28 @@
      "domain": "nbcnews.com",
      "date": "20261231T051100Z",
      "lang": "English"
-    },
-    {
-     "title": "Taiwan's wind energy ambition collides with island's endangered white dolphins",
-     "url": "https://news.mongabay.com/2026/12/taiwans-wind-energy-ambition-collides-with-islands-endangered-white-dolphins/",
-     "domain": "mongabay.com",
-     "date": "20261231T030000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Natural England and the need for protection",
-     "url": "https://www.theguardian.com/environment/2026/dec/30/natural-england-and-the-need-for-protection",
-     "domain": "theguardian.com",
-     "date": "20261230T180000Z",
-     "lang": "English"
-    },
-    {
-     "title": "UK braced for snow and ice on New Year's Day as Met Office issues warning",
-     "url": "https://www.independent.co.uk/weather/uk-snow-weather-warning-met-office-new-years-b3110078.html",
-     "domain": "independent.co.uk",
-     "date": "20261230T162000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Met offices warn storms to increase in number and intensity with climate change",
-     "url": "https://www.irishtimes.com/environment/climate-crisis/2026/12/30/met-offices-warn-storms-to-increase-in-number-and-intensity-with-climate-change/",
-     "domain": "irishtimes.com",
-     "date": "20261230T154500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Storm Eric: Colder weather set to bring snow and ice to parts of UK",
-     "url": "https://www.bbc.co.uk/weather/articles/c5744kppl7l8o",
-     "domain": "bbc.co.uk",
-     "date": "20261230T132900Z",
-     "lang": "English"
     }
    ],
-   "count": 15,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "count": 13,
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [
+    {
+     "title": "Record overcrowding in Irish hospitals in 2026, nursing union says",
+     "url": "https://www.irishtimes.com/health/2026/12/31/record-overcrowding-in-irish-hospitals-in-2026-nursing-union-says/",
+     "domain": "irishtimes.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Call for higher emergency accommodation standards due to high cot-death rate",
+     "url": "https://www.irishtimes.com/health/2026/12/31/call-for-higher-emergency-accommodation-standards-due-to-high-cot-death-rate/",
+     "domain": "irishtimes.com",
+     "date": "20261231T144500Z",
+     "lang": "English"
+    },
     {
      "title": "Record number treated on trolleys in 2026",
      "url": "https://www.rte.ie/news/health/2026/1231/1604399-record-patients-trolleys-inmo/",
@@ -1078,30 +1092,16 @@
      "domain": "theguardian.com",
      "date": "20261230T174500Z",
      "lang": "English"
-    },
-    {
-     "title": "Adenovirus: Your 'mystery virus' probably isn't a mystery after all",
-     "url": "https://www.nbcnews.com/health/cold-and-flu/adenovirus-mystery-virus-cold-flu-season-rcna616971",
-     "domain": "nbcnews.com",
-     "date": "20261230T160300Z",
-     "lang": "English"
-    },
-    {
-     "title": "Measles cases surge toward 10,000, CDC says. Doctors say the actual number is higher.",
-     "url": "https://www.nbcnews.com/health/health-news/measles-cases-surging-10000-cdc-deaths-mmr-vaccine-rcna617052",
-     "domain": "nbcnews.com",
-     "date": "20261230T144400Z",
-     "lang": "English"
     }
    ],
    "count": 7,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "fetched_utc": "2026-12-31T17:13:30Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-31T12:12:59Z"
+   "fetched_utc": "2026-12-31T17:13:30Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
