@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T20:00:28Z",
+ "updated_utc": "2026-12-31T20:56:22Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,30 +9,184 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "DEVA Partisi Genel Başkanı Babacan 2027'yi seçim ve değişim yılı olarak nitelendirdi",
-     "url": "https://www.haberler.com/guncel/deva-partisi-genel-baskani-babacan-2027-yi-secim-20580955-haberi/",
+     "title": "TÜRKPATENT'in 2027 ücret tarifesi Resmi Gazete'de yayımlandı",
+     "url": "https://www.haberler.com/ekonomi/turkpatent-in-2027-ucret-tarifesi-resmi-gazete-de-20581098-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T192500Z",
+     "date": "20261231T202300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Cezaevinden ilk fotoğraf: Tutuklu belediye başkanı Hüseyin Can Güner'den 2027 mesajı",
-     "url": "https://www.haberler.com/guncel/cezaevinden-ilk-fotograf-tutuklu-belediye-baskani-20580950-haberi/",
+     "title": "İsrail keskin nişancıları Han Yunus'ta 6 yaşındaki çocuğu öldürdü",
+     "url": "https://www.haberler.com/guncel/israil-keskin-nisancilari-han-yunus-ta-6-yasindaki-20581094-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T192500Z",
+     "date": "20261231T202200Z",
      "lang": "Turkish"
     },
     {
-     "title": "BBP merkezine Destici'nin talimatıyla Filistin ve Doğu Türkistan bayrakları asıldı",
-     "url": "https://www.haberler.com/guncel/bbp-merkezine-destici-nin-talimatiyla-filistin-ve-20580952-haberi/",
-     "domain": "haberler.com",
-     "date": "20261231T192400Z",
+     "title": "Şanlıurfa'da zincirleme kaza: Ölü ve yaralılar var",
+     "url": "https://www.star.com.tr/guncel/sanliurfada-zincirleme-kaza-olu-ve-yaralilar-var-haber-2063613/",
+     "domain": "star.com.tr",
+     "date": "20261231T202100Z",
      "lang": "Turkish"
     },
     {
-     "title": "İletişim Başkanı Duran'dan 2026'da yürütülen faaliyetlere ilişkin paylaşım:",
-     "url": "https://www.haberler.com/guncel/iletisim-baskani-duran-dan-2026-da-yurutulen-20580942-haberi/",
+     "title": "Galata'dan Atakule'ye Gazze dayanışması: Simge yapılara kefiyeler asıldı",
+     "url": "https://www.aksam.com.tr/guncel/galatadan-atakuleye-gazze-dayanismasi-simge-yapilara-kefiyeler-asildi/haber-1726885",
+     "domain": "aksam.com.tr",
+     "date": "20261231T202100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kayseri Valisi Soytürk, yılbaşı tedbirlerini uygulama noktalarında denetledi",
+     "url": "https://www.haberler.com/yerel/kayseri-valisi-soyturk-yilbasi-tedbirlerini-20581088-haberi/",
      "domain": "haberler.com",
+     "date": "20261231T202000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "TFF Başkanı Hacıosmanoğlu'dan yeni yıl mesajı",
+     "url": "https://www.aksam.com.tr/spor/tff-baskani-haciosmanogludan-yeni-yil-mesaji/haber-1726884",
+     "domain": "aksam.com.tr",
+     "date": "20261231T201900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bitlis Valisi Dilsiz, yeni yıl mesajında 2027 için sağlık, huzur ve bereket diledi",
+     "url": "https://www.haberler.com/guncel/bitlis-valisi-dilsiz-yeni-yil-mesajinda-2027-icin-20581086-haberi/",
+     "domain": "haberler.com",
+     "date": "20261231T201900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurum'daki trafik kazasında Şırnaklı Şara Nur Meriç hayatını kaybetti! 2 kardeşi yaralandı",
+     "url": "https://www.sabah.com.tr/yasam/erzurumdaki-trafik-kazasinda-sirnakli-sara-nur-meric-hayatini-kaybetti-2-kardesi-yaralandi-7733842",
+     "domain": "sabah.com.tr",
+     "date": "20261231T201400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yılbaşı öncesi Taksim'de yoğunluk! İstiklal Caddesi'nde adım atacak yer kalmadı! Atlı polisler de devrede",
+     "url": "https://www.sabah.com.tr/yasam/yilbasi-oncesi-taksimde-yogunluk-istiklal-caddesinde-adim-atacak-yer-kalmadi-atli-polisler-de-devrede-7733913",
+     "domain": "sabah.com.tr",
+     "date": "20261231T201400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Kacır duyurdu: 2026'da 61 bin 222 Togg üretildi",
+     "url": "https://www.milliyet.com.tr/ekonomi/bakan-kacir-duyurdu-2026da-61-bin-222-togg-uretildi-7836205",
+     "domain": "milliyet.com.tr",
+     "date": "20261231T201200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ASELSAN Genel Müdürü Akyol: Avrupa'nın en değerli 10 savunma sanayi şirketinden biri olduk",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/aselsan-genel-muduru-akyol-avrupanin-en-degerli-10-savunma-sanayi-sirketinden-biri-olduk-7836203",
+     "domain": "milliyet.com.tr",
+     "date": "20261231T200900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Taksisinde unutulan 38 bin lirayı sahibine teslim etti",
+     "url": "https://www.haber7.com/guncel/haber/3689571-taksisinde-unutulan-38-bin-lirayi-sahibine-teslim-etti",
+     "domain": "haber7.com",
+     "date": "20261231T200700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Göktaş'tan Darülaceze ziyareti: Burada ulu çınarlarımız var",
+     "url": "https://www.milliyet.com.tr/gundem/bakan-goktastan-darulaceze-ziyareti-burada-ulu-cinarlarimiz-var-7836202",
+     "domain": "milliyet.com.tr",
+     "date": "20261231T200400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin liderliğini itiraf ettiler: Petrolün kalbine can suyu olacak",
+     "url": "https://www.star.com.tr/dunya/turkiyenin-liderligini-itiraf-ettiler-petrolun-kalbine-can-suyu-olacak-haber-2063611/",
+     "domain": "star.com.tr",
+     "date": "20261231T200300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Kacır 2026'nın karnesini açıkladı! 2027'de Milli Teknoloji Hamlesi hızlanacak",
+     "url": "https://www.haber7.com/guncel/haber/3689570-bakan-kacir-2026nin-karnesini-acikladi-2027de-milli-teknoloji-hamlesi-hizlanacak",
+     "domain": "haber7.com",
+     "date": "20261231T195600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Italiano'yla gol olup yağmıştı! Beşiktaş'tan sağ kanada sürpriz hamle",
+     "url": "https://spor.haber7.com/besiktas/haber/3689569-italianoyla-gol-olup-yagmisti-besiktastan-sag-kanada-surpriz-hamle",
+     "domain": "haber7.com",
+     "date": "20261231T195500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Çiftçi: Bugün 223 bin personelimiz görev yapacak",
+     "url": "https://www.dha.com.tr/politika/bakan-ciftci-bugun-223-bin-personelimiz-gorev-yapacak-3010545",
+     "domain": "dha.com.tr",
+     "date": "20261231T195400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İthalat rejimi değişiklikleri Resmi Gazete'de yayımlandı",
+     "url": "https://www.haberturk.com/ekonomi/ithalat-rejimi-degisiklikleri-resmi-gazete-de-yayimlandi-3939297",
+     "domain": "haberturk.com",
+     "date": "20261231T194300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe'de Süper Kupa hazırlıkları sürüyor",
+     "url": "https://www.aksam.com.tr/spor/fenerbahcede-super-kupa-hazirliklari-suruyor/haber-1726882",
+     "domain": "aksam.com.tr",
+     "date": "20261231T194000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Uraloğlu'ndan 2026 dev yatırımlar bilançosu! 584,3 milyar liralık 148 proje tamamlandı!",
+     "url": "https://www.yeniakit.com.tr/haber/bakan-uraloglundan-2026-dev-yatirimlar-bilancosu-5843-milyar-liralik-148-proje-tamamlandi-2041952.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20261231T193800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Fidan'dan yeni yıl mesajı: İstikrar ve refah için çalışmalarımız sürecek",
+     "url": "https://www.sabah.com.tr/gundem/2026/12/31/bakan-fidandan-yeni-yil-mesaji-istikrar-ve-refah-icin-calismalarimiz-surecek",
+     "domain": "sabah.com.tr",
+     "date": "20261231T193600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Emekli zammı teklifi pazartesi veya salı günü Meclis'e sunulacak",
+     "url": "https://www.haberturk.com/ekonomi/emekli-zammi-teklifi-pazartesi-veya-sali-gunu-meclis-e-sunulacak-3939295",
+     "domain": "haberturk.com",
+     "date": "20261231T193300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "AK Parti'den kademeli emeklilik iddialarına yanıt",
+     "url": "https://finans.cnnturk.com/finans-haberler/ekonomi/ak-partiden-kademeli-emeklilik-iddialarina-yanit-3518396",
+     "domain": "cnnturk.com",
+     "date": "20261231T192700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İzmir'de TÜGVA üyeleri, Filistin'e destek yürüyüşüne katılmak için yola çıktı",
+     "url": "https://www.sabah.com.tr/yasam/izmirde-tugva-uyeleri-filistine-destek-yuruyusune-katilmak-icin-yola-cikti-7733873",
+     "domain": "sabah.com.tr",
+     "date": "20261231T192700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hastaneye kaldırılmıştı! Cemil İpekçi'nin son durumu",
+     "url": "https://www.haber7.com/guncel/haber/3689568-hastaneye-kaldirilmisti-cemil-ipekcinin-son-durumu",
+     "domain": "haber7.com",
+     "date": "20261231T192200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin sözü sınırları aştı: İletişim Başkanlığı'ndan 2026'da tarihi yayıncılık ve tanıtım atağı",
+     "url": "https://www.star.com.tr/guncel/turkiyenin-sozu-sinirlari-asti-iletisim-baskanligindan-2026da-tarihi-yayincilik-ve-tanitim-atagi-haber-2063608/",
+     "domain": "star.com.tr",
      "date": "20261231T192100Z",
      "lang": "Turkish"
     },
@@ -44,187 +198,61 @@
      "lang": "Turkish"
     },
     {
-     "title": "Bakan Kacır, 2026 yılında \"sanayi ve teknoloji\" alanında yapılan icraatları paylaştı, 2027 yılı hedeflerini açıkladı!",
-     "url": "https://www.cnnturk.com/turkiye/bakan-kacir-2026-yilinda-sanayi-ve-teknolojialaninda-yapilan-icraatlari-paylasti-2027-yili-hedeflerini-acikladi-3518374",
-     "domain": "cnnturk.com",
-     "date": "20261231T190000Z",
+     "title": "Konya'da Mekke'nin fethi coşkuyla kutlandı: Kudüs ve Doğu Türkistan'a özgürlük mesajı",
+     "url": "https://www.yenikonya.com.tr/konya/konya_da_mekke_nin_fethi_coskuyla_kutlandi_kudus_ve_dogu_turkistan_a_ozgurluk_mesaji-1990629",
+     "domain": "yenikonya.com.tr",
+     "date": "20261231T191100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Yeni yıla saatler kala feci kaza: 2 ölü, 7 yaralı",
-     "url": "https://www.yeniakit.com.tr/haber/yeni-yila-saatler-kala-feci-kaza-2-olu-7-yarali-2041951.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T185400Z",
+     "title": "Bakan Göktaş'tan 24TV'ye özel açıklamalar: Gençlere 25 milyar liralık evlilik desteği",
+     "url": "https://www.aksam.com.tr/guncel/bakan-goktastan-24tvye-ozel-aciklamalar-genclere-25-milyar-liralik-evlilik-destegi/haber-1726880",
+     "domain": "aksam.com.tr",
+     "date": "20261231T191000Z",
      "lang": "Turkish"
     },
     {
-     "title": "İngiltere'den sigara kararı! Ömür boyu yasak geliyor",
-     "url": "https://www.haber7.com/dunya/haber/3689566-ingiltereden-sigara-karari-omur-boyu-yasak-geliyor",
-     "domain": "haber7.com",
-     "date": "20261231T185200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "TFF 2. Lig'in golcüsü Süper Lig ve Avrupa'dan 11 kulübü peşine taktı!",
-     "url": "https://spor.haber7.com/ikinci-lig/haber/3689564-tff-2-ligin-golcusu-super-lig-ve-avrupadan-11-kulubu-pesine-takti",
-     "domain": "haber7.com",
-     "date": "20261231T185100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "O Ses Türkiye Yılbaşı 2027'de kim hangi şarkıyı söyledi? Ünlülerin şarkı listesi tek tek - Gecenin en çok konuşulan performansları",
-     "url": "https://www.cnnturk.com/magazin/o-ses-turkiye-yilbasi-2027de-kim-hangi-sarkiyi-soyledi-unlulerin-sarki-listesi-tek-tek-gecenin-en-cok-konusulan-performanslari-3518299",
-     "domain": "cnnturk.com",
-     "date": "20261231T184800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Gürlek'ten yeni yıl mesajı: Türkiye Yüzyılı'nı Adaletin Yüzyılı kılacağız",
-     "url": "https://www.yeniakit.com.tr/haber/bakan-gurlekten-yeni-yil-mesaji-turkiye-yuzyilini-adaletin-yuzyili-kilacagiz-2041950.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T184300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gazeteci Sabahattin İsmail tahliye edildi",
-     "url": "https://www.sondakika.com/haber/haber-gazeteci-sabahattin-ismail-tahliye-edildi-20580838/",
-     "domain": "sondakika.com",
-     "date": "20261231T183500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Uraz Kaygılaroğlu lise yıllarındaki Kurtlar Vadisi etkisini anlattı",
-     "url": "https://www.haberay.com.tr/uraz-kaygilaroglu-lise-yillarindaki-kurtlar-vadisi-etkisini-anlatti-1743h",
-     "domain": "haberay.com.tr",
-     "date": "20261231T183500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Etlik piliçte üretime ara veriliyor! Günlük tavuk kesimi 1,5 milyon azalabilir",
-     "url": "https://www.sondakika.com/guncel/haber-etlik-pilicte-uretim-1-ocak-ta-duracak-gunde-1-5-20580829/",
-     "domain": "sondakika.com",
-     "date": "20261231T183200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fatih Erbakan: Biz Osmanlı'nın torunlarıyız! Ümmeti kurtarmak bizim görevimiz",
-     "url": "https://www.yeniakit.com.tr/haber/fatih-erbakan-biz-osmanlinin-torunlariyiz-ummeti-kurtarmak-bizim-gorevimiz-2041949.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T183100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Beşiktaş'ta dubalı trafik engeline ceza! Şahıs yakalandı",
-     "url": "https://www.sabah.com.tr/yasam/besiktasta-dubali-trafik-engeline-ceza-sahis-yakalandi-7733801",
-     "domain": "sabah.com.tr",
-     "date": "20261231T182500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ceylanpınar'da üç otomobilin çarpıştığı kazada 2 kişi öldü, 7 kişi yaralandı",
-     "url": "https://www.haberturk.com/gundem/ceylanpinar-da-uc-otomobilin-carpistigi-kazada-2-kisi-oldu-7-kisi-yaralandi-3939288",
-     "domain": "haberturk.com",
-     "date": "20261231T182500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Kurum'dan yeni yıl mesajı: \"İz bırakmaya devam edeceğiz\"",
-     "url": "https://www.cnnturk.com/turkiye/mbakan-kurumdan-yeni-yil-mesaji-iz-birakmaya-devam-edecegiz-3518099",
-     "domain": "cnnturk.com",
-     "date": "20261231T182000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "STA indirimleri 1 Ocak'ta başlıyor! Türkiye-Ukrayna ticaretinde yeni dönem",
-     "url": "https://www.star.com.tr/ekonomi/sta-indirimleri-1-ocakta-basliyor-turkiye-ukrayna-ticaretinde-yeni-donem-haber-2063602/",
-     "domain": "star.com.tr",
-     "date": "20261231T181900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ankara'da yılbaşı tedbirleri kapsamında 19 bin 363 polis görev yapıyor",
-     "url": "https://www.sabah.com.tr/yasam/ankarada-yilbasi-tedbirleri-kapsaminda-19-bin-363-polis-gorev-yapiyor-7733793",
-     "domain": "sabah.com.tr",
-     "date": "20261231T181400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "AYM Başkanı İnce'den 2027 mesajı: \"Adalet ve hukukun üstünlüğü güçlenmeli\"",
-     "url": "https://www.sabah.com.tr/yasam/aym-baskani-inceden-2027-mesaji-adalet-ve-hukukun-ustunlugu-guclenmeli-7733799",
-     "domain": "sabah.com.tr",
-     "date": "20261231T181400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Beşiktaş Kulübü Başkanı Serdal Adalı'dan yeni yıl mesajı!",
-     "url": "https://www.sabah.com.tr/spor/futbol/2026/12/31/besiktas-kulubu-baskani-serdal-adalidan-yeni-yil-mesaji",
-     "domain": "sabah.com.tr",
-     "date": "20261231T181200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Erol Köse'nin mirasında karar çıktı",
-     "url": "https://www.yeniakit.com.tr/haber/erol-kosenin-mirasinda-karar-cikti-2041948.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T181100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trump'un 'Yeniden Savaş Gemisi' hayalinin akıbeti",
-     "url": "https://www.star.com.tr/acik-gorus/trumpun-yeniden-savas-gemisi-hayalinin-akibeti-haber-2063598/",
-     "domain": "star.com.tr",
-     "date": "20261231T180100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hüseyin Baş'tan '2026'nın Z Raporu'",
-     "url": "https://www.yenimesaj.com.tr/huseyin-bastan-2026nin-z-raporu-H1625385.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261231T180000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gabar'da petrol üretiminde yeni rekor. Günlük 86 bin 600 varile ulaşıldı",
-     "url": "https://www.ntv.com.tr/turkiye/gabarda-petrol-uretiminde-yeni-rekor-gunkuk-86-bin-600-varile-ulasildi-1758183",
-     "domain": "ntv.com.tr",
-     "date": "20261231T175900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gaziantep'in 2026 gurur tablosu! Japonya'dan Avrupa'ya ödülleri topladı",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689562-gaziantepin-2026-gurur-tablosu-japonyadan-avrupaya-odulleri-topladi",
-     "domain": "haber7.com",
-     "date": "20261231T175500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Şanlıurfa'da zincirleme kaza: 2 ölü, 7 yaralı",
-     "url": "https://www.sondakika.com/haber/haber-sanliurfada-zincirleme-kaza-2-olu-7-yarali-20580752/",
-     "domain": "sondakika.com",
-     "date": "20261231T175200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sıfır Atık Vakfı, 2026 yılında Türkiye'den dünyaya uzanan çalışmalarıyla milyonlara ulaştı",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689561-sifir-atik-vakfi-2026-yilinda-turkiyeden-dunyaya-uzanan-calismalariyla-milyonlara-ulasti",
-     "domain": "haber7.com",
-     "date": "20261231T175200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yeni yıla saatler kala İstanbul'un merkezi noktalarında yoğunluk! Güvenlik önlemleri artırıldı",
-     "url": "https://www.posta.com.tr/gundem/yeni-yila-saatler-kala-istanbulun-merkezi-noktalarinda-yogunluk-guvenlik-onlemleri-artirildi-3083285",
-     "domain": "posta.com.tr",
-     "date": "20261231T175000Z",
+     "title": "Bakan Kacır: Türkiye üreterek kalkınacak, daha ileri teknoloji ile daha fazla inovasyon ile yükselecek",
+     "url": "https://www.dha.com.tr/politika/bakan-kacir-turkiye-ureterek-kalkinacak-daha-ileri-teknoloji-ile-daha-fazla-inovasyon-ile-yukselecek-3010525",
+     "domain": "dha.com.tr",
+     "date": "20261231T185700Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Beloved nurse and professor released after spending three months in ICE custody",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/ann-lawani-nurse-released-immigration-detention",
+     "domain": "theguardian.com",
+     "date": "20261231T203000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Fear grips Hasina's Bangladesh bastion after failed homecoming",
+     "url": "https://www.arabnews.com/world/fear-grips-hasinas-bangladesh-bastion-after-failed-homecoming-3018452",
+     "domain": "arabnews.com",
+     "date": "20261231T202100Z",
+     "lang": "English"
+    },
+    {
+     "title": "Palestinian US citizen detained by Israel begins hunger strike, family says",
+     "url": "https://www.arabnews.com/world/palestinian-us-citizen-detained-by-israel-begins-hunger-strike-family-says-3018450",
+     "domain": "arabnews.com",
+     "date": "20261231T195400Z",
+     "lang": "English"
+    },
+    {
+     "title": "Rwanda deepens role in Congo conflict despite peace push, UN report says",
+     "url": "https://www.arabnews.com/world/rwanda-deepens-role-in-congo-conflict-despite-peace-push-un-report-says-3018449",
+     "domain": "arabnews.com",
+     "date": "20261231T194400Z",
+     "lang": "English"
+    },
     {
      "title": "Maldives President faces backlash over remarks against 'neighbour' seemingly aimed at India",
      "url": "https://www.thehindu.com/news/international/maldives-president-faces-backlash-over-remarks-against-neighbour-seemingly-aimed-at-india/article71877855.ece",
@@ -289,17 +317,17 @@
      "lang": "English"
     },
     {
-     "title": "23 soldiers killed, 45 terrorists neutralised in security operations in Pakistan: Army",
-     "url": "https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece",
-     "domain": "thehindu.com",
+     "title": "'A weathervane': JD Vance has gone quiet on Trump's Cuba strikes",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/jd-vance-cuba-strikes-silence-b3110775.html",
+     "domain": "independent.co.uk",
      "date": "20261231T174300Z",
      "lang": "English"
     },
     {
-     "title": "US intelligence has not found that Cuba is developing missiles cited by Trump, sources say",
-     "url": "https://www.arabnews.com/world/us-intelligence-has-not-found-that-cuba-is-developing-missiles-cited-by-trump-sources-say-3018444",
-     "domain": "arabnews.com",
-     "date": "20261231T173900Z",
+     "title": "23 soldiers killed, 45 terrorists neutralised in security operations in Pakistan: Army",
+     "url": "https://www.thehindu.com/news/international/23-soldiers-killed-45-terrorists-neutralised-in-security-operations-in-pakistan-army/article71877734.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T174300Z",
      "lang": "English"
     },
     {
@@ -310,17 +338,31 @@
      "lang": "English"
     },
     {
-     "title": "Israel gives Board of Peace until April to disarm Hamas in Gaza",
-     "url": "https://www.arabnews.com/middle-east/israel-gives-board-of-peace-until-april-to-disarm-hamas-in-gaza-3018442",
-     "domain": "arabnews.com",
-     "date": "20261231T171600Z",
-     "lang": "English"
-    },
-    {
      "title": "Xi calls on more people in Taiwan to join 'reunification' cause in New Year message",
      "url": "https://www.thehindu.com/news/international/xi-calls-on-more-people-in-taiwan-to-join-reunification-cause-in-new-year-message/article71877677.ece",
      "domain": "thehindu.com",
      "date": "20261231T171200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Wildlife officers investigating after skinned bear found in North Carolina",
+     "url": "https://www.independent.co.uk/news/world/americas/black-bear-mutilated-north-carolina-b3110753.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T170800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Katie Miller praised Pete Hegseth as a great husband. Critics mockingly reminded her he's on his third wife",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/katie-miller-pete-hegseth-marriages-b3110758.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T170200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Hundreds of new state laws come into force on January 1",
+     "url": "https://www.independent.co.uk/news/world/americas/new-state-laws-2027-hotels-pets-balloons-b3110724.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T170000Z",
      "lang": "English"
     },
     {
@@ -331,52 +373,10 @@
      "lang": "English"
     },
     {
-     "title": "Syrians describe night of terror as Israeli forces bombard Daraa",
-     "url": "https://www.arabnews.com/middle-east/syrians-describe-night-of-terror-as-israeli-forces-bombard-daraa-3018437",
-     "domain": "arabnews.com",
-     "date": "20261231T163900Z",
-     "lang": "English"
-    },
-    {
-     "title": "US-Cuba strikes latest: Trump warns army ready to defend Guantanamo Bay",
-     "url": "https://www.independent.co.uk/news/world/americas/cuba-trump-strikes-live-updates-b3110684.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T161000Z",
-     "lang": "English"
-    },
-    {
      "title": "'The most important job you've never heard of': the political outsider taking on California's powerful insurance industry",
      "url": "https://www.theguardian.com/us-news/2026/dec/31/california-insurance-commissioner-jane-kim",
      "domain": "theguardian.com",
      "date": "20261231T160000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Potentially catastrophic New Year's storm threatens southern California",
-     "url": "https://www.theguardian.com/us-news/2026/dec/31/southern-california-storm-new-year",
-     "domain": "theguardian.com",
-     "date": "20261231T154500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Jobless claims edge up to 188,000 but stay near lowest level since 1969, Labor Department says",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/us-jobless-claims-labor-department-b3110713.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T151600Z",
-     "lang": "English"
-    },
-    {
-     "title": "Billionaires gather on Caribbean island for £390bn New Year's Eve party",
-     "url": "https://www.independent.co.uk/news/world/americas/billionaires-new-years-eve-party-st-barts-superyachts-b3110571.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T151000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump's 'more than extortion' Cuba caper looks like a graft-and-distract sandwich — with seconds coming",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-cuba-economy-new-congress-analysis-b3110344.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T145900Z",
      "lang": "English"
     },
     {
@@ -429,19 +429,26 @@
      "lang": "English"
     },
     {
-     "title": "UN chief praises UNIFIL as mandate comes to an end",
-     "url": "https://www.rte.ie/news/middle-east/2026/1230/1604369-unifil-guterres-lebanon/",
+     "title": "Cuba leader calls for 'respectful' talks after US strike",
+     "url": "https://www.rte.ie/news/world/2026/1231/1604380-cuba-us-airstrike/",
      "domain": "rte.ie",
-     "date": "20261230T223500Z",
+     "date": "20261231T072600Z",
      "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "AI is coming up with math that even experts find strange",
+     "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+     "domain": "techcrunch.com",
+     "date": "20261231T192700Z",
+     "lang": "English"
+    },
     {
      "title": "Cuba drones: Photos, trade data show commercial roots of aircraft cited in U.S. strikes",
      "url": "https://www.nbcnews.com/tech/security/cuba-drones-photos-trade-data-show-commercial-roots-aircraft-cited-us-rcna616996",
@@ -471,6 +478,13 @@
      "lang": "English"
     },
     {
+     "title": "New year, new sous-chef: 8 smart kitchen gadgets that can make adulting feel easier",
+     "url": "https://techcrunch.com/2026/12/31/6-kitchen-gadgets-that-make-adulting-feel-easier/",
+     "domain": "techcrunch.com",
+     "date": "20261231T173000Z",
+     "lang": "English"
+    },
+    {
      "title": "How and where to save passkeys on your Windows PC, Mac, or phone",
      "url": "https://www.zdnet.com/tech/how-and-where-to-save-passkeys-on-your-windows-pc-mac-or-mobile-device/",
      "domain": "zdnet.com",
@@ -489,20 +503,6 @@
      "url": "https://www.thehindu.com/sci-tech/energy-and-environment/why-kashmir-is-reeling-against-a-succession-of-avalanches-explained/article71877583.ece",
      "domain": "thehindu.com",
      "date": "20261231T163200Z",
-     "lang": "English"
-    },
-    {
-     "title": "The next wave of fusion power startups promise to do it cheaper and faster",
-     "url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
-     "domain": "techcrunch.com",
-     "date": "20261231T161000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nearly 190 new unicorns were minted in 2026 — here they are",
-     "url": "https://techcrunch.com/2026/12/31/nearly-190-new-unicorns-were-minted-in-2026-here-they-are/",
-     "domain": "techcrunch.com",
-     "date": "20261231T160000Z",
      "lang": "English"
     },
     {
@@ -654,7 +654,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -765,6 +765,13 @@
      "lang": "English"
     },
     {
+     "title": "The New Year's money resolutions that could hurt your finances",
+     "url": "https://www.independent.co.uk/us/money/harmful-new-years-financial-resolutions-b3110754.html",
+     "domain": "independent.co.uk",
+     "date": "20261231T164500Z",
+     "lang": "English"
+    },
+    {
      "title": "FTSE 100 ends the year 10% up despite war and rising interest rates",
      "url": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
      "domain": "theguardian.com",
@@ -861,17 +868,10 @@
      "domain": "nbcnews.com",
      "date": "20261231T130000Z",
      "lang": "English"
-    },
-    {
-     "title": "Saudi Arabia to turn investment into economic returns in 2027, experts say",
-     "url": "https://www.arabnews.com/business/saudi-arabia-to-turn-investment-into-economic-returns-in-2027-experts-say-3018414",
-     "domain": "arabnews.com",
-     "date": "20261231T125800Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -948,7 +948,7 @@
     }
    ],
    "count": 10,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1053,7 +1053,7 @@
     }
    ],
    "count": 14,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1095,13 +1095,13 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-31T20:00:28Z"
+   "fetched_utc": "2026-12-31T20:56:22Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
