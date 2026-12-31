@@ -1,5 +1,5 @@
 {
- "updated_utc": "2026-12-31T22:49:46Z",
+ "updated_utc": "2026-12-31T23:37:37Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,30 +9,51 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Adana'da 2027'nin ilk bebeği Kenan Deniz, Seyhan Devlet Hastanesi'nde dünyaya geldi",
-     "url": "https://www.haberler.com/guncel/adana-da-2027-nin-ilk-bebegi-kenan-deniz-seyhan-20581498-haberi/",
+     "title": "Kozan Devlet Hastanesi'nde doktor ve hemşireler 2027'ye acilde yoğun nöbette girdi",
+     "url": "https://www.haberler.com/saglik/kozan-devlet-hastanesi-nde-doktor-ve-hemsireler-20581589-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T222700Z",
+     "date": "20261231T231200Z",
      "lang": "Turkish"
     },
     {
-     "title": "Erzincan Valisi Aydoğdu, yılbaşı görevindeki güvenlik ve sağlık personelini ziyaret etti",
-     "url": "https://www.haberler.com/guncel/erzincan-valisi-aydogdu-yilbasi-gorevindeki-20581496-haberi/",
+     "title": "İstanbul Valisi Gül, Taksim polislerini ziyaret etti, yılbaşı huzurla geçiyor dedi",
+     "url": "https://www.haberler.com/yerel/istanbul-valisi-gul-taksim-polislerini-ziyaret-20581581-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T222700Z",
+     "date": "20261231T231000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Uludağ'da 2027 coşkuyla karşılandı, otellerde doluluk yüzde 100'e ulaştı",
-     "url": "https://www.haberler.com/guncel/uludag-da-2027-coskuyla-karsilandi-otellerde-20581500-haberi/",
+     "title": "Ardahan Valisi, yılbaşı gecesi görev başındaki 112 personelinin yeni yılını kutladı",
+     "url": "https://www.haberler.com/yerel/ardahan-valisi-yilbasi-gecesi-gorev-basindaki-112-20581583-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T222700Z",
+     "date": "20261231T231000Z",
      "lang": "Turkish"
     },
     {
-     "title": "İstanbul'da binlerce kişi yeni yılı İstiklal Caddesi'nde kutladı",
-     "url": "https://www.haberler.com/guncel/istanbul-da-binlerce-kisi-yeni-yili-istiklal-20581488-haberi/",
+     "title": "Tercan'da trafik ekipleri sıfırın altında 10 derecede yılbaşı denetimi yaptı",
+     "url": "https://www.haberler.com/3-sayfa/tercan-da-trafik-ekipleri-sifirin-altinda-10-20581572-haberi/",
      "domain": "haberler.com",
+     "date": "20261231T230800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa'da mangala atılan deodorant kutusu patladı: 2 yaralı",
+     "url": "https://www.dha.com.tr/gundem/bursada-mangala-atilan-deodorant-kutusu-patladi-2-yarali-3010677",
+     "domain": "dha.com.tr",
+     "date": "20261231T224800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ankara'da binlerce kişi yeni yılı coşkuyla kutladı",
+     "url": "https://www.sabah.com.tr/yasam/ankarada-binlerce-kisi-yeni-yili-coskuyla-kutladi-7734070",
+     "domain": "sabah.com.tr",
+     "date": "20261231T223300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Memişoğlu: Bizler güçlü olacağız ki kötülük kötülüğünü yapamasın",
+     "url": "https://www.dha.com.tr/saglik-yasam/bakan-memisoglu-bizler-guclu-olacagiz-ki-kotuluk-kotulugunu-yapamasin-3010657",
+     "domain": "dha.com.tr",
      "date": "20261231T222500Z",
      "lang": "Turkish"
     },
@@ -41,6 +62,13 @@
      "url": "https://www.hurriyet.com.tr/yazarlar/abdulkadir-selvi/muhalefet-neden-guven-vermiyor-43433949",
      "domain": "hurriyet.com.tr",
      "date": "20261231T221200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "2027'nin ilk bebekleri dünyaya geldi!",
+     "url": "https://www.cnnturk.com/turkiye/2027nin-ilk-bebekleri-dunyaya-geldi-3518597",
+     "domain": "cnnturk.com",
+     "date": "20261231T220400Z",
      "lang": "Turkish"
     },
     {
@@ -65,6 +93,13 @@
      "lang": "Turkish"
     },
     {
+     "title": "İstanbul'daki Filistin'e destek yürüyüşü için Kütahya'dan 30 otobüsle yola çıktılar",
+     "url": "https://www.dha.com.tr/gundem/istanbuldaki-filistine-destek-yuruyusu-icin-kutahyadan-30-otobusle-yola-ciktilar-3010595",
+     "domain": "dha.com.tr",
+     "date": "20261231T212600Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Bakan Kacır, Togg sayısını paylaştı: İşte rekor!",
      "url": "https://www.cnnturk.com/turkiye/bakan-kacir-togg-sayisini-paylasti-iste-rekor-3518596",
      "domain": "cnnturk.com",
@@ -76,13 +111,6 @@
      "url": "https://www.haber7.com/guncel/haber/3689575-ticaret-bakanligi-ithalat-rejimine-iliskin-degisiklikleri-resmi-gazetede-duyurdu",
      "domain": "haber7.com",
      "date": "20261231T212600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "2027'nin ilk bebekleri dünyaya geldi: Bakan Göktaş'tan evlilik kredisi ve doğum yardımı mesajı",
-     "url": "https://www.star.com.tr/guncel/2027nin-ilk-bebekleri-dunyaya-geldi-bakan-goktastan-evlilik-kredisi-ve-dogum-yardimi-mesaji-haber-2063619/",
-     "domain": "star.com.tr",
-     "date": "20261231T212500Z",
      "lang": "Turkish"
     },
     {
@@ -128,20 +156,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "23 kişinin öldüğü otobüs kazasında ikinci sürücü Ömer Akın'a gözaltı kararı",
-     "url": "https://www.sondakika.com/haber/haber-23-kisinin-oldugu-otobus-kazasinda-ikinci-surucu-20581182/",
-     "domain": "sondakika.com",
-     "date": "20261231T210000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ayyaş terörü can aldı",
-     "url": "https://www.yeniakit.com.tr/haber/ayyas-teroru-can-aldi-2041961.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T205800Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "ABD'nin Türkiye'yi dışlayan Doğu Akdeniz planı yasalaştı",
      "url": "https://www.istanbulhaber.com.tr/abdnin-turkiyeyi-dislayan-dogu-akdeniz-plani-yasalasti-haber-2323662.htm",
      "domain": "istanbulhaber.com.tr",
@@ -149,38 +163,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Yeni yıl öncesi kalleş saldırı",
-     "url": "https://www.yeniakit.com.tr/haber/yeni-yil-oncesi-kalles-saldiri-2041960.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T205300Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Erzurum'daki Otobüs Kazası İçin Taziye Mesajları Yağdı",
      "url": "https://www.haberaktuel.com/erzurumdaki-otobus-kazasi-icin-taziye-mesajlari-yagdi-3554994",
      "domain": "haberaktuel.com",
      "date": "20261231T204800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "MİLLİ PİYANGO BİLET SORGULAMA! 2027 Milli Piyango sonuçları açıklandı: İşte büyük ikramiye ve amorti kazandıran numaralar",
-     "url": "https://www.sabah.com.tr/ekonomi/milli-piyango-bilet-sorgulama-2027-milli-piyango-sonuclari-aciklandi-iste-buyuk-ikramiye-ve-amorti-kazandiran-numaralar-7733931",
-     "domain": "sabah.com.tr",
-     "date": "20261231T204700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'nin simge yapıları kefiyeyle donatıldı: Yeni yılın ilk sabahı Galata'da Filistin buluşması",
-     "url": "https://www.star.com.tr/guncel/turkiyenin-simge-yapilari-kefiyeyle-donatildi-yeni-yilin-ilk-sabahi-galatada-filistin-bulusmasi-haber-2063616/",
-     "domain": "star.com.tr",
-     "date": "20261231T204600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Suudi Arabistan'dan Türkiye'ye taziye",
-     "url": "https://www.yeniakit.com.tr/haber/suudi-arabistandan-turkiyeye-taziye-2041958.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20261231T204500Z",
      "lang": "Turkish"
     },
     {
@@ -198,13 +184,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "Tahir Büyükakın metro için tarih verdi",
-     "url": "https://www.mavikocaeli.com.tr/tahir-buyukakin-metro-icin-tarih-verdi/262934/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20261231T203400Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "İzmir'de ekipler kuş uçurtmuyor! 2027'ye dev güvenlik kalkanı",
      "url": "https://www.yeniasir.com.tr/izmir/2026/12/31/izmirde-ekipler-kus-ucurtmuyor-2027ye-dev-guvenlik-kalkani",
      "domain": "yeniasir.com.tr",
@@ -217,19 +196,75 @@
      "domain": "haberturk.com",
      "date": "20261231T203100Z",
      "lang": "Turkish"
+    },
+    {
+     "title": "Sivas'ta yılbaşı gecesi otomobiller çarpıştı: 2 yaralı",
+     "url": "https://www.dha.com.tr/gundem/sivasta-yilbasi-gecesi-otomobiller-carpisti-2-yarali-3010559",
+     "domain": "dha.com.tr",
+     "date": "20261231T202500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Şahin Biba'dan yılbaşı gecesi Bursa'da anlamlı ziyaretler",
+     "url": "https://www.bursahakimiyet.com.tr/bursa/sahin-biba-dan-yilbasi-gecesi-bursa-da-anlamli-ziyaretler-1786772",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20261231T202000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "KAAN'dan yılın son gününde başarılı test! Haluk Görgün görüntüleri paylaştı",
+     "url": "https://www.milliyet.com.tr/gundem/kaandan-yilin-son-gununde-basarili-test-haluk-gorgun-inis-takimlarini-basariyla-kapatti-15-000-feet-irtifaya-ulasti-7836207",
+     "domain": "milliyet.com.tr",
+     "date": "20261231T201500Z",
+     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
+     "title": "Russia-Ukraine New Year truce appears to hold",
+     "url": "https://www.arabnews.com/world/russia-ukraine-new-year-truce-appears-to-hold-3018462",
+     "domain": "arabnews.com",
+     "date": "20261231T225800Z",
+     "lang": "English"
+    },
+    {
+     "title": "World welcomes 2027 with fireworks and hopes for peace",
+     "url": "https://www.thehindu.com/news/international/world-welcomes-2027-with-fireworks-and-hopes-for-peace/article71877865.ece",
+     "domain": "thehindu.com",
+     "date": "20261231T225000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump announces Lee Zeldin as acting US ambassador to the UN",
+     "url": "https://www.arabnews.com/world/trump-announces-lee-zeldin-as-acting-us-ambassador-to-the-un-3018461",
+     "domain": "arabnews.com",
+     "date": "20261231T224700Z",
+     "lang": "English"
+    },
+    {
+     "title": "2026 Year in Review: How the global AI race transformed economies — and raised questions about humanity's future",
+     "url": "https://www.arabnews.com/middle-east/2026-year-in-review-how-the-global-ai-race-transformed-economies-and-raised-questions-about-humanitys-future-3017516",
+     "domain": "arabnews.com",
+     "date": "20261231T223400Z",
+     "lang": "English"
+    },
+    {
      "title": "Trump says US working to get stranded Americans out of Cuba",
      "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded",
      "domain": "theguardian.com",
      "date": "20261231T221500Z",
+     "lang": "English"
+    },
+    {
+     "title": "'History shall judge': Macron defends his record in last New Year speech",
+     "url": "https://www.arabnews.com/world/history-shall-judge-macron-defends-his-record-in-last-new-year-speech-3018460",
+     "domain": "arabnews.com",
+     "date": "20261231T221400Z",
      "lang": "English"
     },
     {
@@ -254,38 +289,10 @@
      "lang": "English"
     },
     {
-     "title": "Panic in France after two men shout 'Allahu akbar' in church",
-     "url": "https://www.arabnews.com/world/panic-in-france-after-two-men-shout-allahu-akbar-in-church-3018454",
-     "domain": "arabnews.com",
-     "date": "20261231T212300Z",
-     "lang": "English"
-    },
-    {
      "title": "Beloved nurse and professor released after spending three months in ICE custody",
      "url": "https://www.theguardian.com/us-news/2026/dec/31/ann-lawani-nurse-released-immigration-detention",
      "domain": "theguardian.com",
      "date": "20261231T203000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Fear grips Hasina's Bangladesh bastion after failed homecoming",
-     "url": "https://www.arabnews.com/world/fear-grips-hasinas-bangladesh-bastion-after-failed-homecoming-3018452",
-     "domain": "arabnews.com",
-     "date": "20261231T202100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Palestinian US citizen detained by Israel begins hunger strike, family says",
-     "url": "https://www.arabnews.com/world/palestinian-us-citizen-detained-by-israel-begins-hunger-strike-family-says-3018450",
-     "domain": "arabnews.com",
-     "date": "20261231T195400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Rwanda deepens role in Congo conflict despite peace push, UN report says",
-     "url": "https://www.arabnews.com/world/rwanda-deepens-role-in-congo-conflict-despite-peace-push-un-report-says-3018449",
-     "domain": "arabnews.com",
-     "date": "20261231T194400Z",
      "lang": "English"
     },
     {
@@ -401,13 +408,6 @@
      "lang": "English"
     },
     {
-     "title": "Bangladesh police halt Islamist march toward Indian mission in Dhaka",
-     "url": "https://www.thehindu.com/news/international/bangladesh-police-halt-islamist-march-toward-indian-mission-in-dhaka/article71877610.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T165000Z",
-     "lang": "English"
-    },
-    {
      "title": "Iran says it is 'locked and loaded' after reports Trump is planning large-scale attack",
      "url": "https://www.irishtimes.com/world/middle-east/2026/12/31/iran-says-it-is-locked-and-loaded-after-reports-trump-is-planning-large-scale-attack/",
      "domain": "irishtimes.com",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -654,7 +654,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -678,6 +678,20 @@
      "url": "https://www.thenationalnews.com/business/markets/2026/12/31/us-dollar-posts-best-year-in-more-than-a-decade/",
      "domain": "thenationalnews.com",
      "date": "20261231T223000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump hikes Canada auto tariffs to 35%",
+     "url": "https://www.cnbc.com/2026/12/31/trump-canada-auto-tariffs.html",
+     "domain": "cnbc.com",
+     "date": "20261231T220600Z",
+     "lang": "English"
+    },
+    {
+     "title": "FAA strikes deal for potential stake in AI firm Air Space Intelligence",
+     "url": "https://www.cnbc.com/2026/12/31/faa-air-space-intelligence-deal-equity-stake.html",
+     "domain": "cnbc.com",
+     "date": "20261231T211400Z",
      "lang": "English"
     },
     {
@@ -713,20 +727,6 @@
      "url": "https://www.theguardian.com/business/2026/dec/31/bt-to-scrap-charges-at-all-its-uk-phone-boxes",
      "domain": "theguardian.com",
      "date": "20261231T191500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Stock market next week: Outlook for Jan. 4-8, 2027",
-     "url": "https://www.cnbc.com/2026/12/31/stock-market-next-week-outlook-for-jan-4-8-2027.html",
-     "domain": "cnbc.com",
-     "date": "20261231T190500Z",
-     "lang": "English"
-    },
-    {
-     "title": "How to Finance a Growing Medical Practice in 2027: Equipment, Expansion and Cash Flow",
-     "url": "https://www.cnbc.com/select/how-to-finance-medical-practice/",
-     "domain": "cnbc.com",
-     "date": "20261231T185000Z",
      "lang": "English"
     },
     {
@@ -871,7 +871,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -941,7 +941,7 @@
     }
    ],
    "count": 9,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1046,7 +1046,7 @@
     }
    ],
    "count": 14,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1088,13 +1088,13 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2026-12-31T22:49:46Z"
+   "fetched_utc": "2026-12-31T23:37:37Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
