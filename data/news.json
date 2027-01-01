@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T16:57:18Z",
+ "updated_utc": "2027-01-01T17:25:22Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,9 +9,93 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Hamal nerede çekiliyor, Hamal setleri Kapadokya'da mı?",
-     "url": "https://www.haberler.com/haber/hamal-nerede-cekiliyor-hamal-setleri-kapadokyada-20583440-haberi/",
+     "title": "Korseli zehir kuryesinin oyunu havalimanında bozuldu!",
+     "url": "https://www.yeniakit.com.tr/haber/korseli-zehir-kuryesinin-oyunu-havalimaninda-bozuldu-2042075.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270101T165700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Muğla Yatağan'da motosiklet kazasında ölen 18 yaşındaki öğrenci toprağa verildi",
+     "url": "https://www.haberler.com/guncel/mugla-yatagan-da-motosiklet-kazasinda-olen-18-20583493-haberi/",
      "domain": "haberler.com",
+     "date": "20270101T165400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ROKETSAN'ın rekorlar yılı: İhracatı 1 milyar doları aştı",
+     "url": "https://www.yeniakit.com.tr/haber/roketsanin-rekorlar-yili-ihracati-1-milyar-dolar-asildi-2042074.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270101T165100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İşte Türkiye'nin kahramanı! Telefondan yaptığı yönlendirmeyle 1 aylık bebeğin hayatını kurtardı",
+     "url": "https://www.yeniakit.com.tr/haber/iste-turkiyenin-kahramani-telefondan-yaptigi-yonlendirmeyle-1-aylik-bebegin-hayatini-kurtardi-2042072.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270101T164500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Konya'da Talha Sitesi'nin çökmesine ilişkin soruşturmada yapı denetim sorumlusu tutuklandı",
+     "url": "https://www.haberturk.com/gundem/konya-da-talha-sitesi-nin-cokmesine-iliskin-sorusturmada-yapi-denetim-sorumlusu-tutuklandi-3939483",
+     "domain": "haberturk.com",
+     "date": "20270101T164300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Taşıyıcı: Son Hız ne zaman, nerede çekildi? Taşıyıcı: Son Hız oyuncuları ve karakterleri kim, Taşıyıcı: Son Hız IMDb puanı kaç?",
+     "url": "https://www.haberler.com/haber/tasiyici-son-hiz-ne-zaman-nerede-cekildi-tasiyici-20583486-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T164200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yılbaşı gecesi Diyarbakır'da Yılmaz Morgül'e Katarlı hayranından altın takılar geldi",
+     "url": "https://www.haberler.com/magazin/yilbasi-gecesi-diyarbakir-da-yilmaz-morgul-e-20583481-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T164000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beyaz ette üretimi durdurma kararı sonrası Tarım ve Orman Bakanlığından açıklama",
+     "url": "https://www.haberler.com/haberler/beyaz-ette-uretimi-durdurma-karari-sonrasi-tarim-20583477-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T164000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Sivas Hafıza Merkezi, esaret altındaki askerlerin ailelerine yazdığı mektupları belgeselle anlattı",
+     "url": "https://www.haberturk.com/gundem/sivas-hafiza-merkezi-esaret-altindaki-askerlerin-ailelerine-yazdigi-mektuplari-belgeselle-anlatti-3939482",
+     "domain": "haberturk.com",
+     "date": "20270101T163700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Dumanlı Mantar-Kara Balkadın: Ünlü Alman bilim insanı duyurdu... Hiç duydunuz mu? Adım adım anlattık",
+     "url": "https://www.yeniakit.com.tr/haber/dumanli-mantar-kara-balkadin-unlu-alman-bilim-insani-gozlerine-inanamadi-genis-orman-ve-alanda-daha-once-hic-duydunuz-mu-2042071.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270101T163700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "ROKETSAN, 1 milyar doları aşan ihracatı ve yeni yatırımlarıyla küresel pazardaki konumunu güçlendirdi.",
+     "url": "https://www.haberturk.com/ekonomi/roketsan-1-milyar-dolari-asan-ihracati-ve-yeni-yatirimlariyla-kuresel-pazardaki-konumunu-guclendirdi-3939477",
+     "domain": "haberturk.com",
+     "date": "20270101T163100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Samsun'da 5 araçlı zincirleme kaza: 3 yaralı",
+     "url": "https://www.star.com.tr/guncel/samsunda-5-aracli-zincirleme-kaza-3-yarali-haber-2063742/",
+     "domain": "star.com.tr",
+     "date": "20270101T162800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Genç milli satranççılar dünya sıralamasında ilk 2 numaraya yükseldi",
+     "url": "https://www.star.com.tr/spor/genc-milli-satranccilar-dunya-siralamasinda-ilk-2-numaraya-yukseldi-haber-2063741/",
+     "domain": "star.com.tr",
      "date": "20270101T162800Z",
      "lang": "Turkish"
     },
@@ -23,31 +107,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Hamal 2. bölüm fragmanı yayınlandı mı?",
-     "url": "https://www.haberler.com/haber/hamal-2-bolum-fragmani-yayinlandi-mi-20583432-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T162600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "KKTC'de yayın yapan Avrupa gazetesinden tepki çeken manşet",
-     "url": "https://www.haberler.com/politika/kktc-de-yayin-yapan-avrupa-gazetesinden-tepki-20583436-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T162600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Samsun Canik'te 5 aracın karıştığı zincirleme kazada 3 kişi yaralandı",
-     "url": "https://www.haberler.com/3-sayfa/samsun-canik-te-5-aracin-karistigi-zincirleme-20583434-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T162500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Tarım ve Orman Bakanlığı'ndan \"beyaz et\" açıklaması",
-     "url": "https://www.cnnturk.com/turkiye/tarim-ve-orman-bakanligindan-beyaz-et-aciklamasi-3519861",
-     "domain": "cnnturk.com",
-     "date": "20270101T162300Z",
+     "title": "Miçotakis, İstanbul'da skandal imza attı! İstanbul için 'Konstantinapolis' dedi",
+     "url": "https://www.sondakika.com/haber/haber-micotakis-istanbulda-skandal-imza-atti-istanbul-20583422/",
+     "domain": "sondakika.com",
+     "date": "20270101T161900Z",
      "lang": "Turkish"
     },
     {
@@ -58,10 +121,17 @@
      "lang": "Turkish"
     },
     {
-     "title": "Esir düşen Sivaslı askerlerin yazdığı mektuplar belgesel oldu: Esaret",
-     "url": "https://www.milliyet.com.tr/gundem/esir-dusen-sivasli-askerlerin-yazdigi-mektuplar-belgesel-oldu-esaret-7837754",
-     "domain": "milliyet.com.tr",
-     "date": "20270101T161000Z",
+     "title": "İstanbul'daki kalabalığı gören Gazzeli duygularına hakim olamadı",
+     "url": "https://www.sondakika.com/haber/haber-istanbuldaki-kalabaligi-goren-gazzeli-duygularina-20583420/",
+     "domain": "sondakika.com",
+     "date": "20270101T161100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Tarım ve Orman Bakanlığı: \"Beyaz et arzında bir kesinti veya daralma beklenmiyor\"",
+     "url": "https://www.sabah.com.tr/gundem/2027/01/01/tarim-ve-orman-bakanligi-beyaz-et-arzinda-bir-kesinti-veya-daralma-beklenmiyor",
+     "domain": "sabah.com.tr",
+     "date": "20270101T160400Z",
      "lang": "Turkish"
     },
     {
@@ -93,10 +163,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Sivas'ta yürekleri dağlayan belgesel! 100 yıl sonra esir düşen dedelerin mektupları gün yüzüne çıktı",
-     "url": "https://www.yeniakit.com.tr/haber/sivasta-yurekleri-daglayan-belgesel-100-yil-sonra-esir-dusen-dedelerin-mektuplari-gun-yuzune-cikti-2042066.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270101T154100Z",
+     "title": "Kayseri'de ehliyetsiz sürücü bisiklete çarpıp kaçtı: 2 kardeş ağır yaralandı",
+     "url": "https://www.bursahakimiyet.com.tr/gundem/kayseri-de-ehliyetsiz-surucu-bisiklete-carpip-kacti-2-kardes-agir-yaralandi-1787474",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270101T154000Z",
      "lang": "Turkish"
     },
     {
@@ -107,17 +177,24 @@
      "lang": "Turkish"
     },
     {
-     "title": "Tuzla'da silah deposuna baskın: 103 tabanca ele geçirildi!",
-     "url": "https://www.yeniakit.com.tr/haber/tuzlada-silah-deposuna-baskin-103-tabanca-ele-gecirildi-2042065.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270101T153400Z",
+     "title": "Süper Lig heyecanı yaşayan Bursaspor, 2027'ye girer girmez ilk transferini duyurdu",
+     "url": "https://www.sondakika.com/spor/haber-super-lig-heyecani-yasayan-bursaspor-2027ye-girer-20583371/",
+     "domain": "sondakika.com",
+     "date": "20270101T153600Z",
      "lang": "Turkish"
     },
     {
-     "title": "Arnavutköy'de aaçta sıkışan beş yaralı itfaiye ekiplerinin çalışmasıyla kurtarıldı",
-     "url": "https://www.haberturk.com/gundem/arnavutkoy-de-aacta-sikisan-bes-yarali-itfaiye-ekiplerinin-calismasiyla-kurtarildi-3939471",
-     "domain": "haberturk.com",
-     "date": "20270101T153300Z",
+     "title": "Diyarbakır'ın Kulp ilçesinde terör örgütü PKK'nın katlettiği 23 kişi törenle anıldı",
+     "url": "https://www.bursahakimiyet.com.tr/gundem/diyarbakir-in-kulp-ilcesinde-teror-orgutu-pkk-nin-katlettigi-23-kisi-torenle-anildi-1787468",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270101T153100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bayraktar çifti Gazze'ye destek mitingine el ele katıldı",
+     "url": "https://www.sondakika.com/guncel/haber-bayraktar-cifti-gazzeye-destek-mitingine-el-ele-20583361/",
+     "domain": "sondakika.com",
+     "date": "20270101T153100Z",
      "lang": "Turkish"
     },
     {
@@ -128,24 +205,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Temizlik ücreti nedeniyle çıkan tartışmada şoförü tehdit eden şüpheli yakalandı",
-     "url": "https://www.haberturk.com/gundem/temizlik-ucreti-nedeniyle-cikan-tartismada-soforu-tehdit-eden-supheli-yakalandi-3939467",
-     "domain": "haberturk.com",
-     "date": "20270101T152400Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Gürlek'ten Gazze ve Kudüs açıklaması: Yaşanan zulümlerin hesabı sorulacak",
      "url": "https://www.haber7.com/guncel/haber/3689767-gurlekten-gazze-ve-kudus-aciklamasi-yasanan-zulumlerin-hesabi-sorulacak",
      "domain": "haber7.com",
      "date": "20270101T152300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fondaşların bir yalanı daha çöktü! Ekrem, 15 Temmuz gecesi Brüksel'deymiş",
-     "url": "https://www.yeniakit.com.tr/haber/fondaslarin-bir-yalani-daha-coktu-ekrem-15-temmuz-gecesi-brukseldeymis-2042063.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270101T152100Z",
      "lang": "Turkish"
     },
     {
@@ -154,73 +217,10 @@
      "domain": "haber7.com",
      "date": "20270101T151900Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "Amasya'da 425 konutluk TOKİ projesinde son viraj: Yüzde 88'i tamamlandı!",
-     "url": "https://www.sabah.com.tr/yasam/amasyada-425-konutluk-toki-projesinde-son-viraj-yuzde-88i-tamamlandi-7734347",
-     "domain": "sabah.com.tr",
-     "date": "20270101T151900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'de inşa edilen A2B Vision Hollanda'ya ulaştı",
-     "url": "https://www.denizhaber.com/turkiyede-insa-edilen-a2b-vision-hollandaya-ulasti/129055",
-     "domain": "denizhaber.com",
-     "date": "20270101T151400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Son Dakika Spor Haberi | Kojo Oppong: Süper Kupa'yı kazanmak istiyoruz",
-     "url": "https://www.cnnturk.com/spor/futbol/kojo-oppong-super-kupayi-kazanmak-istiyoruz-3519833",
-     "domain": "cnnturk.com",
-     "date": "20270101T150500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Marmara'da deniz tabanında müsilaj alarmı: Canlıların yaşam alanlarını tehdit ediyor",
-     "url": "https://www.haberturk.com/gundem/marmara-da-deniz-tabaninda-musilaj-alarmi-canlilarin-yasam-alanlarini-tehdit-ediyor-3939464",
-     "domain": "haberturk.com",
-     "date": "20270101T150200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gülben Ergen yeni yıla tuzlayarak girdi!",
-     "url": "https://www.yeniakit.com.tr/haber/gulben-ergen-yeni-yila-tuzlayarak-girdi-2042061.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270101T150200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursaspor'dan savunmaya Süper Lig takviyesi! Resmen açıklandı",
-     "url": "https://spor.haber7.com/birinci-lig/haber/3689765-bursaspordan-savunmaya-super-lig-takviyesi-resmen-aciklandi",
-     "domain": "haber7.com",
-     "date": "20270101T150200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Erkek arkadaşını boğarak öldürdü",
-     "url": "https://www.ntv.com.tr/turkiye/erkek-arkadasini-bogarak-oldurdu-1758304",
-     "domain": "ntv.com.tr",
-     "date": "20270101T145800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Mersin'de motosiklet operasyonu: 3 tutuklama",
-     "url": "https://www.sabah.com.tr/yasam/mersinde-motosiklet-operasyonu-3-tutuklama-7734333",
-     "domain": "sabah.com.tr",
-     "date": "20270101T144800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Birlikte yaşadığı adamı uykusunda boğan kadın gözaltına alındı",
-     "url": "https://www.sabah.com.tr/yasam/birlikte-yasadigi-adami-uykusunda-bogan-kadin-gozaltina-alindi-7734332",
-     "domain": "sabah.com.tr",
-     "date": "20270101T144600Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -647,11 +647,32 @@
     }
    ],
    "count": 29,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "Adani Group bets $100 billion on AI data centres, energy and manufacturing",
+     "url": "https://www.thehindu.com/business/adani-group-bets-100-billion-on-ai-data-centres-energy-and-manufacturing/article71881345.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T164900Z",
+     "lang": "English"
+    },
+    {
+     "title": "David Protein CEO: GLP-1 drugs killed diet trends—and is making the future of food harder to predict",
+     "url": "https://fortune.com/article/why-does-david-protein-ceo-say-diet-trends-are-over-because-of-glp-1s/",
+     "domain": "fortune.com",
+     "date": "20270101T163500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Jeff Bezos says a 3-day workweek and more single-income households are on the way thanks to AI",
+     "url": "https://fortune.com/article/amazon-billioniare-jeff-bezos-predicts-three-day-workweek-single-income-households-thanks-to-artifical-intelligence/",
+     "domain": "fortune.com",
+     "date": "20270101T163000Z",
+     "lang": "English"
+    },
     {
      "title": "'Sunshine Saturday': Britons' holiday plans clouded by Iran war, AI and climate crisis",
      "url": "https://www.theguardian.com/business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices",
@@ -664,6 +685,13 @@
      "url": "https://www.thehindu.com/business/Economy/nmdc-iron-ore-output-rose-195-to-44-mt-upto-q3/article71881030.ece",
      "domain": "thehindu.com",
      "date": "20270101T154400Z",
+     "lang": "English"
+    },
+    {
+     "title": "'I'm just scared': Virginia family's power payment is up $91 a month as data centers strain the grid",
+     "url": "https://fortune.com/2027/01/01/data-centers-electricity-bills-who-pays/",
+     "domain": "fortune.com",
+     "date": "20270101T153800Z",
      "lang": "English"
     },
     {
@@ -702,13 +730,6 @@
      "lang": "English"
     },
     {
-     "title": "India's forex kitty jumps $1.56 bn to $702.43 bn",
-     "url": "https://www.thehindu.com/business/Economy/indias-forex-kitty-jumps-156-bn-to-70243-bn/article71880456.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T140000Z",
-     "lang": "English"
-    },
-    {
      "title": "Oil the top gainer among commodities in 2026 as precious metals take a beating",
      "url": "https://www.irishtimes.com/business/markets/2027/01/01/oil-the-top-gainer-among-commodities-in-2026-as-precious-metals-take-a-beating/",
      "domain": "irishtimes.com",
@@ -720,27 +741,6 @@
      "url": "https://www.arabnews.com/business/saudi-minister-of-finance-approves-2027-annual-borrowing-plan-3018503",
      "domain": "arabnews.com",
      "date": "20270101T134500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Sergey Brin spent $102 million to beat a billionaire tax. It could have cost him $13 billion",
-     "url": "https://fortune.com/2027/01/01/sergey-brin-california-billionaire-tax-prop-40/",
-     "domain": "fortune.com",
-     "date": "20270101T130400Z",
-     "lang": "English"
-    },
-    {
-     "title": "The vibecession is in its fifth year, and Democrats and Republicans finally agree on the economy",
-     "url": "https://fortune.com/article/vibecession-2027-americans-optimistic-personal-finances-economy-poll/",
-     "domain": "fortune.com",
-     "date": "20270101T130000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Jensen Huang donated $126 million in Nvidia stock in one day. Here's where the shares went",
-     "url": "https://fortune.com/2027/01/01/jensen-huang-nvidia-stock-donation-126-million-donor-advised-fund/",
-     "domain": "fortune.com",
-     "date": "20270101T125800Z",
      "lang": "English"
     },
     {
@@ -864,7 +864,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -941,7 +941,7 @@
     }
    ],
    "count": 10,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1025,19 +1025,19 @@
     }
    ],
    "count": 11,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T16:57:18Z"
+   "fetched_utc": "2027-01-01T17:25:22Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
