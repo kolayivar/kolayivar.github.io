@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T19:04:45Z",
+ "updated_utc": "2027-01-01T21:20:49Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,227 +9,318 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "TBF, Galatasaray ve Fenerbahçe'ye 5'er maç seyircisiz, 4 milyon 525'er bin TL ceza kesti",
-     "url": "https://www.haberler.com/spor/tbf-galatasaray-ve-fenerbahce-ye-5-er-mac-20583622-haberi/",
+     "title": "İstanbul Eyüpsultan'da tramvay hattı altında mahsur kalan kediyi itfaiye kurtardı",
+     "url": "https://www.haberler.com/guncel/istanbul-eyupsultan-da-tramvay-hatti-altinda-20583847-haberi/",
      "domain": "haberler.com",
-     "date": "20270101T182600Z",
+     "date": "20270101T205400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Umut Evirgen kimdir, Umut Evirgen kaç yaşında, nereli, ne iş yapıyor, eşi kim?",
-     "url": "https://www.haberler.com/haber/umut-evirgen-kimdir-umut-evirgen-kac-yasinda-20583621-haberi/",
+     "title": "Fenerbahçe Tarfin'de ayrılık resmileşti",
+     "url": "https://www.haberler.com/spor/fenerbahce-tarfinde-ayrilik-resmilesti-20583841-haberi/",
      "domain": "haberler.com",
-     "date": "20270101T182300Z",
+     "date": "20270101T204800Z",
      "lang": "Turkish"
     },
     {
-     "title": "Dünyanın en iyi 10 takımı açıklandı! Milli Takımımız da listede",
-     "url": "https://spor.haber7.com/spor/haber/3689784-dunyanin-en-iyi-10-takimi-aciklandi-milli-takimimiz-da-listede",
+     "title": "Fatma Betül Sayan Kaya AVM'ye gitti mi?",
+     "url": "https://www.haberler.com/haber/fatma-betul-sayan-kaya-avmye-gitti-mi-20583840-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T204800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Mahkemelerde Bilirkişi Seçiminde Yeni Dönem: Artık Sistem Otomatik Atayacak",
+     "url": "https://www.haber7.com/yazarlar/prof-dr-rauf-karasu/3689807-mahkemelerde-bilirkisi-seciminde-yeni-donem-artik-sistem-otomatik-atayacak",
      "domain": "haber7.com",
-     "date": "20270101T181100Z",
+     "date": "20270101T204500Z",
      "lang": "Turkish"
     },
     {
-     "title": "BASK Genel Başkanı Öğretici, memur ve emekliler için refah payı istedi",
-     "url": "https://www.haberler.com/guncel/bask-genel-baskani-ogretici-memur-ve-emekliler-20583606-haberi/",
+     "title": "Karadeniz güvenliği için dört ülke İstanbul'da buluşacak",
+     "url": "https://www.denizhaber.com/karadeniz-guvenligi-icin-dort-ulke-istanbulda-bulusacak/129063",
+     "domain": "denizhaber.com",
+     "date": "20270101T204400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "LADY D'ye Türk limanlarında 12 aylık giriş yasağı",
+     "url": "https://www.denizhaber.com/lady-dye-turk-limanlarinda-12-aylik-giris-yasagi/129062",
+     "domain": "denizhaber.com",
+     "date": "20270101T204400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Vlahovic'in Beşiktaş'taki geleceği netleşti",
+     "url": "https://www.haberler.com/spor/vlahovicin-besiktastaki-gelecegi-netlesti-20583836-haberi/",
      "domain": "haberler.com",
-     "date": "20270101T181000Z",
+     "date": "20270101T204300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Malatya Yeşilyurtspor, Süper Lig'in devlerini bile geride bıraktı",
-     "url": "https://www.haberler.com/spor/malatya-yesilyurtspor-super-ligin-devlerini-bile-20583600-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T180900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gazzeli çocuklar bayraklarla seslendi... Yıkıntılar arasından Türkiye'ye duygu dolu teşekkür!",
-     "url": "https://www.star.com.tr/dunya/gazzeli-cocuklar-bayraklarla-seslendi-yikintilar-arasindan-turkiyeye-duygu-dolu-tesekkur-haber-2063755/",
-     "domain": "star.com.tr",
-     "date": "20270101T180200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'nin dört bir yanından vatandaşlar Mekke'nin Fethi ve Kudüs Gecesi'ni kutlandı",
-     "url": "https://www.yeniakit.com.tr/haber/turkiyenin-dort-bir-yanindan-vatandaslar-mekkenin-fethi-ve-kudus-gecesini-kutlandi-2042085.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270101T180100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yılmaz Morgül'e Katarlı hayranından milyonluk altın takılar!",
-     "url": "https://www.cnnturk.com/magazin/yilmaz-morgule-katarli-hayranindan-milyonluk-altin-takilar-3519897",
-     "domain": "cnnturk.com",
-     "date": "20270101T175700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye dahil 6 ülkenin dışişleri bakanları, Tahran'da bir araya gelecek",
-     "url": "https://www.sondakika.com/haber/haber-turkiye-dahil-6-ulkenin-disisleri-bakanlari-20583566/",
-     "domain": "sondakika.com",
-     "date": "20270101T175400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dünyanın en iyileri arasındalar! Filenin Sultanları'ndan büyük gurur",
-     "url": "https://www.star.com.tr/spor/filenin-sultanlarindan-buyuk-gurur-haber-2063753/",
-     "domain": "star.com.tr",
-     "date": "20270101T174200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya'da Çöken Binanın Yapı Sorumlusu Tutuklandı",
-     "url": "https://www.haberaktuel.com/konyada-coken-binanin-yapi-sorumlusu-tutuklandi-3555397",
-     "domain": "haberaktuel.com",
-     "date": "20270101T173800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "ABD'de siber saldırı! 5 eyalette OHAL ilan edildi",
-     "url": "https://www.cnnturk.com/dunya/abdde-siber-saldiri-5-eyalette-ohal-ilan-edildi-3519890",
-     "domain": "cnnturk.com",
-     "date": "20270101T173800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fatma Betül Sayan Kaya ile ilgili 'AVM'ye gitti' iddiası! Başsavcılık yalanladı",
-     "url": "https://www.sondakika.com/guncel/haber-fatma-betul-sayan-kaya-ile-ilgili-avmye-gitti-20583540/",
-     "domain": "sondakika.com",
-     "date": "20270101T173100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "12 üründe sıfır vergili ithalat kapısı açıldı!",
-     "url": "https://www.yenimesaj.com.tr/12-urunde-sifir-vergili-ithalat-kapisi-acildi-H1625428.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20270101T173000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "KKTC'de yayın yapan gazeteden tepki çeken manşet: Rum bayrağıyla hasret ilanı!",
-     "url": "https://www.sabah.com.tr/dunya/kktcde-yayin-yapan-gazeteden-tepki-ceken-manset-rum-bayragiyla-hasret-ilani-7734396",
-     "domain": "sabah.com.tr",
-     "date": "20270101T173000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Gürlek'ten Filistin mesajı! ''Hiçbir zulüm ilelebet sürmez, hesap verecekler!''",
-     "url": "https://www.star.com.tr/guncel/bakan-gurlekten-filistin-mesaji-hicbir-zulum-ilelebet-surmez-hesap-verecekler-haber-2063752/",
-     "domain": "star.com.tr",
-     "date": "20270101T172900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "MSB'den Bayraktar TB-3 Paylaşımı: Aksaz Açıklarında Kritik Deneme",
-     "url": "https://www.cnnturk.com/turkiye/msbden-bayraktar-tb-3-paylasimi-aksaz-aciklarinda-kritik-deneme-3519878",
-     "domain": "cnnturk.com",
-     "date": "20270101T172800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Muslera'dan Kadıköy anısı: Bileğine atılan saat canını yakmış",
-     "url": "https://www.haberay.com.tr/musleradan-kadikoy-anisi-bilegine-atilan-saat-canini-yakmis-1808h",
-     "domain": "haberay.com.tr",
-     "date": "20270101T172700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'den Karadeniz'de seyrüsefer güvenliği için yeni koridor girişimi",
-     "url": "https://www.haber7.com/guncel/haber/3689780-turkiyeden-karadenizde-seyrusefer-guvenligi-icin-yeni-koridor-girisimi",
+     "title": "Hulusi Akar'ın avukatından fon vurgunu iddialarına ilişkin açıklama: Somut dayanağı yok!",
+     "url": "https://www.haber7.com/guncel/haber/3689806-hulusi-akarin-avukatindan-fon-vurgunu-iddialarina-iliskin-aciklama-somut-dayanagi-yok",
      "domain": "haber7.com",
-     "date": "20270101T172400Z",
+     "date": "20270101T204100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Motosiklet kazası: 1 ölü, 1 ağır yaralı!",
-     "url": "https://www.yeniakit.com.tr/haber/motosiklet-kazasi-1-olu-1-agir-yarali-2042081.html",
+     "title": "Manisa'da siyasi deprem iddiası! Besim Dutlulu AK Parti'ye mi geçiyor?",
+     "url": "https://www.yeniakit.com.tr/haber/manisada-siyasi-deprem-iddiasi-besim-dutlulu-ak-partiye-mi-geciyor-2042098.html",
      "domain": "yeniakit.com.tr",
-     "date": "20270101T172300Z",
+     "date": "20270101T203200Z",
      "lang": "Turkish"
     },
     {
-     "title": "MSB: Türk Hava Kuvvetlerine ait uçak, Romanya'da kontrol uçuşları gerçekleştirdi",
-     "url": "https://www.dha.com.tr/gundem/msb-turk-hava-kuvvetlerine-ait-ucak-romanyada-kontrol-ucuslari-gerceklestirdi-3011064",
-     "domain": "dha.com.tr",
-     "date": "20270101T171900Z",
+     "title": "Adıyaman'da feci kaza! Otomobilin çarptığı yaya olay yerinde hayatını kaybetti",
+     "url": "https://www.aksam.com.tr/yasam/adiyamanda-feci-kaza-otomobilin-carptigi-yaya-olay-yerinde-hayatini-kaybetti/haber-1727053",
+     "domain": "aksam.com.tr",
+     "date": "20270101T202900Z",
      "lang": "Turkish"
     },
     {
-     "title": "Iğdır Emniyeti 3 aylık bilançosunu açıkladı: Suç oranlarında büyük düşüş var",
-     "url": "https://www.sondakika.com/guncel/haber-igdir-emniyeti-3-aylik-bilancosunu-acikladi-suc-20583529/",
-     "domain": "sondakika.com",
-     "date": "20270101T171700Z",
+     "title": "Masterchef final ne zaman, hangi gün? Masterchef Türkiye finalistleri kimler oldu?",
+     "url": "https://www.haberturk.com/bilgi/foto/masterchef-final-ne-zaman-hangi-gun-masterchef-turkiye-finalistleri-kimler-oldu-3939516",
+     "domain": "haberturk.com",
+     "date": "20270101T202600Z",
      "lang": "Turkish"
     },
     {
-     "title": "Tarım Bakanlığı'ndan Beyaz Et Üretimi Açıklaması",
-     "url": "https://www.haberaktuel.com/tarim-bakanligindan-beyaz-et-uretimi-aciklamasi-3555391",
-     "domain": "haberaktuel.com",
-     "date": "20270101T171400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dünya devlerini geride bıraktı! ROKETSAN'dan 2026'da tarihi başarı",
-     "url": "https://www.star.com.tr/guncel/dunya-devlerini-geride-birakti-roketsandan-2026da-tarihi-basari-haber-2063748/",
+     "title": "Başakşehir Davie Selke'nin Union Berlin'e transfer olduğunu açıkladı",
+     "url": "https://www.star.com.tr/spor/basaksehir-davie-selkenin-union-berline-transfer-oldugunu-acikladi-haber-2063770/",
      "domain": "star.com.tr",
-     "date": "20270101T171400Z",
+     "date": "20270101T201700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Alacabel Tüneli açıldı: Konya–Antalya yolunda 40 viraj devre dışı",
-     "url": "https://konya.net.tr/alacabel-tuneli-acildi-konya-antalya-yolunda-40-viraj-devre-disi/",
-     "domain": "konya.net.tr",
-     "date": "20270101T171100Z",
+     "title": "Süper Kupa'da basın toplantıları ortak düzenlenecek",
+     "url": "https://www.haberturk.com/spor/super-kupa-da-basin-toplantilari-ortak-duzenlenecek-3939515",
+     "domain": "haberturk.com",
+     "date": "20270101T201400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Şehir Hastanesi–Yeni Sanayi tramvayında test sürüşleri bu yıl",
-     "url": "https://konya.net.tr/sehir-hastanesi-yeni-sanayi-tramvayinda-test-surusleri-bu-yil/",
-     "domain": "konya.net.tr",
-     "date": "20270101T171100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Beşiktaş'ta transfer zirvesi: Olaitan'ın talipleri artıyor",
-     "url": "https://www.bursahakimiyet.com.tr/spor/besiktas-ta-transfer-zirvesi-olaitan-in-talipleri-artiyor-1787528",
+     "title": "Bursa'da Gökdere Kavşağı'nda kaza! Otobüs ile hafif ticari araç çarpıştı",
+     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-gokdere-kavsagi-nda-kaza-otobus-ile-hafif-ticari-arac-carpisti-1787642",
      "domain": "bursahakimiyet.com.tr",
-     "date": "20270101T171000Z",
+     "date": "20270101T201300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Konya'da 11-21 Ocak arası patlama sesi duyulabilir: Nedeni uçuşlar",
-     "url": "https://konya.net.tr/konyada-11-21-ocak-arasi-patlama-sesi-duyulabilir-nedeni-ucuslar/",
-     "domain": "konya.net.tr",
-     "date": "20270101T170900Z",
+     "title": "Abdullah Avcı'nın acı günü! Babası hayata gözlerini yumdu",
+     "url": "https://www.milliyet.com.tr/skorer/abdullah-avcinin-aci-gunu-babasi-hayata-gozlerini-yumdu-7837850",
+     "domain": "milliyet.com.tr",
+     "date": "20270101T201000Z",
      "lang": "Turkish"
     },
     {
-     "title": "İsrail'de 'iç savaş' korkusu! Çarpıcı sonuç: Yüzde 70'i buldu",
-     "url": "https://www.cnnturk.com/dunya/israilde-ic-savas-korkusu-carpici-sonuc-yuzde-70i-buldu-3519865",
+     "title": "Trabzonspor'da Richarlison ilk antrenmanına çıktı",
+     "url": "https://www.haberturk.com/spor/trabzonsporda-richarlison-ilk-antrenmanina-cikti-3939514",
+     "domain": "haberturk.com",
+     "date": "20270101T200500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Samsun'da 1 kişinin öldüğü saldırının görüntüleri ortaya çıktı!",
+     "url": "https://www.sabah.com.tr/yasam/samsunda-1-kisinin-oldugu-saldirinin-goruntuleri-ortaya-cikti-7734468",
+     "domain": "sabah.com.tr",
+     "date": "20270101T195300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hakkari'de uyuşturucu ve ruhsatsız tabanca ele geçirildi",
+     "url": "https://www.bursahakimiyet.com.tr/gundem/hakkari-de-uyusturucu-ve-ruhsatsiz-tabanca-ele-gecirildi-1787627",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270101T194900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bingöl'de inşaatın dördüncü katından merdiven boşluğuna düşen kişi hayatını kaybetti",
+     "url": "https://www.haberturk.com/gundem/bingol-de-insaatin-dorduncu-katindan-merdiven-bosluguna-dusen-kisi-hayatini-kaybetti-3939511",
+     "domain": "haberturk.com",
+     "date": "20270101T194800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "15 yolcusuyla ölümden dönen şoför belediyeye isyan etti: Canımız bu kadar basit mi?",
+     "url": "https://www.sondakika.com/haber/haber-15-yolcusuyla-olumden-donen-sofor-belediyeye-20583745/",
+     "domain": "sondakika.com",
+     "date": "20270101T194700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Trabzonspor'da Fenerbahçe mesaisi başladı",
+     "url": "https://www.fanatik.com.tr/trabzonspor/trabzonsporda-fenerbahce-mesaisi-basladi-2650451",
+     "domain": "fanatik.com.tr",
+     "date": "20270101T194600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İddia bomba! Tarih belli oldu, Besim Dutlulu AK Parti'ye geçiyor",
+     "url": "https://www.sondakika.com/haber/haber-iddia-bomba-tarih-belli-oldu-besim-dutlulu-ak-20583743/",
+     "domain": "sondakika.com",
+     "date": "20270101T194300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Abdullah Avcı'nın en acı günü! Babası Muhsin Avcı vefat etti",
+     "url": "https://www.yeniakit.com.tr/haber/abdullah-avcinin-en-aci-gunu-babasi-muhsin-avci-vefat-etti-2042095.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270101T194300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Aksaray'da ses sistemiyle yüksek sesle gezmek 27 bin liraya mal oldu",
+     "url": "https://www.bursahakimiyet.com.tr/gundem/aksaray-da-ses-sistemiyle-yuksek-sesle-gezmek-27-bin-liraya-mal-oldu-1787621",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270101T193800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ankara-Kahire hattında tarihi eşik! Ticaret hacmi 10 milyar dolara yaklaştı",
+     "url": "https://www.star.com.tr/guncel/ankara-kahire-hattinda-tarihi-esik-ticaret-hacmi-10-milyar-dolara-yaklasti-haber-2063767/",
+     "domain": "star.com.tr",
+     "date": "20270101T193700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Quaresma'dan dikkat çeken cami ziyareti! Paylaşımındaki sözleri gündem oldu",
+     "url": "https://spor.haber7.com/futbol/haber/3689799-quaresmadan-dikkat-ceken-cami-ziyareti-paylasimindaki-sozleri-gundem-oldu",
+     "domain": "haber7.com",
+     "date": "20270101T193500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İL İL HAVA DURUMU TAHMİNLERİ: Sağanak uyarısı geldi! Yarın havalar nasıl olacak?",
+     "url": "https://www.cnnturk.com/turkiye/il-il-hava-durumu-tahminleri-saganak-uyarisi-geldi-yarin-havalar-nasil-olacak-3519924",
      "domain": "cnnturk.com",
-     "date": "20270101T170800Z",
+     "date": "20270101T193400Z",
      "lang": "Turkish"
     },
     {
-     "title": "Konya'dan geçen hızlı trenler 2026'da 4 milyon yolcu taşıdı",
-     "url": "https://konya.net.tr/konyadan-gecen-hizli-trenler-2026da-4-milyon-yolcu-tasidi/",
-     "domain": "konya.net.tr",
-     "date": "20270101T170800Z",
+     "title": "İznik'te evinde fenalaşan genç hayatını kaybetti!",
+     "url": "https://www.sabah.com.tr/yasam/iznikte-evinde-fenalasan-genc-hayatini-kaybetti-7734458",
+     "domain": "sabah.com.tr",
+     "date": "20270101T193000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Çorlu'da aile facianın eşiğinden döndü! 4 kişi hastanelik oldu",
+     "url": "https://www.ahaber.com.tr/yasam/2027/01/01/corluda-aile-facianin-esiginden-dondu-4-kisi-hastanelik-oldu",
+     "domain": "ahaber.com.tr",
+     "date": "20270101T192900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Galatasaray ve Fenerbahçe'ye 5 Maç Seyirci Yasağı",
+     "url": "https://www.haberaktuel.com/galatasaray-ve-fenerbahceye-5-mac-seyirci-yasagi-3555423",
+     "domain": "haberaktuel.com",
+     "date": "20270101T192800Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
+     "title": "A tour of the Cuban military base attacked by Trump suggests US had little to fear",
+     "url": "https://www.theguardian.com/world/2027/jan/01/tour-cuba-military-base-drones",
+     "domain": "theguardian.com",
+     "date": "20270101T211500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Burst of diplomatic activity on Iran as US reportedly mulling renewed strikes",
+     "url": "https://www.theguardian.com/world/2027/jan/01/iran-diplomacy-us-israel",
+     "domain": "theguardian.com",
+     "date": "20270101T211500Z",
+     "lang": "English"
+    },
+    {
+     "title": "CBI arrests three Union Bank of India officials in bribery case",
+     "url": "https://www.thehindu.com/news/international/cbi-arrests-three-union-bank-of-india-officials-in-bribery-case/article71881457.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T203700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Look Ahead 2027: What the new year holds for the Middle East and an increasingly uncertain world",
+     "url": "https://www.arabnews.com/world/look-ahead-2027-what-the-new-year-holds-for-the-middle-east-and-an-increasingly-uncertain-world-3018489",
+     "domain": "arabnews.com",
+     "date": "20270101T202900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Cuba says drones built at bombed military site were strictly for defense",
+     "url": "https://www.thehindu.com/news/international/cuba-says-drones-built-at-bombed-military-site-were-strictly-for-defense/article71881458.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T201700Z",
+     "lang": "English"
+    },
+    {
+     "title": "UK pulls diplomatic staff from Iran on security grounds",
+     "url": "https://www.arabnews.com/world/uk-pulls-diplomatic-staff-from-iran-on-security-grounds-3018519",
+     "domain": "arabnews.com",
+     "date": "20270101T194600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Virginia governor declares state of emergency to tackle cyber threats",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats",
+     "domain": "theguardian.com",
+     "date": "20270101T194500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Three people injured as truck explodes on Manhattan street",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/new-york-explosion-truck-street",
+     "domain": "theguardian.com",
+     "date": "20270101T194500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Making a Murderer subject gets life prison sentence commuted by outgoing Wisconsin governor",
+     "url": "https://www.cbc.ca/news/world/making-a-murderer-brendan-dassey-prison-sentence-commuted-9.7479001",
+     "domain": "cbc.ca",
+     "date": "20270101T194000Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S.-Iran Islamabad MoU not a 'dead' pact: Pakistan",
+     "url": "https://www.thehindu.com/news/international/us-iran-islamabad-mou-not-a-dead-pact-pakistan/article71881460.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T193700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Al-Sharaa discusses 'Damascus Gate' reconstruction project with ministers",
+     "url": "https://www.arabnews.com/middle-east/al-sharaa-discusses-damascus-gate-reconstruction-project-with-ministers-3018511",
+     "domain": "arabnews.com",
+     "date": "20270101T193400Z",
+     "lang": "English"
+    },
+    {
+     "title": "Palestinian leadership demands halt to Israeli killings, aid blockades",
+     "url": "https://www.arabnews.com/middle-east/palestinian-leadership-demands-halt-to-israeli-killings-aid-blockades-3018513",
+     "domain": "arabnews.com",
+     "date": "20270101T193400Z",
+     "lang": "English"
+    },
+    {
      "title": "Both sides allege breaches, but no major attacks in Ukraine-Russia truce",
      "url": "https://www.thenationalnews.com/news/europe/2027/01/01/both-sides-allege-breaches-but-no-major-attacks-in-ukraine-russia-truce/",
      "domain": "thenationalnews.com",
      "date": "20270101T190000Z",
+     "lang": "English"
+    },
+    {
+     "title": "What London teens think of the U.K.'s ban on tobacco sales to those born after 2008",
+     "url": "https://www.cbc.ca/news/world/uk-tobacco-ban-what-teens-think-9.7478935",
+     "domain": "cbc.ca",
+     "date": "20270101T184000Z",
      "lang": "English"
     },
     {
@@ -247,6 +338,20 @@
      "lang": "English"
     },
     {
+     "title": "Cuba says drones bombed in US strikes were 'defensive'",
+     "url": "https://www.rte.ie/news/world/2027/0101/1604479-cuba-castro/",
+     "domain": "rte.ie",
+     "date": "20270101T181300Z",
+     "lang": "English"
+    },
+    {
+     "title": "Death toll from avalanches in Kashmir rises to 72",
+     "url": "https://www.rte.ie/news/world/2027/0101/1604478-kashmir-avalanche-toll/",
+     "domain": "rte.ie",
+     "date": "20270101T175800Z",
+     "lang": "English"
+    },
+    {
      "title": "UN force begins 'orderly' withdrawal from Lebanon",
      "url": "https://www.thehindu.com/news/international/un-force-begins-orderly-withdrawal-from-lebanon/article71881411.ece",
      "domain": "thehindu.com",
@@ -261,45 +366,10 @@
      "lang": "English"
     },
     {
-     "title": "Outcry after Trump seeks use of cold war-era anti-communist law",
-     "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-anti-communist-law-reaction",
-     "domain": "theguardian.com",
-     "date": "20270101T173000Z",
-     "lang": "English"
-    },
-    {
      "title": "Trump whisperer Laura Loomer claims another MAGA scalp after State Department official fired",
      "url": "https://www.independent.co.uk/news/world/americas/us-politics/laura-loomer-state-department-official-firing-b3111127.html",
      "domain": "independent.co.uk",
      "date": "20270101T172700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Train services resume on Benapole routes in Bangladesh after six-day suspension",
-     "url": "https://www.thehindu.com/news/international/train-services-resume-on-benapole-routes-in-bangladesh-after-six-day-suspension/article71881324.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T170600Z",
-     "lang": "English"
-    },
-    {
-     "title": "John Roberts warns of dangers of threats to judges in end-of-year message",
-     "url": "https://www.theguardian.com/us-news/2027/jan/01/john-roberts-us-supreme-court-threats",
-     "domain": "theguardian.com",
-     "date": "20270101T164500Z",
-     "lang": "English"
-    },
-    {
-     "title": "How the Democratic Socialists of America built a political powerhouse in Los Angeles",
-     "url": "https://www.theguardian.com/us-news/2027/jan/01/los-angeles-democratic-socialists-of-america",
-     "domain": "theguardian.com",
-     "date": "20270101T164500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Hong Kong trade unionist Lee Cheuk-yan must be released",
-     "url": "https://www.theguardian.com/world/2027/jan/01/hong-kong-trade-unionist-lee-cheuk-yan-must-be-released",
-     "domain": "theguardian.com",
-     "date": "20270101T163000Z",
      "lang": "English"
     },
     {
@@ -338,34 +408,6 @@
      "lang": "English"
     },
     {
-     "title": "Tens of thousands join Gaza rally in Istanbul",
-     "url": "https://www.arabnews.com/middle-east/tens-of-thousands-join-gaza-rally-in-istanbul-3018508",
-     "domain": "arabnews.com",
-     "date": "20270101T150300Z",
-     "lang": "English"
-    },
-    {
-     "title": "Israeli oil firm in joint Falklands drilling project accused of financing West Bank settlements",
-     "url": "https://www.arabnews.com/world/israeli-oil-firm-in-joint-falklands-drilling-project-accused-of-financing-west-bank-settlements-3018506",
-     "domain": "arabnews.com",
-     "date": "20270101T145700Z",
-     "lang": "English"
-    },
-    {
-     "title": "UN force says begins 'orderly' withdrawal from Lebanon",
-     "url": "https://www.arabnews.com/middle-east/un-force-says-begins-orderly-withdrawal-from-lebanon-3018507",
-     "domain": "arabnews.com",
-     "date": "20270101T144600Z",
-     "lang": "English"
-    },
-    {
-     "title": "EU ban on Russian LNG imports comes into effect",
-     "url": "https://www.thehindu.com/news/international/eu-ban-on-russian-lng-imports-comes-into-effect/article71880752.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T143100Z",
-     "lang": "English"
-    },
-    {
      "title": "Idaho killer Bryan Kohberger's sister tells FBI he was 'acting weird' before arrest",
      "url": "https://www.nbcnews.com/news/us-news/confessed-idaho-killer-bryan-kohbergers-sister-tells-fbi-was-acting-we-rcna617349",
      "domain": "nbcnews.com",
@@ -387,61 +429,40 @@
      "lang": "English"
     },
     {
-     "title": "Yemen army says Houthis shelled mosque during Friday prayers in Taiz",
-     "url": "https://www.arabnews.com/middle-east/yemen-army-accuses-houthis-of-shelling-taiz-mosque-during-friday-prayers-3018504",
-     "domain": "arabnews.com",
-     "date": "20270101T134000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nigeria recalls UN envoy over Cuba remarks",
-     "url": "https://www.thehindu.com/news/international/nigeria-recalls-un-envoy-over-cuba-remarks/article71880257.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T131800Z",
-     "lang": "English"
-    },
-    {
      "title": "UK smoking ban: New law prohibits cigarette sales for anyone born after 2008",
      "url": "https://www.nbcnews.com/world/united-kingdom/uk-smoking-ban-new-law-prohibits-cigarette-sales-rcna617336",
      "domain": "nbcnews.com",
      "date": "20270101T125200Z",
      "lang": "English"
-    },
-    {
-     "title": "Deep snow, bad weather hamper rescue efforts after deadly avalanche in Kashmir",
-     "url": "https://www.cbc.ca/news/world/kashmir-rescue-efforts-snow-avalanche-9.7478873",
-     "domain": "cbc.ca",
-     "date": "20270101T113800Z",
-     "lang": "English"
-    },
-    {
-     "title": "Germany debates ban after new year fireworks kill two",
-     "url": "https://www.rte.ie/news/europe/2027/0101/1604457-germany-fireworks/",
-     "domain": "rte.ie",
-     "date": "20270101T113600Z",
-     "lang": "English"
-    },
-    {
-     "title": "7 members of the same family among 14 killed in Israeli strikes across Gaza: health officials",
-     "url": "https://www.cbc.ca/news/world/israeli-strikes-gaza-january-1-9.7478867",
-     "domain": "cbc.ca",
-     "date": "20270101T105400Z",
-     "lang": "English"
-    },
-    {
-     "title": "At least 18 people killed after Israeli strikes in Gaza",
-     "url": "https://www.rte.ie/news/middle-east/2027/0101/1604450-gaza-middle-east/",
-     "domain": "rte.ie",
-     "date": "20270101T083200Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "The Lenovo Legion Go Beam is looking weak with Snapdragon G2 Gen 1.",
+     "url": "https://www.theverge.com/tech/1064110/the-lenovo-legion-go-beam-is-looking-weak-with-snapdragon-g2-gen-1",
+     "domain": "theverge.com",
+     "date": "20270101T204500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Are we about to get the first vibro-cooled laptop?",
+     "url": "https://www.theverge.com/tech/1064051/frore-airjet-mini-g3-double-piezo-cooling-performance-laptops-at-ces",
+     "domain": "theverge.com",
+     "date": "20270101T183100Z",
+     "lang": "English"
+    },
+    {
+     "title": "Google raises Pixel 11 prices by up to $350",
+     "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+     "domain": "theverge.com",
+     "date": "20270101T180300Z",
+     "lang": "English"
+    },
     {
      "title": "How to regain control of your feed if you're sticking with social media",
      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
@@ -499,13 +520,6 @@
      "lang": "English"
     },
     {
-     "title": "China drafts rules to address \"extreme risks\" posed by AI.",
-     "url": "https://www.theverge.com/ai-artificial-intelligence/1063977/china-drafts-rules-to-address-extreme-risks-posed-by-ai",
-     "domain": "theverge.com",
-     "date": "20270101T152900Z",
-     "lang": "English"
-    },
-    {
      "title": "China proposes law to curb runaway AI models, raising hope of US safety pact",
      "url": "https://www.theguardian.com/technology/2027/jan/01/china-proposes-law-curb-ai-hope-us-safety-pact",
      "domain": "theguardian.com",
@@ -513,24 +527,10 @@
      "lang": "English"
     },
     {
-     "title": "The law banning the sale of Chinese vehicles through at least 2042 goes into effect today.",
-     "url": "https://www.theverge.com/policy/1063960/the-law-banning-chinese-vehicles-through-at-least-2042-goes-into-effect-today",
-     "domain": "theverge.com",
-     "date": "20270101T142400Z",
-     "lang": "English"
-    },
-    {
      "title": "Disney rings in the new year with full trailer for Ahsoka S2",
      "url": "https://arstechnica.com/culture/2027/01/disney-rings-in-the-new-year-with-full-trailer-for-ahsoka-s2/",
      "domain": "arstechnica.com",
      "date": "20270101T141100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Bela Lugosi's Dracula and Boris Karloff's Frankenstein are now in the public domain",
-     "url": "https://www.theverge.com/policy/1063572/public-domain-2027-dracula-frankenstein",
-     "domain": "theverge.com",
-     "date": "20270101T140000Z",
      "lang": "English"
     },
     {
@@ -609,38 +609,10 @@
      "domain": "zdnet.com",
      "date": "20270101T000000Z",
      "lang": "English"
-    },
-    {
-     "title": "Are Googlebooks Powerful Enough To Replace Your Daily Laptop?",
-     "url": "https://www.engadget.com/2356529/are-googlebooks-powerful-enough-replace-daily-laptop/",
-     "domain": "engadget.com",
-     "date": "20261231T210000Z",
-     "lang": "English"
-    },
-    {
-     "title": "How to extend your Pixel Watch's battery life today: 4 settings I'd change first",
-     "url": "https://www.zdnet.com/tech/google-pixel-watch-battery-life-tips/",
-     "domain": "zdnet.com",
-     "date": "20261231T210000Z",
-     "lang": "English"
-    },
-    {
-     "title": "AI is coming up with math that even experts find strange",
-     "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
-     "domain": "techcrunch.com",
-     "date": "20261231T192700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Lawmakers in over 20 states plan new restrictions on AI toys",
-     "url": "https://www.nbcnews.com/tech/tech-news/lawmakers-20-states-are-preparing-take-ai-toys-rcna616759",
-     "domain": "nbcnews.com",
-     "date": "20261231T192300Z",
-     "lang": "English"
     }
    ],
-   "count": 28,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "count": 24,
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -685,6 +657,13 @@
      "url": "https://www.theguardian.com/business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices",
      "domain": "theguardian.com",
      "date": "20270101T160000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Cuba, Nicaragua depending on China for drone systems, US intelligence says",
+     "url": "https://www.cnbc.com/2027/01/01/cuba-nicaragua-depending-on-china-for-drone-systems-us-intelligence-says.html",
+     "domain": "cnbc.com",
+     "date": "20270101T154900Z",
      "lang": "English"
     },
     {
@@ -772,13 +751,6 @@
      "lang": "English"
     },
     {
-     "title": "China's BYD weak sales growth as competition intensifies",
-     "url": "https://www.cnbc.com/2027/01/01/chinas-byd-weak-sales-growth-as-competition-intensifies.html",
-     "domain": "cnbc.com",
-     "date": "20270101T105300Z",
-     "lang": "English"
-    },
-    {
      "title": "Subsidiary of veterinary group 'unlawfully' collected direct debits from pet owners, legal filings set out",
      "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
      "domain": "theguardian.com",
@@ -857,7 +829,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -927,7 +899,7 @@
     }
    ],
    "count": 9,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1025,19 +997,19 @@
     }
    ],
    "count": 13,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T19:04:45Z"
+   "fetched_utc": "2027-01-01T21:20:49Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
