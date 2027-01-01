@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T01:21:41Z",
+ "updated_utc": "2027-01-01T03:22:55Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,222 +9,173 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Adana Yüreğir'de ailesiyle yaşadığı evi ateşe veren şüpheli gözaltına alındı",
-     "url": "https://www.haberler.com/guncel/adana-yuregir-de-ailesiyle-yasadigi-evi-atese-20581626-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T000500Z",
+     "title": "Denizli'de yürek yakan yangın! Oğlunu kurtarmak isterken hayatını kaybetti",
+     "url": "https://www.ahaber.com.tr/yasam/2027/01/01/denizlide-yurek-yakan-yangin-oglunu-kurtarmak-isterken-hayatini-kaybetti",
+     "domain": "ahaber.com.tr",
+     "date": "20270101T022300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Yerli Otomobil Togg Yollarda 150 Bin 52 Adet Var",
-     "url": "https://www.haberaktuel.com/yerli-otomobil-togg-yollarda-150-bin-52-adet-var-3555041",
+     "title": "Köprü ve Otoyol Geçiş Ücretleri Artıyor",
+     "url": "https://www.haberaktuel.com/kopru-ve-otoyol-gecis-ucretleri-artiyor-3555049",
      "domain": "haberaktuel.com",
-     "date": "20261231T235600Z",
+     "date": "20270101T014100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Eski yaralar yeni kararlar… 2027'de Türkiye'yi neler bekliyor | Fulya Soybaş Köşe Yazısı",
-     "url": "https://www.hurriyet.com.tr/yazarlar/fulya-soybas/eski-yaralar-yeni-kararlar-2027de-turkiyeyi-neler-bekliyor-43434052",
-     "domain": "hurriyet.com.tr",
-     "date": "20261231T235500Z",
+     "title": "Hudut Kartalları Eksi 25 Derecede Görevde",
+     "url": "https://www.haberaktuel.com/hudut-kartallari-eksi-25-derecede-gorevde-3555047",
+     "domain": "haberaktuel.com",
+     "date": "20270101T014100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Polis oğluna yılbaşı sürprizi yapan baba: \"4 tane çocuğum var, gerekirse ben de vatan için şehit olurum\"",
-     "url": "https://www.haberler.com/yerel/polis-ogluna-yilbasi-surprizi-yapan-baba-4-tane-20581622-haberi/",
+     "title": "İstanbul'da \"Büyük Filistin Yürüyüşü\" öncesinde bazı yollar trafiğe kapatıldı",
+     "url": "https://www.sabah.com.tr/yasam/istanbulda-buyuk-filistin-yuruyusu-oncesinde-bazi-yollar-trafige-kapatildi-7734108",
+     "domain": "sabah.com.tr",
+     "date": "20270101T013900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Senegal'in başkenti Dakar'da yeni yıl konserler ve havai fişeklerle kutlandı",
+     "url": "https://www.haberler.com/guncel/senegal-in-baskenti-dakar-da-yeni-yil-konserler-ve-20581657-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T235400Z",
+     "date": "20270101T013700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bursa Osmangazi'de yeni yılın ilk dakikalarında otomobil bir bisikletliyi yaraladı",
-     "url": "https://www.haberler.com/guncel/bursa-osmangazi-de-yeni-yilin-ilk-dakikalarinda-20581618-haberi/",
+     "title": "Eskişehir'de yılbaşı gecesi denetimde bir sürücüye 25 bin TL ceza kesildi",
+     "url": "https://www.haberler.com/3-sayfa/eskisehir-de-yilbasi-gecesi-denetimde-bir-surucuye-20581651-haberi/",
      "domain": "haberler.com",
-     "date": "20261231T235100Z",
+     "date": "20270101T013000Z",
      "lang": "Turkish"
     },
     {
-     "title": "RİZE - Bakan Memişoğlu: Bizler güçlü olacağız ki kötülük kötülüğünü yapamasın",
-     "url": "https://www.haberler.com/politika/rize-bakan-memisoglu-bizler-guclu-olacagiz-ki-20581614-haberi/",
-     "domain": "haberler.com",
-     "date": "20261231T234400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bilal Erdoğan 'Gazze yürüyüşü' öncesi yazdı! Köprüden döndükten sonra kaç kişi kalacağız?",
-     "url": "https://www.haber7.com/guncel/haber/3689578-bilal-erdogan-gazze-yuruyusu-oncesi-yazdi-kopruden-dondukten-sonra-kac-kisi-kalacagiz",
+     "title": "Türkiye'den gelen 6 Bayraktar İHA ülkeye ulaştı! \"Sırbistan'da bu TB2'lerden yok\"",
+     "url": "https://www.haber7.com/dunya/haber/3689584-turkiyeden-gelen-6-bayraktar-iha-ulkeye-ulasti-sirbistanda-bu-tb2lerden-yok",
      "domain": "haber7.com",
-     "date": "20261231T233800Z",
+     "date": "20270101T013000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Ankara'da bugün toplu taşıma ücretsiz mi? 1 Ocak yılbaşında EGO otobüsleri, metro ve Ankaray bedava mı?",
-     "url": "https://www.haberturk.com/bilgi/foto/ankara-da-bugun-toplu-tasima-ucretsiz-mi-1-ocak-yilbasinda-ego-otobusleri-metro-ve-ankaray-bedava-mi-3938985",
-     "domain": "haberturk.com",
-     "date": "20261231T233400Z",
+     "title": "Eskişehir'de muayenesi eksik araçla yakalanan kadın sürücü cezaya tepki gösterdi",
+     "url": "https://www.haberler.com/3-sayfa/eskisehir-de-muayenesi-eksik-aracla-yakalanan-20581653-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T012900Z",
      "lang": "Turkish"
     },
     {
-     "title": "1 Ocak bugün eczaneler açık mı, kapalı mı? Yılbaşında eczaneler çalışıyor mu, nöbetçi eczaneler açık mı?",
-     "url": "https://www.haberturk.com/bilgi/foto/1-ocak-bugun-eczaneler-acik-mi-kapali-mi-yilbasinda-eczaneler-calisiyor-mu-nobetci-eczaneler-acik-mi-3938376",
-     "domain": "haberturk.com",
-     "date": "20261231T233200Z",
+     "title": "Köprü ve otoyollara yeni yıl zammı",
+     "url": "https://www.ntv.com.tr/ntvpara/kopru-ve-otoyollara-yeni-yil-zammi-1758196",
+     "domain": "ntv.com.tr",
+     "date": "20270101T011300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul Valisi Gül, 112 Acil Çağrı Merkezi'nde çalışanların yeni yılını kutladı",
+     "url": "https://www.milliyet.com.tr/gundem/istanbul-valisi-gul-112-acil-cagri-merkezinde-calisanlarin-yeni-yilini-kutladi-7836740",
+     "domain": "milliyet.com.tr",
+     "date": "20270101T011200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hatay'da havai fişek hurdacı dükkanına düştü: İş yeri alevlere teslim oldu",
+     "url": "https://www.sabah.com.tr/yasam/hatayda-havai-fisek-hurdaci-dukkanina-dustu-is-yeri-alevlere-teslim-oldu-7734104",
+     "domain": "sabah.com.tr",
+     "date": "20270101T011200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Vicdanın sesi bu sabah Galata Köprüsü'nden yükselecek",
+     "url": "https://www.haber7.com/guncel/haber/3689583-vicdanin-sesi-bu-sabah-galata-koprusunden-yukselecek",
+     "domain": "haber7.com",
+     "date": "20270101T011200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa'da mangala atılan deodorant kutusu patladı: 2 yaralı",
+     "url": "https://www.sabah.com.tr/yasam/bursada-mangala-atilan-deodorant-kutusu-patladi-2-yarali-7734103",
+     "domain": "sabah.com.tr",
+     "date": "20270101T011000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Vali Gül, İstanbul 112 Acil Çağrı Merkezi Müdürlüğü ile GAMER'i ziyaret etti",
+     "url": "https://www.sabah.com.tr/yasam/vali-gul-istanbul-112-acil-cagri-merkezi-mudurlugu-ile-gameri-ziyaret-etti-7734102",
+     "domain": "sabah.com.tr",
+     "date": "20270101T010900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bolu'da otomobil ile motosiklet çarpıştı, 1 motosiklet sürücüsü yaralandı",
+     "url": "https://www.haberler.com/3-sayfa/bolu-da-otomobil-ile-motosiklet-carpisti-1-20581633-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T003100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "150 bin 52 Togg yollarda",
+     "url": "https://www.ntv.com.tr/teknoloji/150-bin-52-togg-yollarda-1758194",
+     "domain": "ntv.com.tr",
+     "date": "20261231T233500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa'da yılın ilk trafik kazası: Otomobil bisikletliye çarptı",
+     "url": "https://www.dha.com.tr/gundem/bursada-yilin-ilk-trafik-kazasi-otomobil-bisikletliye-carpti-3010697",
+     "domain": "dha.com.tr",
+     "date": "20261231T232400Z",
      "lang": "Turkish"
     },
     {
      "title": "Bakan Göktaş, İstanbul'da yeni yılın ilk bebeklerini ziyaret etti",
-     "url": "https://www.haberturk.com/gundem/bakan-goktas-istanbul-da-yeni-yilin-ilk-bebeklerini-ziyaret-etti-3939306",
-     "domain": "haberturk.com",
-     "date": "20261231T233100Z",
+     "url": "https://www.dha.com.tr/politika/bakan-goktas-istanbulda-yeni-yilin-ilk-bebeklerini-ziyaret-etti-3010692",
+     "domain": "dha.com.tr",
+     "date": "20261231T231900Z",
      "lang": "Turkish"
     },
     {
-     "title": "İzmir 2027'ye ışıl ışıl girdi! Yeni yılı sokaklarda karşıladılar",
-     "url": "https://www.yeniasir.com.tr/izmir/2026/12/31/izmir-2027ye-isil-isil-girdi-yeni-yili-sokaklarda-karsiladilar",
-     "domain": "yeniasir.com.tr",
-     "date": "20261231T225700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Siyasilerden yeni yıl mesajları: Adalet, Teknoloji ve Dünya Barışı Vurgusu",
-     "url": "https://www.cnnturk.com/turkiye/siyasilerden-yeni-yil-mesajlari-adalet-teknoloji-ve-dunya-barisi-vurgusu-3518695",
-     "domain": "cnnturk.com",
-     "date": "20261231T225300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kimi 00.00'da kimi 00.01'de doğdu! İşte yılın ilk bebekleri",
-     "url": "https://www.sondakika.com/haber/haber-kimi-0000da-kimi-0001de-dogdu-iste-yilin-ilk-20581533/",
-     "domain": "sondakika.com",
-     "date": "20261231T224600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Malatya'da korkutan kaza: Yük treni kamyonete çarptı",
-     "url": "https://www.aksam.com.tr/guncel/malatyada-korkutan-kaza-yuk-treni-kamyonete-carpti/haber-1726900",
-     "domain": "aksam.com.tr",
-     "date": "20261231T224200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bayraktar, yeni enerji projeleri için 2027'yi işaret etti",
-     "url": "https://www.haberay.com.tr/bayraktar-yeni-enerji-projeleri-icin-2027yi-isaret-etti-1754h",
-     "domain": "haberay.com.tr",
-     "date": "20261231T223500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Adana'da yılbaşı denetimi... Yılın ilk cezası alkollü sürücüye",
-     "url": "https://www.aksam.com.tr/guncel/adanada-yilbasi-denetimi-yilin-ilk-cezasi-alkollu-surucuye/haber-1726899",
-     "domain": "aksam.com.tr",
-     "date": "20261231T223300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "'Bozuk tohum' ve 'bozuk fide' | Nedim ŞENER Köşe Yazısı",
-     "url": "https://www.hurriyet.com.tr/yazarlar/nedim-sener/bozuk-tohum-ve-bozuk-fide-43433978",
+     "title": "Yıl biter umut bitmez",
+     "url": "https://www.hurriyet.com.tr/yazarlar/dogan-hizlan/yil-biter-umut-bitmez-43434009",
      "domain": "hurriyet.com.tr",
-     "date": "20261231T223100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Rojin Kabaiş soruşturmasında 502 DNA örneği incelendi",
-     "url": "https://www.haberay.com.tr/rojin-kabais-sorusturmasinda-502-dna-ornegi-incelendi-1753h",
-     "domain": "haberay.com.tr",
-     "date": "20261231T222700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Rize'de 2027'nin ilk bebeğine Bakan Memişoğlu'ndan ziyaret",
-     "url": "https://www.ahaber.com.tr/yasam/2027/01/01/rizede-2027nin-ilk-bebegine-bakan-memisoglundan-ziyaret",
-     "domain": "ahaber.com.tr",
-     "date": "20261231T222200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Romelu Lukaku yerine Sörloth",
-     "url": "https://www.aksam.com.tr/spor/romelu-lukaku-yerine-sorloth/haber-1726896",
-     "domain": "aksam.com.tr",
-     "date": "20261231T221600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "ASELSAN Genel Müdürü Akyol: Avrupa'nın en değerli 10 savunma sanayi şirketinden biri olduk",
-     "url": "https://www.posta.com.tr/ekonomi/aselsan-genel-muduru-akyol-avrupanin-en-degerli-10-savunma-sanayi-sirketinden-biri-olduk-3083342",
-     "domain": "posta.com.tr",
-     "date": "20261231T221500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yüzümüz Arda ile Güler",
-     "url": "https://www.aksam.com.tr/spor/yuzumuz-arda-ile-guler/haber-1726895",
-     "domain": "aksam.com.tr",
-     "date": "20261231T221400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ankara'da yeni yıl coşkuyla karşılandı",
-     "url": "https://www.sondakika.com/yerel/haber-2027-ankara-da-bahcelievler-7-cadde-de-sarkilarla-20581388/",
-     "domain": "sondakika.com",
-     "date": "20261231T215700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Antalya'da yaklaşık 30 kişi yeni yılı Konyaaltı Sahili'nde denize girerek karşıladı",
-     "url": "https://www.sondakika.com/guncel/haber-antalya-da-yaklasik-30-kisilik-grup-2027-yi-denize-20581376/",
-     "domain": "sondakika.com",
-     "date": "20261231T215300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Galata'da Filistin İçin Yürüyüş Düzenleniyor",
-     "url": "https://www.haberaktuel.com/galatada-filistin-icin-yuruyus-duzenleniyor-3555007",
-     "domain": "haberaktuel.com",
-     "date": "20261231T214800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Çapa'daki yıkım, hastane binalarında toz bulutuna yol açtı",
-     "url": "https://www.haberay.com.tr/capadaki-yikim-hastane-binalarinda-toz-bulutuna-yol-acti-1752h",
-     "domain": "haberay.com.tr",
-     "date": "20261231T214500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya'da 2027'nin ilk bebeği Emine Hüma oldu!",
-     "url": "https://www.yenikonya.com.tr/konya/konya_da_2027_nin_ilk_bebegi_emine_huma_oldu-1990632",
-     "domain": "yenikonya.com.tr",
-     "date": "20261231T214400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul'da binlerce kişi 2027'ye meydanlarda coşkuyla girdi",
-     "url": "https://www.sondakika.com/guncel/haber-istanbul-da-yeni-yil-kentin-meydanlarinda-20581319/",
-     "domain": "sondakika.com",
-     "date": "20261231T213700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Motorine 1,60 lira indirim geldi: İstanbul'da litresi 84,50 lira",
-     "url": "https://www.haberay.com.tr/motorine-160-lira-indirim-geldi-istanbulda-litresi-8450-lira-1750h",
-     "domain": "haberay.com.tr",
-     "date": "20261231T212000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ankara millî şahlanışa katılıyor",
-     "url": "https://www.yenimesaj.com.tr/ankara-milli-sahlanisa-katiliyor-H1625395.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20261231T211800Z",
+     "date": "20261231T224800Z",
      "lang": "Turkish"
     }
    ],
-   "count": 30,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "count": 19,
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Cuba signals potential for dialogue after U.S. strikes as Havana sees increased military presence",
+     "url": "https://www.thehindu.com/news/international/cuba-signals-potential-for-dialogue-after-us-strikes-as-havana-sees-increased-military-presence/article71878850.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T020000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump seeks use of 1950s anti-communist law to target supporters of Cuban government",
+     "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-communist-law",
+     "domain": "theguardian.com",
+     "date": "20270101T013000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ukraine war briefing: Russia made almost no battlefield advances in 2026, analysis shows",
+     "url": "https://www.theguardian.com/world/2027/jan/01/ukraine-war-briefing-russia-made-almost-no-battlefield-advances-in-2026-isw-analysis",
+     "domain": "theguardian.com",
+     "date": "20270101T013000Z",
+     "lang": "English"
+    },
+    {
+     "title": "US-Cuba strikes latest: Trump declares America 'winning like never before' as he golfs for third consecutive day after attack",
+     "url": "https://www.independent.co.uk/news/world/americas/cuba-trump-strikes-live-updates-b3110833.html",
+     "domain": "independent.co.uk",
+     "date": "20270101T012500Z",
+     "lang": "English"
+    },
     {
      "title": "Trump boosts tariff on autos from Canada to 35% from 25% in latest protectionist move",
      "url": "https://www.thehindu.com/news/international/trump-boosts-tariff-on-autos-from-canada-to-35-from-25-in-latest-protectionist-move/article71878826.ece",
@@ -268,13 +219,6 @@
      "lang": "English"
     },
     {
-     "title": "Congo and rebel groups agree to one-month fighting pause for delivery of humanitarian aid",
-     "url": "https://www.thehindu.com/news/international/congo-and-rebel-groups-agree-to-one-month-fighting-pause-for-delivery-of-humanitarian-aid/article71878012.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T233200Z",
-     "lang": "English"
-    },
-    {
      "title": "Russia-Ukraine New Year truce appears to hold",
      "url": "https://www.arabnews.com/world/russia-ukraine-new-year-truce-appears-to-hold-3018462",
      "domain": "arabnews.com",
@@ -286,13 +230,6 @@
      "url": "https://www.arabnews.com/middle-east/2026-year-in-review-how-the-global-ai-race-transformed-economies-and-raised-questions-about-humanitys-future-3017516",
      "domain": "arabnews.com",
      "date": "20261231T223400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump says US working to get stranded Americans out of Cuba",
-     "url": "https://www.theguardian.com/us-news/2026/dec/31/trump-cuba-americans-stranded",
-     "domain": "theguardian.com",
-     "date": "20261231T221500Z",
      "lang": "English"
     },
     {
@@ -335,13 +272,6 @@
      "url": "https://www.nbcnews.com/news/us-news/prominent-cuban-americans-disagree-strikes-not-stakes-rcna617117",
      "domain": "nbcnews.com",
      "date": "20261231T203100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Beloved nurse and professor released after spending three months in ICE custody",
-     "url": "https://www.theguardian.com/us-news/2026/dec/31/ann-lawani-nurse-released-immigration-detention",
-     "domain": "theguardian.com",
-     "date": "20261231T203000Z",
      "lang": "English"
     },
     {
@@ -401,13 +331,6 @@
      "lang": "English"
     },
     {
-     "title": "Hundreds of new state laws come into force on January 1",
-     "url": "https://www.independent.co.uk/news/world/americas/new-state-laws-2027-hotels-pets-balloons-b3110724.html",
-     "domain": "independent.co.uk",
-     "date": "20261231T170000Z",
-     "lang": "English"
-    },
-    {
      "title": "Iran says it is 'locked and loaded' after reports Trump is planning large-scale attack",
      "url": "https://www.irishtimes.com/world/middle-east/2026/12/31/iran-says-it-is-locked-and-loaded-after-reports-trump-is-planning-large-scale-attack/",
      "domain": "irishtimes.com",
@@ -437,7 +360,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -461,6 +384,20 @@
      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
      "domain": "techcrunch.com",
      "date": "20270101T002700Z",
+     "lang": "English"
+    },
+    {
+     "title": "The best laptops for small businesses in 2027: Expert tested and reviewed",
+     "url": "https://www.zdnet.com/tech/best-laptop-for-small-businesses/",
+     "domain": "zdnet.com",
+     "date": "20270101T000000Z",
+     "lang": "English"
+    },
+    {
+     "title": "SpaceX launched Grok 5 in beta.",
+     "url": "https://www.theverge.com/ai-artificial-intelligence/1063915/spacex-grok-5-beta-launch",
+     "domain": "theverge.com",
+     "date": "20261231T214700Z",
      "lang": "English"
     },
     {
@@ -545,13 +482,6 @@
      "url": "https://www.engadget.com/2356541/free-diagnostic-apps-pc-owners-can-use/",
      "domain": "engadget.com",
      "date": "20261231T174500Z",
-     "lang": "English"
-    },
-    {
-     "title": "How and where to save passkeys on your Windows PC, Mac, or phone",
-     "url": "https://www.zdnet.com/tech/how-and-where-to-save-passkeys-on-your-windows-pc-mac-or-mobile-device/",
-     "domain": "zdnet.com",
-     "date": "20261231T170500Z",
      "lang": "English"
     },
     {
@@ -644,21 +574,35 @@
      "domain": "thehindu.com",
      "date": "20261231T110000Z",
      "lang": "English"
-    },
-    {
-     "title": "10 predictions for technology in 2027",
-     "url": "https://www.irishtimes.com/technology/2026/12/31/10-predictions-for-technology-in-2027/",
-     "domain": "irishtimes.com",
-     "date": "20261231T064500Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "UAE fuel prices fall for January",
+     "url": "https://www.thenationalnews.com/business/energy/2026/12/31/uae-fuel-prices-to-fall-for-january/",
+     "domain": "thenationalnews.com",
+     "date": "20270101T030000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Regulatory resets mark India's pursuit of insurance for all",
+     "url": "https://www.thehindu.com/business/Industry/regulatory-resets-mark-indias-pursuit-of-insurance-for-all/article71876400.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T014500Z",
+     "lang": "English"
+    },
+    {
+     "title": "India's AI scope: From outsourcing powerhouse to owner of intelligence, global problem-solver",
+     "url": "https://www.thehindu.com/business/Industry/indias-ai-scope-from-outsourcing-powerhouse-to-owner-of-intelligence-global-problem-solver/article71869684.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T013000Z",
+     "lang": "English"
+    },
     {
      "title": "Oil and gas navigated 'dire Straits' in 2026 as import costs surge 48%",
      "url": "https://www.thehindu.com/business/Economy/oil-and-gas-navigated-dire-straits-in-2026-as-import-costs-surge-48/article71873608.ece",
@@ -793,13 +737,6 @@
      "lang": "English"
     },
     {
-     "title": "Bima Sugam launches motor insurance renewal facility for existing car, two-wheeler owners",
-     "url": "https://www.thehindu.com/business/bima-sugam-launches-motor-insurance-renewal-facility-for-existing-car-two-wheeler-owners/article71877700.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T172300Z",
-     "lang": "English"
-    },
-    {
      "title": "The food industry needs its own tobacco moment",
      "url": "https://www.theguardian.com/business/2026/dec/31/the-food-industry-needs-its-own-tobacco-moment",
      "domain": "theguardian.com",
@@ -818,13 +755,6 @@
      "url": "https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates",
      "domain": "theguardian.com",
      "date": "20261231T164500Z",
-     "lang": "English"
-    },
-    {
-     "title": "India has extended the Customs Duty exemption for cotton imports till the end of June 2027",
-     "url": "https://www.thehindu.com/business/centre-extends-cotton-import-duty-exemption-by-six-months/article71877358.ece",
-     "domain": "thehindu.com",
-     "date": "20261231T161000Z",
      "lang": "English"
     },
     {
@@ -861,17 +791,10 @@
      "domain": "independent.co.uk",
      "date": "20261231T143600Z",
      "lang": "English"
-    },
-    {
-     "title": "Oil prices jump 5% amid reports US is weighing new Iran strikes",
-     "url": "https://www.irishtimes.com/business/markets/2026/12/31/oil-prices-jump-5-amid-reports-us-is-weighing-new-iran-strikes/",
-     "domain": "irishtimes.com",
-     "date": "20261231T143000Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -941,7 +864,7 @@
     }
    ],
    "count": 9,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -1046,7 +969,7 @@
     }
    ],
    "count": 14,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -1081,13 +1004,13 @@
     }
    ],
    "count": 4,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T01:21:41Z"
+   "fetched_utc": "2027-01-01T03:22:55Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
