@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T21:20:49Z",
+ "updated_utc": "2027-01-01T22:41:08Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,23 +9,114 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "İstanbul Eyüpsultan'da tramvay hattı altında mahsur kalan kediyi itfaiye kurtardı",
-     "url": "https://www.haberler.com/guncel/istanbul-eyupsultan-da-tramvay-hatti-altinda-20583847-haberi/",
+     "title": "Beykoz'da gecekondu yangını söndürüldü, itfaiye mahsur kalan 1 kişiyi kurtardı",
+     "url": "https://www.haberler.com/guncel/beykoz-da-gecekondu-yangini-sonduruldu-itfaiye-20583894-haberi/",
      "domain": "haberler.com",
-     "date": "20270101T205400Z",
+     "date": "20270101T220100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fatma Betül Sayan Kaya hakkında AVM iddiasına resmi yanıt! Sosyal medya hesapları mercek altında",
+     "url": "https://www.star.com.tr/guncel/fatma-betul-sayan-kaya-hakkinda-avm-iddiasina-resmi-yanit-sosyal-medya-hesaplari-mercek-altinda-haber-2063777/",
+     "domain": "star.com.tr",
+     "date": "20270101T215500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Dusan Vlahovic Beşiktaş'tan ayrılacak mı? Manchester United iddiaları...",
+     "url": "https://www.star.com.tr/spor/dusan-vlahovic-besiktastan-ayrilacak-mi-manchester-united-iddialari-haber-2063775/",
+     "domain": "star.com.tr",
+     "date": "20270101T214500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Şırnak Valiliği, Vali'nin X hesabına erişim engelinin kendi talebiyle konulduğunu duyurdu",
+     "url": "https://www.haberler.com/guncel/sirnak-valiligi-vali-nin-x-hesabina-erisim-20583884-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T213800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Gürlek'ten İYİ Partili Çömez'e \"Pinokyo\" göndermesi",
+     "url": "https://www.sabah.com.tr/gundem/2027/01/01/bakan-gurlekten-iyi-partili-comeze-pinokyo-gondermesi",
+     "domain": "sabah.com.tr",
+     "date": "20270101T213500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kayseri'de bağ evindeki konteynerde yangın çıktı: 1 ölü",
+     "url": "https://www.sabah.com.tr/yasam/kayseride-bag-evindeki-konteynerde-yangin-cikti-1-olu-7734496",
+     "domain": "sabah.com.tr",
+     "date": "20270101T213200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beşiktaş istiyordu! Fenerbahçe de devreye girdi",
+     "url": "https://spor.haber7.com/besiktas/haber/3689813-besiktas-istiyordu-fenerbahce-de-devreye-girdi",
+     "domain": "haber7.com",
+     "date": "20270101T212500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Eric Fırtınası Fransa'da hayatı altüst etti",
+     "url": "https://www.cnnturk.com/dunya/eric-firtinasi-fransada-hayati-altust-etti-3519942",
+     "domain": "cnnturk.com",
+     "date": "20270101T212100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Anadolu Otoyolu'nda tahıl yüklü iki tır çarpıştı! 2 kişi ağır yaralandı",
+     "url": "https://www.posta.com.tr/gundem/anadolu-otoyolunda-tahil-yuklu-iki-tir-carpisti-2-kisi-agir-yaralandi-3083729",
+     "domain": "posta.com.tr",
+     "date": "20270101T211900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beykoz'daki gecekonduda yangın çıktı, 1 kişi hastaneye kaldırıldı",
+     "url": "https://www.haberler.com/guncel/beykoz-daki-gecekonduda-yangin-cikti-1-kisi-20583871-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T211800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beykoz'da gecekonduda çıkan yangında içeride bulunan 1 yaralı kurtarıldı",
+     "url": "https://www.haberler.com/3-sayfa/beykoz-da-gecekonduda-cikan-yanginda-iceride-20583869-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T211600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Küba, ABD saldırısının hedefindeki tesisi dünyaya gösterdi",
+     "url": "https://www.sondakika.com/dunya/haber-kuba-abdnin-vurdugu-tesisi-basina-acti-dronlarin-20583866/",
+     "domain": "sondakika.com",
+     "date": "20270101T211200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul Cumhuriyet Başsavcılığından Fatma Betül Sayan Kaya'nın AVM iddiasına yalanlama",
+     "url": "https://www.haber7.com/guncel/haber/3689809-istanbul-cumhuriyet-bassavciligindan-fatma-betul-sayan-kayanin-avm-iddiasina-yalanlama",
+     "domain": "haber7.com",
+     "date": "20270101T211000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Cizrelilerden Cumhurbaşkanı Erdoğan'a Türkiye Barış Ödülü",
+     "url": "https://www.sondakika.com/cizre/haber-cizreliler-den-cumhurbaskani-erdogan-a-baris-odulu-20583858/",
+     "domain": "sondakika.com",
+     "date": "20270101T210800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Son Dakika Spor Haberi | Galatasaray ve Fenerbahçe'ye ceza yağdı",
+     "url": "https://www.cnnturk.com/spor/basketbol/galatasaray-ve-fenerbahceye-ceza-yagdi-3519938",
+     "domain": "cnnturk.com",
+     "date": "20270101T205500Z",
      "lang": "Turkish"
     },
     {
      "title": "Fenerbahçe Tarfin'de ayrılık resmileşti",
-     "url": "https://www.haberler.com/spor/fenerbahce-tarfinde-ayrilik-resmilesti-20583841-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T204800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fatma Betül Sayan Kaya AVM'ye gitti mi?",
-     "url": "https://www.haberler.com/haber/fatma-betul-sayan-kaya-avmye-gitti-mi-20583840-haberi/",
-     "domain": "haberler.com",
+     "url": "https://www.sondakika.com/spor/haber-fenerbahce-tarfinde-ayrilik-resmilesti-20583842/",
+     "domain": "sondakika.com",
      "date": "20270101T204800Z",
      "lang": "Turkish"
     },
@@ -52,8 +143,8 @@
     },
     {
      "title": "Vlahovic'in Beşiktaş'taki geleceği netleşti",
-     "url": "https://www.haberler.com/spor/vlahovicin-besiktastaki-gelecegi-netlesti-20583836-haberi/",
-     "domain": "haberler.com",
+     "url": "https://www.sondakika.com/spor/haber-vlahovicin-besiktastaki-gelecegi-netlesti-20583837/",
+     "domain": "sondakika.com",
      "date": "20270101T204300Z",
      "lang": "Turkish"
     },
@@ -62,6 +153,13 @@
      "url": "https://www.haber7.com/guncel/haber/3689806-hulusi-akarin-avukatindan-fon-vurgunu-iddialarina-iliskin-aciklama-somut-dayanagi-yok",
      "domain": "haber7.com",
      "date": "20270101T204100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ücret tartışmasında taksiciye silah çekti! Gözaltına alınan şüpheli tutuklandı",
+     "url": "https://www.sabah.com.tr/yasam/ucret-tartismasinda-taksiciye-silah-cekti-iki-silah-ve-104-mermiyle-gozaltina-alindi-7734478",
+     "domain": "sabah.com.tr",
+     "date": "20270101T204000Z",
      "lang": "Turkish"
     },
     {
@@ -86,145 +184,68 @@
      "lang": "Turkish"
     },
     {
+     "title": "Ulusal Staj Programı'nda süre uzadı: Son gün 11 Ocak",
+     "url": "https://konya.net.tr/ulusal-staj-programinda-sure-uzadi-son-gun-11-ocak/",
+     "domain": "konya.net.tr",
+     "date": "20270101T201800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Suriçi'nde son etap başladı: 94 dükkân ve 98 ofis yapılacak",
+     "url": "https://konya.net.tr/suricinde-son-etap-basladi-94-dukkan-ve-98-ofis-yapilacak/",
+     "domain": "konya.net.tr",
+     "date": "20270101T201800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Selçuk Tıp'a 800 yataklı yeni hastane: Bütün odalar tek kişilik",
+     "url": "https://konya.net.tr/selcuk-tipa-800-yatakli-yeni-hastane-butun-odalar-tek-kisilik/",
+     "domain": "konya.net.tr",
+     "date": "20270101T201800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Motokuryelere 6 ay ek süre: SRC-KURYE belgesi temmuza kaldı",
+     "url": "https://konya.net.tr/motokuryelere-6-ay-ek-sure-src-kurye-belgesi-temmuza-kaldi/",
+     "domain": "konya.net.tr",
+     "date": "20270101T201800Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Başakşehir Davie Selke'nin Union Berlin'e transfer olduğunu açıkladı",
      "url": "https://www.star.com.tr/spor/basaksehir-davie-selkenin-union-berline-transfer-oldugunu-acikladi-haber-2063770/",
      "domain": "star.com.tr",
      "date": "20270101T201700Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "Süper Kupa'da basın toplantıları ortak düzenlenecek",
-     "url": "https://www.haberturk.com/spor/super-kupa-da-basin-toplantilari-ortak-duzenlenecek-3939515",
-     "domain": "haberturk.com",
-     "date": "20270101T201400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursa'da Gökdere Kavşağı'nda kaza! Otobüs ile hafif ticari araç çarpıştı",
-     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-gokdere-kavsagi-nda-kaza-otobus-ile-hafif-ticari-arac-carpisti-1787642",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270101T201300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Abdullah Avcı'nın acı günü! Babası hayata gözlerini yumdu",
-     "url": "https://www.milliyet.com.tr/skorer/abdullah-avcinin-aci-gunu-babasi-hayata-gozlerini-yumdu-7837850",
-     "domain": "milliyet.com.tr",
-     "date": "20270101T201000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trabzonspor'da Richarlison ilk antrenmanına çıktı",
-     "url": "https://www.haberturk.com/spor/trabzonsporda-richarlison-ilk-antrenmanina-cikti-3939514",
-     "domain": "haberturk.com",
-     "date": "20270101T200500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Samsun'da 1 kişinin öldüğü saldırının görüntüleri ortaya çıktı!",
-     "url": "https://www.sabah.com.tr/yasam/samsunda-1-kisinin-oldugu-saldirinin-goruntuleri-ortaya-cikti-7734468",
-     "domain": "sabah.com.tr",
-     "date": "20270101T195300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hakkari'de uyuşturucu ve ruhsatsız tabanca ele geçirildi",
-     "url": "https://www.bursahakimiyet.com.tr/gundem/hakkari-de-uyusturucu-ve-ruhsatsiz-tabanca-ele-gecirildi-1787627",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270101T194900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bingöl'de inşaatın dördüncü katından merdiven boşluğuna düşen kişi hayatını kaybetti",
-     "url": "https://www.haberturk.com/gundem/bingol-de-insaatin-dorduncu-katindan-merdiven-bosluguna-dusen-kisi-hayatini-kaybetti-3939511",
-     "domain": "haberturk.com",
-     "date": "20270101T194800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "15 yolcusuyla ölümden dönen şoför belediyeye isyan etti: Canımız bu kadar basit mi?",
-     "url": "https://www.sondakika.com/haber/haber-15-yolcusuyla-olumden-donen-sofor-belediyeye-20583745/",
-     "domain": "sondakika.com",
-     "date": "20270101T194700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trabzonspor'da Fenerbahçe mesaisi başladı",
-     "url": "https://www.fanatik.com.tr/trabzonspor/trabzonsporda-fenerbahce-mesaisi-basladi-2650451",
-     "domain": "fanatik.com.tr",
-     "date": "20270101T194600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İddia bomba! Tarih belli oldu, Besim Dutlulu AK Parti'ye geçiyor",
-     "url": "https://www.sondakika.com/haber/haber-iddia-bomba-tarih-belli-oldu-besim-dutlulu-ak-20583743/",
-     "domain": "sondakika.com",
-     "date": "20270101T194300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Abdullah Avcı'nın en acı günü! Babası Muhsin Avcı vefat etti",
-     "url": "https://www.yeniakit.com.tr/haber/abdullah-avcinin-en-aci-gunu-babasi-muhsin-avci-vefat-etti-2042095.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270101T194300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Aksaray'da ses sistemiyle yüksek sesle gezmek 27 bin liraya mal oldu",
-     "url": "https://www.bursahakimiyet.com.tr/gundem/aksaray-da-ses-sistemiyle-yuksek-sesle-gezmek-27-bin-liraya-mal-oldu-1787621",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270101T193800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ankara-Kahire hattında tarihi eşik! Ticaret hacmi 10 milyar dolara yaklaştı",
-     "url": "https://www.star.com.tr/guncel/ankara-kahire-hattinda-tarihi-esik-ticaret-hacmi-10-milyar-dolara-yaklasti-haber-2063767/",
-     "domain": "star.com.tr",
-     "date": "20270101T193700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Quaresma'dan dikkat çeken cami ziyareti! Paylaşımındaki sözleri gündem oldu",
-     "url": "https://spor.haber7.com/futbol/haber/3689799-quaresmadan-dikkat-ceken-cami-ziyareti-paylasimindaki-sozleri-gundem-oldu",
-     "domain": "haber7.com",
-     "date": "20270101T193500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İL İL HAVA DURUMU TAHMİNLERİ: Sağanak uyarısı geldi! Yarın havalar nasıl olacak?",
-     "url": "https://www.cnnturk.com/turkiye/il-il-hava-durumu-tahminleri-saganak-uyarisi-geldi-yarin-havalar-nasil-olacak-3519924",
-     "domain": "cnnturk.com",
-     "date": "20270101T193400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İznik'te evinde fenalaşan genç hayatını kaybetti!",
-     "url": "https://www.sabah.com.tr/yasam/iznikte-evinde-fenalasan-genc-hayatini-kaybetti-7734458",
-     "domain": "sabah.com.tr",
-     "date": "20270101T193000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Çorlu'da aile facianın eşiğinden döndü! 4 kişi hastanelik oldu",
-     "url": "https://www.ahaber.com.tr/yasam/2027/01/01/corluda-aile-facianin-esiginden-dondu-4-kisi-hastanelik-oldu",
-     "domain": "ahaber.com.tr",
-     "date": "20270101T192900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Galatasaray ve Fenerbahçe'ye 5 Maç Seyirci Yasağı",
-     "url": "https://www.haberaktuel.com/galatasaray-ve-fenerbahceye-5-mac-seyirci-yasagi-3555423",
-     "domain": "haberaktuel.com",
-     "date": "20270101T192800Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Libya earns over $33 billion from oil sales, royalties and taxes in 2026",
+     "url": "https://www.arabnews.com/middle-east/libya-earns-over-33-billion-from-oil-sales-royalties-and-taxes-in-2026-3018523",
+     "domain": "arabnews.com",
+     "date": "20270101T220100Z",
+     "lang": "English"
+    },
+    {
+     "title": "'You have a right to justice,' Swiss president tells victims a year after fire",
+     "url": "https://www.arabnews.com/world/you-have-a-right-to-justice-swiss-president-tells-victims-a-year-after-fire-3018521",
+     "domain": "arabnews.com",
+     "date": "20270101T215400Z",
+     "lang": "English"
+    },
+    {
+     "title": "California supreme court blocks Newsom's mass commutations for death row inmates",
+     "url": "https://www.theguardian.com/us-news/2027/jan/01/california-supreme-court-gavin-newsom-mass-commutations-death-row",
+     "domain": "theguardian.com",
+     "date": "20270101T214500Z",
+     "lang": "English"
+    },
     {
      "title": "A tour of the Cuban military base attacked by Trump suggests US had little to fear",
      "url": "https://www.theguardian.com/world/2027/jan/01/tour-cuba-military-base-drones",
@@ -237,6 +258,13 @@
      "url": "https://www.theguardian.com/world/2027/jan/01/iran-diplomacy-us-israel",
      "domain": "theguardian.com",
      "date": "20270101T211500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Syria says it killed two planning attack on coastal New Year celebrations",
+     "url": "https://www.arabnews.com/middle-east/syria-says-it-killed-two-planning-attack-on-coastal-new-year-celebrations-3018520",
+     "domain": "arabnews.com",
+     "date": "20270101T210200Z",
      "lang": "English"
     },
     {
@@ -261,22 +289,15 @@
      "lang": "English"
     },
     {
-     "title": "UK pulls diplomatic staff from Iran on security grounds",
-     "url": "https://www.arabnews.com/world/uk-pulls-diplomatic-staff-from-iran-on-security-grounds-3018519",
-     "domain": "arabnews.com",
-     "date": "20270101T194600Z",
+     "title": "California teen arrested in fatal shooting of his parents",
+     "url": "https://www.nbcnews.com/news/us-news/california-teen-arrested-fatal-shooting-parents-rcna617382",
+     "domain": "nbcnews.com",
+     "date": "20270101T195000Z",
      "lang": "English"
     },
     {
      "title": "Virginia governor declares state of emergency to tackle cyber threats",
      "url": "https://www.theguardian.com/us-news/2027/jan/01/virginia-state-of-emergency-cyber-threats",
-     "domain": "theguardian.com",
-     "date": "20270101T194500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Three people injured as truck explodes on Manhattan street",
-     "url": "https://www.theguardian.com/us-news/2027/jan/01/new-york-explosion-truck-street",
      "domain": "theguardian.com",
      "date": "20270101T194500Z",
      "lang": "English"
@@ -296,17 +317,10 @@
      "lang": "English"
     },
     {
-     "title": "Al-Sharaa discusses 'Damascus Gate' reconstruction project with ministers",
-     "url": "https://www.arabnews.com/middle-east/al-sharaa-discusses-damascus-gate-reconstruction-project-with-ministers-3018511",
-     "domain": "arabnews.com",
-     "date": "20270101T193400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Palestinian leadership demands halt to Israeli killings, aid blockades",
-     "url": "https://www.arabnews.com/middle-east/palestinian-leadership-demands-halt-to-israeli-killings-aid-blockades-3018513",
-     "domain": "arabnews.com",
-     "date": "20270101T193400Z",
+     "title": "Trump kicks off new year with odd 'rock and roll' message — and cautioning to Congress",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-new-year-message-rock-and-roll-b3111147.html",
+     "domain": "independent.co.uk",
+     "date": "20270101T191100Z",
      "lang": "English"
     },
     {
@@ -401,13 +415,6 @@
      "lang": "English"
     },
     {
-     "title": "Trump celebrates New Year at Mar-a-Lago by complaining Iran military official stole his war term",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-new-year-mar-a-lago-iran-b3111075.html",
-     "domain": "independent.co.uk",
-     "date": "20270101T152700Z",
-     "lang": "English"
-    },
-    {
      "title": "Idaho killer Bryan Kohberger's sister tells FBI he was 'acting weird' before arrest",
      "url": "https://www.nbcnews.com/news/us-news/confessed-idaho-killer-bryan-kohbergers-sister-tells-fbi-was-acting-we-rcna617349",
      "domain": "nbcnews.com",
@@ -427,17 +434,10 @@
      "domain": "irishtimes.com",
      "date": "20270101T140000Z",
      "lang": "English"
-    },
-    {
-     "title": "UK smoking ban: New law prohibits cigarette sales for anyone born after 2008",
-     "url": "https://www.nbcnews.com/world/united-kingdom/uk-smoking-ban-new-law-prohibits-cigarette-sales-rcna617336",
-     "domain": "nbcnews.com",
-     "date": "20270101T125200Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -612,7 +612,7 @@
     }
    ],
    "count": 24,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -819,17 +819,10 @@
      "domain": "aljazeera.com",
      "date": "20261231T224500Z",
      "lang": "English"
-    },
-    {
-     "title": "Trump to hit Canadian cars, auto parts with 35% tariff",
-     "url": "https://www.nbcnews.com/business/economy/trump-hit-canadian-cars-auto-parts-35-tariff-rcna617286",
-     "domain": "nbcnews.com",
-     "date": "20261231T214800Z",
-     "lang": "English"
     }
    ],
-   "count": 30,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "count": 29,
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -899,7 +892,7 @@
     }
    ],
    "count": 9,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -997,19 +990,19 @@
     }
    ],
    "count": 13,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T21:20:49Z"
+   "fetched_utc": "2027-01-01T22:41:08Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
