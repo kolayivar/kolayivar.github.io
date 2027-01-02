@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T07:15:43Z",
+ "updated_utc": "2027-01-02T10:12:48Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,234 +9,297 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Malatya'da aynı camide bir gün arayla iki ayakkabı hırsızlığı kameraya yansıdı",
-     "url": "https://www.haberler.com/3-sayfa/malatya-da-ayni-camide-bir-gun-arayla-iki-ayakkabi-20584259-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T064100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Van beyaza büründü! Karlar üzerinde dalgalanan şanlı bayrağımız mest etti",
-     "url": "https://www.yeniakit.com.tr/haber/van-beyaza-burundu-karlar-uzerinde-dalgalanan-sanli-bayragimiz-mest-etti-2042144.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270102T064100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Kütahyalı bisiklet tamircisi Gülom Çavdır, 9 yaşında başladığı mesleği sürdürüyor",
-     "url": "https://www.haberler.com/yerel/kutahyali-bisiklet-tamircisi-gulom-cavdir-9-20584253-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T064000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'ye çılgınlar gibi mandalina siparişi verdiler",
-     "url": "https://www.yeniakit.com.tr/haber/turkiyeye-cilginlar-gibi-mandalina-siparisi-verdiler-2042143.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270102T064000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Antalya Muratpaşa'da karşı şeride geçen otomobil trafoya çarptı, sürücü yaralandı",
-     "url": "https://www.haberler.com/guncel/antalya-muratpasa-da-karsi-seride-gecen-otomobil-20584243-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T063700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Yunan armatörlerin filosu Yunanistan'dan daha değerli",
-     "url": "https://www.denizhaber.com/yunan-armatorlerin-filosu-yunanistandan-daha-degerli/129080",
-     "domain": "denizhaber.com",
-     "date": "20270102T063600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dalga gövdeyi yardı, 20 turisti taşıyan tekne battı",
-     "url": "https://www.denizhaber.com/dalga-govdeyi-yardi-20-turisti-tasiyan-tekne-batti/129078",
-     "domain": "denizhaber.com",
-     "date": "20270102T063500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bilerek batırılan gemi üç ayda balıklarla doldu",
-     "url": "https://www.denizhaber.com/bilerek-batirilan-gemi-uc-ayda-baliklarla-doldu/129079",
-     "domain": "denizhaber.com",
-     "date": "20270102T063500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "14 Bahar'ın sesi Melih Görgün'den yıllar sonra güzel haber! Artık yeni bir unvanı var",
-     "url": "https://www.haberler.com/haberler/14-baharin-sesi-melih-gorgunden-yillar-sonra-20584239-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T063500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Gemi ihracatı rekor kırdı, sipariş defteri alarm veriyor",
-     "url": "https://www.denizhaber.com/gemi-ihracati-rekor-kirdi-siparis-defteri-alarm-veriyor/129077",
-     "domain": "denizhaber.com",
-     "date": "20270102T063500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Doğu Türkistan'da çile üstüne çile! Yeni yasaklar geldi",
-     "url": "https://www.yeniakit.com.tr/haber/dogu-turkistanda-cile-ustune-cile-yeni-yasaklar-geldi-2042142.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270102T062700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dünyayı Geziyorum bu hafta İsviçre'de",
-     "url": "https://www.haber7.com/medya/haber/3689836-dunyayi-geziyorum-bu-hafta-isvicrede",
-     "domain": "haber7.com",
-     "date": "20270102T062500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Meteoroloji o illeri uyardı! Kuvvetli sağanak ve fırtına geliyor",
-     "url": "https://www.star.com.tr/yasam/meteoroloji-o-illeri-uyardi-kuvvetli-saganak-ve-firtina-geliyor-haber-2063802/",
+     "title": "Bursa'da feci kaza: Kontrolden çıkan tır 7 aracı biçti",
+     "url": "https://www.star.com.tr/guncel/bursada-feci-kaza-kontrolden-cikan-tir-7-araci-bicti-haber-2063846/",
      "domain": "star.com.tr",
-     "date": "20270102T062100Z",
+     "date": "20270102T094500Z",
      "lang": "Turkish"
     },
     {
-     "title": "Hava sahaları kapandı, uçaklar İstanbul'a döndü",
-     "url": "https://www.haber7.com/guncel/haber/3689832-hava-sahalari-kapandi-ucaklar-istanbula-dondu",
-     "domain": "haber7.com",
-     "date": "20270102T061800Z",
+     "title": "İTO, aralıkta İstanbul'da fiyatı en çok artan ürünün salatalık olduğunu açıkladı",
+     "url": "https://www.haberler.com/ekonomi/ito-aralikta-istanbul-da-fiyati-en-cok-artan-20584973-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T094300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bindiğimiz dalı kesmek: Alkolün yaygınlaşması",
-     "url": "https://www.haber7.com/yazarlar/prof-dr-vehbi-unal/3689831-bindigimiz-dali-kesmek-alkolun-yayginlasmasi",
-     "domain": "haber7.com",
-     "date": "20270102T061700Z",
+     "title": "Altay'da Mehmet Nur Kaymaz'ın çapraz bağları koptu, oyuncu sezonu kapattı",
+     "url": "https://www.haberler.com/spor/altay-da-mehmet-nur-kaymaz-in-capraz-baglari-koptu-20584971-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T094300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Harun'la Şen Yollar bu hafta Manisa'da",
-     "url": "https://www.haber7.com/medya/haber/3689830-harunla-sen-yollar-bu-hafta-manisada",
-     "domain": "haber7.com",
-     "date": "20270102T061600Z",
+     "title": "Erzincan'da öğrencilerin sosyal deneyinde vatandaşlar rampadaki kişiye yardıma koştu",
+     "url": "https://www.haberler.com/guncel/erzincan-da-ogrencilerin-sosyal-deneyinde-20584967-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T094200Z",
      "lang": "Turkish"
     },
     {
-     "title": "''Türkler Gazze'yi unutmadı'' - Yazarlar - Betül Soysal Bozdoğan",
-     "url": "https://www.star.com.tr/yazar/turkler-gazzeyi-unutmadi-yazi-2063798/",
+     "title": "Muş'ta 5 yıl önce açılan geleneksel Türk okçuluğu kursu gençlerden ilgi görüyor",
+     "url": "https://www.haberler.com/guncel/mus-ta-5-yil-once-acilan-geleneksel-turk-okculugu-20584969-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T094200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ardahan buz kesti! Göle'de sıcaklık eksi 26,9 dereceye düştü",
+     "url": "https://www.cnnturk.com/turkiye/ardahan-buz-kesti-golede-sicaklik-eksi-26-9-dereceye-dustu-3520099",
+     "domain": "cnnturk.com",
+     "date": "20270102T094000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul barajlarında 8 yılın rekoru! Doluluk oranı 4 katına çıktı",
+     "url": "https://www.star.com.tr/guncel/istanbul-barajlarinda-8-yilin-rekoru-doluluk-orani-4-katina-cikti-haber-2063844/",
      "domain": "star.com.tr",
-     "date": "20270102T061100Z",
+     "date": "20270102T093700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Galata'yı Türk basını nasıl gördü? Kim gördü, kim kördü? İşte gazete manşetleri...",
-     "url": "https://www.yeniakit.com.tr/haber/galatayi-turk-basini-nasil-gordu-iste-gazete-mansetleri-2042141.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270102T061000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İngiliz devi kapısını çaldı! Vlahovic hiç düşünmeden cevap verdi",
-     "url": "https://www.star.com.tr/spor/ingiliz-devi-kapisini-caldi-vlahovic-hic-dusunmeden-cevap-verdi-haber-2063795/",
+     "title": "AFAD'dan bölgeye 190 milyon lira aktarıldı! Van'da yaralar sarılıyor",
+     "url": "https://www.star.com.tr/ekonomi/afaddan-bolgeye-190-milyon-lira-aktarildi-vanda-yaralar-sariliyor-haber-2063842/",
      "domain": "star.com.tr",
-     "date": "20270102T060600Z",
+     "date": "20270102T092700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Fernando Muslera'dan Fenerbahçe derbisi itirafı: Atılan saat ayak bileğine geldi",
-     "url": "https://www.bursahakimiyet.com.tr/spor/fernando-muslera-dan-fenerbahce-derbisi-itirafi-atilan-saat-ayak-bilegine-geldi-1787726",
+     "title": "Bursa'da Uludağ sisli havaya rağmen dolup taştı! Kar kalınlığı 42 santimetre",
+     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-uludag-sisli-havaya-ragmen-dolup-tasti-kar-kalinligi-42-santimetre-1788041",
      "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T060300Z",
+     "date": "20270102T092700Z",
      "lang": "Turkish"
     },
     {
-     "title": "İthal edilecek ürünlere sıkı denetim! Oyuncaktan tıbbi cihaza...Resmi Gazete'de yayımlandı",
-     "url": "https://www.sabah.com.tr/ekonomi/ithal-edilecek-urunlere-siki-denetim-oyuncaktan-tibbi-cihazaresmi-gazetede-yayimlandi-7734736",
+     "title": "MSB kaynakları: İran'a saldırılarda Türk hava sahası kullanılmadı!",
+     "url": "https://www.cnnturk.com/turkiye/msb-kaynaklari-irana-saldirilarda-turk-hava-sahasi-kullanilmadi-3520093",
+     "domain": "cnnturk.com",
+     "date": "20270102T092600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İsrail'in provokasyonuna geçit verilmedi! MSB'den ''hava sahası'' iddialarına yalanlama",
+     "url": "https://www.star.com.tr/guncel/israilin-provokasyonuna-gecit-verilmedi-msbden-hava-sahasi-iddialarina-yalanlama-haber-2063841/",
+     "domain": "star.com.tr",
+     "date": "20270102T092500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Galatasaray'dan Barış Alper Yılmaz için görüşme! Keçiörengücü'nden açıklama geldi...",
+     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/galatasaraydan-baris-alper-yilmaz-icin-gorusme-keciorengucunden-aciklama-geldi",
      "domain": "sabah.com.tr",
-     "date": "20270102T060300Z",
+     "date": "20270102T092400Z",
      "lang": "Turkish"
     },
     {
-     "title": "2 Ocak Cumartesi: Bugün hava nasıl, kaç derece? İstanbul hava durumu!",
-     "url": "https://www.aksam.com.tr/pusula/2-ocak-cumartesi-bugun-hava-nasil-kac-derece-istanbul-hava-durumu/haber-1727100",
-     "domain": "aksam.com.tr",
-     "date": "20270102T060100Z",
+     "title": "İŞKUR'dan 139 milyon lirayı aşkın hibe desteği",
+     "url": "https://www.ntv.com.tr/ntvpara/iskurdan-139-milyon-lirayi-askin-hibe-destegi-1758385",
+     "domain": "ntv.com.tr",
+     "date": "20270102T092300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Kuvvetli yağış, fırtına ve don geliyor: Meteoroloji'den peş peşe uyarılar",
-     "url": "https://www.bursahakimiyet.com.tr/gundem/kuvvetli-yagis-firtina-ve-don-geliyor-meteoroloji-den-pes-pese-uyarilar-1787717",
+     "title": "Türkiye'nin ilk deniz üstü rüzgar enerjisi ihalesi 2027'de yapılacak",
+     "url": "https://www.cnnturk.com/ekonomi/turkiyenin-ilk-deniz-ustu-ruzgar-enerjisi-ihalesi-2027de-yapilacak-3520092",
+     "domain": "cnnturk.com",
+     "date": "20270102T092100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İçişleri Bakanlığı: 201 kilogram farklı türde uyuşturucu madde ele geçirildi",
+     "url": "https://www.bursahakimiyet.com.tr/gundem/icisleri-bakanligi-201-kilogram-farkli-turde-uyusturucu-madde-ele-gecirildi-1788032",
      "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T055800Z",
+     "date": "20270102T092100Z",
      "lang": "Turkish"
     },
     {
-     "title": "Bursa'da şiddetli rüzgar teleferik seferlerini durdurdu!",
-     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-siddetli-ruzgar-teleferik-seferlerini-durdurdu-1787705",
+     "title": "Bursa'da iki genç arasındaki tartışma hastanede bitti!",
+     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-iki-genc-arasindaki-tartisma-hastanede-bitti-1788035",
      "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T054700Z",
+     "date": "20270102T092000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Kazmayı vurduğu an hayatı değişti! Elazığ'da toprağın altından adeta hazine fışkırdı: \"Tam 84 metrekare\"",
-     "url": "https://www.sabah.com.tr/yasam/kazmayi-vurdugu-an-hayati-degisti-elazigda-topragin-altindan-adeta-hazine-fiskirdi-tam-84-metrekare-7734733",
+     "title": "Motorinde indirim sevinci bitti! 5 TL düştü, şimdi zam geliyor",
+     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689898-motorinde-indirim-sevinci-bitti-5-tl-dustu-simdi-zam-geliyor",
+     "domain": "haber7.com",
+     "date": "20270102T091800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "TFF, Süper Kupa yarı final maçlarını yönetecek hakemleri duyurdu",
+     "url": "https://www.bursahakimiyet.com.tr/spor/tff-super-kupa-yari-final-maclarini-yonetecek-hakemleri-duyurdu-1788029",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270102T091700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Son dakika haberi: Süper Kupa maçlarının hakemleri açıklandı!",
+     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/son-dakika-haberi-super-kupa-maclarinin-hakemleri-aciklandi",
      "domain": "sabah.com.tr",
-     "date": "20270102T054600Z",
+     "date": "20270102T085800Z",
      "lang": "Turkish"
     },
     {
-     "title": "Emekliler bu detayı bilmiyor: Çalışırken maaşınızı kestirmeyin",
-     "url": "https://www.bursahakimiyet.com.tr/ekonomi/emekliler-bu-detayi-bilmiyor-calisirken-maasinizi-kestirmeyin-1787687",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T054200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Parlak bir yıldızdı yıllar önce... İşi, evi, parası...Hepsi elinden gitti: 'Hiç değerim yokmuş, ölsem kimse umursamaz'",
-     "url": "https://www.hurriyet.com.tr/kelebek/magazin/bir-donem-ekranda-parlayan-bir-yildizdi-isi-evi-parasi-elinden-gitti-hic-degerim-yokmus-olsem-kimse-umursamaz-43434748",
-     "domain": "hurriyet.com.tr",
-     "date": "20270102T054000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trafikte ihlalin cezası arttı! Makas atan yandı",
-     "url": "https://www.star.com.tr/ekonomi/trafikte-ihlalin-cezasi-artti-makas-atan-yandi-haber-2063790/",
-     "domain": "star.com.tr",
-     "date": "20270102T053800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Hande Ünsal'dan evlilik şartı... Daha önce evlenip boşanmışlardı!",
-     "url": "https://www.aksam.com.tr/venus/hande-unsaldan-evlilik-sarti-daha-once-evlenip-bosanmislardi/haber-1727097",
+     "title": "İzmir'de otoparka zam yok",
+     "url": "https://www.aksam.com.tr/guncel/izmirde-otoparka-zam-yok/haber-1727132",
      "domain": "aksam.com.tr",
-     "date": "20270102T053600Z",
+     "date": "20270102T085300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Manisa'da ova evinde şüpheli ölüm! Yeni yılı kutlamak için gitmişti: Erkek arkadaşı gözaltına alındı",
-     "url": "https://www.hurriyet.com.tr/gundem/manisada-ova-evinde-supheli-olum-yeni-yili-kutlamak-icin-gitmisti-erkek-arkadasi-gozaltina-alindi-43434893",
+     "title": "Tarımda 2027 seferberliği! 42 ilde 61 proje için düğmeye basıldı!",
+     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689888-tarimda-2027-seferberligi-42-ilde-61-proje-icin-dugmeye-basildi",
+     "domain": "haber7.com",
+     "date": "20270102T084900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Ersoy, kütüphanecilik ve yayıncılıkta 2026 yılının karnesini açıkladı",
+     "url": "https://www.haberturk.com/kultur-sanat/bakan-ersoy-kutuphanecilik-ve-yayincilikta-2026-yilinin-karnesini-acikladi-3939585",
+     "domain": "haberturk.com",
+     "date": "20270102T084700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin en soğuk birinci ve ikinci yeri belli oldu! 'İlk defa bu seneki kadar soğuk gördüm'",
+     "url": "https://www.hurriyet.com.tr/gundem/turkiyenin-en-soguk-birinci-ve-ikinci-yeri-belli-oldu-ilk-defa-bu-seneki-kadar-soguk-gordum-43435076",
      "domain": "hurriyet.com.tr",
-     "date": "20270102T052200Z",
+     "date": "20270102T084700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Polis memurunu darbedip alıkoyan şüpheliler hakkında yürütülen soruşturma tamamlandı",
+     "url": "https://www.haber7.com/guncel/haber/3689885-polis-memurunu-darbedip-alikoyan-supheliler-hakkinda-yurutulen-sorusturma-tamamlandi",
+     "domain": "haber7.com",
+     "date": "20270102T084600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beşiktaş'ta Olaitan'a Avrupa'dan 6 talip! Kararını verdi",
+     "url": "https://www.hurriyet.com.tr/sporarena/besiktasta-olaitana-avrupadan-6-talip-kararini-verdi-43435061",
+     "domain": "hurriyet.com.tr",
+     "date": "20270102T084000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Çarpmamak için direksiyonu kırdı! İki araç takla atarak tarlaya devrildi",
+     "url": "https://www.milliyet.com.tr/gundem/carpmamak-icin-direksiyonu-kirdi-iki-arac-takla-atarak-tarlaya-devrildi-7838091",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T083700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Tarımda 10 milyar liralık yatırım! 2027 hedefleri belli oldu",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/tarimda-10-milyar-liralik-yatirim-2027-hedefleri-belli-oldu-7838090",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T083500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul'da ATV faciası! 1'i çocuk 2 ölü",
+     "url": "https://www.milliyet.com.tr/gundem/istanbulda-atv-faciasi-1i-cocuk-2-olu-7838088",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T083500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'de 6,6 milyon yeni abone \"fiberle\" tanıştı",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/turkiyede-6-6-milyon-yeni-abone-fiberle-tanisti-7838089",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T083300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Irak'a saldırı anı saniye saniye kamerada!",
+     "url": "https://www.cnnturk.com/dunya/iraka-saldiri-ani-saniye-saniye-kamerada-3520080",
+     "domain": "cnnturk.com",
+     "date": "20270102T083200Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
-     "title": "U.S. restricts China's access to AI chips following Nvidia scandal",
-     "url": "https://www.thehindu.com/news/international/us-restricts-chinas-access-to-ai-chips-following-nvidia-scandal/article71882798.ece",
-     "domain": "thehindu.com",
-     "date": "20270102T065000Z",
+     "title": "Strikes on Cuba and Iran prove the dangers of Trump's lame-duck presidency",
+     "url": "https://www.theguardian.com/us-news/2027/jan/02/bombings-cuba-iran-signal-dangerous-final-two-years-donald-trump-presidency",
+     "domain": "theguardian.com",
+     "date": "20270102T093000Z",
      "lang": "English"
     },
     {
-     "title": "Trump cites threat of chemical weapons and aerosolised fentanyl in justifying new Iran strikes",
-     "url": "https://www.thehindu.com/news/international/trump-cites-threat-of-chemical-weapons-and-aerosolized-fentanyl-in-justifying-new-iran-strikes/article71882729.ece",
+     "title": "Pakistan says troops kill 30 militants as violence flares in northwest",
+     "url": "https://www.thehindu.com/news/international/pakistan-military-says-it-killed-pakistani-taliban-militants/article71883030.ece",
      "domain": "thehindu.com",
-     "date": "20270102T063600Z",
+     "date": "20270102T091700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Donald Trump rolls the dice again with massive attack on Iran",
+     "url": "https://www.irishtimes.com/world/middle-east/2027/01/02/donald-trump-rolls-the-dice-again-with-massive-attack-on-iran/",
+     "domain": "irishtimes.com",
+     "date": "20270102T091500Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S.-Israel attack Iran again (January 2, 2027): What we know so far",
+     "url": "https://www.thehindu.com/news/international/us-israel-attack-iran-trump-khamenei-january-2-key-updates/article71882829.ece",
+     "domain": "thehindu.com",
+     "date": "20270102T083700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Why did Trump restart bombing Iran?",
+     "url": "https://www.thehindu.com/news/international/why-did-trump-restart-bombing-iran/article71882915.ece",
+     "domain": "thehindu.com",
+     "date": "20270102T083600Z",
+     "lang": "English"
+    },
+    {
+     "title": "'There's no going back': how Paris transformed itself into a walking wonderland",
+     "url": "https://www.theguardian.com/world/2027/jan/02/how-paris-transformed-into-top-walking-city",
+     "domain": "theguardian.com",
+     "date": "20270102T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Six dead in Bangladesh clashes in ex-PM Hasina's home district",
+     "url": "https://www.arabnews.com/world/six-dead-in-bangladesh-clashes-in-ex-pm-hasinas-home-district-3018557",
+     "domain": "arabnews.com",
+     "date": "20270102T082300Z",
+     "lang": "English"
+    },
+    {
+     "title": "Lebanon president warns country cannot be drawn into new 'confrontation'",
+     "url": "https://www.arabnews.com/middle-east/lebanon-president-warns-country-cannot-be-drawn-into-new-confrontation-3018555",
+     "domain": "arabnews.com",
+     "date": "20270102T081000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Indian-origin nurse stabbed to death at Canadian hospital, patient charged with murder",
+     "url": "https://www.thehindu.com/news/international/indian-origin-nurse-stabbed-to-death-at-canadian-hospital-patient-charged-with-murder/article71882732.ece",
+     "domain": "thehindu.com",
+     "date": "20270102T074800Z",
+     "lang": "English"
+    },
+    {
+     "title": "'They scream at night': Italy's secretive offshore migrant detention experiment",
+     "url": "https://www.irishtimes.com/world/europe/2027/01/02/if-only-you-could-hear-how-they-scream-at-night-inside-italys-secretive-offshore-migrant-detention-experiment/",
+     "domain": "irishtimes.com",
+     "date": "20270102T074500Z",
+     "lang": "English"
+    },
+    {
+     "title": "US and Israel launch air strikes against Iran as Trump reignites conflict",
+     "url": "https://www.irishtimes.com/world/middle-east/2027/01/02/us-and-israel-launch-air-strikes-against-iran-as-trump-reignites-conflict/",
+     "domain": "irishtimes.com",
+     "date": "20270102T074500Z",
      "lang": "English"
     },
     {
@@ -244,13 +307,6 @@
      "url": "https://www.theguardian.com/world/2027/jan/02/trumps-fresh-attempt-to-wipe-our-irans-leadership-appears-to-be-a-second-stab-at-the-same-goal",
      "domain": "theguardian.com",
      "date": "20270102T063000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nepal records highest-ever foreign tourist arrivals in 2026, Indians top list",
-     "url": "https://www.thehindu.com/news/international/nepal-records-highest-ever-foreign-tourist-arrivals-in-2026-indians-top-list/article71882776.ece",
-     "domain": "thehindu.com",
-     "date": "20270102T062500Z",
      "lang": "English"
     },
     {
@@ -268,20 +324,6 @@
      "lang": "English"
     },
     {
-     "title": "'I wanted to change myself': what's behind China's boom in weight-loss camps?",
-     "url": "https://www.theguardian.com/world/2027/jan/02/china-boom-weight-loss-camps",
-     "domain": "theguardian.com",
-     "date": "20270102T053000Z",
-     "lang": "English"
-    },
-    {
-     "title": "A look at 'mother of all bombs' that U.S. Military says it used against Iran",
-     "url": "https://www.thehindu.com/news/international/a-look-at-mother-of-all-bombs-that-us-military-says-it-used-against-iran/article71882658.ece",
-     "domain": "thehindu.com",
-     "date": "20270102T051200Z",
-     "lang": "English"
-    },
-    {
      "title": "Trump confirms US and Israel have hit Iran with a 'missile, aerial, and drone attack'",
      "url": "https://www.irishtimes.com/world/middle-east/2027/01/01/trump-says-us-has-hit-iran-with-a-missile-aerial-and-drone-attack/",
      "domain": "irishtimes.com",
@@ -293,27 +335,6 @@
      "url": "https://www.arabnews.com/middle-east/jordans-army-intercept-iranian-ballistic-missiles-3018549",
      "domain": "arabnews.com",
      "date": "20270102T040800Z",
-     "lang": "English"
-    },
-    {
-     "title": "Dubai Airport: partial and temporary closure of UAE airspace",
-     "url": "https://www.arabnews.com/middle-east/dubai-airport-partial-and-temporary-closure-of-uae-airspace-3018548",
-     "domain": "arabnews.com",
-     "date": "20270102T040100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump lashes out with madness and fire in Iran as his power grows weaker at home",
-     "url": "https://www.theguardian.com/us-news/2027/jan/01/trump-israel-iran-strikes-analysis",
-     "domain": "theguardian.com",
-     "date": "20270102T030000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Iran ex-nuclear negotiator Saeed Jalili killed in US-Israel strikes: state media",
-     "url": "https://www.arabnews.com/middle-east/iran-ex-nuclear-negotiator-saeed-jalili-killed-in-us-israel-strikes-state-media-3018547",
-     "domain": "arabnews.com",
-     "date": "20270102T024400Z",
      "lang": "English"
     },
     {
@@ -413,35 +434,28 @@
      "domain": "thenationalnews.com",
      "date": "20270101T190000Z",
      "lang": "English"
-    },
-    {
-     "title": "'End of an era': Irish peacekeepers are preparing to leave Lebanon. What comes next?",
-     "url": "https://www.irishtimes.com/world/middle-east/2027/01/01/end-of-an-era-irish-peacekeepers-are-preparing-to-leave-lebanon-what-comes-next/",
-     "domain": "irishtimes.com",
-     "date": "20270101T183000Z",
-     "lang": "English"
-    },
-    {
-     "title": "US intelligence agencies did not indicate imminent threat before strikes on Cuba",
-     "url": "https://www.irishtimes.com/world/americas/2027/01/01/us-intelligence-agencies-did-not-indicate-imminent-threat-before-strikes-on-cuba/",
-     "domain": "irishtimes.com",
-     "date": "20270101T183000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Cuba says drones bombed in US strikes were 'defensive'",
-     "url": "https://www.rte.ie/news/world/2027/0101/1604479-cuba-castro/",
-     "domain": "rte.ie",
-     "date": "20270101T181300Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
+    {
+     "title": "Growing tired of algorithms? Here are tech products primed for a retro revival",
+     "url": "https://www.irishtimes.com/technology/consumer-tech/2027/01/02/growing-tired-of-algorithms-here-are-tech-products-primed-for-a-retro-revival/",
+     "domain": "irishtimes.com",
+     "date": "20270102T091500Z",
+     "lang": "English"
+    },
+    {
+     "title": "The mental health cost of opaque campus inquiries",
+     "url": "https://www.thehindu.com/sci-tech/health/the-mental-health-cost-of-opaque-campus-inquiries/article71871842.ece",
+     "domain": "thehindu.com",
+     "date": "20270102T080000Z",
+     "lang": "English"
+    },
     {
      "title": "Plaud informs users about hack, confirms some files were affected",
      "url": "https://www.thehindu.com/sci-tech/technology/plaud-informs-users-about-hack-confirms-some-files-were-affected/article71882810.ece",
@@ -468,13 +482,6 @@
      "url": "https://www.engadget.com/2361769/snaps-350-million-settlement-includes-increased-protections-from-online-predators/",
      "domain": "engadget.com",
      "date": "20270102T013900Z",
-     "lang": "English"
-    },
-    {
-     "title": "The need for a robust paternity leave framework in India",
-     "url": "https://www.thehindu.com/sci-tech/health/the-need-for-a-robust-paternity-leave-framework-in-india/article71876272.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T235700Z",
      "lang": "English"
     },
     {
@@ -604,12 +611,75 @@
      "lang": "English"
     }
    ],
-   "count": 23,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "count": 24,
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "Nationwide lobbies UK to let building societies sell potentially risky products to businesses",
+     "url": "https://www.theguardian.com/business/2027/jan/02/nationwide-lobbies-uk-building-societies-businesses-commodity-hedging",
+     "domain": "theguardian.com",
+     "date": "20270102T093000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Saudi Arabia's EV drive to enter the fast lane",
+     "url": "https://www.arabnews.com/business/saudi-arabias-ev-drive-to-enter-the-fast-lane-3017628",
+     "domain": "arabnews.com",
+     "date": "20270102T091800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Middle East flights disrupted as U.S. and Israel resume Iran strikes",
+     "url": "https://www.cnbc.com/2027/01/02/middle-east-flights-disrupted-as-us-and-israel-resume-iran-strikes-.html",
+     "domain": "cnbc.com",
+     "date": "20270102T085600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Get financially resilient: eight ways to protect your money in 2027",
+     "url": "https://www.theguardian.com/money/2027/jan/02/protect-your-money-cyber-attacks-higher-energy-bills-interest-rate-rises",
+     "domain": "theguardian.com",
+     "date": "20270102T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Four big corporate deals shortlisted for Irish Times business award",
+     "url": "https://www.irishtimes.com/business/2027/01/02/four-major-corporate-deals-shortlisted-for-irish-times-business-award/",
+     "domain": "irishtimes.com",
+     "date": "20270102T083000Z",
+     "lang": "English"
+    },
+    {
+     "title": "The Gulf's next LNG challenge is confidence, not capacity",
+     "url": "https://www.thenationalnews.com/business/energy/2027/01/02/the-gulfs-next-lng-challenge-is-confidence-not-capacity/",
+     "domain": "thenationalnews.com",
+     "date": "20270102T080000Z",
+     "lang": "English"
+    },
+    {
+     "title": "MetroLink planners request housing scheme details be submitted for review",
+     "url": "https://www.irishtimes.com/business/2027/01/02/metrolink-planners-request-housing-scheme-details-be-submitted-for-review/",
+     "domain": "irishtimes.com",
+     "date": "20270102T074500Z",
+     "lang": "English"
+    },
+    {
+     "title": "A backward glance reveals 2026 to be the year of good, bad and ugly",
+     "url": "https://www.irishtimes.com/business/economy/2027/01/02/a-backward-glance-reveals-2026-to-be-the-year-of-good-bad-and-ugly/",
+     "domain": "irishtimes.com",
+     "date": "20270102T074500Z",
+     "lang": "English"
+    },
+    {
+     "title": "4 big issues facing Irish agriculture in 2027",
+     "url": "https://www.rte.ie/news/business/2027/0102/1604433-4-big-issues-facing-irish-agriculture-in-2027/",
+     "domain": "rte.ie",
+     "date": "20270102T070000Z",
+     "lang": "English"
+    },
     {
      "title": "PIF investments set to play growing role in Saudi Arabia's non-oil economy in 2027",
      "url": "https://www.arabnews.com/business/pif-investments-set-to-play-growing-role-in-saudi-arabias-non-oil-economy-in-2027-3018138",
@@ -695,22 +765,8 @@
      "lang": "English"
     },
     {
-     "title": "UK pulls embassy staff from Iran as Trump weighs new strikes",
-     "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
-     "domain": "cnbc.com",
-     "date": "20270101T205800Z",
-     "lang": "English"
-    },
-    {
      "title": "Zara's Irish business outperforms Spanish retail brand as a whole",
      "url": "https://www.irishtimes.com/business/2027/01/01/zaras-irish-business-outperforms-spanish-retail-brand-as-a-whole/",
-     "domain": "irishtimes.com",
-     "date": "20270101T183000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Musgrave sells Kilmainham storeto one of its own store managers",
-     "url": "https://www.irishtimes.com/business/2027/01/01/musgrave-sells-kilmainham-storeto-one-of-its-own-store-managers/",
      "domain": "irishtimes.com",
      "date": "20270101T183000Z",
      "lang": "English"
@@ -720,13 +776,6 @@
      "url": "https://www.theguardian.com/business/2027/jan/01/sunshine-saturday-britons-holiday-plans-iran-war-ai-prices",
      "domain": "theguardian.com",
      "date": "20270101T160000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Oil the top gainer among commodities in 2026 as precious metals take a beating",
-     "url": "https://www.irishtimes.com/business/markets/2027/01/01/oil-the-top-gainer-among-commodities-in-2026-as-precious-metals-take-a-beating/",
-     "domain": "irishtimes.com",
-     "date": "20270101T140000Z",
      "lang": "English"
     },
     {
@@ -749,56 +798,21 @@
      "domain": "theguardian.com",
      "date": "20270101T110000Z",
      "lang": "English"
-    },
-    {
-     "title": "Subsidiary of veterinary group 'unlawfully' collected direct debits from pet owners, legal filings set out",
-     "url": "https://www.theguardian.com/business/2027/jan/01/subsidiary-of-veterinary-group-unlawfully-collected-direct-debits-from-pet-owners-legal-filings-set-out",
-     "domain": "theguardian.com",
-     "date": "20270101T093000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Brent posts biggest annual gain in five years as Iran looms over 2027",
-     "url": "https://www.thenationalnews.com/business/energy/2027/01/01/brent-posts-biggest-annual-gain-in-five-years-as-iran-looms-over-2027/",
-     "domain": "thenationalnews.com",
-     "date": "20270101T091500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Irish banking: is a competitive shake-up finally on the horizon in 2027?",
-     "url": "https://www.irishtimes.com/business/financial-services/2027/01/01/irish-banking-is-a-competitive-shake-up-finally-on-the-horizon-in-2027/",
-     "domain": "irishtimes.com",
-     "date": "20270101T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "'I've completely stopped using the oven': how British households cope with ever-higher energy bills",
-     "url": "https://www.theguardian.com/money/2027/jan/01/how-readers-cope-with-ever-higher-energy-bills",
-     "domain": "theguardian.com",
-     "date": "20270101T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Mubadala returns to top of global sovereign investment rankings after spending boost in 2026",
-     "url": "https://www.thenationalnews.com/business/economy/2027/01/01/mubadala-returns-to-top-of-global-sovereign-investment-rankings-on-spending-boost-in-2026/",
-     "domain": "thenationalnews.com",
-     "date": "20270101T074500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Hotels lead rebound in Saudi consumer spending with 12.5% surge: SAMA",
-     "url": "https://www.arabnews.com/business/hotels-lead-rebound-in-saudi-consumer-spending-with-125-surge-sama-3018261",
-     "domain": "arabnews.com",
-     "date": "20270101T073800Z",
-     "lang": "English"
     }
    ],
    "count": 26,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "bilim": {
    "label": "Bilim",
    "articles": [
+    {
+     "title": "Biodegradable sunscreen achieves SPF of 76 and stays on skin for days",
+     "url": "https://www.newscientist.com/article/2606225-biodegradable-sunscreen-achieves-spf-of-76-and-stays-on-skin-for-days/",
+     "domain": "newscientist.com",
+     "date": "20270102T090000Z",
+     "lang": "English"
+    },
     {
      "title": "Math Puzzle: Solution for a new year",
      "url": "https://www.scientificamerican.com/article/math-puzzle-solution-year/",
@@ -826,49 +840,21 @@
      "domain": "scientificamerican.com",
      "date": "20270101T114500Z",
      "lang": "English"
-    },
-    {
-     "title": "Why the 2027 total solar eclipse will be especially spectacular",
-     "url": "https://www.newscientist.com/article/2601907-why-the-2027-total-solar-eclipse-will-be-especially-spectacular/",
-     "domain": "newscientist.com",
-     "date": "20270101T100000Z",
-     "lang": "English"
-    },
-    {
-     "title": "ISRO invites proposals to study data from XPoSat mission",
-     "url": "https://www.thehindu.com/sci-tech/science/isro-invites-proposals-to-study-data-from-xposat-mission/article71879459.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T090100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Read an extract from Stories of Your Life and Others by Ted Chiang",
-     "url": "https://www.newscientist.com/article/2605180-read-an-extract-from-stories-of-your-life-and-others-by-ted-chiang/",
-     "domain": "newscientist.com",
-     "date": "20270101T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "The New Scientist Book Club's verdict on The Age of Alchemy: a fantastic romp through chemistry",
-     "url": "https://www.newscientist.com/article/2604780-the-new-scientist-book-clubs-verdict-on-the-age-of-alchemy-a-fantastic-romp-through-chemistry/",
-     "domain": "newscientist.com",
-     "date": "20270101T090000Z",
-     "lang": "English"
-    },
-    {
-     "title": "There's growing anger after a year of climate setbacks. That could be a good thing for 2027",
-     "url": "https://www.cbc.ca/news/science/climate-law-negotiations-fossil-fuels-9.7477423",
-     "domain": "cbc.ca",
-     "date": "20270101T090000Z",
-     "lang": "English"
     }
    ],
-   "count": 9,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "count": 5,
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "cevre": {
    "label": "Çevre",
    "articles": [
+    {
+     "title": "Country diary: A pearl appears in the sky – it's a rare nacreous cloud",
+     "url": "https://www.theguardian.com/environment/2027/jan/02/country-diary-a-pearl-appears-in-the-sky-its-a-rare-nacreous-cloud",
+     "domain": "theguardian.com",
+     "date": "20270102T083000Z",
+     "lang": "English"
+    },
     {
      "title": "Solar eclipse and shooting stars: Celestial highlights for 2027",
      "url": "https://www.bbc.co.uk/weather/articles/cj7520xvewpwo",
@@ -910,43 +896,22 @@
      "domain": "mongabay.com",
      "date": "20270101T125200Z",
      "lang": "English"
-    },
-    {
-     "title": "UK launches tariffs on high-carbon imports to level playing field for domestic firms",
-     "url": "https://www.theguardian.com/environment/2027/jan/01/uk-launches-tariffs-on-high-carbon-imports",
-     "domain": "theguardian.com",
-     "date": "20270101T093000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Eight-year-old Miss Little Environment Kenya Marren Akeyo's 2027 New Year's Wishes",
-     "url": "https://news.mongabay.com/2027/01/eight-year-old-miss-little-environment-kenya-marren-akeyos-2027-new-years-wishes/",
-     "domain": "mongabay.com",
-     "date": "20270101T080000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Could we fix the climate crisis by 2050? This is what it would take",
-     "url": "https://www.theguardian.com/environment/2027/jan/01/could-we-fix-the-climate-crisis-by-2050-what-it-would-take",
-     "domain": "theguardian.com",
-     "date": "20270101T073000Z",
-     "lang": "English"
     }
    ],
-   "count": 9,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "count": 7,
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "fetched_utc": "2027-01-02T10:12:48Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T07:15:43Z"
+   "fetched_utc": "2027-01-02T10:12:48Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
