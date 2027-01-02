@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-01T23:38:13Z",
+ "updated_utc": "2027-01-02T00:44:00Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -8,6 +8,20 @@
   "turkiye": {
    "label": "Türkiye",
    "articles": [
+    {
+     "title": "İran basınına göre ABD-İsrail füze saldırılarında Huzistan'ın bazı bölgeleri vuruldu",
+     "url": "https://www.haberler.com/guncel/iran-basinina-gore-abd-israil-fuze-saldirilarinda-20583938-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T234300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Irak hava sahası, ABD-İsrail'in İran'a yönelik saldırıları sonrası uçuşlara kapatıldı",
+     "url": "https://www.haberler.com/guncel/irak-hava-sahasi-abd-israil-in-iran-a-yonelik-20583936-haberi/",
+     "domain": "haberler.com",
+     "date": "20270101T234100Z",
+     "lang": "Turkish"
+    },
     {
      "title": "İran devlet televizyonu Meşhed'de iki sivil binanın hedef alındığını açıkladı",
      "url": "https://www.haberler.com/guncel/iran-devlet-televizyonu-meshed-de-iki-sivil-20583918-haberi/",
@@ -30,13 +44,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "Samsun İlkadım'da motosikletin iki araçla çarpıştığı kazada sürücü yaşamını yitirdi",
-     "url": "https://www.haberler.com/guncel/samsun-ilkadim-da-motosikletin-iki-aracla-20583912-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T225200Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "2027 RESMİ TATİLLER TAKVİMİ: Bu Yıl Ramazan Ve Kurban Bayramı Hangi Tarihlerde? Bu Sene Kaç Gün Resmi Tatil Var?",
      "url": "https://www.cnnturk.com/turkiye/2027-resmi-tatiller-takvimi-bu-yil-ramazan-ve-kurban-bayrami-hangi-tarihlerde-bu-sene-kac-gun-resmi-tatil-var-3519981",
      "domain": "cnnturk.com",
@@ -51,10 +58,17 @@
      "lang": "Turkish"
     },
     {
-     "title": "SON DAKİKA HABERİ: İran'ın Meşhed kentinde peş peşe patlamalar",
-     "url": "https://www.cnnturk.com/dunya/son-dakika-haberi-iranin-meshed-kentinde-pes-pese-patlamalar-3519979",
+     "title": "SON DAKİKA HABERİ: İran'ın Meşhed kentinde peş peşe patlamalar! Mücteba Hamaney hedef alındı",
+     "url": "https://www.cnnturk.com/dunya/live-son-dakika-haberi-iranin-meshed-kentinde-pes-pese-patlamalar-3519979",
      "domain": "cnnturk.com",
      "date": "20270101T223500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Beşiktaş istedi, Fenerbahçe harekete geçti!",
+     "url": "https://www.hurriyet.com.tr/sporarena/besiktas-istedi-fenerbahce-harekete-gecti-43434810",
+     "domain": "hurriyet.com.tr",
+     "date": "20270101T222800Z",
      "lang": "Turkish"
     },
     {
@@ -62,13 +76,6 @@
      "url": "https://www.haberturk.com/gundem/adalet-bakani-gurlek-ten-turhan-comez-e-sert-tepki-3939527",
      "domain": "haberturk.com",
      "date": "20270101T222700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Tekirdağ Marmaraereğlisi'nde savrulan iki araç takla attı, 1 kişi hafif yaralandı",
-     "url": "https://www.haberler.com/3-sayfa/tekirdag-marmaraereglisi-nde-savrulan-iki-arac-20583908-haberi/",
-     "domain": "haberler.com",
-     "date": "20270101T222300Z",
      "lang": "Turkish"
     },
     {
@@ -93,38 +100,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Beykoz'da gecekonduda yangın: 1 yaralı",
-     "url": "https://www.sabah.com.tr/yasam/beykozda-gecekonduda-yangin-1-yarali-7734513",
-     "domain": "sabah.com.tr",
-     "date": "20270101T215900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fatma Betül Sayan Kaya hakkında AVM iddiasına resmi yanıt! Sosyal medya hesapları mercek altında",
-     "url": "https://www.star.com.tr/guncel/fatma-betul-sayan-kaya-hakkinda-avm-iddiasina-resmi-yanit-sosyal-medya-hesaplari-mercek-altinda-haber-2063777/",
-     "domain": "star.com.tr",
-     "date": "20270101T215500Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Tortum'daki kazada sürücü PTS kayıtlarıyla belirlendi",
      "url": "https://www.haberay.com.tr/tortumdaki-kazada-surucu-pts-kayitlariyla-belirlendi-1820h",
      "domain": "haberay.com.tr",
      "date": "20270101T215400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fenerbahçe, Beşiktaş'ın istediği Amir Rrahmani'yle temaslarını hızlandırdı",
-     "url": "https://www.haberturk.com/spor/foto/fenerbahce-besiktas-in-istedigi-amir-rrahmani-yle-temaslarini-hizlandirdi-3939524",
-     "domain": "haberturk.com",
-     "date": "20270101T215400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Dusan Vlahovic Beşiktaş'tan ayrılacak mı? Manchester United iddiaları...",
-     "url": "https://www.star.com.tr/spor/dusan-vlahovic-besiktastan-ayrilacak-mi-manchester-united-iddialari-haber-2063775/",
-     "domain": "star.com.tr",
-     "date": "20270101T214500Z",
      "lang": "Turkish"
     },
     {
@@ -142,10 +121,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Kayseri'de bağ evindeki konteynerde yangın çıktı: 1 ölü",
-     "url": "https://www.sabah.com.tr/yasam/kayseride-bag-evindeki-konteynerde-yangin-cikti-1-olu-7734496",
+     "title": "Galata'da bağıracaksın da ne olacak?",
+     "url": "https://www.sabah.com.tr/yazarlar/gunaydin/aytug/2027/01/01/galatada-bagiracaksin-da-ne-olacak",
      "domain": "sabah.com.tr",
-     "date": "20270101T213200Z",
+     "date": "20270101T212900Z",
      "lang": "Turkish"
     },
     {
@@ -156,31 +135,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Beşiktaş istiyordu! Fenerbahçe de devreye girdi",
-     "url": "https://spor.haber7.com/besiktas/haber/3689813-besiktas-istiyordu-fenerbahce-de-devreye-girdi",
-     "domain": "haber7.com",
-     "date": "20270101T212500Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "TCMB, ticari işlemlerde geç ödeme faizini belirledi",
      "url": "https://www.haberturk.com/ekonomi/tcmb-ticari-islemlerde-gec-odeme-faizini-belirledi-3939522",
      "domain": "haberturk.com",
      "date": "20270101T212100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Eric Fırtınası Fransa'da hayatı altüst etti",
-     "url": "https://www.cnnturk.com/dunya/eric-firtinasi-fransada-hayati-altust-etti-3519942",
-     "domain": "cnnturk.com",
-     "date": "20270101T212100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Anadolu Otoyolu'nda tahıl yüklü iki tır çarpıştı! 2 kişi ağır yaralandı",
-     "url": "https://www.posta.com.tr/gundem/anadolu-otoyolunda-tahil-yuklu-iki-tir-carpisti-2-kisi-agir-yaralandi-3083729",
-     "domain": "posta.com.tr",
-     "date": "20270101T211900Z",
      "lang": "Turkish"
     },
     {
@@ -205,31 +163,80 @@
      "lang": "Turkish"
     },
     {
-     "title": "Küba, ABD saldırısının hedefindeki tesisi dünyaya gösterdi",
-     "url": "https://www.sondakika.com/dunya/haber-kuba-abdnin-vurdugu-tesisi-basina-acti-dronlarin-20583866/",
-     "domain": "sondakika.com",
-     "date": "20270101T211200Z",
+     "title": "S-400 konusunda Trump'ın bildiğini 86 milyon neden bilmiyor?",
+     "url": "https://www.yenimesaj.com.tr/s-400-konusunda-trumpin-bildigini-86-milyon-neden-bilmiyor-H1625463.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20270101T210000Z",
      "lang": "Turkish"
     },
     {
-     "title": "İstanbul Cumhuriyet Başsavcılığından Fatma Betül Sayan Kaya'nın AVM iddiasına yalanlama",
-     "url": "https://www.haber7.com/guncel/haber/3689809-istanbul-cumhuriyet-bassavciligindan-fatma-betul-sayan-kayanin-avm-iddiasina-yalanlama",
-     "domain": "haber7.com",
-     "date": "20270101T211000Z",
+     "title": "Ata Demirer ve Selin Geçit'ten sürpriz düet",
+     "url": "https://www.haberturk.com/magazin/ata-demirer-ve-selin-gecit-ten-surpriz-duet-3939518",
+     "domain": "haberturk.com",
+     "date": "20270101T204500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Trump ve İsrail'den kritik İran görüşmesi",
+     "url": "https://www.yenikonya.com.tr/dunya/trump_ve_israil_den_kritik_iran_gorusmesi-1990675",
+     "domain": "yenikonya.com.tr",
+     "date": "20270101T192000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türk Donanması'nın vurucu gücü zirvede! Bayraktar TB-3'ten Aksaz'da gövde gösterisi",
+     "url": "https://www.star.com.tr/guncel/turk-donanmasinin-vurucu-gucu-zirvede-bayraktar-tb-3ten-aksazda-govde-gosterisi-haber-2063760/",
+     "domain": "star.com.tr",
+     "date": "20270101T184500Z",
      "lang": "Turkish"
     }
    ],
-   "count": 30,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "count": 26,
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
+     "title": "House Democrats will advance legislation to end war in Iran early next week, incoming speaker says",
+     "url": "https://www.arabnews.com/world/house-democrats-will-advance-legislation-to-end-war-in-iran-early-next-week-incoming-speaker-says-3018532",
+     "domain": "arabnews.com",
+     "date": "20270101T235600Z",
+     "lang": "English"
+    },
+    {
+     "title": "Delhi's heritage storytellers navigate changing narratives",
+     "url": "https://www.arabnews.com/world/delhis-heritage-storytellers-navigate-changing-narratives-3018529",
+     "domain": "arabnews.com",
+     "date": "20270101T234100Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S.-Israel strikes on Iran LIVE updates: Trump says U.S. struck Iran in missile, aerial and drone attack",
+     "url": "https://www.thehindu.com/news/international/us-america-trump-israel-strikes-on-iran-on-january-2-2027-toll-updates/article71881679.ece",
+     "domain": "thehindu.com",
+     "date": "20270101T233000Z",
+     "lang": "English"
+    },
+    {
      "title": "Explosions reported in Iranian cities after Trump meets with security aides",
      "url": "https://www.theguardian.com/world/2027/jan/01/iran-explosions-trump",
      "domain": "theguardian.com",
      "date": "20270101T233000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Ground stop ordered after JetBlue flight crash lands at Florida airport",
+     "url": "https://www.nbcnews.com/news/us-news/ground-stop-ordered-jetblue-flight-crash-lands-florida-airport-rcna617413",
+     "domain": "nbcnews.com",
+     "date": "20270101T231900Z",
+     "lang": "English"
+    },
+    {
+     "title": "U.S., Israel announce fresh wave of attacks on Iran",
+     "url": "https://www.cbc.ca/news/world/explosions-reported-iran-tehran-mashhad-9.7479076",
+     "domain": "cbc.ca",
+     "date": "20270101T230800Z",
      "lang": "English"
     },
     {
@@ -268,24 +275,10 @@
      "lang": "English"
     },
     {
-     "title": "Explosions heard in Tehran, Mashhad: Iranian media",
-     "url": "https://www.arabnews.com/middle-east/explosions-heard-in-tehran-mashhad-iranian-media-3018525",
+     "title": "President Trump says US and Israel have launched joint campaign against Iran",
+     "url": "https://www.arabnews.com/middle-east/president-trump-says-us-and-israel-have-launched-joint-campaign-against-iran-3018525",
      "domain": "arabnews.com",
      "date": "20270101T222600Z",
-     "lang": "English"
-    },
-    {
-     "title": "Nigeria recalls UN envoy over Cuba remarks",
-     "url": "https://www.arabnews.com/world/nigeria-recalls-un-envoy-over-cuba-remarks-3018524",
-     "domain": "arabnews.com",
-     "date": "20270101T221700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Libya earns over $33 billion from oil sales, royalties and taxes in 2026",
-     "url": "https://www.arabnews.com/middle-east/libya-earns-over-33-billion-from-oil-sales-royalties-and-taxes-in-2026-3018523",
-     "domain": "arabnews.com",
-     "date": "20270101T220100Z",
      "lang": "English"
     },
     {
@@ -314,13 +307,6 @@
      "url": "https://www.theguardian.com/world/2027/jan/01/tour-cuba-military-base-drones",
      "domain": "theguardian.com",
      "date": "20270101T211500Z",
-     "lang": "English"
-    },
-    {
-     "title": "CBI arrests three Union Bank of India officials in bribery case",
-     "url": "https://www.thehindu.com/news/international/cbi-arrests-three-union-bank-of-india-officials-in-bribery-case/article71881457.ece",
-     "domain": "thehindu.com",
-     "date": "20270101T203700Z",
      "lang": "English"
     },
     {
@@ -394,13 +380,6 @@
      "lang": "English"
     },
     {
-     "title": "Three hospitalized after truck explodes in New York City, sources say",
-     "url": "https://www.nbcnews.com/news/us-news/three-hospitalized-truck-explodes-new-york-city-rcna617370",
-     "domain": "nbcnews.com",
-     "date": "20270101T173200Z",
-     "lang": "English"
-    },
-    {
      "title": "Trump whisperer Laura Loomer claims another MAGA scalp after State Department official fired",
      "url": "https://www.independent.co.uk/news/world/americas/us-politics/laura-loomer-state-department-official-firing-b3111127.html",
      "domain": "independent.co.uk",
@@ -412,13 +391,6 @@
      "url": "https://www.independent.co.uk/news/world/middle-east/gaza-floods-israel-children-hypothermia-b3109257.html",
      "domain": "independent.co.uk",
      "date": "20270101T155600Z",
-     "lang": "English"
-    },
-    {
-     "title": "Ukraine says Russian attacks kill 6 as both sides trade accusations of ceasefire violations",
-     "url": "https://www.cbc.ca/news/world/russia-ukraine-war-new-years-day-ceasefire-9.7478906",
-     "domain": "cbc.ca",
-     "date": "20270101T154500Z",
      "lang": "English"
     },
     {
@@ -437,7 +409,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -602,28 +574,35 @@
      "domain": "engadget.com",
      "date": "20270101T033900Z",
      "lang": "English"
-    },
-    {
-     "title": "The government squeezes in one more startup stake before 2027",
-     "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
-     "domain": "techcrunch.com",
-     "date": "20270101T002700Z",
-     "lang": "English"
-    },
-    {
-     "title": "The best laptops for small businesses in 2027: Expert tested and reviewed",
-     "url": "https://www.zdnet.com/tech/best-laptop-for-small-businesses/",
-     "domain": "zdnet.com",
-     "date": "20270101T000000Z",
-     "lang": "English"
     }
    ],
-   "count": 25,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "count": 23,
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "JetBlue flight lands in Florida with nose gear up",
+     "url": "https://www.cnbc.com/2027/01/01/jetblue-flight-lands-in-florida-with-nose-gear-up-us-faa-says.html",
+     "domain": "cnbc.com",
+     "date": "20270101T233100Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump says the U.S. has launched airstrikes against Iran",
+     "url": "https://www.cnbc.com/2027/01/01/us-launches-airstrikes-against-iran.html",
+     "domain": "cnbc.com",
+     "date": "20270101T232700Z",
+     "lang": "English"
+    },
+    {
+     "title": "UK pulls embassy staff from Iran as Trump weighs new strikes",
+     "url": "https://www.cnbc.com/2027/01/01/iran-war-uk-embassy-trump-strait-hormuz-oil.html",
+     "domain": "cnbc.com",
+     "date": "20270101T205800Z",
+     "lang": "English"
+    },
     {
      "title": "Zara's Irish business outperforms Spanish retail brand as a whole",
      "url": "https://www.irishtimes.com/business/2027/01/01/zaras-irish-business-outperforms-spanish-retail-brand-as-a-whole/",
@@ -702,20 +681,6 @@
      "lang": "English"
     },
     {
-     "title": "Anthropic to audit data practices, vendor ties after privacy incidents",
-     "url": "https://www.cnbc.com/2027/01/01/anthropic-to-audit-data-practices-vendor-ties-after-privacy-incidents.html",
-     "domain": "cnbc.com",
-     "date": "20270101T142100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Gold had a terrible year in 2026. What the Street expects in 2027",
-     "url": "https://www.cnbc.com/2027/01/01/gold-had-a-terrible-year-in-2026-what-the-street-expects-in-2027.html",
-     "domain": "cnbc.com",
-     "date": "20270101T141200Z",
-     "lang": "English"
-    },
-    {
      "title": "From Mark Zuckerberg's Kauai shelter to the family go-bag: 27% of Americans identify as preppers",
      "url": "https://fortune.com/2027/01/01/disaster-prepping-mainstream-americans-preppers/",
      "domain": "fortune.com",
@@ -741,13 +706,6 @@
      "url": "https://www.thenationalnews.com/business/economy/2027/01/01/kuwaits-zain-group-launches-syria-operations-with-800m-investment-plan/",
      "domain": "thenationalnews.com",
      "date": "20270101T124500Z",
-     "lang": "English"
-    },
-    {
-     "title": "NY RAISE Act sets 72-hour AI safety reporting deadline",
-     "url": "https://www.cnbc.com/2027/01/01/new-york-raise-act-ai-safety-incident-reporting.html",
-     "domain": "cnbc.com",
-     "date": "20270101T110000Z",
      "lang": "English"
     },
     {
@@ -815,7 +773,7 @@
     }
    ],
    "count": 27,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -885,7 +843,7 @@
     }
    ],
    "count": 9,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -983,19 +941,19 @@
     }
    ],
    "count": 13,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "fetched_utc": "2027-01-02T00:44:00Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-01T23:38:13Z"
+   "fetched_utc": "2027-01-02T00:44:00Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
