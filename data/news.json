@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T10:12:48Z",
+ "updated_utc": "2027-01-02T11:23:07Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,6 +9,195 @@
    "label": "Türkiye",
    "articles": [
     {
+     "title": "Goodyear yolda kaldı! Hisse çakıldı, 1.750 kişi işinden oluyor",
+     "url": "https://www.haberler.com/ekonomi/goodyear-yolda-kaldi-hisse-cakildi-1-750-kisi-20585202-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T105500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Jandarma, Salihli'de 5 adrese eş zamanlı operasyonla 115 litre sahte rakı ele geçirdi",
+     "url": "https://www.haberler.com/3-sayfa/jandarma-salihli-de-5-adrese-es-zamanli-20585210-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T105500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Saadet Partisi lideri Mahmut Arıkan, ABD ve İsrail'in İran'a saldırısını kınadı",
+     "url": "https://www.haberler.com/guncel/saadet-partisi-lideri-mahmut-arikan-abd-ve-israil-20585204-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T105500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurum'da sağlıkçılar Gazze için sessiz yürüyüşlerini 164. haftada sürdürdü",
+     "url": "https://www.haberler.com/guncel/erzurum-da-saglikcilar-gazze-icin-sessiz-20585198-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T105400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Miçotakis'in ''İstanbul'' hadsizliğine AK Parti'den sert tepki! ''Tartışmaya kapalı''",
+     "url": "https://www.star.com.tr/guncel/micotakisin-istanbul-hadsizligine-ak-partiden-sert-tepki-tartismaya-kapali-haber-2063857/",
+     "domain": "star.com.tr",
+     "date": "20270102T105200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Develi'de yer altı tarihi gün yüzüne çıkarılmayı bekliyor",
+     "url": "https://www.haberturk.com/yasam/develi-de-yer-alti-tarihi-gun-yuzune-cikarilmayi-bekliyor-3939612",
+     "domain": "haberturk.com",
+     "date": "20270102T104500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Adalet Bakanı'nın Galata'daki eyleme katılmasını hazmedemediler! Gürlek'in 'Gazze' mesajı bakın kimleri rahatsız etti!",
+     "url": "https://www.yeniakit.com.tr/haber/adalet-bakaninin-galatadaki-eyleme-katilmasini-hazmedemediler-gurlekin-gazze-mesaji-bakin-kimleri-rahatsiz-etti-2042183.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270102T104200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'den deniz üstü rüzgar enerjisinde tarihi adım! İlk YEKA ihalesi için gözler 2027'de",
+     "url": "https://www.sabah.com.tr/ekonomi/turkiyeden-deniz-ustu-ruzgar-enerjisinde-tarihi-adim-ilk-yeka-ihalesi-icin-gozler-2027de-7734876",
+     "domain": "sabah.com.tr",
+     "date": "20270102T103500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kocaeli'de yaşlı kadın evinde ölü bulundu",
+     "url": "https://www.mavikocaeli.com.tr/kocaelide-yasli-kadin-evinde-olu-bulundu/263044/",
+     "domain": "mavikocaeli.com.tr",
+     "date": "20270102T103100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yerli ve milli köprüde 6. yıl gururu! 20,7 milyon araç geçti, 1,2 milyar tasarruf edildi",
+     "url": "https://www.star.com.tr/ekonomi/yerli-ve-milli-koprude-6-yil-gururu-207-milyon-arac-gecti-12-milyar-tasarruf-edildi-haber-2063854/",
+     "domain": "star.com.tr",
+     "date": "20270102T103100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "SON DAKİKA HABERİ | Yoldaki pancar 2 kişiye ölüm oldu",
+     "url": "https://www.haberturk.com/gundem/son-dakika-haberi-yoldaki-pancar-2-kisiye-olum-oldu-konya-haberleri-aksaray-haberleri-3939609",
+     "domain": "haberturk.com",
+     "date": "20270102T103000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kocaelispor'dan Berkan Kutlu açıklaması: Fenerbahçe talişp olmuştu: Selçuk İnan duyurdu",
+     "url": "https://www.fanatik.com.tr/fenerbahce/kocaelispordan-berkan-kutlu-aciklamasi-fenerbahce-talisp-olmustu-selcuk-inan-duyurdu-2650497",
+     "domain": "fanatik.com.tr",
+     "date": "20270102T102100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Aralık ayında fiyatı en çok artan ürün salatalık, en çok düşen ise uçak bileti oldu",
+     "url": "https://www.haberturk.com/ekonomi/aralik-ayinda-fiyati-en-cok-artan-urun-salatalik-en-cok-dusen-ise-ucak-bileti-oldu-3939607",
+     "domain": "haberturk.com",
+     "date": "20270102T101200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kayıp Rusça öğretmeni ölü bulundu",
+     "url": "https://www.star.com.tr/yasam/kayip-rusca-ogretmeni-olu-bulundu-haber-2063850/",
+     "domain": "star.com.tr",
+     "date": "20270102T101100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "İstanbul barajlarında son 8 yılın en yüksek doluluk oranı",
+     "url": "https://www.sabah.com.tr/yasam/istanbul-barajlarinda-son-8-yilin-en-yuksek-doluluk-orani-7734853",
+     "domain": "sabah.com.tr",
+     "date": "20270102T101000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Hakkari'de 201 kilogram uyuşturucu madde ele geçirildi: 4 şüpheli yakalandı",
+     "url": "https://www.sabah.com.tr/yasam/hakkaride-201-kilogram-uyusturucu-madde-ele-gecirildi-4-supheli-yakalandi-7734849",
+     "domain": "sabah.com.tr",
+     "date": "20270102T100900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Gökyüzünde Türk imzası! akıncı hedefi 113 kilometreden vurdu",
+     "url": "https://www.sabah.com.tr/yasam/gokyuzunde-turk-imzasi-akinci-hedefi-113-kilometreden-vurdu-7734851",
+     "domain": "sabah.com.tr",
+     "date": "20270102T100800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "SON DAKİKA HABERİ | Yaşlı kadının trajik ölümü",
+     "url": "https://www.haberturk.com/gundem/son-dakika-haberi-yasli-kadinin-trajik-olumu-kocaeli-haberleri-3939606",
+     "domain": "haberturk.com",
+     "date": "20270102T100600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe, Balogun İçin Fransa'ya Gitti",
+     "url": "https://www.haberaktuel.com/fenerbahce-balogun-icin-fransaya-gitti-3555654",
+     "domain": "haberaktuel.com",
+     "date": "20270102T095800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Teşvik bedelinin yükseltilmesi pilot il Sakarya'da toplanan içecek ambalajı miktarını artırdı",
+     "url": "https://www.bursahakimiyet.com.tr/ekonomi/tesvik-bedelinin-yukseltilmesi-pilot-il-sakarya-da-toplanan-icecek-ambalaji-miktarini-artirdi-1788065",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270102T095300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Teröristbaşına yeni yılda verilen hediye koordinatörlük!",
+     "url": "https://www.samsunkenthaber.com.tr/yazarlar/ayhan-hamli/teroristbasina-yeni-yilda-verilen-hediye-koordinatorluk/1982/",
+     "domain": "samsunkenthaber.com.tr",
+     "date": "20270102T095000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "MSB'den 'İran'a saldırılarda Türk hava sahası kullanıldı' iddialarına yanıt",
+     "url": "https://www.sondakika.com/guncel/haber-msbden-irana-saldirilarda-turk-hava-sahasi-20584992/",
+     "domain": "sondakika.com",
+     "date": "20270102T094900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Barış Alper Yılmaz'ın ayrılık ihtimalini güçlendirengelişme! Başkan açıkladı",
+     "url": "https://spor.haber7.com/galatasaray/haber/3689905-baris-alper-yilmazin-ayrilik-ihtimalini-guclendirengelisme-baskan-acikladi",
+     "domain": "haber7.com",
+     "date": "20270102T094800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Erzurumlu kanaat önderi Veli Velioğlu vefat etti",
+     "url": "https://www.haber7.com/guncel/haber/3689904-erzurumlu-kanaat-onderi-veli-velioglu-vefat-etti",
+     "domain": "haber7.com",
+     "date": "20270102T094800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Şantiyede akıma kapılmıştı, 7 ay sonra yaşamını yitirdi",
+     "url": "https://www.mavikocaeli.com.tr/santiyede-akima-kapilmisti-7-ay-sonra-yasamini-yitirdi/263042/",
+     "domain": "mavikocaeli.com.tr",
+     "date": "20270102T094700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa'nın ünlü markası Köfteci Yusuf'tan yeni yıl zammı! İşte 2027 güncel fiyat listesi",
+     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-nin-unlu-markasi-kofteci-yusuf-tan-yeni-yil-zammi-iste-2027-guncel-fiyat-listesi-1788059",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270102T094600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa'da kontrolden çıkan TIR ortalığı savaş alanına çevirdi",
+     "url": "https://www.milliyet.com.tr/gundem/bursada-kontrolden-cikan-tir-ortaligi-savas-alanina-cevirdi-7838134",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T094500Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Bursa'da feci kaza: Kontrolden çıkan tır 7 aracı biçti",
      "url": "https://www.star.com.tr/guncel/bursada-feci-kaza-kontrolden-cikan-tir-7-araci-bicti-haber-2063846/",
      "domain": "star.com.tr",
@@ -16,31 +205,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "İTO, aralıkta İstanbul'da fiyatı en çok artan ürünün salatalık olduğunu açıkladı",
-     "url": "https://www.haberler.com/ekonomi/ito-aralikta-istanbul-da-fiyati-en-cok-artan-20584973-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T094300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Altay'da Mehmet Nur Kaymaz'ın çapraz bağları koptu, oyuncu sezonu kapattı",
-     "url": "https://www.haberler.com/spor/altay-da-mehmet-nur-kaymaz-in-capraz-baglari-koptu-20584971-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T094300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Erzincan'da öğrencilerin sosyal deneyinde vatandaşlar rampadaki kişiye yardıma koştu",
-     "url": "https://www.haberler.com/guncel/erzincan-da-ogrencilerin-sosyal-deneyinde-20584967-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T094200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Muş'ta 5 yıl önce açılan geleneksel Türk okçuluğu kursu gençlerden ilgi görüyor",
-     "url": "https://www.haberler.com/guncel/mus-ta-5-yil-once-acilan-geleneksel-turk-okculugu-20584969-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T094200Z",
+     "title": "Tarlada 5 lira, markette 36 lira! Fiyat farkı yüzde 618'i aştı",
+     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/tarlada-5-lira-markette-36-lira-fiyat-farki-yuzde-618i-asti-7838131",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T094100Z",
      "lang": "Turkish"
     },
     {
@@ -49,182 +217,49 @@
      "domain": "cnnturk.com",
      "date": "20270102T094000Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul barajlarında 8 yılın rekoru! Doluluk oranı 4 katına çıktı",
-     "url": "https://www.star.com.tr/guncel/istanbul-barajlarinda-8-yilin-rekoru-doluluk-orani-4-katina-cikti-haber-2063844/",
-     "domain": "star.com.tr",
-     "date": "20270102T093700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "AFAD'dan bölgeye 190 milyon lira aktarıldı! Van'da yaralar sarılıyor",
-     "url": "https://www.star.com.tr/ekonomi/afaddan-bolgeye-190-milyon-lira-aktarildi-vanda-yaralar-sariliyor-haber-2063842/",
-     "domain": "star.com.tr",
-     "date": "20270102T092700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursa'da Uludağ sisli havaya rağmen dolup taştı! Kar kalınlığı 42 santimetre",
-     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-uludag-sisli-havaya-ragmen-dolup-tasti-kar-kalinligi-42-santimetre-1788041",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T092700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "MSB kaynakları: İran'a saldırılarda Türk hava sahası kullanılmadı!",
-     "url": "https://www.cnnturk.com/turkiye/msb-kaynaklari-irana-saldirilarda-turk-hava-sahasi-kullanilmadi-3520093",
-     "domain": "cnnturk.com",
-     "date": "20270102T092600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İsrail'in provokasyonuna geçit verilmedi! MSB'den ''hava sahası'' iddialarına yalanlama",
-     "url": "https://www.star.com.tr/guncel/israilin-provokasyonuna-gecit-verilmedi-msbden-hava-sahasi-iddialarina-yalanlama-haber-2063841/",
-     "domain": "star.com.tr",
-     "date": "20270102T092500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Galatasaray'dan Barış Alper Yılmaz için görüşme! Keçiörengücü'nden açıklama geldi...",
-     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/galatasaraydan-baris-alper-yilmaz-icin-gorusme-keciorengucunden-aciklama-geldi",
-     "domain": "sabah.com.tr",
-     "date": "20270102T092400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İŞKUR'dan 139 milyon lirayı aşkın hibe desteği",
-     "url": "https://www.ntv.com.tr/ntvpara/iskurdan-139-milyon-lirayi-askin-hibe-destegi-1758385",
-     "domain": "ntv.com.tr",
-     "date": "20270102T092300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'nin ilk deniz üstü rüzgar enerjisi ihalesi 2027'de yapılacak",
-     "url": "https://www.cnnturk.com/ekonomi/turkiyenin-ilk-deniz-ustu-ruzgar-enerjisi-ihalesi-2027de-yapilacak-3520092",
-     "domain": "cnnturk.com",
-     "date": "20270102T092100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İçişleri Bakanlığı: 201 kilogram farklı türde uyuşturucu madde ele geçirildi",
-     "url": "https://www.bursahakimiyet.com.tr/gundem/icisleri-bakanligi-201-kilogram-farkli-turde-uyusturucu-madde-ele-gecirildi-1788032",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T092100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bursa'da iki genç arasındaki tartışma hastanede bitti!",
-     "url": "https://www.bursahakimiyet.com.tr/bursa/bursa-da-iki-genc-arasindaki-tartisma-hastanede-bitti-1788035",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T092000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Motorinde indirim sevinci bitti! 5 TL düştü, şimdi zam geliyor",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689898-motorinde-indirim-sevinci-bitti-5-tl-dustu-simdi-zam-geliyor",
-     "domain": "haber7.com",
-     "date": "20270102T091800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "TFF, Süper Kupa yarı final maçlarını yönetecek hakemleri duyurdu",
-     "url": "https://www.bursahakimiyet.com.tr/spor/tff-super-kupa-yari-final-maclarini-yonetecek-hakemleri-duyurdu-1788029",
-     "domain": "bursahakimiyet.com.tr",
-     "date": "20270102T091700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Son dakika haberi: Süper Kupa maçlarının hakemleri açıklandı!",
-     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/son-dakika-haberi-super-kupa-maclarinin-hakemleri-aciklandi",
-     "domain": "sabah.com.tr",
-     "date": "20270102T085800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İzmir'de otoparka zam yok",
-     "url": "https://www.aksam.com.tr/guncel/izmirde-otoparka-zam-yok/haber-1727132",
-     "domain": "aksam.com.tr",
-     "date": "20270102T085300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Tarımda 2027 seferberliği! 42 ilde 61 proje için düğmeye basıldı!",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689888-tarimda-2027-seferberligi-42-ilde-61-proje-icin-dugmeye-basildi",
-     "domain": "haber7.com",
-     "date": "20270102T084900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Ersoy, kütüphanecilik ve yayıncılıkta 2026 yılının karnesini açıkladı",
-     "url": "https://www.haberturk.com/kultur-sanat/bakan-ersoy-kutuphanecilik-ve-yayincilikta-2026-yilinin-karnesini-acikladi-3939585",
-     "domain": "haberturk.com",
-     "date": "20270102T084700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'nin en soğuk birinci ve ikinci yeri belli oldu! 'İlk defa bu seneki kadar soğuk gördüm'",
-     "url": "https://www.hurriyet.com.tr/gundem/turkiyenin-en-soguk-birinci-ve-ikinci-yeri-belli-oldu-ilk-defa-bu-seneki-kadar-soguk-gordum-43435076",
-     "domain": "hurriyet.com.tr",
-     "date": "20270102T084700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Polis memurunu darbedip alıkoyan şüpheliler hakkında yürütülen soruşturma tamamlandı",
-     "url": "https://www.haber7.com/guncel/haber/3689885-polis-memurunu-darbedip-alikoyan-supheliler-hakkinda-yurutulen-sorusturma-tamamlandi",
-     "domain": "haber7.com",
-     "date": "20270102T084600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Beşiktaş'ta Olaitan'a Avrupa'dan 6 talip! Kararını verdi",
-     "url": "https://www.hurriyet.com.tr/sporarena/besiktasta-olaitana-avrupadan-6-talip-kararini-verdi-43435061",
-     "domain": "hurriyet.com.tr",
-     "date": "20270102T084000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Çarpmamak için direksiyonu kırdı! İki araç takla atarak tarlaya devrildi",
-     "url": "https://www.milliyet.com.tr/gundem/carpmamak-icin-direksiyonu-kirdi-iki-arac-takla-atarak-tarlaya-devrildi-7838091",
-     "domain": "milliyet.com.tr",
-     "date": "20270102T083700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Tarımda 10 milyar liralık yatırım! 2027 hedefleri belli oldu",
-     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/tarimda-10-milyar-liralik-yatirim-2027-hedefleri-belli-oldu-7838090",
-     "domain": "milliyet.com.tr",
-     "date": "20270102T083500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İstanbul'da ATV faciası! 1'i çocuk 2 ölü",
-     "url": "https://www.milliyet.com.tr/gundem/istanbulda-atv-faciasi-1i-cocuk-2-olu-7838088",
-     "domain": "milliyet.com.tr",
-     "date": "20270102T083500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Türkiye'de 6,6 milyon yeni abone \"fiberle\" tanıştı",
-     "url": "https://uzmanpara.milliyet.com.tr/uzmanpara/turkiyede-6-6-milyon-yeni-abone-fiberle-tanisti-7838089",
-     "domain": "milliyet.com.tr",
-     "date": "20270102T083300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Irak'a saldırı anı saniye saniye kamerada!",
-     "url": "https://www.cnnturk.com/dunya/iraka-saldiri-ani-saniye-saniye-kamerada-3520080",
-     "domain": "cnnturk.com",
-     "date": "20270102T083200Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "Latest developments after US-Israel strike Iran",
+     "url": "https://www.rte.ie/news/middle-east/2027/0102/1604508-latest-developments/",
+     "domain": "rte.ie",
+     "date": "20270102T104500Z",
+     "lang": "English"
+    },
+    {
+     "title": "'I thought it was the end of the world': sextortion victim creates film inspired by childhood ordeal",
+     "url": "https://www.theguardian.com/world/2027/jan/02/the-screen-film-raise-awareness-online-child-sextortion",
+     "domain": "theguardian.com",
+     "date": "20270102T104500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Dukes of Hazard: aristocratic drivers more likely to have UK penalty points",
+     "url": "https://www.theguardian.com/world/2027/jan/02/aristocratic-drivers-more-likely-to-have-uk-penalty-points",
+     "domain": "theguardian.com",
+     "date": "20270102T104500Z",
+     "lang": "English"
+    },
+    {
+     "title": "'When they speak Inuktitut, it's hard not to be moved': why North of North is the pride of the Arctic",
+     "url": "https://www.theguardian.com/world/2027/jan/02/north-of-north-pride-arctic-canada-indigenous-inuit",
+     "domain": "theguardian.com",
+     "date": "20270102T104500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Iran-US war latest: Tehran retaliates across Middle East after Trump drops 'mother of all bombs'",
+     "url": "https://www.independent.co.uk/news/world/middle-east/iran-us-war-live-trump-israel-strikes-dubai-qatar-news-b3111245.html",
+     "domain": "independent.co.uk",
+     "date": "20270102T100000Z",
+     "lang": "English"
+    },
     {
      "title": "Strikes on Cuba and Iran prove the dangers of Trump's lame-duck presidency",
      "url": "https://www.theguardian.com/us-news/2027/jan/02/bombings-cuba-iran-signal-dangerous-final-two-years-donald-trump-presidency",
@@ -247,6 +282,20 @@
      "lang": "English"
     },
     {
+     "title": "Stashing weapons and learning to fly drones",
+     "url": "https://www.independent.co.uk/news/world/europe/estonian-civil-defence-weapons-drones-b3105719.html",
+     "domain": "independent.co.uk",
+     "date": "20270102T085500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Donald Trump's Iran statement in full after latest US-Israeli strikes",
+     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-iran-war-israel-strikes-statement-b3111250.html",
+     "domain": "independent.co.uk",
+     "date": "20270102T084300Z",
+     "lang": "English"
+    },
+    {
      "title": "U.S.-Israel attack Iran again (January 2, 2027): What we know so far",
      "url": "https://www.thehindu.com/news/international/us-israel-attack-iran-trump-khamenei-january-2-key-updates/article71882829.ece",
      "domain": "thehindu.com",
@@ -258,13 +307,6 @@
      "url": "https://www.thehindu.com/news/international/why-did-trump-restart-bombing-iran/article71882915.ece",
      "domain": "thehindu.com",
      "date": "20270102T083600Z",
-     "lang": "English"
-    },
-    {
-     "title": "'There's no going back': how Paris transformed itself into a walking wonderland",
-     "url": "https://www.theguardian.com/world/2027/jan/02/how-paris-transformed-into-top-walking-city",
-     "domain": "theguardian.com",
-     "date": "20270102T083000Z",
      "lang": "English"
     },
     {
@@ -303,24 +345,10 @@
      "lang": "English"
     },
     {
-     "title": "Trump's fresh attempt to wipe our Iran's leadership appears to be a second stab at the same goal | US-Israel war on Iran",
-     "url": "https://www.theguardian.com/world/2027/jan/02/trumps-fresh-attempt-to-wipe-our-irans-leadership-appears-to-be-a-second-stab-at-the-same-goal",
-     "domain": "theguardian.com",
-     "date": "20270102T063000Z",
-     "lang": "English"
-    },
-    {
      "title": "Any attack from Lebanon will be met with 'severe response': Israeli military official",
      "url": "https://www.arabnews.com/middle-east/any-attack-from-lebanon-will-be-met-with-severe-response-israeli-military-official-3018551",
      "domain": "arabnews.com",
      "date": "20270102T054200Z",
-     "lang": "English"
-    },
-    {
-     "title": "'Exactly what Putin hopes for': Ukraine fears loss of key allies as far right ascends in Europe",
-     "url": "https://www.theguardian.com/world/2027/jan/02/ukraine-fears-loss-key-allies-far-right-ascends-europe",
-     "domain": "theguardian.com",
-     "date": "20270102T053000Z",
      "lang": "English"
     },
     {
@@ -380,13 +408,6 @@
      "lang": "English"
     },
     {
-     "title": "NYC explosion that injured several people caused by man cooking in box truck: police",
-     "url": "https://www.independent.co.uk/news/world/americas/new-york-city-box-truck-explosion-cause-b3111195.html",
-     "domain": "independent.co.uk",
-     "date": "20270101T221400Z",
-     "lang": "English"
-    },
-    {
      "title": "Democrats to combat tariffs in Congress, but have limited sway over Trump's auto rate hikes",
      "url": "https://www.cbc.ca/news/world/democrats-combat-tariffs-congress-9.7479037",
      "domain": "cbc.ca",
@@ -413,31 +434,10 @@
      "domain": "cbc.ca",
      "date": "20270101T194000Z",
      "lang": "English"
-    },
-    {
-     "title": "Multiple people killed, injured by gunfire during New Year's celebrations",
-     "url": "https://www.nbcnews.com/news/us-news/new-year-gun-violence-rcna617381",
-     "domain": "nbcnews.com",
-     "date": "20270101T191100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump kicks off new year with odd 'rock and roll' message — and cautioning to Congress",
-     "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-new-year-message-rock-and-roll-b3111147.html",
-     "domain": "independent.co.uk",
-     "date": "20270101T191100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Both sides allege breaches, but no major attacks in Ukraine-Russia truce",
-     "url": "https://www.thenationalnews.com/news/europe/2027/01/01/both-sides-allege-breaches-but-no-major-attacks-in-ukraine-russia-truce/",
-     "domain": "thenationalnews.com",
-     "date": "20270101T190000Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -602,21 +602,21 @@
      "domain": "wired.com",
      "date": "20270101T113400Z",
      "lang": "English"
-    },
-    {
-     "title": "The 17 Best EVs Coming in 2027",
-     "url": "https://www.wired.com/story/best-evs-coming-in-2027/",
-     "domain": "wired.com",
-     "date": "20270101T103000Z",
-     "lang": "English"
     }
    ],
-   "count": 24,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "count": 23,
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "United Airlines CEO Scott Kirby reads 3 hours a day—and warns Gen Z against using AI to summarize",
+     "url": "https://fortune.com/2027/01/02/united-airlines-ceo-scott-kirby-reads-books-daily-warning-for-gen-z-against-ai-overreliance/",
+     "domain": "fortune.com",
+     "date": "20270102T102900Z",
+     "lang": "English"
+    },
     {
      "title": "Nationwide lobbies UK to let building societies sell potentially risky products to businesses",
      "url": "https://www.theguardian.com/business/2027/jan/02/nationwide-lobbies-uk-building-societies-businesses-commodity-hedging",
@@ -758,13 +758,6 @@
      "lang": "English"
     },
     {
-     "title": "SpaceX got a no-bid Pentagon deal worth up to $2.84 billion days before Elon Musk joined war panel",
-     "url": "https://fortune.com/article/spacex-pentagon-no-bid-deal-elon-musk-project-meridian/",
-     "domain": "fortune.com",
-     "date": "20270101T230700Z",
-     "lang": "English"
-    },
-    {
      "title": "Zara's Irish business outperforms Spanish retail brand as a whole",
      "url": "https://www.irishtimes.com/business/2027/01/01/zaras-irish-business-outperforms-spanish-retail-brand-as-a-whole/",
      "domain": "irishtimes.com",
@@ -791,21 +784,21 @@
      "domain": "thenationalnews.com",
      "date": "20270101T124500Z",
      "lang": "English"
-    },
-    {
-     "title": "Energy bills shock and savings tax changes: the key dates for British households in early 2027",
-     "url": "https://www.theguardian.com/money/2027/jan/01/energy-bills-shock-savings-tax-changes-uk-households-2027",
-     "domain": "theguardian.com",
-     "date": "20270101T110000Z",
-     "lang": "English"
     }
    ],
-   "count": 26,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "count": 25,
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "bilim": {
    "label": "Bilim",
    "articles": [
+    {
+     "title": "It's already time for the first meteor shower of 2027: the Quadrantids",
+     "url": "https://www.cbc.ca/news/science/quadrantids-meteor-shower-9.7471914",
+     "domain": "cbc.ca",
+     "date": "20270102T090000Z",
+     "lang": "English"
+    },
     {
      "title": "Biodegradable sunscreen achieves SPF of 76 and stays on skin for days",
      "url": "https://www.newscientist.com/article/2606225-biodegradable-sunscreen-achieves-spf-of-76-and-stays-on-skin-for-days/",
@@ -842,12 +835,19 @@
      "lang": "English"
     }
    ],
-   "count": 5,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "count": 6,
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "cevre": {
    "label": "Çevre",
    "articles": [
+    {
+     "title": "Pay-as-you-go solar soars across sub-Saharan Africa in 'tipping point' for energy access",
+     "url": "https://www.theguardian.com/environment/2027/jan/02/pay-as-you-go-solar-power-kenya-sub-saharan-africa-energy-access",
+     "domain": "theguardian.com",
+     "date": "20270102T104500Z",
+     "lang": "English"
+    },
     {
      "title": "Country diary: A pearl appears in the sky – it's a rare nacreous cloud",
      "url": "https://www.theguardian.com/environment/2027/jan/02/country-diary-a-pearl-appears-in-the-sky-its-a-rare-nacreous-cloud",
@@ -898,20 +898,20 @@
      "lang": "English"
     }
    ],
-   "count": 7,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "count": 8,
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "saglik": {
    "label": "Sağlık",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "fetched_utc": "2027-01-02T11:23:07Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T10:12:48Z"
+   "fetched_utc": "2027-01-02T11:23:07Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
