@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T19:28:27Z",
+ "updated_utc": "2027-01-02T19:42:35Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -8,6 +8,41 @@
   "turkiye": {
    "label": "Türkiye",
    "articles": [
+    {
+     "title": "ABD ve İsrail'in İran saldırılarına dünyadan tepki: Çin ve Rusya kınadı, Türkiye ateşkes istedi",
+     "url": "https://www.haberler.com/haberler/abd-ve-israilin-iran-saldirilarina-dunyadan-tepki-20586360-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T190700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursa İnegöl'de doğa yürüyüşünde kaybolan 10 kişi yaklaşık 1 saatlik aramayla bulundu",
+     "url": "https://www.haberler.com/3-sayfa/bursa-inegol-de-doga-yuruyusunde-kaybolan-10-kisi-20586358-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T190400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Muğla'da hastanın büyütülmüş mesanesinden yaklaşık 50 taş tek seferde çıkarıldı",
+     "url": "https://www.haberler.com/guncel/mugla-da-hastanin-buyutulmus-mesanesinden-yaklasik-20586354-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T190400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Samsun Atakum'da korsan taşımacılık denetiminde 3 araç trafikten men edildi",
+     "url": "https://www.haberler.com/3-sayfa/samsun-atakum-da-korsan-tasimacilik-denetiminde-3-20586356-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T190200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Amir Rrahmani'nin menajerinden Fenerbahçe ve Beşiktaş açıklaması",
+     "url": "https://www.haberturk.com/spor/foto/amir-rrahmani-nin-menajerinden-fenerbahce-ve-besiktas-aciklamasi-3939698",
+     "domain": "haberturk.com",
+     "date": "20270102T184900Z",
+     "lang": "Turkish"
+    },
     {
      "title": "Tutuklanmıştı! TFF yöneticisi Tahir Ediz Kıray hakkında yeni karar",
      "url": "https://spor.haber7.com/futbol/haber/3690012-tutuklanmisti-tff-yoneticisi-tahir-ediz-kiray-hakkinda-yeni-karar",
@@ -30,13 +65,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "Cumhurbaşkanı Erdoğan görüşmede, ABD-İran arasındaki çatışmalı süreci Türkiye'nin yakından takip ettiğini, sorunların müzakereyle çözülmesini arzuladıklarını, bölgede hızla sükunetin sağlanması adına her türlü diplomatik",
-     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-gorusmede-abd-iran-20586318-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T184200Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "DHMİ'den yeni uçuş açıklaması: İstanbul ve Esenboğa Havalimanlarında 74 uçuş iptal edildi",
      "url": "https://www.cnnturk.com/turkiye/dhmiden-yeni-ucus-aciklamasi-istanbul-ve-esenboga-havalimanlarinda-74-ucus-iptal-edildi-3520193",
      "domain": "cnnturk.com",
@@ -48,34 +76,6 @@
      "url": "https://www.cnnturk.com/spor/yasa-disi-bahis-sorusturmasinda-tutuklanmisti-tahir-ediz-kiray-ev-hapsi-sarti-ile-tahliye-edildi-3520194",
      "domain": "cnnturk.com",
      "date": "20270102T184000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile telefonda görüştü",
-     "url": "https://www.haberler.com/politika/cumhurbaskani-erdogan-abd-baskani-trump-ile-20586316-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T184000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Düzce Gölormanı'da 3 katlı evin çatı katındaki yangında 8 kişi dumandan etkilendi",
-     "url": "https://www.haberler.com/guncel/duzce-golormani-da-3-katli-evin-cati-katindaki-20586310-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T183800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Zonguldak'ta Yenimahallespor'un 3-0 kazandığı maç sonrası oyuncular birbirine girdi",
-     "url": "https://www.haberler.com/spor/zonguldak-ta-yenimahallespor-un-3-0-kazandigi-mac-20586306-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T183600Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fenerbahçe Medicana: 3 - Beşiktaş: 0",
-     "url": "https://www.haberturk.com/spor/fenerbahce-medicana-3-besiktas-0-mac-sonucu-3939695",
-     "domain": "haberturk.com",
-     "date": "20270102T181600Z",
      "lang": "Turkish"
     },
     {
@@ -97,6 +97,13 @@
      "url": "https://www.haberaktuel.com/hull-city-sunderlandi-deplasmanda-1-0-yendi-3555834",
      "domain": "haberaktuel.com",
      "date": "20270102T180500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe Medicana, Beşiktaş'a set vermedi!",
+     "url": "https://www.sabah.com.tr/spor/tum-sporlar/2027/01/02/fenerbahce-medicana-besiktasa-set-vermedi",
+     "domain": "sabah.com.tr",
+     "date": "20270102T180100Z",
      "lang": "Turkish"
     },
     {
@@ -125,6 +132,13 @@
      "url": "https://www.yeniakit.com.tr/haber/muglasporda-menaf-kiyanc-guven-tazeledi-2042248.html",
      "domain": "yeniakit.com.tr",
      "date": "20270102T174500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Fidan: Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile görüştü",
+     "url": "https://www.yenikonya.com.tr/guncel/bakan_fidan_cumhurbaskani_erdogan_abd_baskani_trump_ile_gorustu-1990702",
+     "domain": "yenikonya.com.tr",
+     "date": "20270102T174200Z",
      "lang": "Turkish"
     },
     {
@@ -160,13 +174,6 @@
      "url": "https://spor.haber7.com/super-lig/haber/3690003-kirginligi-var-mi-berkan-kutludan-galatasaray-itirafi",
      "domain": "haber7.com",
      "date": "20270102T172900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Fenerbahçe'de Trabzonspor mesaisi hız kesmedi!",
-     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/fenerbahcede-trabzonspor-mesaisi-hiz-kesmedi",
-     "domain": "sabah.com.tr",
-     "date": "20270102T172700Z",
      "lang": "Turkish"
     },
     {
@@ -210,17 +217,10 @@
      "domain": "yenimesaj.com.tr",
      "date": "20270102T171900Z",
      "lang": "Turkish"
-    },
-    {
-     "title": "Ankara-Washington hattında İran zirvesi: Cumhurbaşkanı Erdoğan: Diplomatik girişime hazırız",
-     "url": "https://www.star.com.tr/guncel/ankara-washington-hattinda-iran-zirvesi-cumhurbaskani-erdogan-diplomatik-girisime-haziriz-haber-2063910/",
-     "domain": "star.com.tr",
-     "date": "20270102T171500Z",
-     "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "dunya": {
    "label": "Dünya",
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -598,7 +598,7 @@
     }
    ],
    "count": 22,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
@@ -780,7 +780,7 @@
     }
    ],
    "count": 25,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -843,7 +843,7 @@
     }
    ],
    "count": 8,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -885,7 +885,7 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -899,13 +899,13 @@
     }
    ],
    "count": 1,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T19:28:27Z"
+   "fetched_utc": "2027-01-02T19:42:35Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
