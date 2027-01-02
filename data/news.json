@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T19:42:35Z",
+ "updated_utc": "2027-01-02T20:00:10Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -13,6 +13,13 @@
      "url": "https://www.haberler.com/haberler/abd-ve-israilin-iran-saldirilarina-dunyadan-tepki-20586360-haberi/",
      "domain": "haberler.com",
      "date": "20270102T190700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Eber Gölü'nde tüfekle vurulmuş halde bulunan gencin akrabası H.G. tutuklandı",
+     "url": "https://www.haberler.com/guncel/eber-golu-nde-tufekle-vurulmus-halde-bulunan-20586361-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T190600Z",
      "lang": "Turkish"
     },
     {
@@ -30,10 +37,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Samsun Atakum'da korsan taşımacılık denetiminde 3 araç trafikten men edildi",
-     "url": "https://www.haberler.com/3-sayfa/samsun-atakum-da-korsan-tasimacilik-denetiminde-3-20586356-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T190200Z",
+     "title": "Türkiye'den bölgesel sahiplenme vurgusu! Bakan Fidan: Hiçbir ülke bu savaşın faturasını istemiyor",
+     "url": "https://www.star.com.tr/guncel/turkiyeden-bolgesel-sahiplenme-vurgusu-bakan-fidan-hicbir-ulke-bu-savasin-faturasini-istemiyor-haber-2063921/",
+     "domain": "star.com.tr",
+     "date": "20270102T190300Z",
      "lang": "Turkish"
     },
     {
@@ -44,10 +51,24 @@
      "lang": "Turkish"
     },
     {
+     "title": "İletişim Başkanlığı, Cumhurbaşkanı Erdoğan ile Trump görüşmesinin detaylarını paylaştı",
+     "url": "https://www.hurriyet.com.tr/gundem/iletisim-baskanligi-cumhurbaskani-erdogan-ile-trump-gorusmesinin-detaylarini-paylasti-43435551",
+     "domain": "hurriyet.com.tr",
+     "date": "20270102T184800Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "Tutuklanmıştı! TFF yöneticisi Tahir Ediz Kıray hakkında yeni karar",
      "url": "https://spor.haber7.com/futbol/haber/3690012-tutuklanmisti-tff-yoneticisi-tahir-ediz-kiray-hakkinda-yeni-karar",
      "domain": "haber7.com",
      "date": "20270102T184700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye barış için devrede: Trump ile görüşen Cumhurbaşkanı Erdoğan'dan 'diplomasi' vurgusu",
+     "url": "https://www.milliyet.com.tr/gundem/cumhurbaskani-erdogan-trump-ile-gorustu-7838297",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T184400Z",
      "lang": "Turkish"
     },
     {
@@ -79,6 +100,20 @@
      "lang": "Turkish"
     },
     {
+     "title": "Sultanlar Ligi'nde derbi maçta Fenerbahçe, Beşiktaş'ı sert vermeden geçti",
+     "url": "https://www.milliyet.com.tr/skorer/sultanlar-liginde-derbi-macta-fenerbahce-besiktasi-sert-vermeden-gecti-7838290",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T182500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "YÖK, İran'da öğrenim gören Türk öğrencilerin Türkiye'de eğitimlerini sürdürebilmeleri için başvuruları açtı",
+     "url": "https://www.milliyet.com.tr/egitim/yok-iranda-ogrenim-goren-turk-ogrencilerin-turkiyede-egitimlerini-surdurebilmeleri-icin-basvurulari-acti-7838289",
+     "domain": "milliyet.com.tr",
+     "date": "20270102T182300Z",
+     "lang": "Turkish"
+    },
+    {
      "title": "DHMİ duyurdu: İstanbul ve Ankara'da 74 uçuş iptal, 16 uçak yönlendirildi",
      "url": "https://www.star.com.tr/guncel/dhmi-duyurdu-istanbul-ve-ankarada-74-ucus-iptal-16-ucak-yonlendirildi-haber-2063916/",
      "domain": "star.com.tr",
@@ -100,24 +135,10 @@
      "lang": "Turkish"
     },
     {
-     "title": "Fenerbahçe Medicana, Beşiktaş'a set vermedi!",
-     "url": "https://www.sabah.com.tr/spor/tum-sporlar/2027/01/02/fenerbahce-medicana-besiktasa-set-vermedi",
-     "domain": "sabah.com.tr",
-     "date": "20270102T180100Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Başvurular başladı! YÖK'ten İran'daki Türk öğrenciler için kritik karar",
      "url": "https://www.yeniakit.com.tr/haber/basvurular-basladi-yokten-irandaki-turk-ogrenciler-icin-kritik-karar-2042249.html",
      "domain": "yeniakit.com.tr",
      "date": "20270102T180000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "YÖK, İran'da öğrenim gören Türk öğrencilerin Türkiye'de eğitimlerini sürdürebilmeleri için başvuruları açtı",
-     "url": "https://www.sabah.com.tr/yasam/yok-iranda-ogrenim-goren-turk-ogrencilerin-turkiyede-egitimlerini-surdurebilmeleri-icin-basvurulari-acti-7735079",
-     "domain": "sabah.com.tr",
-     "date": "20270102T175800Z",
      "lang": "Turkish"
     },
     {
@@ -132,13 +153,6 @@
      "url": "https://www.yeniakit.com.tr/haber/muglasporda-menaf-kiyanc-guven-tazeledi-2042248.html",
      "domain": "yeniakit.com.tr",
      "date": "20270102T174500Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Fidan: Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile görüştü",
-     "url": "https://www.yenikonya.com.tr/guncel/bakan_fidan_cumhurbaskani_erdogan_abd_baskani_trump_ile_gorustu-1990702",
-     "domain": "yenikonya.com.tr",
-     "date": "20270102T174200Z",
      "lang": "Turkish"
     },
     {
@@ -170,34 +184,6 @@
      "lang": "Turkish"
     },
     {
-     "title": "Kırgınlığı var mı? Berkan Kutlu'dan Galatasaray itirafı",
-     "url": "https://spor.haber7.com/super-lig/haber/3690003-kirginligi-var-mi-berkan-kutludan-galatasaray-itirafi",
-     "domain": "haber7.com",
-     "date": "20270102T172900Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "20,7 milyon araç geçti, 1,2 milyar lira cepte kaldı! Kömürhan'ın bilançosu açıklandı",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3690002-207-milyon-arac-gecti-12-milyar-lira-cepte-kaldi-komurhanin-bilancosu-aciklandi",
-     "domain": "haber7.com",
-     "date": "20270102T172700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Son dakika: Bakan Fidan'dan canlı yayında önemli açıklamalar!",
-     "url": "https://www.haber7.com/guncel/haber/3690001-son-dakika-bakan-fidandan-canli-yayinda-onemli-aciklamalar",
-     "domain": "haber7.com",
-     "date": "20270102T172300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Balat sahilinde bir kişi ölü bulundu",
-     "url": "https://www.yenimesaj.com.tr/balat-sahilinde-bir-kisi-olu-bulundu-H1625554.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20270102T172100Z",
-     "lang": "Turkish"
-    },
-    {
      "title": "Fenerbahçe'de Julio Enciso heyecanı! Kritik transfer görüşmesi ortaya çıktı",
      "url": "https://www.ahaber.com.tr/spor/fenerbahce/2027/01/02/fenerbahcede-julio-enciso-heyecani-kritik-transfer-gorusmesi-ortaya-cikti",
      "domain": "ahaber.com.tr",
@@ -212,19 +198,40 @@
      "lang": "Turkish"
     },
     {
-     "title": "12. kattan düşen kadın öldü",
-     "url": "https://www.yenimesaj.com.tr/12-kattan-dusen-kadin-oldu-H1625553.htm",
-     "domain": "yenimesaj.com.tr",
-     "date": "20270102T171900Z",
+     "title": "Fidan: İran'a yönelik saldırıları tasvip etmemiz mümkün değil",
+     "url": "https://www.ntv.com.tr/turkiye/fidan-irana-yonelik-saldirilari-tasvip-etmemiz-mumkun-degil-1758446",
+     "domain": "ntv.com.tr",
+     "date": "20270102T171700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ankara-Washington hattında İran zirvesi: Cumhurbaşkanı Erdoğan: Sorunlar diyalogla çözülmeli",
+     "url": "https://www.star.com.tr/guncel/ankara-washington-hattinda-iran-zirvesi-cumhurbaskani-erdogan-sorunlar-diyalogla-cozulmeli-haber-2063910/",
+     "domain": "star.com.tr",
+     "date": "20270102T171500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Türkiye'nin Körfez ülkelerindeki büyükelçiliklerinden Türk vatandaşlarına güvenlik uyarısı",
+     "url": "https://www.ntv.com.tr/turkiye/turkiyenin-korfez-ulkelerindeki-buyukelciliklerinden-turk-vatandaslarina-guvenlik-uyarisi-1758445",
+     "domain": "ntv.com.tr",
+     "date": "20270102T171400Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
+    {
+     "title": "A historic Qur'an and an Ojibwe Bible will set the tone for Senate oath-of-office ceremonies",
+     "url": "https://www.arabnews.com/world/a-historic-quran-and-an-ojibwe-bible-will-set-the-tone-for-senate-oath-of-office-ceremonies-3018610",
+     "domain": "arabnews.com",
+     "date": "20270102T193600Z",
+     "lang": "English"
+    },
     {
      "title": "'The world has abandoned us': Iranians trapped between repression and foreign bombs | US-Israel war on Iran",
      "url": "https://www.theguardian.com/world/2027/jan/02/world-abandoned-iranians-trapped-between-repression-and-foreign-bombs",
@@ -237,6 +244,20 @@
      "url": "https://www.theguardian.com/world/2027/jan/02/trump-says-irans-supreme-leader-mojtaba-khamenei-killed-in-airstrikes",
      "domain": "theguardian.com",
      "date": "20270102T191500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Heavy snowfall grounds over 130 flights in Japan",
+     "url": "https://www.arabnews.com/world/heavy-snowfall-grounds-over-130-flights-in-japan-3018607",
+     "domain": "arabnews.com",
+     "date": "20270102T184900Z",
+     "lang": "English"
+    },
+    {
+     "title": "Turkiye tells Iran it is ready to support restart of diplomacy, ministry sources say",
+     "url": "https://www.arabnews.com/middle-east/turkiye-tells-iran-it-is-ready-to-support-restart-of-diplomacy-ministry-sources-say-3018606",
+     "domain": "arabnews.com",
+     "date": "20270102T184200Z",
      "lang": "English"
     },
     {
@@ -258,27 +279,6 @@
      "url": "https://www.arabnews.com/world/orecchioni-upsets-favorites-to-win-kranjska-gora-giant-slalom-3018603",
      "domain": "arabnews.com",
      "date": "20270102T182500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Wildfire forces evacuations in southern Spain",
-     "url": "https://www.arabnews.com/world/wildfire-forces-evacuations-in-southern-spain-3018602",
-     "domain": "arabnews.com",
-     "date": "20270102T182100Z",
-     "lang": "English"
-    },
-    {
-     "title": "Venezuelans torn between hope and frustration a year after Maduro's capture",
-     "url": "https://www.arabnews.com/world/venezuelans-torn-between-hope-and-frustration-a-year-after-maduros-capture-3018601",
-     "domain": "arabnews.com",
-     "date": "20270102T181500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Lebanon fears Hezbollah could drag country into another regional war",
-     "url": "https://www.arabnews.com/middle-east/lebanon-fears-hezbollah-could-drag-country-into-another-regional-war-3018600",
-     "domain": "arabnews.com",
-     "date": "20270102T181300Z",
      "lang": "English"
     },
     {
@@ -437,7 +437,7 @@
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
@@ -598,11 +598,18 @@
     }
    ],
    "count": 22,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "Cramer: What I misjudged about the stock market heading into 2027",
+     "url": "https://www.cnbc.com/investingclub/2027/01/02/jim-cramer-what-i-got-wrong-about-the-stock-market-heading-into-2027.html",
+     "domain": "cnbc.com",
+     "date": "20270102T184000Z",
+     "lang": "English"
+    },
     {
      "title": "Iran's Supreme Leader Mojtaba Khamenei killed in U.S.-Israeli strike, Trump announces",
      "url": "https://www.cnbc.com/2027/01/02/trump-says-irans-supreme-leader-mojtaba-khamenei-killed-in-us-israeli-strike-.html",
@@ -678,13 +685,6 @@
      "url": "https://www.thehindu.com/business/indias-telecom-sector-gears-up-for-ai-native-shift-and-6g-roadmap-in-2027-coai/article71869894.ece",
      "domain": "thehindu.com",
      "date": "20270102T150700Z",
-     "lang": "English"
-    },
-    {
-     "title": "How leaders at Labcorp, Autodesk and more gatekeep AI's power",
-     "url": "https://www.cnbc.com/2027/01/02/ai-decision-making-human-oversight.html",
-     "domain": "cnbc.com",
-     "date": "20270102T150000Z",
      "lang": "English"
     },
     {
@@ -780,7 +780,7 @@
     }
    ],
    "count": 25,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -843,7 +843,7 @@
     }
    ],
    "count": 8,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -885,7 +885,7 @@
     }
    ],
    "count": 5,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -899,13 +899,13 @@
     }
    ],
    "count": 1,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T19:42:35Z"
+   "fetched_utc": "2027-01-02T20:00:10Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
