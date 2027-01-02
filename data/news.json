@@ -1,5 +1,5 @@
 {
- "updated_utc": "2027-01-02T16:58:23Z",
+ "updated_utc": "2027-01-02T19:28:27Z",
  "source": {
   "name": "GDELT Project",
   "url": "https://www.gdeltproject.org/"
@@ -9,297 +9,318 @@
    "label": "Türkiye",
    "articles": [
     {
-     "title": "Viranşehir'de yeni atık transfer istasyonu hazır, eskisi kapanacak",
-     "url": "https://www.haberler.com/haberler/viransehir-de-yeni-atik-transfer-istasyonu-hazir-20586054-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T162800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Efkan Ala, 2027'de silahların bırakılmasının somut adımlarını göreceklerini söyledi",
-     "url": "https://www.haberler.com/politika/efkan-ala-2027-de-silahlarin-birakilmasinin-somut-20586062-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T162800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Savaşta sıcak saatler: Türkiye'den son dakika duyurusu! Vatandaşlara peş peşe uyarı",
-     "url": "https://www.haber7.com/dunya/haber/3689987-savasta-sicak-saatler-turkiyeden-son-dakika-duyurusu-vatandaslara-pes-pese-uyari",
+     "title": "Tutuklanmıştı! TFF yöneticisi Tahir Ediz Kıray hakkında yeni karar",
+     "url": "https://spor.haber7.com/futbol/haber/3690012-tutuklanmisti-tff-yoneticisi-tahir-ediz-kiray-hakkinda-yeni-karar",
      "domain": "haber7.com",
-     "date": "20270102T162500Z",
+     "date": "20270102T184700Z",
      "lang": "Turkish"
     },
     {
-     "title": "Aziz Yıldırım derbide sinirlerine hakim olamadı",
-     "url": "https://www.haberler.com/spor/aziz-yildirim-derbide-sinirlerine-hakim-olamadi-20586040-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T162400Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "KKTC Cumhurbaşkanı, Türkiye ile sürekli iletişim ve koordinasyon içinde olduklarını açıkladı",
-     "url": "https://www.haberturk.com/dunya/kktc-cumhurbaskani-turkiye-ile-surekli-iletisim-ve-koordinasyon-icinde-olduklarini-acikladi-3939679",
-     "domain": "haberturk.com",
-     "date": "20270102T162000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Körfez ülkelerindeki Türk vatandaşlarına kritik uyarı: Uçuşları teyit edin, teyakkuzda olun",
-     "url": "https://www.star.com.tr/guncel/korfez-ulkelerindeki-turk-vatandaslarina-kritik-uyari-ucuslari-teyit-edin-teyakkuzda-olun-haber-2063905/",
-     "domain": "star.com.tr",
-     "date": "20270102T161800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Malatya Pütürge'de kazan dairesindeki yangın paniğe yol açtı, apartman tahliye edildi",
-     "url": "https://www.haberler.com/3-sayfa/malatya-puturge-de-kazan-dairesindeki-yangin-20586036-haberi/",
-     "domain": "haberler.com",
-     "date": "20270102T161700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Edirne'ye turist akını! Selimiye Meydanı otobüslerle doldu",
-     "url": "https://ekonomi.haber7.com/ekonomi/haber/3689988-edirneye-turist-akini-selimiye-meydani-otobuslerle-doldu",
-     "domain": "haber7.com",
-     "date": "20270102T161300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Habur'da 530 bin dolar gasp edildi: 1 tutuklama",
-     "url": "https://www.sabah.com.tr/yasam/haburda-530-bin-dolar-gasp-edildi-1-tutuklama-7734990",
-     "domain": "sabah.com.tr",
-     "date": "20270102T161300Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ayder'de sağlık zirvesi: 30'dan fazla ülkenin sağlık bakanı Rize'ye geliyor",
-     "url": "https://www.sabah.com.tr/gundem/2027/01/02/ayderde-saglik-zirvesi-30dan-fazla-ulkenin-saglik-bakani-rizeye-geliyor",
-     "domain": "sabah.com.tr",
-     "date": "20270102T161200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Diplomadan Üretim Hattına: Kritik Teknolojilerde Yeni Yüzyıl",
-     "url": "https://www.yeniakit.com.tr/haber/diplomadan-uretim-hattina-kritik-teknolojilerde-yeni-yuzyil-2042221.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270102T161200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Simav'da ev yangını: Engelli vatandaş hayatını kaybetti",
-     "url": "https://www.sabah.com.tr/yasam/simavda-ev-yangini-engelli-vatandas-hayatini-kaybetti-7735010",
-     "domain": "sabah.com.tr",
-     "date": "20270102T161100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "AVIVA demirde: Şimdilik kirlilik riski görülmedi",
-     "url": "https://www.denizhaber.com/aviva-demirde-simdilik-kirlilik-riski-gorulmedi/129106",
-     "domain": "denizhaber.com",
-     "date": "20270102T161000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "2027'de Orta Doğu: Bir yıllık savaştan barış sınavına",
-     "url": "https://www.yeniakit.com.tr/haber/2027deortadogubiryilliksavastanbarissinavina-2042220.html",
-     "domain": "yeniakit.com.tr",
-     "date": "20270102T161000Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Şam Büyükelçiliği'nden Türk vatandaşlarına güvenlik uyarısı: Acil durum numaraları paylaşıldı",
-     "url": "https://www.star.com.tr/guncel/sam-buyukelciliginden-turk-vatandaslarina-guvenlik-uyarisi-acil-durum-numaralari-paylasildi-haber-2063903/",
-     "domain": "star.com.tr",
-     "date": "20270102T160100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Cumhurbaşkanı Yardımcısı Yılmaz, bölgede ateşkes sağlanmasını ve gerilimin düşürülmesini istedi",
-     "url": "https://www.haberturk.com/dunya/cumhurbaskani-yardimcisi-yilmaz-bolgede-ateskes-saglanmasini-ve-gerilimin-dusurulmesini-istedi-3939678",
-     "domain": "haberturk.com",
-     "date": "20270102T160100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Sivasspor'da gergin kongre! Başkan adayı çıkmadı",
-     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/sivassporda-gergin-kongre-baskan-adayi-cikmadi",
-     "domain": "sabah.com.tr",
-     "date": "20270102T155800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Namağlup lider fena dağıldı! Düşme hattındaki takımdan 5 yediler",
-     "url": "https://spor.haber7.com/avrupa-ligleri/haber/3689986-namaglup-lider-fena-dagildi-dusme-hattindaki-takimdan-5-yediler",
-     "domain": "haber7.com",
-     "date": "20270102T155700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "İran, ABD-İsrail savaşı: İsrail'e yeni füze saldırısı! Tel Aviv'de sirenler çalıyor",
-     "url": "https://www.haber7.com/dunya/haber/3689815-iran-abd-israil-savasi-israile-yeni-fuze-saldirisi-tel-avivde-sirenler-caliyor",
-     "domain": "haber7.com",
-     "date": "20270102T155200Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Bakan Fidan'dan \"R4 ülkeleri\" ile acil diplomasi toplantısı",
-     "url": "https://www.cnnturk.com/turkiye/bakan-fidandan-r4-ulkeleri-ile-acil-diplomasi-toplantisi-3520175",
+     "title": "SON DAKİKA | Erdoğan-Trump görüşmesinin detayları belli oldu: \"Sorunlar diyalogla çözülmeli\"",
+     "url": "https://www.cnnturk.com/turkiye/son-dakika-erdogan-trump-gorusmesinind-etaylari-belli-oldu-3520196",
      "domain": "cnnturk.com",
-     "date": "20270102T154500Z",
+     "date": "20270102T184300Z",
      "lang": "Turkish"
     },
     {
-     "title": "Aralıkta Fiyatı En Çok Artan ve Azalan Ürünler Açıklandı",
-     "url": "https://www.haberaktuel.com/aralikta-fiyati-en-cok-artan-ve-azalan-urunler-aciklandi-3555791",
+     "title": "Gaziantep FK, Antalya kampına başladı!",
+     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/gaziantep-fk-antalya-kampina-basladi",
+     "domain": "sabah.com.tr",
+     "date": "20270102T184300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Cumhurbaşkanı Erdoğan görüşmede, ABD-İran arasındaki çatışmalı süreci Türkiye'nin yakından takip ettiğini, sorunların müzakereyle çözülmesini arzuladıklarını, bölgede hızla sükunetin sağlanması adına her türlü diplomatik",
+     "url": "https://www.haberler.com/guncel/cumhurbaskani-erdogan-gorusmede-abd-iran-20586318-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T184200Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "DHMİ'den yeni uçuş açıklaması: İstanbul ve Esenboğa Havalimanlarında 74 uçuş iptal edildi",
+     "url": "https://www.cnnturk.com/turkiye/dhmiden-yeni-ucus-aciklamasi-istanbul-ve-esenboga-havalimanlarinda-74-ucus-iptal-edildi-3520193",
+     "domain": "cnnturk.com",
+     "date": "20270102T184000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Yasa dışı bahis soruşturmasında tutuklanmıştı! Tahir Ediz Kıray ev hapsi şartı ile tahliye edildi",
+     "url": "https://www.cnnturk.com/spor/yasa-disi-bahis-sorusturmasinda-tutuklanmisti-tahir-ediz-kiray-ev-hapsi-sarti-ile-tahliye-edildi-3520194",
+     "domain": "cnnturk.com",
+     "date": "20270102T184000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Cumhurbaşkanı Erdoğan, ABD Başkanı Trump ile telefonda görüştü",
+     "url": "https://www.haberler.com/politika/cumhurbaskani-erdogan-abd-baskani-trump-ile-20586316-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T184000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Düzce Gölormanı'da 3 katlı evin çatı katındaki yangında 8 kişi dumandan etkilendi",
+     "url": "https://www.haberler.com/guncel/duzce-golormani-da-3-katli-evin-cati-katindaki-20586310-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T183800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Zonguldak'ta Yenimahallespor'un 3-0 kazandığı maç sonrası oyuncular birbirine girdi",
+     "url": "https://www.haberler.com/spor/zonguldak-ta-yenimahallespor-un-3-0-kazandigi-mac-20586306-haberi/",
+     "domain": "haberler.com",
+     "date": "20270102T183600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe Medicana: 3 - Beşiktaş: 0",
+     "url": "https://www.haberturk.com/spor/fenerbahce-medicana-3-besiktas-0-mac-sonucu-3939695",
+     "domain": "haberturk.com",
+     "date": "20270102T181600Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "DHMİ duyurdu: İstanbul ve Ankara'da 74 uçuş iptal, 16 uçak yönlendirildi",
+     "url": "https://www.star.com.tr/guncel/dhmi-duyurdu-istanbul-ve-ankarada-74-ucus-iptal-16-ucak-yonlendirildi-haber-2063916/",
+     "domain": "star.com.tr",
+     "date": "20270102T181500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Ebrar Bilge, Uluslararası Yarışmalarda Başarı Elde Etti",
+     "url": "https://www.haberaktuel.com/ebrar-bilge-uluslararasi-yarismalarda-basari-elde-etti-3555836",
      "domain": "haberaktuel.com",
-     "date": "20270102T154300Z",
+     "date": "20270102T180600Z",
      "lang": "Turkish"
     },
     {
-     "title": "SURVİVOR MUHAMMED KİMDİR? Muhammed Mustafa nereli ve kaç yaşında? İşte mesleği!",
-     "url": "https://www.cnnturk.com/magazin/survivor-muhammed-kimdir-muhammed-mustafa-nereli-ve-kac-yasinda-iste-meslegi-3505854",
-     "domain": "cnnturk.com",
-     "date": "20270102T154200Z",
+     "title": "Hull City, Sunderland'i Deplasmanda 1-0 Yendi",
+     "url": "https://www.haberaktuel.com/hull-city-sunderlandi-deplasmanda-1-0-yendi-3555834",
+     "domain": "haberaktuel.com",
+     "date": "20270102T180500Z",
      "lang": "Turkish"
     },
     {
-     "title": "Şinas Limanı'ndan telsiz emri: Umman sularını terk edin",
-     "url": "https://www.denizhaber.com/sinas-limanindan-telsiz-emri-umman-sularini-terk-edin/129105",
-     "domain": "denizhaber.com",
-     "date": "20270102T153600Z",
+     "title": "Başvurular başladı! YÖK'ten İran'daki Türk öğrenciler için kritik karar",
+     "url": "https://www.yeniakit.com.tr/haber/basvurular-basladi-yokten-irandaki-turk-ogrenciler-icin-kritik-karar-2042249.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270102T180000Z",
      "lang": "Turkish"
     },
     {
-     "title": "Konya'da sahipsiz köpeklerin saldırısında hayatını kaybeden küçük Rana'nın davasında karar çıktı",
-     "url": "https://www.haberturk.com/gundem/konya-da-sahipsiz-kopeklerin-saldirisinda-hayatini-kaybeden-kucuk-rana-nin-davasinda-karar-cikti-3939673",
+     "title": "YÖK, İran'da öğrenim gören Türk öğrencilerin Türkiye'de eğitimlerini sürdürebilmeleri için başvuruları açtı",
+     "url": "https://www.sabah.com.tr/yasam/yok-iranda-ogrenim-goren-turk-ogrencilerin-turkiyede-egitimlerini-surdurebilmeleri-icin-basvurulari-acti-7735079",
+     "domain": "sabah.com.tr",
+     "date": "20270102T175800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "DHMİ duyurdu: Kısıtlamalar nedeniyle Türkiye'de 74 uçuş iptal edildi",
+     "url": "https://www.sabah.com.tr/yasam/dhmi-duyurdu-kisitlamalar-nedeniyle-turkiyede-74-ucus-iptal-edildi-7735071",
+     "domain": "sabah.com.tr",
+     "date": "20270102T175500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Muğlaspor'da Menaf Kıyanç güven tazeledi",
+     "url": "https://www.yeniakit.com.tr/haber/muglasporda-menaf-kiyanc-guven-tazeledi-2042248.html",
+     "domain": "yeniakit.com.tr",
+     "date": "20270102T174500Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bakan Memişoğlu: Türkiye sağlık hizmetlerinde dünyaya örnek olmuş durumda",
+     "url": "https://www.bursahakimiyet.com.tr/gundem/bakan-memisoglu-turkiye-saglik-hizmetlerinde-dunyaya-ornek-olmus-durumda-1788338",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270102T174000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Bursaspor Başkanı Enes Çelik açıkladı! Transferler ne zaman tamamlanacak?",
+     "url": "https://www.bursahakimiyet.com.tr/bursaspor/bursaspor-baskani-enes-celik-acikladi-transferler-ne-zaman-tamamlanacak-1788335",
+     "domain": "bursahakimiyet.com.tr",
+     "date": "20270102T173800Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Orta Doğu'da hava sahaları kapatıldı! 12 Türk uçağı 4 ülkede bekliyor",
+     "url": "https://www.ahaber.com.tr/ozel-haberler/2027/01/02/iran-saldirilari-hava-ulasimini-vurdu-ucuslar-pes-pese-iptal-edildi",
+     "domain": "ahaber.com.tr",
+     "date": "20270102T173400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Özcan Alper'den Trabzonspor sözleri sonrası özür",
+     "url": "https://www.haberay.com.tr/ozcan-alperden-trabzonspor-sozleri-sonrasi-ozur-1873h",
+     "domain": "haberay.com.tr",
+     "date": "20270102T173400Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Kırgınlığı var mı? Berkan Kutlu'dan Galatasaray itirafı",
+     "url": "https://spor.haber7.com/super-lig/haber/3690003-kirginligi-var-mi-berkan-kutludan-galatasaray-itirafi",
+     "domain": "haber7.com",
+     "date": "20270102T172900Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe'de Trabzonspor mesaisi hız kesmedi!",
+     "url": "https://www.sabah.com.tr/spor/futbol/2027/01/02/fenerbahcede-trabzonspor-mesaisi-hiz-kesmedi",
+     "domain": "sabah.com.tr",
+     "date": "20270102T172700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "20,7 milyon araç geçti, 1,2 milyar lira cepte kaldı! Kömürhan'ın bilançosu açıklandı",
+     "url": "https://ekonomi.haber7.com/ekonomi/haber/3690002-207-milyon-arac-gecti-12-milyar-lira-cepte-kaldi-komurhanin-bilancosu-aciklandi",
+     "domain": "haber7.com",
+     "date": "20270102T172700Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Son dakika: Bakan Fidan'dan canlı yayında önemli açıklamalar!",
+     "url": "https://www.haber7.com/guncel/haber/3690001-son-dakika-bakan-fidandan-canli-yayinda-onemli-aciklamalar",
+     "domain": "haber7.com",
+     "date": "20270102T172300Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Balat sahilinde bir kişi ölü bulundu",
+     "url": "https://www.yenimesaj.com.tr/balat-sahilinde-bir-kisi-olu-bulundu-H1625554.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20270102T172100Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "Fenerbahçe'de Julio Enciso heyecanı! Kritik transfer görüşmesi ortaya çıktı",
+     "url": "https://www.ahaber.com.tr/spor/fenerbahce/2027/01/02/fenerbahcede-julio-enciso-heyecani-kritik-transfer-gorusmesi-ortaya-cikti",
+     "domain": "ahaber.com.tr",
+     "date": "20270102T172000Z",
+     "lang": "Turkish"
+    },
+    {
+     "title": "EMEKLİ PROMOSYON KAMPANYASI OCAK 2027: 30 bin TL'yi gördü! En yüksek emekli promosyon veren banka hangisi ve ne kadar?",
+     "url": "https://www.haberturk.com/bilgi/foto/emekli-promosyon-kampanyasi-ocak-2027-30-bin-tl-yi-gordu-en-yuksek-emekli-promosyon-veren-banka-hangisi-ve-ne-kadar-3939685",
      "domain": "haberturk.com",
-     "date": "20270102T153400Z",
+     "date": "20270102T171900Z",
      "lang": "Turkish"
     },
     {
-     "title": "İran süre verdi: Tanker yanaştıran terminal hedef olacak",
-     "url": "https://www.denizhaber.com/iran-sure-verdi-tanker-yanastiran-terminal-hedef-olacak/129103",
-     "domain": "denizhaber.com",
-     "date": "20270102T153200Z",
+     "title": "12. kattan düşen kadın öldü",
+     "url": "https://www.yenimesaj.com.tr/12-kattan-dusen-kadin-oldu-H1625553.htm",
+     "domain": "yenimesaj.com.tr",
+     "date": "20270102T171900Z",
      "lang": "Turkish"
     },
     {
-     "title": "Umman Denizi'nde bir tankere iki mühimmat isabet etti",
-     "url": "https://www.denizhaber.com/umman-denizinde-bir-tankere-iki-muhimmat-isabet-etti/129100",
-     "domain": "denizhaber.com",
-     "date": "20270102T153100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Ramazan öncesi kritik karar: Yağdan bakliyata kadar fiyatlar sabitlendi",
-     "url": "https://www.mavikocaeli.com.tr/ramazan-oncesi-kritik-karar-yagdan-bakliyata-kadar-fiyatlar-sabitlendi/263061/",
-     "domain": "mavikocaeli.com.tr",
-     "date": "20270102T152800Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Trabzonspor'da Richarlison imzayı attı",
-     "url": "https://www.dha.com.tr/spor/trabzonsporda-richarlison-imzayi-atti-3011443",
-     "domain": "dha.com.tr",
-     "date": "20270102T152700Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Seydişehir'de spor yatırımları ve kulüplerin talepleri değerlendirildi",
-     "url": "https://www.yenikonya.com.tr/konya/seydisehir_de_spor_yatirimlari_ve_kuluplerin_talepleri_degerlendirildi-1990699",
-     "domain": "yenikonya.com.tr",
-     "date": "20270102T152100Z",
-     "lang": "Turkish"
-    },
-    {
-     "title": "Konya'da hava ambulansı 70 yaşındaki hasta için havalandı!",
-     "url": "https://www.yenikonya.com.tr/konya/konya_da_hava_ambulansi_70_yasindaki_hasta_icin_havalandi-1990697",
-     "domain": "yenikonya.com.tr",
-     "date": "20270102T151900Z",
+     "title": "Ankara-Washington hattında İran zirvesi: Cumhurbaşkanı Erdoğan: Diplomatik girişime hazırız",
+     "url": "https://www.star.com.tr/guncel/ankara-washington-hattinda-iran-zirvesi-cumhurbaskani-erdogan-diplomatik-girisime-haziriz-haber-2063910/",
+     "domain": "star.com.tr",
+     "date": "20270102T171500Z",
      "lang": "Turkish"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "dunya": {
    "label": "Dünya",
    "articles": [
     {
-     "title": "California storm washes away roads and floods homes as river levees fail",
-     "url": "https://www.theguardian.com/us-news/2027/jan/02/california-storm-flooding",
+     "title": "'The world has abandoned us': Iranians trapped between repression and foreign bombs | US-Israel war on Iran",
+     "url": "https://www.theguardian.com/world/2027/jan/02/world-abandoned-iranians-trapped-between-repression-and-foreign-bombs",
      "domain": "theguardian.com",
-     "date": "20270102T161500Z",
+     "date": "20270102T191500Z",
      "lang": "English"
     },
     {
-     "title": "Why have US and Israel launched fresh airstrikes on Iran?",
-     "url": "https://www.theguardian.com/world/2027/jan/02/why-us-israel-launched-fresh-airstrikes-iran",
+     "title": "Trump says Iran's supreme leader Mojtaba Khamenei killed in airstrikes",
+     "url": "https://www.theguardian.com/world/2027/jan/02/trump-says-irans-supreme-leader-mojtaba-khamenei-killed-in-airstrikes",
      "domain": "theguardian.com",
-     "date": "20270102T161500Z",
+     "date": "20270102T191500Z",
      "lang": "English"
     },
     {
-     "title": "Van Gogh's Starry Night splashed with paint by man protesting US military aid to Israel",
-     "url": "https://www.theguardian.com/us-news/2027/jan/02/van-gogh-starry-night-red-paint",
+     "title": "'Here we go again': Israelis head to air-raid shelters amid latest Iran retaliation | US-Israel war on Iran",
+     "url": "https://www.theguardian.com/world/2027/jan/02/israelis-head-to-air-raid-shelters-amid-latest-iran-retaliation",
      "domain": "theguardian.com",
-     "date": "20270102T160000Z",
+     "date": "20270102T183000Z",
      "lang": "English"
     },
     {
-     "title": "World leaders urge US, Israel and Iran to return to diplomacy as conflict spirals",
-     "url": "https://www.theguardian.com/world/2027/jan/02/world-leaders-urge-us-israel-and-iran-to-return-to-diplomacy-as-conflict-spirals",
-     "domain": "theguardian.com",
-     "date": "20270102T160000Z",
+     "title": "White House intelligence dossier offers little to justify latest US-Israeli attack on Iran",
+     "url": "https://www.irishtimes.com/world/middle-east/2027/01/02/white-house-intelligence-dossier-offers-little-to-justify-latest-us-israeli-attack-on-iran/",
+     "domain": "irishtimes.com",
+     "date": "20270102T183000Z",
      "lang": "English"
     },
     {
-     "title": "Swiss airspace restrictions end after weather-related technical glitch resolved",
-     "url": "https://www.arabnews.com/world/swiss-airspace-restrictions-end-after-weather-related-technical-glitch-resolved-3018589",
+     "title": "Orecchioni upsets favorites to win Kranjska Gora giant slalom",
+     "url": "https://www.arabnews.com/world/orecchioni-upsets-favorites-to-win-kranjska-gora-giant-slalom-3018603",
      "domain": "arabnews.com",
-     "date": "20270102T155100Z",
+     "date": "20270102T182500Z",
      "lang": "English"
     },
     {
-     "title": "Bangladesh sends first-ever business mission to Oman to explore new economic opportunities",
-     "url": "https://www.arabnews.com/world/bangladesh-sends-first-ever-business-mission-to-oman-to-explore-new-economic-opportunities-3018567",
+     "title": "Wildfire forces evacuations in southern Spain",
+     "url": "https://www.arabnews.com/world/wildfire-forces-evacuations-in-southern-spain-3018602",
      "domain": "arabnews.com",
-     "date": "20270102T155000Z",
+     "date": "20270102T182100Z",
      "lang": "English"
     },
     {
-     "title": "U.K. PM Andy Burnham pressed Trump for alternatives to Iran military action",
-     "url": "https://www.thehindu.com/news/international/uk-pm-andy-burnham-pressed-trump-for-alternatives-to-iran-military-action/article71883966.ece",
+     "title": "Venezuelans torn between hope and frustration a year after Maduro's capture",
+     "url": "https://www.arabnews.com/world/venezuelans-torn-between-hope-and-frustration-a-year-after-maduros-capture-3018601",
+     "domain": "arabnews.com",
+     "date": "20270102T181500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Lebanon fears Hezbollah could drag country into another regional war",
+     "url": "https://www.arabnews.com/middle-east/lebanon-fears-hezbollah-could-drag-country-into-another-regional-war-3018600",
+     "domain": "arabnews.com",
+     "date": "20270102T181300Z",
+     "lang": "English"
+    },
+    {
+     "title": "Colombia military kills 31 in strike on drug trafficking group",
+     "url": "https://www.thehindu.com/news/international/colombia-military-kills-31-in-strike-on-drug-trafficking-group/article71884620.ece",
      "domain": "thehindu.com",
-     "date": "20270102T153000Z",
+     "date": "20270102T174500Z",
      "lang": "English"
     },
     {
-     "title": "Russia condemns 'unprovoked' US-Israeli strikes on Iran: foreign ministry",
-     "url": "https://www.arabnews.com/world/russia-condemns-unprovoked-us-israeli-strikes-on-iran-foreign-ministry-3018587",
-     "domain": "arabnews.com",
-     "date": "20270102T152700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Iran's security chiefs poised to steer war as Khamenei's fate unclear",
-     "url": "https://www.arabnews.com/middle-east/irans-security-chiefs-poised-to-steer-war-as-khameneis-fate-unclear-3018586",
-     "domain": "arabnews.com",
-     "date": "20270102T150700Z",
-     "lang": "English"
-    },
-    {
-     "title": "Israel's campaign against Iran 'limited' in scope but could evolve: PM Eisenkot",
-     "url": "https://www.thehindu.com/news/international/israels-campaign-against-iran-limited-in-scope-but-could-evolve-pm-eisenkot/article71884131.ece",
+     "title": "Hezbollah condemns 'Israeli-American aggression' against Iran",
+     "url": "https://www.thehindu.com/news/international/hezbollah-condemns-israeli-american-aggression-against-iran/article71884621.ece",
      "domain": "thehindu.com",
-     "date": "20270102T144900Z",
+     "date": "20270102T173700Z",
      "lang": "English"
     },
     {
-     "title": "Gopalganj clashes: At least nine killed; Bangladesh Home Minister denies use of excessive force",
-     "url": "https://www.thehindu.com/news/international/latest-violence-in-bangladesh-after-ex-premier-hasinas-failed-bid-to-end-exile/article71882629.ece",
+     "title": "China condemns U.S.-Israeli attacks on Iran, calls for immediate halt to military action",
+     "url": "https://www.thehindu.com/news/international/china-condemns-us-israeli-attacks-on-iran-calls-for-immediate-halt-to-military-action/article71884623.ece",
      "domain": "thehindu.com",
-     "date": "20270102T142600Z",
+     "date": "20270102T173000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Two Democrats call for Trump's impeachment over US military strikes in Iran | US-Israel war on Iran",
+     "url": "https://www.theguardian.com/world/2027/jan/02/democrats-call-for-trump-impeachment-us-strikes-iran",
+     "domain": "theguardian.com",
+     "date": "20270102T173000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Awami League alleges Pakistan-ISI role in Bangladesh violence; seeks international intervention",
+     "url": "https://www.thehindu.com/news/international/awami-league-alleges-pakistan-isi-role-in-bangladesh-violence-seeks-international-intervention/article71884500.ece",
+     "domain": "thehindu.com",
+     "date": "20270102T171800Z",
+     "lang": "English"
+    },
+    {
+     "title": "Exiting governor commutes life prison sentence of 'Making a Murderer' subject Brendan Dassey",
+     "url": "https://www.nbcnews.com/news/us-news/governor-commutes-sentence-making-murderer-brendan-dassey-rcna617454",
+     "domain": "nbcnews.com",
+     "date": "20270102T171300Z",
      "lang": "English"
     },
     {
@@ -307,13 +328,6 @@
      "url": "https://www.rte.ie/news/middle-east/2027/0102/1604521-mother-of-all-bombs/",
      "domain": "rte.ie",
      "date": "20270102T140400Z",
-     "lang": "English"
-    },
-    {
-     "title": "Italy's ​​Giorgia Meloni calls for emergency EU summit on Iran, Cuba",
-     "url": "https://www.thehindu.com/news/international/italys-giorgia-meloni-calls-for-emergency-eu-summit-on-iran-cuba/article71883586.ece",
-     "domain": "thehindu.com",
-     "date": "20270102T134500Z",
      "lang": "English"
     },
     {
@@ -373,13 +387,6 @@
      "lang": "English"
     },
     {
-     "title": "US and Israel launch air strikes against Iran as Trump reignites conflict",
-     "url": "https://www.irishtimes.com/world/middle-east/2027/01/02/us-and-israel-launch-air-strikes-against-iran-as-trump-reignites-conflict/",
-     "domain": "irishtimes.com",
-     "date": "20270102T074500Z",
-     "lang": "English"
-    },
-    {
      "title": "Nearly 100 killed in U.S.-Israeli attacks on Iran: Iranian Health Ministry",
      "url": "https://www.cbc.ca/news/world/livestory/us-israel-strikes-iran-conflict-jan-2-9.7479106",
      "domain": "cbc.ca",
@@ -427,33 +434,61 @@
      "domain": "cbc.ca",
      "date": "20270101T213500Z",
      "lang": "English"
-    },
-    {
-     "title": "Missile alerts across Ukraine minutes after U.S.-brokered New Year ceasefire ends",
-     "url": "https://www.nbcnews.com/world/ukraine/russia-ukraine-war-new-year-ceasefire-ends-rcna617335",
-     "domain": "nbcnews.com",
-     "date": "20270101T212700Z",
-     "lang": "English"
     }
    ],
    "count": 30,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "teknoloji": {
    "label": "Teknoloji",
    "articles": [
     {
+     "title": "Xbox CEO says 2027 will be a year when 'gaming advances superintelligence'",
+     "url": "https://techcrunch.com/2027/01/02/xbox-ceo-says-2027-will-be-a-year-when-gaming-advances-superintelligence/",
+     "domain": "techcrunch.com",
+     "date": "20270102T185300Z",
+     "lang": "English"
+    },
+    {
+     "title": "The EV Feature More Drivers Should Be Using To Protect The Battery",
+     "url": "https://www.engadget.com/2345223/ev-feature-drivers-should-use-battery-preconditioning/",
+     "domain": "engadget.com",
+     "date": "20270102T183000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Buying A PC At Costco Has A Few Perks Nobody Talks About",
+     "url": "https://www.engadget.com/2345244/buying-pc-costco-perks-nobody-talks-about/",
+     "domain": "engadget.com",
+     "date": "20270102T181500Z",
+     "lang": "English"
+    },
+    {
+     "title": "Are There Any Downsides To Switching From An Xbox To A PS5?",
+     "url": "https://www.engadget.com/2357215/switching-from-xbox-to-ps5-downsides/",
+     "domain": "engadget.com",
+     "date": "20270102T181500Z",
+     "lang": "English"
+    },
+    {
+     "title": "A bad week for Anthropic and privacy",
+     "url": "https://techcrunch.com/2027/01/02/a-bad-week-for-anthropic-and-privacy/",
+     "domain": "techcrunch.com",
+     "date": "20270102T181200Z",
+     "lang": "English"
+    },
+    {
+     "title": "Here's What Happens When You Delay Your PS5 Updates",
+     "url": "https://www.engadget.com/2345282/ps5-delay-updates-what-happens/",
+     "domain": "engadget.com",
+     "date": "20270102T180000Z",
+     "lang": "English"
+    },
+    {
      "title": "New iPhone? Don't toss your old one",
      "url": "https://www.zdnet.com/tech/tips-on-how-to-repurpose-an-old-iphone/",
      "domain": "zdnet.com",
      "date": "20270102T160000Z",
-     "lang": "English"
-    },
-    {
-     "title": "You Can Watch Over 1,000 Free Live Channels On Your Roku TV — Here's How",
-     "url": "https://www.engadget.com/2357558/roku-tv-watch-over-1000-free-live-channels/",
-     "domain": "engadget.com",
-     "date": "20270102T134500Z",
      "lang": "English"
     },
     {
@@ -464,24 +499,10 @@
      "lang": "English"
     },
     {
-     "title": "The Meaning Of The Leaf And Lightning Bolt Symbol On Your PlayStation 5",
-     "url": "https://www.engadget.com/2357573/meaning-of-playstation-5-leaf-lightning-bolt-symbols/",
-     "domain": "engadget.com",
-     "date": "20270102T133000Z",
-     "lang": "English"
-    },
-    {
-     "title": "4 Unique Claude AI Features You Should Be Using",
-     "url": "https://www.engadget.com/2357370/unique-claude-ai-features-should-be-using/",
-     "domain": "engadget.com",
-     "date": "20270102T131500Z",
-     "lang": "English"
-    },
-    {
-     "title": "5 Of The Best Smartphones We Reviewed In 2026",
-     "url": "https://www.engadget.com/2357228/best-smartphones-engadget-reviewed-2026/",
-     "domain": "engadget.com",
-     "date": "20270102T131500Z",
+     "title": "6 Best Gaming Monitors We Wholeheartedly Recommend Right Now",
+     "url": "https://www.wired.com/story/best-gaming-monitors/",
+     "domain": "wired.com",
+     "date": "20270102T120000Z",
      "lang": "English"
     },
     {
@@ -524,13 +545,6 @@
      "url": "https://www.wired.com/story/meet-the-veterinarians-fighting-the-illegal-wildlife-trade/",
      "domain": "wired.com",
      "date": "20270102T103000Z",
-     "lang": "English"
-    },
-    {
-     "title": "How to Use Gemini to Save the Location of Anything in Google Find Hub",
-     "url": "https://www.wired.com/story/how-to-use-gemini-to-save-the-location-of-anything-in-google-find-hub/",
-     "domain": "wired.com",
-     "date": "20270102T100000Z",
      "lang": "English"
     },
     {
@@ -581,42 +595,56 @@
      "domain": "theverge.com",
      "date": "20270101T210500Z",
      "lang": "English"
-    },
-    {
-     "title": "Exotic quantum vortexes can be modeled with soap bubbles",
-     "url": "https://arstechnica.com/science/2027/01/exotic-quantum-vortexes-can-be-modeled-with-soap-bubbles/",
-     "domain": "arstechnica.com",
-     "date": "20270101T190100Z",
-     "lang": "English"
-    },
-    {
-     "title": "How to regain control of your feed if you're sticking with social media",
-     "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
-     "domain": "techcrunch.com",
-     "date": "20270101T180000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Bacterial debris can reset cells' internal clocks",
-     "url": "https://arstechnica.com/science/2027/01/bacterial-debris-can-reset-cells-internal-clocks/",
-     "domain": "arstechnica.com",
-     "date": "20270101T170100Z",
-     "lang": "English"
-    },
-    {
-     "title": "SPACs are back, and robot makers are lining up to use them",
-     "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
-     "domain": "techcrunch.com",
-     "date": "20270101T170000Z",
-     "lang": "English"
     }
    ],
-   "count": 24,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "count": 22,
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "ekonomi": {
    "label": "Ekonomi",
    "articles": [
+    {
+     "title": "Iran's Supreme Leader Mojtaba Khamenei killed in U.S.-Israeli strike, Trump announces",
+     "url": "https://www.cnbc.com/2027/01/02/trump-says-irans-supreme-leader-mojtaba-khamenei-killed-in-us-israeli-strike-.html",
+     "domain": "cnbc.com",
+     "date": "20270102T174700Z",
+     "lang": "English"
+    },
+    {
+     "title": "Santa Claus rally fizzles — but we're buying two AI stocks for the long haul",
+     "url": "https://www.cnbc.com/investingclub/2027/01/02/santa-claus-rally-fizzles-but-were-buying-two-ai-stocks-for-the-long-haul.html",
+     "domain": "cnbc.com",
+     "date": "20270102T172800Z",
+     "lang": "English"
+    },
+    {
+     "title": "3 lessons I learned from hosting at home more than 30 times",
+     "url": "https://www.cnbc.com/make-it/2027/01/02/hosting-at-home-lessons-building-community.html",
+     "domain": "cnbc.com",
+     "date": "20270102T170000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Elon Musk laughed at BYD 15 years ago. Tesla just had a record year and still finished second",
+     "url": "https://fortune.com/article/elon-musk-laughed-byd-tesla-second-chinese-car-ban/",
+     "domain": "fortune.com",
+     "date": "20270102T162000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Oil prices set to surge after U.S. and Israel strike Iran, bringing end to falling prices",
+     "url": "https://www.nbcnews.com/business/energy/oil-prices-set-surge-us-israel-strike-iran-rcna617440",
+     "domain": "nbcnews.com",
+     "date": "20270102T161000Z",
+     "lang": "English"
+    },
+    {
+     "title": "Trump's new Iran strikes threaten higher gas and food prices as oil hits $90 a barrel",
+     "url": "https://fortune.com/article/trump-iran-strikes-gas-food-prices-inflation-legacy/",
+     "domain": "fortune.com",
+     "date": "20270102T161000Z",
+     "lang": "English"
+    },
     {
      "title": "Prelude to war: Indian seafarers in the line of fire as ship attacks peak in December",
      "url": "https://www.thehindu.com/business/prelude-to-war-indian-seafarers-in-the-line-of-fire-as-ship-attacks-peak-in-december/article71884340.ece",
@@ -660,31 +688,10 @@
      "lang": "English"
     },
     {
-     "title": "Harvard psychologist: How to stick to your New Year's resolutions",
-     "url": "https://www.cnbc.com/make-it/2027/01/02/new-years-resolutions-how-to-stick-with-them.html",
-     "domain": "cnbc.com",
-     "date": "20270102T150000Z",
-     "lang": "English"
-    },
-    {
-     "title": "Trump says Iran war will continue until U.S. has 'total victory'",
-     "url": "https://www.cnbc.com/2027/01/02/trump-iran-war-strikes.html",
-     "domain": "cnbc.com",
-     "date": "20270102T145700Z",
-     "lang": "English"
-    },
-    {
      "title": "Crackdown on employers short-changing UK workers over holiday pay",
      "url": "https://www.theguardian.com/business/2027/jan/02/employers-uk-holiday-pay-move-by-the-new-fair-work-agency",
      "domain": "theguardian.com",
      "date": "20270102T144500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Tesla (TSLA) Q4 2026 vehicle deliveries",
-     "url": "https://www.cnbc.com/2027/01/02/tesla-tsla-q4-2026-vehicle-deliveries.html",
-     "domain": "cnbc.com",
-     "date": "20270102T144400Z",
      "lang": "English"
     },
     {
@@ -702,24 +709,10 @@
      "lang": "English"
     },
     {
-     "title": "I'm a therapist to the ultra-wealthy. Some of the worst mental health care is the most expensive",
-     "url": "https://fortune.com/2027/01/02/therapist-ultra-wealthy-worst-mental-health-care-most-expensive/",
-     "domain": "fortune.com",
-     "date": "20270102T130000Z",
-     "lang": "English"
-    },
-    {
      "title": "'A once-in-a-lifetime chance': can Britain's flying taxi pioneer live up to the hype?",
      "url": "https://www.theguardian.com/business/2027/jan/02/can-britain-flying-taxi-pioneer-live-up-to-hype",
      "domain": "theguardian.com",
      "date": "20270102T124500Z",
-     "lang": "English"
-    },
-    {
-     "title": "Melinda French Gates started at Microsoft after an IBM manager told her to turn down their job offer",
-     "url": "https://fortune.com/article/melinda-french-gates-started-at-microsoft-because-ibm-hiring-manager-told-her-turn-down-job-offer-it-dumbfounded-me/",
-     "domain": "fortune.com",
-     "date": "20270102T123400Z",
      "lang": "English"
     },
     {
@@ -784,17 +777,10 @@
      "domain": "arabnews.com",
      "date": "20270102T062300Z",
      "lang": "English"
-    },
-    {
-     "title": "Zara's Irish business outperforms Spanish retail brand as a whole",
-     "url": "https://www.irishtimes.com/business/2027/01/01/zaras-irish-business-outperforms-spanish-retail-brand-as-a-whole/",
-     "domain": "irishtimes.com",
-     "date": "20270101T183000Z",
-     "lang": "English"
     }
    ],
    "count": 25,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "bilim": {
    "label": "Bilim",
@@ -857,7 +843,7 @@
     }
    ],
    "count": 8,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "cevre": {
    "label": "Çevre",
@@ -896,17 +882,10 @@
      "domain": "bbc.com",
      "date": "20270102T011700Z",
      "lang": "English"
-    },
-    {
-     "title": "Storm Éric slams France, snarling holiday travel with wind, rain and snow",
-     "url": "https://www.nbcnews.com/weather/storms/storm-eric-slams-france-rcna617364",
-     "domain": "nbcnews.com",
-     "date": "20270101T170900Z",
-     "lang": "English"
     }
    ],
-   "count": 6,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "count": 5,
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "saglik": {
    "label": "Sağlık",
@@ -920,13 +899,13 @@
     }
    ],
    "count": 1,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "fetched_utc": "2027-01-02T19:28:27Z"
   },
   "spor": {
    "label": "Spor",
    "articles": [],
    "count": 0,
-   "fetched_utc": "2027-01-02T16:58:23Z"
+   "fetched_utc": "2027-01-02T19:28:27Z"
   }
  },
  "note_tr": "Başlıklar ve metadata GDELT'in açık veri servisinden alınır; tam haber metni veya görseli kopyalanmaz. Her haberin orijinaline yayıncının kendi sitesinden ulaşabilirsiniz.",
